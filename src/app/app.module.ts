@@ -18,6 +18,8 @@ import { AppComponent } from 'app/app.component';
 import { LayoutModule } from 'app/layout/layout.module';
 import { SampleModule } from 'app/main/sample/sample.module';
 import { PruebaModule } from './main/prueba/prueba.module';
+import { TablasComponent } from './main/tablas/tablas.component';
+import { TablasModule } from './main/tablas/tablas.module';
 
 const appRoutes: Routes = [
     {
@@ -29,6 +31,7 @@ const appRoutes: Routes = [
 @NgModule({
     declarations: [
         AppComponent
+        
     ],
     imports     : [
         BrowserModule,
@@ -55,7 +58,8 @@ const appRoutes: Routes = [
         // App modules
         LayoutModule,
         SampleModule,
-        PruebaModule
+        PruebaModule,
+        TablasModule
     ],
     bootstrap   : [
         AppComponent
