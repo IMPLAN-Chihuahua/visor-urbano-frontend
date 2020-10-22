@@ -6,6 +6,7 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 
 import { FuseDirectivesModule } from '@fuse/directives/directives';
 import { FusePipesModule } from '@fuse/pipes/pipes.module';
+import { MaterialModule } from '../app/material.module';
 
 @NgModule({
     imports  : [
@@ -14,6 +15,7 @@ import { FusePipesModule } from '@fuse/pipes/pipes.module';
         ReactiveFormsModule,
 
         FlexLayoutModule,
+        MaterialModule,
 
         FuseDirectivesModule,
         FusePipesModule
@@ -22,6 +24,7 @@ import { FusePipesModule } from '@fuse/pipes/pipes.module';
         CommonModule,
         FormsModule,
         ReactiveFormsModule,
+    MaterialModule,
 
         FlexLayoutModule,
 

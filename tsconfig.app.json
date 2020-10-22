@@ -4,7 +4,13 @@
         "outDir": "./out-tsc/app",
         "types": [
             "node"
-        ]
+        ],
+        "emitDecoratorMetadata": true,
+        "experimentalDecorators": true,
+        "importHelpers": true,
+        "downlevelIteration": true,
+        "sourceMap": true,
+        "declaration": false,
     },
     "files": [
         "src/main.ts",

@@ -7,7 +7,7 @@ import { TablasComponent } from './tablas.component';
 import { FuseSharedModule } from '@fuse/shared.module';
 const routes = [
     {
-        path     : 'tablas',
+        path     : '**',
         component: TablasComponent
     }
 ];

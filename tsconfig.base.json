@@ -21,7 +21,9 @@
         "paths": {
             "@fuse": [
                 "@fuse/"
-            ]
+            ],
+            "@shared": ["app/shared"],
+            "@shared/*": ["app/shared/*"],
         }
     },
     "angularCompilerOptions": {

@@ -4,7 +4,7 @@ import { TranslateModule } from '@ngx-translate/core';
 
 
 import { PruebaComponent } from './prueba.component';
-import { FuseSharedModule } from '@fuse/shared.module';
+import { FuseSharedModule } from '../../../@fuse/shared.module';
 const routes = [
     {
         path     : 'prueba',

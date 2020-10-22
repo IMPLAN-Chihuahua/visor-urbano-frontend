@@ -17,20 +17,36 @@ import { fuseConfig } from 'app/fuse-config';
 import { AppComponent } from 'app/app.component';
 import { LayoutModule } from 'app/layout/layout.module';
 import { SampleModule } from 'app/main/sample/sample.module';
-import { PruebaModule } from './main/prueba/prueba.module';
-import { TablasComponent } from './main/tablas/tablas.component';
-import { TablasModule } from './main/tablas/tablas.module';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MaterialModule } from './material.module';
 
 const appRoutes: Routes = [
+    {
+        path      : 'prueba',
+        loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule)
+    },
+    {
+        path      : 'tablas',
+        loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule)
+    },
+    {
+        path      : 'auth',
+        loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
+    },
     {
         path      : '**',
         redirectTo: 'sample'
     }
+    
+        
 ];
 
 @NgModule({
     declarations: [
-        AppComponent
+        AppComponent,
+        
         
     ],
     imports     : [
@@ -45,8 +61,8 @@ const appRoutes: Routes = [
         MatMomentDateModule,
 
         // Material
-        MatButtonModule,
-        MatIconModule,
+       
+        MaterialModule,
 
         // Fuse modules
         FuseModule.forRoot(fuseConfig),
@@ -57,9 +73,7 @@ const appRoutes: Routes = [
 
         // App modules
         LayoutModule,
-        SampleModule,
-        PruebaModule,
-        TablasModule
+        SampleModule
     ],
     bootstrap   : [
         AppComponent
