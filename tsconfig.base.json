@@ -22,8 +22,16 @@
             "@fuse": [
                 "@fuse/"
             ],
+            "@core": ["app/core"],
+            "@core/*": ["app/core/*"],
             "@shared": ["app/shared"],
             "@shared/*": ["app/shared/*"],
+            "@theme": ["app/theme"],
+            "@theme/*": ["app/theme/*"],
+            "@testing": ["testing"],
+            "@testing/*": ["testing/*"],
+            "@env": ["environments"],
+            "@env/*": ["environments/*"]
         }
     },
     "angularCompilerOptions": {

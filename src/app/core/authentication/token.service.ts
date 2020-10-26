@@ -1,9 +1,9 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { share } from 'rxjs/operators';
-import { LocaStorageService } from '../../shared/services/storage.service';
 
 import { TokenModel, AuthReferrer } from './interface';
+import { LocalStorageService } from '../../shared/services/storage.service';
 
 const TOKEN_KEY = 'jwt';
 
@@ -22,7 +22,7 @@ export class TokenService {
 
   private _referrer: AuthReferrer = {};
 
-  constructor(private store: LocaStorageService) {}
+  constructor(private store: LocalStorageService) {}
 
   set(data: TokenModel): boolean {
     this.change$.next(data);

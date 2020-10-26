@@ -3,18 +3,23 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { FuseConfigService } from '@fuse/services/config.service';
 import { fuseAnimations } from '@fuse/animations';
+import { AuthService } from '../../../core/authentication/auth.service';
+import { TokenService } from '../../../core/authentication/token.service';
+import { FuseSplashScreenService } from '../../../../@fuse/services/splash-screen.service';
+import { SettingsService } from '../../../core/settings.service';
+import { Router } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
-    selector     : 'login',
-    templateUrl  : './login.component.html',
-    styleUrls    : ['./login.component.scss'],
+    selector: 'login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.scss'],
     encapsulation: ViewEncapsulation.None,
-    animations   : fuseAnimations
+    animations: fuseAnimations
 })
-export class LoginComponent implements OnInit
-{
+export class LoginComponent implements OnInit {
     loginForm: FormGroup;
-
+    cargando: boolean = true;
     /**
      * Constructor
      *
@@ -23,19 +28,24 @@ export class LoginComponent implements OnInit
      */
     constructor(
         private _fuseConfigService: FuseConfigService,
-        private _formBuilder: FormBuilder
-    )
-    {
+        private _formBuilder: FormBuilder,
+        private _auth: AuthService,
+        private token: TokenService,
+        private _splash: FuseSplashScreenService,
+        private _settings: SettingsService,
+        private router: Router,
+        private _snackBar: MatSnackBar
+    ) {
         // Configure the layout
         this._fuseConfigService.config = {
             layout: {
-                navbar   : {
+                navbar: {
                     hidden: true
                 },
-                toolbar  : {
+                toolbar: {
                     hidden: true
                 },
-                footer   : {
+                footer: {
                     hidden: true
                 },
                 sidepanel: {
@@ -52,11 +62,42 @@ export class LoginComponent implements OnInit
     /**
      * On init
      */
-    ngOnInit(): void
-    {
+    ngOnInit(): void {
         this.loginForm = this._formBuilder.group({
-            email   : ['', [Validators.required, Validators.email]],
+            email: ['', [Validators.required, Validators.email]],
             password: ['', Validators.required]
         });
+    }
+
+    login() {
+        const user = this.loginForm.value;
+        this._splash.show();
+        this._auth.login(user.email, user.password).subscribe((respuesta: any) => {
+            console.log(respuesta);
+            const e = respuesta.data;
+            const token = e.access_token,
+                uid = e.user.id,
+                username = e.user.email;
+            this._settings.setUser({
+                id: uid,
+                name: e.user.name,
+                email: username,
+                avatar: '/assets/images/default.png',
+                rol: e.user.role_id,
+                rol_name: e.user.role_name
+            });
+            this.cargando = false;
+            this.token.set({ token, uid, username });
+            let url = '/';
+            this.router.navigateByUrl(url);
+            this._splash.hide();
+        }, e => {
+            console.log(e, 'error');
+            this.cargando = false;
+            this._splash.hide();
+            // this._prelo.hide();
+            this._snackBar.open('Usuario o contraseña incorrectos', 'Cerrar', { duration: 5000,horizontalPosition:'center' });
+        }
+        );
     }
 }

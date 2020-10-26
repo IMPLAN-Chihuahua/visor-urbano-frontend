@@ -4,7 +4,8 @@
 
 export const environment = {
     production: false,
-    hmr       : false
+    hmr       : false,
+    SERVER_ORIGIN: 'http://localhost:8000/',
 };
 
 /*

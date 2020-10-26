@@ -35,17 +35,18 @@
                 </mat-form-field>
 
                 <div class="remember-forgot-password" fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center">
+                    <!--
                     <mat-checkbox class="remember-me" aria-label="Remember Me">
                         Recuerdame
-                    </mat-checkbox>
+                    </mat-checkbox>-->
 
                     <a class="forgot-password" [routerLink]="'/auth/forgot-password'">
                         Olvidaste tu contraseña ?
                     </a>
                 </div>
 
-                <button mat-raised-button color="accent" class="submit-button" aria-label="LOG IN" [disabled]="loginForm.invalid">
-                    LOGIN
+                <button mat-raised-button color="accent" class="submit-button" (click)="login()" aria-label="LOG IN" [disabled]="loginForm.invalid">
+                    Ingresar
                 </button>
 
             </form>
@@ -53,7 +54,7 @@
 
             <div class="register" fxLayout="column" fxLayoutAlign="center center">
                 <span class="text">No tienes cuenta ?</span>
-                <a class="link" [routerLink]="'/auth/register'">Create an account</a>
+                <a class="link" [routerLink]="'/auth/register'">Crear una cuenta</a>
             </div>
 
         </div>
