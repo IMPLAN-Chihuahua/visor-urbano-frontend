@@ -5,16 +5,25 @@ import { takeUntil } from 'rxjs/operators';
 
 import { FuseConfigService } from '@fuse/services/config.service';
 import { fuseAnimations } from '@fuse/animations';
+import { User } from 'app/models/user';
+import { Router } from '@angular/router';
+import { AuthService } from '@core/authentication/auth.service';
+import { TokenService } from '@core/authentication/token.service';
+import { SettingsService } from '@core/settings.service';
+import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
+
+import Swal from 'sweetalert2';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
-    selector     : 'register',
-    templateUrl  : './register.component.html',
-    styleUrls    : ['./register.component.scss'],
+    selector: 'register',
+    templateUrl: './register.component.html',
+    styleUrls: ['./register.component.scss'],
     encapsulation: ViewEncapsulation.None,
-    animations   : fuseAnimations
+    animations: fuseAnimations
 })
-export class RegisterComponent implements OnInit, OnDestroy
-{
+export class RegisterComponent implements OnInit, OnDestroy {
+    user: User;
     registerForm: FormGroup;
 
     // Private
@@ -22,19 +31,24 @@ export class RegisterComponent implements OnInit, OnDestroy
 
     constructor(
         private _fuseConfigService: FuseConfigService,
-        private _formBuilder: FormBuilder
-    )
-    {
+        private _formBuilder: FormBuilder,
+        private _auth: AuthService,
+        private token: TokenService,
+        private _splash: FuseSplashScreenService,
+        private _settings: SettingsService,
+        private router: Router,
+        private _snackBar: MatSnackBar
+    ) {
         // Configure the layout
         this._fuseConfigService.config = {
             layout: {
-                navbar   : {
+                navbar: {
                     hidden: true
                 },
-                toolbar  : {
+                toolbar: {
                     hidden: true
                 },
-                footer   : {
+                footer: {
                     hidden: true
                 },
                 sidepanel: {
@@ -54,12 +68,14 @@ export class RegisterComponent implements OnInit, OnDestroy
     /**
      * On init
      */
-    ngOnInit(): void
-    {
+    ngOnInit(): void {
         this.registerForm = this._formBuilder.group({
-            name           : ['', Validators.required],
-            email          : ['', [Validators.required, Validators.email]],
-            password       : ['', Validators.required],
+            nombre: ['', Validators.required],
+            apellidoP: ['', Validators.required],
+            apellidoM: ['',],
+            celular: ['', [Validators.required, Validators.minLength(6)]],
+            email: ['', [Validators.required, Validators.email]],
+            password: ['', Validators.required, Validators.minLength(6)],
             passwordConfirm: ['', [Validators.required, confirmPasswordValidator]]
         });
 
@@ -75,11 +91,30 @@ export class RegisterComponent implements OnInit, OnDestroy
     /**
      * On destroy
      */
-    ngOnDestroy(): void
-    {
+    ngOnDestroy(): void {
         // Unsubscribe from all subscriptions
         this._unsubscribeAll.next();
         this._unsubscribeAll.complete();
+    }
+    
+    registro() {
+        this.user = this.registerForm.value;
+        console.log(this.user);
+        this._splash.show();
+        this._auth.registro(this.user).subscribe((e: any) => {
+            this._splash.hide();
+            Swal.fire({
+                title: 'Exito!',
+                text: 'Cuenta creda con exito!',
+                icon: 'success',
+                confirmButtonText: 'Ok'
+            });
+            this.router.navigateByUrl('/auth/login');
+        }, e => {
+            this._splash.hide();
+            this._snackBar.open('Correo existente', 'Cerrar', { duration: 5000 });
+        }
+        );
     }
 }
 
@@ -91,28 +126,24 @@ export class RegisterComponent implements OnInit, OnDestroy
  */
 export const confirmPasswordValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
 
-    if ( !control.parent || !control )
-    {
+    if (!control.parent || !control) {
         return null;
     }
 
     const password = control.parent.get('password');
     const passwordConfirm = control.parent.get('passwordConfirm');
 
-    if ( !password || !passwordConfirm )
-    {
+    if (!password || !passwordConfirm) {
         return null;
     }
 
-    if ( passwordConfirm.value === '' )
-    {
+    if (passwordConfirm.value === '') {
         return null;
     }
 
-    if ( password.value === passwordConfirm.value )
-    {
+    if (password.value === passwordConfirm.value) {
         return null;
     }
 
-    return {passwordsNotMatching: true};
+    return { passwordsNotMatching: true };
 };

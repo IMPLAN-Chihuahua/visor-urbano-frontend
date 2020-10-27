@@ -23,9 +23,10 @@ import { MatInputModule } from '@angular/material/input';
 import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
 const appRoutes: Routes = [
+
     {
-        path      : 'prueba',
-        loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
+        path      : 'sample',
+        loadChildren: () => import('./main/sample/sample.module').then(m => m.SampleModule),
         canActivate: [AuthGuard],
     },
     {
@@ -40,7 +41,7 @@ const appRoutes: Routes = [
     },
     {
         path      : '**',
-        redirectTo: 'prueba',
+        redirectTo: 'sample',
     }
     
         

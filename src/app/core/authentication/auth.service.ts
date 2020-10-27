@@ -35,7 +35,7 @@ export class AuthService {
   registro(datos: User) {
     const httpOptions = {
         headers: new HttpHeaders({ 
-          'Access-Control-Allow-Origin':'*'
+        //  'Access-Control-Allow-Origin':'*'
         })
       };
       let data = {
