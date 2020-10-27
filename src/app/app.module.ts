@@ -36,6 +36,12 @@ const appRoutes: Routes = [
         canActivateChild: [AuthGuard],
     },
     {
+        path      : 'administrador',
+        loadChildren: () => import('./routes/administrador/administrador.module').then(m => m.AdministradorModule),
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard],
+    },
+    {
         path      : 'auth',
         loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
     },
@@ -77,7 +83,7 @@ const appRoutes: Routes = [
 
         // App modules
         LayoutModule,
-        SampleModule
+        SampleModule,
     ],
     bootstrap   : [
         AppComponent
