@@ -12,6 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { UsuariosComponent } from './usuarios/usuarios.component';
+import { DialogUserComponent } from './usuarios/dialog-user/dialog-user.component';
 
 const routes = [
     {
@@ -23,6 +24,7 @@ const routes = [
 @NgModule({
     declarations: [
         UsuariosComponent,
+        DialogUserComponent,
         
     ],
     imports     : [
@@ -43,6 +45,10 @@ const routes = [
     ],
     exports     : [
         UsuariosComponent
+    ]
+    ,
+    entryComponents: [
+        DialogUserComponent
     ]
 })
 
