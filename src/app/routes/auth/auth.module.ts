@@ -30,11 +30,8 @@ const routes = [
     ],
     imports     : [
         RouterModule.forChild(routes),
-
         TranslateModule,
-
         FuseSharedModule,
-        
         MatButtonModule,
         MatCheckboxModule,
         MatFormFieldModule,
