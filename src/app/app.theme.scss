@@ -23,6 +23,7 @@ $typography: mat-typography-config( $font-family: 'Muli, Helvetica Neue, Arial, 
 @import "src/app/layout/components/toolbar/toolbar.theme";
 @import "src/app/routes/auth/login/login.theme";
 @import "src/app/routes/auth/register/register.theme";
+@import "src/app/routes/administrador/usuarios/usuarios.theme";
 // Define a mixin for easier access
 @mixin components-theme($theme) {
     // Layout components
@@ -30,6 +31,7 @@ $typography: mat-typography-config( $font-family: 'Muli, Helvetica Neue, Arial, 
     @include toolbar-theme($theme);
     @include login-theme($theme);
     @include register-theme($theme);
+    @include contacts-theme($theme);
 }
 
 // -----------------------------------------------------------------------------------------------------

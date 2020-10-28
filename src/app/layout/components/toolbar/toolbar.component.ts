@@ -8,6 +8,7 @@ import { FuseConfigService } from '@fuse/services/config.service';
 import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
 
 import { navigation } from 'app/navigation/navigation';
+import { LocalStorageService } from '@shared/services/storage.service';
 
 @Component({
     selector     : 'toolbar',
@@ -25,6 +26,7 @@ export class ToolbarComponent implements OnInit, OnDestroy
     navigation: any;
     selectedLanguage: any;
     userStatusOptions: any[];
+    user:any;
 
     // Private
     private _unsubscribeAll: Subject<any>;
@@ -39,9 +41,12 @@ export class ToolbarComponent implements OnInit, OnDestroy
     constructor(
         private _fuseConfigService: FuseConfigService,
         private _fuseSidebarService: FuseSidebarService,
-        private _translateService: TranslateService
+        private _translateService: TranslateService,
+        private _store: LocalStorageService,
     )
     {
+        this.user = this._store.get('usr');
+        console.log(this.user);
         // Set the defaults
         this.userStatusOptions = [
             {

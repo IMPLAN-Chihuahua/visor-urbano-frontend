@@ -10,7 +10,11 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { UsuariosComponent } from './usuarios/usuarios.component';
+<<<<<<< HEAD
 import { GiroListComponent } from './giro/giro-list/giro-list.component';
+=======
+import { DialogUserComponent } from './usuarios/dialog-user/dialog-user.component';
+>>>>>>> a1393fdc9c9cf678ca327ae13b0b1100bdd23b24
 
 const routes = [
     {
@@ -26,7 +30,12 @@ const routes = [
 @NgModule({
     declarations: [
         UsuariosComponent,
+<<<<<<< HEAD
         GiroListComponent        
+=======
+        DialogUserComponent,
+        
+>>>>>>> a1393fdc9c9cf678ca327ae13b0b1100bdd23b24
     ],
     imports     : [
         RouterModule.forChild(routes),
@@ -44,6 +53,10 @@ const routes = [
     ],
     exports     : [
         UsuariosComponent
+    ]
+    ,
+    entryComponents: [
+        DialogUserComponent
     ]
 })
 

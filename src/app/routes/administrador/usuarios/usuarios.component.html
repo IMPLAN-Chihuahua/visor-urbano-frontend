@@ -1,4 +1,4 @@
-<div id="users" class="page-layout simple fullwidth docs">
+<div id="users" class="page-layout simple fullwidth">
 
     <!-- HEADER -->
     <div class="header accent p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
@@ -22,10 +22,10 @@
     <div class="content p-24">
 
         <p class="mb-32">
-
+            <button mat-button (click)="newContact()">asd</button>
         </p>
 
-        <mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+        <mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
         </mtx-grid>
 
 
