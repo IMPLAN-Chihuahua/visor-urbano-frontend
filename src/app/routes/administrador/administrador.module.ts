@@ -4,7 +4,8 @@ import { TranslateModule } from '@ngx-translate/core';
 
 import { FuseSharedModule } from '@fuse/shared.module';
 
-
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { MtxGridModule } from '@ng-matero/extensions/data-grid';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -21,7 +22,8 @@ const routes = [
 
 @NgModule({
     declarations: [
-        UsuariosComponent
+        UsuariosComponent,
+        
     ],
     imports     : [
         RouterModule.forChild(routes),
@@ -30,6 +32,9 @@ const routes = [
 
         FuseSharedModule,
         
+        MtxGridModule,
+        NgxDatatableModule,
+
         MatButtonModule,
         MatCheckboxModule,
         MatFormFieldModule,
