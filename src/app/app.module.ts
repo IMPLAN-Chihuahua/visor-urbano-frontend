@@ -7,6 +7,8 @@ import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
+import { MaterialExtensionsModule } from '@ng-matero/extensions';
+
 import { FuseModule } from '@fuse/fuse.module';
 import { FuseSharedModule } from '@fuse/shared.module';
 import { FuseProgressBarModule, FuseSidebarModule, FuseThemeOptionsModule } from '@fuse/components';
@@ -74,6 +76,9 @@ const appRoutes: Routes = [
         // App modules
         LayoutModule,
         SampleModule,
+
+        //extensions
+        MaterialExtensionsModule
     ],
     bootstrap   : [
         AppComponent

@@ -1,1 +1,34 @@
-<p>usuarios works!</p>
+<div id="users" class="page-layout simple fullwidth docs">
+
+    <!-- HEADER -->
+    <div class="header accent p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="secondary-text s-18">home</mat-icon>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Administrar</span>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Usuarios</span>
+            </div>
+            <div class="h2 mt-16">
+                <mat-icon class="secondary-text s-18">person</mat-icon> Usuarios</div>
+        </div>
+
+
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content p-24">
+
+        <p class="mb-32">
+
+        </p>
+
+        <mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+        </mtx-grid>
+
+
+    </div>
+
+</div>
