@@ -61,6 +61,13 @@ export class UsuariosComponent implements OnInit {
     this.getData();
   }
 
+  getNextPage(e: PageEvent) {
+    console.log(e);
+    this.page = e.pageIndex + 1;
+    this.query.page = e.pageIndex;
+    this.getData();
+  }
+
   getData() {
     this.isLoading = true;
     this._user.getUsers(this.page).subscribe(
