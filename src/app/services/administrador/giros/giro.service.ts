@@ -2,19 +2,44 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { GiroModel } from '../../../models/giro.models';
+import { GiroApagarModel } from '../../../models/administrador/giro_apagar.models';
 import { TokenService } from '@core/authentication/token.service';
+import { environment } from '@env/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GiroService {
   constructor(private http: HttpClient, private _token: TokenService) { } 
-  getAll(): Observable<GiroModel[]> {
+  getAll(page: number): Observable<GiroModel[]> {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get<GiroModel[]>('http://localhost/sistema-de-roles-/public/giros_apagados/getEncendidos',httpOptions);
+    return this.http.get<GiroModel[]>(environment.SERVER_ORIGIN +`/giros_apagados/getAllGiros?page=${page}`,httpOptions);
+  }
+
+
+  encenderGiro(id: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.delete(environment.SERVER_ORIGIN  + '/giros_apagados/' + id, httpOptions);
+  }
+
+  apagarGiro(giros_id,municipios_id) {
+    let formData: GiroApagarModel = {
+      giros_id : giros_id,
+      municipios_id : municipios_id,
+    };
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post(environment.SERVER_ORIGIN  + '/giros_apagados',  formData, httpOptions);
   }
 }

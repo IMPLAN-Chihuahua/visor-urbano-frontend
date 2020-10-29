@@ -20,7 +20,6 @@ const routes = [
         path     : 'usuarios',
         component: UsuariosComponent
     },
-    ,
     {
         path     : 'giros',
         component: GiroListComponent
