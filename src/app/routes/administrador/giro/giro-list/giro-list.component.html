@@ -1,47 +1,4 @@
-<!--<div fxLayout="column" fxFlex fusePerfectScrollbar>
-    <mat-list></mat-list>
-    <mat-list class="date" cdkFocusRegionStart>
-
-        <div class="secondary-text mat-display-1 mb-0 p-16">
-            <div class="mb-12">
-             Giros Municipio de Tlajomulco
-            </div>
-            <div fxLayout="row" fxLayoutAlign="start start">
-                <span> {{date | date:'d'}}</span>
-                <span class="mat-subheading-1">th</span>
-                <span> {{date | date:'MMMM'}}</span>
-            </div>
-        </div>
-    </mat-list>
-
-    <mat-divider cdkFocusRegionEnd></mat-divider>
-    <mat-divider></mat-divider>
-    <mat-grid-list cols="3">
-        <mat-grid-tile></mat-grid-tile>
-        <mat-grid-tile> 
-            <mat-list>
-                <h3 matSubheader>
-                    <span>Lista de Giros</span>
-                </h3>
-                <mat-list-item *ngFor="let item of items">
-                    <mat-card>
-                        <mat-slide-toggle fxFlex class="mat-primary"  aria-label="Notifications"
-                        labelPosition="before">
-                            <h3>{{item.codigo}}-{{item.SCIAN}}</h3>
-                        </mat-slide-toggle>
-                    </mat-card>
-                </mat-list-item>   
-            </mat-list>
-        </mat-grid-tile>
-        <mat-grid-tile></mat-grid-tile>
-      </mat-grid-list>
-
-</div>
--->
-
 <div id="giros" class="page-layout simple fullwidth docs">
-
-    <!-- HEADER -->
     <div class="header accent p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
@@ -55,13 +12,13 @@
                 <mat-icon class="secondary-text s-18">person</mat-icon> Giros</div>
         </div>
     </div>
-    <!-- / HEADER -->
-    <!-- CONTENT -->
+    
     <div class="content p-24">
-        <p class="mb-32">
-        </p>
-        <mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+        <mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false"  (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
         </mtx-grid>
+        <ng-template #statusTpl let-row let-index="index" let-col="colDef">
+          
+            <mat-slide-toggle [checked]="!row.encendido"  (click)="onStatus(row.id,row.id_municipio,row.encendido)">Estado</mat-slide-toggle>
+          </ng-template>
     </div>
-
 </div>
