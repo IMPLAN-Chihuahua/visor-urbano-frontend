@@ -20,7 +20,27 @@ export const navigation: FuseNavigation[] = [
                     bg       : '#F44336',
                     fg       : '#FFFFFF'
                 }
-            }
+            },
+            {
+                id       : 'administrador',
+                title    : 'Administrador',
+                type     : 'collapsable',
+                icon     : 'gear',
+                children : [
+                    {
+                        id   : 'usuarios',
+                        title: 'Usuarios',
+                        type : 'item',
+                        url  : '/administrador/usuarios'
+                    },
+                    {
+                        id   : 'requisitos',
+                        title: 'Requisitos',
+                        type : 'item',
+                        url  : '/administrador/requisitos'
+                    }
+                ]
+            },
         ]
     }
 ];

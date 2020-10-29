@@ -14,16 +14,24 @@ import { MatInputModule } from '@angular/material/input';
 import { UsuariosComponent } from './usuarios/usuarios.component';
 import { DialogUserComponent } from './usuarios/dialog-user/dialog-user.component';
 import { GiroListComponent } from './giro/giro-list/giro-list.component';
+import { RequisitosComponent } from './requisitos/requisitos.component';
+import { RequisitosListComponent } from './requisitos/requisitos-list/requisitos-list.component';
+import { RequisitosDialogComponent } from './requisitos/requisitos-dialog/requisitos-dialog.component';
+import { UsuariosListComponent } from './usuarios/usuarios-list/usuarios-list.component';
+import { CommonModule } from '@angular/common';
 
 const routes = [
     {
         path     : 'usuarios',
         component: UsuariosComponent
     },
-    ,
     {
         path     : 'giros',
         component: GiroListComponent
+    },
+    {
+        path     : 'requisitos',
+        component: RequisitosComponent
     },
 
 ];
@@ -33,6 +41,10 @@ const routes = [
         UsuariosComponent,
         GiroListComponent,
         DialogUserComponent,
+        RequisitosComponent,
+        RequisitosListComponent,
+        RequisitosDialogComponent,
+        UsuariosListComponent,
         
     ],
     imports     : [
@@ -48,13 +60,15 @@ const routes = [
         MatFormFieldModule,
         MatIconModule,
         MatInputModule,
+        CommonModule
     ],
     exports     : [
         UsuariosComponent
     ]
     ,
     entryComponents: [
-        DialogUserComponent
+        DialogUserComponent,
+        RequisitosDialogComponent
     ]
 })
 

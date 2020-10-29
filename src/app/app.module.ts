@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule, Routes } from '@angular/router';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
@@ -21,12 +21,14 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
+import { DefaultInterceptor } from './core/interceptors/default.interceptor';
 const appRoutes: Routes = [
 
     {
         path      : 'sample',
         loadChildren: () => import('./main/sample/sample.module').then(m => m.SampleModule),
         canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard],
     },
     {
         path      : 'tablas',
@@ -82,7 +84,8 @@ const appRoutes: Routes = [
     ],
     bootstrap   : [
         AppComponent
-    ]
+    ],
+    providers: [{provide: HTTP_INTERCEPTORS, useClass:DefaultInterceptor, multi: true}]
 })
 export class AppModule
 {

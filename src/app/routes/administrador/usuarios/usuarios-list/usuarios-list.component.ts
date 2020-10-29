@@ -1,0 +1,117 @@
+import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
+import { MtxGridColumn } from '@ng-matero/extensions';
+import { UseradminService } from 'app/services/administrador/usuarios/useradmin.service';
+import { DialogUserComponent } from '../dialog-user/dialog-user.component';
+
+@Component({
+  selector: 'app-usuarios-list',
+  templateUrl: './usuarios-list.component.html',
+  styleUrls: ['./usuarios-list.component.scss']
+})
+export class UsuariosListComponent implements OnInit {
+
+  columns: MtxGridColumn[] = [
+    {
+      header: 'Nombre',
+      field: 'Nombre',
+      width:'500px',
+      formatter: (data: any) => `<a href="${data.html_url}" target="_blank">${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}</a>`
+    },
+    { header: 'Email', field: 'email',  width:'250px'},
+    { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
+    {
+      header: 'Acciones',
+      field: 'acciones',
+      type: 'button',
+      width:'200px',
+      buttons: [
+        { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' , click:(data)=>this.edtiUser(data) },
+      //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
+      ],
+    }
+    
+  ];
+
+  updateUser=false;
+  list = [];
+  total = 0;
+  isLoading = true;
+  page = 0;
+  editId=0;
+  query = {
+    order: 'desc',
+    page: 0,
+  };
+  dialogRef;
+  constructor(
+    private _user:UseradminService,
+    private _matDialog: MatDialog
+    ) { }
+
+  ngOnInit(): void {
+    this.getData();
+  }
+
+  getNextPage(e: PageEvent) {
+    console.log(e);
+    this.page = e.pageIndex + 1;
+    this.query.page = e.pageIndex;
+    this.getData();
+  }
+
+  getData() {
+    this.isLoading = true;
+    this._user.getUsers(this.page).subscribe(
+      (res: any) => {
+        console.log(res);
+        this.total =res.total;
+        this.list = res.data;
+        this.isLoading = false;
+      },
+      error => {
+        this.isLoading = false;
+        console.log(error);
+      }
+    );
+  }
+
+  edtiUser(contact)
+    {
+      this.dialogRef = this._matDialog.open(DialogUserComponent, {
+        panelClass: 'contact-form-dialog',
+        data      : {
+          user:contact,
+            action: 'edit'
+        }
+    });
+
+        this.dialogRef.afterClosed()
+            .subscribe(response => {
+                if ( !response )
+                {
+                    return;
+                }
+                const actionType: string = response[0];
+                const formData: FormGroup = response[1];
+                switch ( actionType )
+                {
+                    /**
+                     * Save
+                     */
+                    case 'save':
+
+                     //   this._contactsService.updateContact(formData.getRawValue());
+
+                        break;
+                    /**
+                     * Delete
+                     */
+
+                }
+            });
+    }
+
+}

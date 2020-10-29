@@ -19,12 +19,12 @@ export class DialogUserComponent implements OnInit {
 
         if ( this.action === 'edit' )
         {
-            this.dialogTitle = 'Edit user';
+            this.dialogTitle = 'Editar usuario';
             this.user = _data.user;
         }
         else
         {
-            this.dialogTitle = 'New user';
+            this.dialogTitle = 'Crear usuario';
             this.user = new UserAdmin({});
         }
 
