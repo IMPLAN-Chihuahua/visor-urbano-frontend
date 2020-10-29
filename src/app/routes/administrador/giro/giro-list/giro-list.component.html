@@ -1,4 +1,4 @@
-<div fxLayout="column" fxFlex fusePerfectScrollbar>
+<!--<div fxLayout="column" fxFlex fusePerfectScrollbar>
     <mat-list></mat-list>
     <mat-list class="date" cdkFocusRegionStart>
 
@@ -23,11 +23,11 @@
                 <h3 matSubheader>
                     <span>Lista de Giros</span>
                 </h3>
-                <mat-list-item>
+                <mat-list-item *ngFor="let item of items">
                     <mat-card>
                         <mat-slide-toggle fxFlex class="mat-primary"  aria-label="Notifications"
                         labelPosition="before">
-                            <h3>111110-Cultivo de soya</h3>
+                            <h3>{{item.codigo}}-{{item.SCIAN}}</h3>
                         </mat-slide-toggle>
                     </mat-card>
                 </mat-list-item>   
@@ -35,5 +35,33 @@
         </mat-grid-tile>
         <mat-grid-tile></mat-grid-tile>
       </mat-grid-list>
+
+</div>
+-->
+
+<div id="giros" class="page-layout simple fullwidth docs">
+
+    <!-- HEADER -->
+    <div class="header accent p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="secondary-text s-18">home</mat-icon>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Administrador</span>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Giros</span>
+            </div>
+            <div class="h2 mt-16">
+                <mat-icon class="secondary-text s-18">person</mat-icon> Giros</div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+    <!-- CONTENT -->
+    <div class="content p-24">
+        <p class="mb-32">
+        </p>
+        <mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+        </mtx-grid>
+    </div>
 
 </div>
