@@ -23,6 +23,12 @@ import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
 import { DefaultInterceptor } from './core/interceptors/default.interceptor';
 const appRoutes: Routes = [
+    {
+        path      : 'administrador',
+        loadChildren: () => import('./routes/administrador/administrador.module').then(m => m.AdministradorModule),
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard],
+    },
 
     {
         path      : 'sample',
@@ -36,19 +42,14 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard],
     },
-    {
-        path      : 'administrador',
-        loadChildren: () => import('./routes/administrador/administrador.module').then(m => m.AdministradorModule),
-        canActivate: [AuthGuard],
-        canActivateChild: [AuthGuard],
-    },
+
     {
         path      : 'auth',
         loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
     },
     {
         path      : '**',
-        redirectTo: 'sample',
+        redirectTo: 'administrador/giros',
     }
     
         

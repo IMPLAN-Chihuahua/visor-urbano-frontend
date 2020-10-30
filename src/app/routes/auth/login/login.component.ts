@@ -96,7 +96,7 @@ export class LoginComponent implements OnInit {
             this.cargando = false;
             this._splash.hide();
             // this._prelo.hide();
-            this._snackBar.open('Usuario o contraseña incorrectos', 'Cerrar', { duration: 5000,horizontalPosition:'center' });
+            this._snackBar.open('Usuario o contraseña incorrectos', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
         }
         );
     }
