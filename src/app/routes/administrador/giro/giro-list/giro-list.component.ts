@@ -2,6 +2,7 @@ import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { GiroService } from '../../../../services/administrador/giros/giro.service';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { PageEvent } from '@angular/material/paginator';
+
 @Component({
   templateUrl: './giro-list.component.html',
   styleUrls: ['./giro-list.component.scss']
@@ -10,18 +11,7 @@ export class GiroListComponent implements OnInit {
   @ViewChild('statusTpl', { static: true }) statusTpl: TemplateRef<any>;
   columns: MtxGridColumn[] = [];
 
-/*
-  columns: MtxGridColumn[] = [
-    {
-      header: 'Codigo',
-      field: 'codigo',
-      width:'300px',
-    },
-    { header: 'SCIAN', field: 'SCIAN',  width:'250px'},
-    { header: 'Status', field: 'status', cellTemplate: this.statusTpl },
-  ];*/
 
-  updateUser=false;
   list = [];
   total = 0;
   isLoading = true;
@@ -30,7 +20,9 @@ export class GiroListComponent implements OnInit {
   query = {
     order: 'desc',
     page: 0,
+    filter:''
   };
+
 
   date: Date;
   settings: any;
@@ -42,8 +34,8 @@ export class GiroListComponent implements OnInit {
   ngOnInit(): void {
 
     this.columns = [
-      { header: 'Codigo', field: 'codigo' },
-      { header: 'SCIAN', field: 'SCIAN' },
+      { header: 'Codigo', field: 'codigo', sortable: true},
+      { header: 'SCIAN', field: 'SCIAN', sortable: true  },
       { header: 'Status', field: 'status', cellTemplate: this.statusTpl },
     ];
     this.getAll();
@@ -57,7 +49,16 @@ export class GiroListComponent implements OnInit {
   {
      
   }
+  applyFilter(e: any){
+      this.query.filter = e;
+      this.getAll();
+  }
 
+
+  sort(e: any) {
+    this.query.order = e;
+    this.getAll();
+  }
   onStatus(id_giro: number,id_municipio: number,encendido: number) {
     
        if(encendido==null){
@@ -67,21 +68,21 @@ export class GiroListComponent implements OnInit {
           this.giroService.encenderGiro(encendido).subscribe((res) => {
           });
        }
-       /**/
   }
+  
   
   getAll(): void {
     this.isLoading = true;
-    let request = this.giroService.getAll(this.page);
+  
+    let request = this.giroService.getAll(this.page,this.query);
     request.subscribe((res: any) => {
-      console.log(res);
       this.total =res.total;
       this.list = res.data;
       this.isLoading = false;
     },
     error => {
       this.isLoading = false;
-      console.log(error);
+     
  });
 }  
 }

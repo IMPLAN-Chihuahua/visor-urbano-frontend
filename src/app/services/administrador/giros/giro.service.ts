@@ -11,16 +11,15 @@ import { environment } from '@env/environment';
 })
 export class GiroService {
   constructor(private http: HttpClient, private _token: TokenService) { } 
-  getAll(page: number): Observable<GiroModel[]> {
+  getAll(page: number,query:any): Observable<GiroModel[]> {
+ 
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get<GiroModel[]>(environment.SERVER_ORIGIN +`giros_apagados/getAllGiros?page=${page}`,httpOptions);
+    return this.http.get<GiroModel[]>(environment.SERVER_ORIGIN +`/giros_apagados/getAllGiros?page=${page}&oder=${JSON.stringify(query.order)}&filter=${query.filter}`,httpOptions);
   }
-
-
   encenderGiro(id: number) {
     const httpOptions = {
       headers: new HttpHeaders({
@@ -29,7 +28,6 @@ export class GiroService {
     };
     return this.http.delete(environment.SERVER_ORIGIN  + 'giros_apagados/' + id, httpOptions);
   }
-
   apagarGiro(giros_id,municipios_id) {
     let formData: GiroApagarModel = {
       giros_id : giros_id,
