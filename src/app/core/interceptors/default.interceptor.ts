@@ -72,15 +72,16 @@ console.log(123);
   }
 
   private handleErrorReq(error: HttpErrorResponse): Observable<never> {
-      this.token.clear();
+     
     switch (error.status) {
       case 401:
         this.goto(`auth/login`);
+        this.token.clear();
         break;
       case 403:
       case 404:
       case 500:
-        this.goto(`/sessions/${error.status}`);
+       // this.goto(`/sessions/${error.status}`);
         break;
       default:
         if (error instanceof HttpErrorResponse) {

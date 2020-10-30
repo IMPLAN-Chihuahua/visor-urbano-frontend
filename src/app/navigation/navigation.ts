@@ -25,7 +25,7 @@ export const navigation: FuseNavigation[] = [
                 id       : 'administrador',
                 title    : 'Administrador',
                 type     : 'collapsable',
-                icon     : 'gear',
+                icon     : 'build',
                 children : [
                     {
                         id   : 'usuarios',

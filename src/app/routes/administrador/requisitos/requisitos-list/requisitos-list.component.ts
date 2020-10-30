@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
+import { RequisitosService } from '../../../../services/administrador/requisitos/requisitos.service';
 
 @Component({
   selector: 'app-requisitos-list',
@@ -11,25 +13,27 @@ export class RequisitosListComponent implements OnInit {
 
   columns: MtxGridColumn[] = [
     {
-      header: 'Nombre',
-      field: 'Nombre',
-      width:'500px',
-      formatter: (data: any) => `<a href="${data.html_url}" target="_blank">${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}</a>`
+      header: 'Descripción',
+      field: 'description',
     },
-    { header: 'Email', field: 'email',  width:'250px'},
-    { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
+    { header: 'Fundamento', field: 'fundamento', },
+    { header: 'Tipo campo',  field: 'type'},
+    { header: 'Opciones',  field: 'opciones',formatter:(data)=>this.getOpciones(data.opciones)},
+    { header: 'Condición',  field: 'condicion_visible'},
+    { header: 'Requerido',   field: 'requerido'},
+    { header: 'Paso',   field: 'step'},
     {
       header: 'Acciones',
       field: 'acciones',
       type: 'button',
-      width:'200px',
       buttons: [
-        { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' ,  },
+        { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' },
       //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
       ],
     }
     
   ];
+
 
   updateUser=false;
   list = [];
@@ -43,10 +47,56 @@ export class RequisitosListComponent implements OnInit {
   };
   dialogRef;
   constructor(
-    private _matDialog: MatDialog
+    private _matDialog: MatDialog,
+    private _requisitos: RequisitosService
     ) { }
 
-  ngOnInit(): void {
-  }
+ 
+    ngOnInit(): void {
+      this.getData();
+    }
 
+    getDisabled(data):boolean{
+      if(data==0){
+        return true;
+      }return false;
+    }
+  
+
+    getOpciones(data){
+      const arrayDeCadenas = data.split(',');
+      if(arrayDeCadenas.length>0){
+        let li='';
+        for (var i=0; i < arrayDeCadenas.length; i++) {
+           li+=`<li>${arrayDeCadenas[i]}</li>`;
+        }
+        return li;
+      }else{
+        return 'Sin opciones';
+      }
+     
+    }
+
+    getNextPage(e: PageEvent) {
+      console.log(e);
+      this.page = e.pageIndex + 1;
+      this.query.page = e.pageIndex;
+      this.getData();
+    }
+  
+    getData() {
+      this.isLoading = true;
+      this._requisitos.getRequisitos(this.page).subscribe(
+        (res: any) => {
+          console.log(res);
+          this.total =res.total;
+          this.list = res.data;
+          this.isLoading = false;
+        },
+        error => {
+          this.isLoading = false;
+          console.log(error);
+        }
+      );
+    }
 }
