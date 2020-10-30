@@ -15,6 +15,8 @@ import { environment } from '@env/environment';
 import { TokenService } from '../authentication/token.service';
 import { SettingsService } from '@core/settings.service';
 
+import Swal from 'sweetalert2';
+
 @Injectable()
 export class DefaultInterceptor implements HttpInterceptor {
   constructor(
@@ -76,6 +78,14 @@ console.log(123);
     switch (error.status) {
       case 401:
         this.goto(`auth/login`);
+        if(this.token.get()){
+          Swal.fire({
+            title:'Sesión expirada',
+            text:'Ingresa usuario',
+            icon:'info',
+            confirmButtonText:'Muy bien'
+          });
+        }
         this.token.clear();
         break;
       case 403:
