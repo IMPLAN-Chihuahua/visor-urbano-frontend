@@ -1,0 +1,55 @@
+import { NgModule } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
+
+import { FuseSharedModule } from '@fuse/shared.module';
+
+import { MatButtonModule } from '@angular/material/button';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatIconModule } from '@angular/material/icon';
+import { MatInputModule } from '@angular/material/input';
+import { MapaComponent } from './mapa.component';
+import { MapaViewComponent } from './mapa-view/mapa-view.component';
+
+import { AngularOpenlayersModule } from 'ngx-openlayers';
+import { MaterialModule } from '../../material.module';
+
+const routes = [
+    {
+        path     : '',
+        redirectTo: '/mapa/',
+        component: MapaComponent,
+        pathMatch: 'full'
+    },
+    {
+        path     : ':id',
+        component: MapaComponent
+    }
+];
+
+@NgModule({
+    declarations: [
+      MapaComponent,
+      MapaViewComponent
+    ],
+    imports     : [
+        RouterModule.forChild(routes),
+        TranslateModule,
+        FuseSharedModule,
+        MatButtonModule,
+        MatCheckboxModule,
+        AngularOpenlayersModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MaterialModule
+    ],
+    exports     : [
+      MapaComponent
+    ]
+})
+
+export class MapaModule
+{
+}

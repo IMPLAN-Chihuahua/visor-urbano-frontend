@@ -1,0 +1,34 @@
+import {Injectable} from '@angular/core';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
+import { CapaMapa } from 'app/models/mapa/CapaMapa';
+import { MapaBase } from 'app/models/mapa/MapaBase';
+import { Municipio } from 'app/models/mapa/Muinicipio';
+
+
+@Injectable({
+  providedIn: 'root'
+})
+export class MapaService {
+  constructor(private httpClient: HttpClient) {
+  }
+
+  // tslint:disable-next-line:typedef
+  getMapasBase() {
+    return this.httpClient.get<MapaBase[]>('https://api.vuj.maptitude.xyz/api/v1/mapas-base/');
+  }
+  // tslint:disable-next-line:typedef
+  getMunicipios() {
+    return this.httpClient.get<Municipio[]>('https://api.vuj.maptitude.xyz/api/v1/municipios/');
+  }
+  getGeomMunicipio(value: number): any {
+    return this.httpClient.get(`https://api.vuj.maptitude.xyz/api/v1/municipios-geom/${value}/`);
+  }
+  getCapasMunicipio(value: number): any {
+    return this.httpClient.get<CapaMapa[]>(`https://api.vuj.maptitude.xyz/api/v1/capas-mapa/?municipality=${value}`);
+  }
+  getWFSFeature(url: string): any {
+    const headers = new HttpHeaders();
+    headers.append('Access-Control-Allow-Origin', '*');
+    return this.httpClient.get(url);
+  }
+}

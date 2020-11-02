@@ -1,0 +1,114 @@
+@import "src/@fuse/scss/fuse";
+
+.img-logo {
+    margin-left: 10%;
+    width: 14vh;
+}
+.mat-icon2 {
+    font-size: 30px;
+  }
+
+.margin{
+    margin-bottom: 15px;
+}
+.map-container{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.map-logo {
+    z-index: 2;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    //justify-content: center;
+    align-items: center;
+    align-self: center;
+    width: 100%;
+    height: 75px;
+    //border-radius: 0 37.5px 37.5px 0;
+    //background-color: #4CAF50;
+    background-color: #ffffff;
+    box-shadow: 2px 2px 2px 1px rgba(0, 0, 0, 0.048);
+}
+
+.barra {
+    z-index: 3;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-self: center;
+    text-align: center;
+    width: 75px;
+    height: 100%;
+    border-radius: 0 39.5px 39.5px 0;
+    background-color: #7EDD76;
+    //background-color: #ffffff;
+}
+
+.i1 {
+    z-index: 1;
+    position: fixed;
+    top: 1;
+    left: 1;
+    display: flex;
+    align-self: center;
+    text-align: center;
+    width: 500px;
+    height: 100%;
+    background-color: #F0F0F0;
+    //background-color: #ffffff;
+}
+
+@media screen and (min-width: 600px) {
+    .map-logo {
+        width: 100%;
+        height: 75px;
+        // border-radius: 0 37.5px 37.5px 0;
+    }
+}
+
+
+.search-wrapper {
+    z-index: 4;
+    position: fixed!important;
+    top: 100px!important;
+    left: 88px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 42px;
+    width: 300px;
+    background-color: #7EDD76;
+    border-radius: 21px;
+    box-shadow: 0 3px 2px rgba(0,0,0,.35);
+    z-index: 99;
+    @include mat-elevation(1);
+
+    .search {
+        width: 100%;
+        height: 48px;
+        line-height: 48px;
+        //padding: 0 18px;
+
+        input {
+            border-radius: 21px 0 0 21px;
+            background-color: white;
+            height: 37px;
+            min-height: 42px;
+            max-height: 37px;
+            //padding: 0 16px;
+            border: none;
+            outline: none;
+        }
+    }
+}

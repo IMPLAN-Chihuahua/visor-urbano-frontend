@@ -22,6 +22,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
 import { DefaultInterceptor } from './core/interceptors/default.interceptor';
+
+import { AngularOpenlayersModule } from 'ngx-openlayers';
+
 const appRoutes: Routes = [
     {
         path      : 'administrador',
@@ -39,13 +42,15 @@ const appRoutes: Routes = [
     {
         path      : 'tablas',
         loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
-        canActivate: [AuthGuard],
-        canActivateChild: [AuthGuard],
     },
 
     {
         path      : 'auth',
         loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
+    },
+    {
+        path      : 'mapa',
+        loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
     },
     {
         path      : '**',
@@ -70,6 +75,7 @@ const appRoutes: Routes = [
         // Material
         MaterialModule,
         // Fuse modules
+        AngularOpenlayersModule,
         FuseModule.forRoot(fuseConfig),
         FuseProgressBarModule,
         FuseSharedModule,

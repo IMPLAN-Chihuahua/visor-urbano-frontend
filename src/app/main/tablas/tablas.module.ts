@@ -7,9 +7,12 @@ import { TablasComponent } from './tablas.component';
 import { FuseSharedModule } from '@fuse/shared.module';
 const routes = [
     {
-        path     : '**',
-        component: TablasComponent
-    }
+        path     : 'users',
+        component: TablasComponent,
+        redirectTo: 'users/',
+        pathMatch: 'full'
+    },
+    {path: 'users/:id', component: TablasComponent}
 ];
 
 @NgModule({
