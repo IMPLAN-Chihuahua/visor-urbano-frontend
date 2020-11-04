@@ -19,11 +19,18 @@ import { RequisitosListComponent } from './requisitos/requisitos-list/requisitos
 import { RequisitosDialogComponent } from './requisitos/requisitos-dialog/requisitos-dialog.component';
 import { UsuariosListComponent } from './usuarios/usuarios-list/usuarios-list.component';
 import { CommonModule } from '@angular/common';
+import { RolesComponent } from './roles/roles.component';
+import { RolesListComponent } from './roles/roles-list/roles-list.component';
+import { RolesDialogComponent } from './roles/roles-dialog/roles-dialog.component';
 
 const routes = [
     {
         path     : 'usuarios',
         component: UsuariosComponent
+    },
+    {
+        path     : 'roles',
+        component: RolesComponent
     },
     {
         path     : 'giros',
@@ -45,6 +52,9 @@ const routes = [
         RequisitosListComponent,
         RequisitosDialogComponent,
         UsuariosListComponent,
+        RolesComponent,
+        RolesListComponent,
+        RolesDialogComponent,
         
     ],
     imports     : [

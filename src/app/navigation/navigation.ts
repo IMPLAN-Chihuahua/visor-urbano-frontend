@@ -38,6 +38,18 @@ export const navigation: FuseNavigation[] = [
                         title: 'Requisitos',
                         type : 'item',
                         url  : '/administrador/requisitos'
+                    },
+                    {
+                        id   : 'roles',
+                        title: 'Roles',
+                        type : 'item',
+                        url  : '/administrador/roles'
+                    },
+                    {
+                        id   : 'giros',
+                        title: 'Giros',
+                        type : 'item',
+                        url  : '/administrador/giros'
                     }
                 ]
             },

@@ -18,7 +18,7 @@ export class GiroService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get<GiroModel[]>(environment.SERVER_ORIGIN +`/giros_apagados/getAllGiros?page=${page}&oder=${JSON.stringify(query.order)}&filter=${query.filter}`,httpOptions);
+    return this.http.get<GiroModel[]>(environment.SERVER_ORIGIN +`giros_apagados/getAllGiros?page=${page}&oder=${JSON.stringify(query.order)}&filter=${query.filter}`,httpOptions);
   }
   encenderGiro(id: number) {
     const httpOptions = {
@@ -26,7 +26,7 @@ export class GiroService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.delete(environment.SERVER_ORIGIN  + '/giros_apagados/' + id, httpOptions);
+    return this.http.delete(environment.SERVER_ORIGIN  + 'giros_apagados/' + id, httpOptions);
   }
   apagarGiro(giros_id,municipios_id) {
     let formData: GiroApagarModel = {
@@ -38,6 +38,6 @@ export class GiroService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post(environment.SERVER_ORIGIN  + '/giros_apagados',  formData, httpOptions);
+    return this.http.post(environment.SERVER_ORIGIN  + 'giros_apagados',  formData, httpOptions);
   }
 }

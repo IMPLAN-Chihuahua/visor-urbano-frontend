@@ -17,8 +17,8 @@ export class RequisitosListComponent implements OnInit {
       field: 'description',
     },
     { header: 'Fundamento', field: 'fundamento', },
-    { header: 'Tipo campo',  field: 'type'},
-    { header: 'Opciones',  field: 'opciones',formatter:(data)=>this.getOpciones(data.opciones)},
+    { header: 'Tipo campo',  field: 'type',formatter:(data)=>this.getType(data.type)},
+    { header: 'Opciones',  field: 'opciones',formatter:(data)=>this.getOpciones(data.opciones), width:'250px'},
     { header: 'Condición',  field: 'condicion_visible'},
     { header: 'Requerido',   field: 'requerido'},
     { header: 'Paso',   field: 'step'},
@@ -62,17 +62,31 @@ export class RequisitosListComponent implements OnInit {
       }return false;
     }
   
+    getType(data){
+      switch (data) {
+        case 'file':
+            return 'Archivo'
+          break;
+        case 'radio':
+          
+        return 'Opciones';
+        break;  
+      
+        default:
+          break;
+      }
+    }
 
     getOpciones(data){
       const arrayDeCadenas = data.split(',');
-      if(arrayDeCadenas.length>0){
+      if(arrayDeCadenas.length>1){
         let li='';
         for (var i=0; i < arrayDeCadenas.length; i++) {
            li+=`<li>${arrayDeCadenas[i]}</li>`;
         }
         return li;
       }else{
-        return 'Sin opciones';
+        return '';
       }
      
     }

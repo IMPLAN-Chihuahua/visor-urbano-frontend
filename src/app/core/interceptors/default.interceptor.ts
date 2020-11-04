@@ -16,13 +16,15 @@ import { TokenService } from '../authentication/token.service';
 import { SettingsService } from '@core/settings.service';
 
 import Swal from 'sweetalert2';
+import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 
 @Injectable()
 export class DefaultInterceptor implements HttpInterceptor {
   constructor(
     private router: Router,
     private token: TokenService,
-    private settings: SettingsService
+    private settings: SettingsService,
+    private _splash: FuseSplashScreenService
   ) {
 console.log(123);
 
@@ -44,6 +46,8 @@ console.log(123);
       //'Accept-Language': this.settings.language,
     };
 
+    //this._splash.show();
+
     const newReq = req.clone({ url});
     console.log(newReq);
     return next.handle(newReq).pipe(
@@ -60,6 +64,7 @@ console.log(123);
     if (event instanceof HttpResponse) {
       const body: any = event.body;
       console.log(event);
+      //this._splash.hide();
       // failure: { code: **, msg: 'failure' }
       // success: { code: 0,  msg: 'success', data: {} }
       if (body && event.status !== 0) {
@@ -74,7 +79,7 @@ console.log(123);
   }
 
   private handleErrorReq(error: HttpErrorResponse): Observable<never> {
-     
+    //this._splash.hide();
     switch (error.status) {
       case 401:
         this.goto(`auth/login`);
