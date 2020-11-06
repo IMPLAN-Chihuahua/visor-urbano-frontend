@@ -22,6 +22,7 @@ import { CommonModule } from '@angular/common';
 import { RolesComponent } from './roles/roles.component';
 import { RolesListComponent } from './roles/roles-list/roles-list.component';
 import { RolesDialogComponent } from './roles/roles-dialog/roles-dialog.component';
+import { MunicipioListComponent } from './municipios/municipio-list/municipio-list.component';
 
 const routes = [
     {
@@ -35,6 +36,10 @@ const routes = [
     {
         path     : 'giros',
         component: GiroListComponent
+    },
+    {
+        path     : 'municipios',
+        component: MunicipioListComponent
     },
     {
         path     : 'requisitos',
@@ -55,6 +60,7 @@ const routes = [
         RolesComponent,
         RolesListComponent,
         RolesDialogComponent,
+        MunicipioListComponent,
         
     ],
     imports     : [
@@ -62,7 +68,6 @@ const routes = [
         TranslateModule,
         FuseSharedModule,    
         FuseSharedModule,
-        
         MtxGridModule,
         NgxDatatableModule,
         MatButtonModule,
