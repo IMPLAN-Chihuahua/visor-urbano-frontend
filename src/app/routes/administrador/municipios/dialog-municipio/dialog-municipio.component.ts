@@ -13,6 +13,7 @@ import { MunicipioModel } from '../../../../models/administrador/municipio.model
 export class DialogMunicipioComponent implements OnInit {
 
   constructor(
+    public matDialogRef: MatDialogRef<DialogMunicipioComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private _formBuilder: FormBuilder,
     private municipioService:MunicipioService,
