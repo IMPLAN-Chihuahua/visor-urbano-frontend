@@ -1,0 +1,72 @@
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MunicipioService } from 'app/services/administrador/municipios/municipio.service';
+import { FileUploadService } from 'app/services/administrador/municipios/file-upload.service';
+import { MunicipioModel } from '../../../../models/administrador/municipio.models';
+import { LocalStorageService } from '@shared/services/storage.service';
+
+@Component({
+  selector: 'app-municipio-form',
+  templateUrl: './municipio-form.component.html',
+  styleUrls: ['./municipio-form.component.scss']
+})
+export class MunicipioFormComponent implements OnInit {
+
+  constructor(  
+    private _formBuilder: FormBuilder,
+    private municipioService:MunicipioService,
+    private uploadFileService: FileUploadService,
+    private _store:LocalStorageService) { 
+      this.dialogTitle     = 'Editar Municipio';
+      
+    }
+      user:any;
+      municipio :MunicipioModel;
+      action: string;
+      imagenSubir: File;
+      municipioForm: FormGroup;
+      dialogTitle: string;
+      list = [];
+
+  ngOnInit(): void {
+
+    console.log(this.list);
+    this.user = this._store.get('usr');
+    this.getMunicipio();
+ 
+    this.municipioForm = this._formBuilder.group({
+      nombre     :['',Validators.required],
+      director :['',Validators.required]
+    })
+
+  }  
+  actualizarMunicipio(){
+    console.log(this.municipioForm.value);
+    this.municipioService.actualizarMunicipio(this.municipioForm.value)
+    .subscribe(resp=>{   
+          console.log(resp);
+    })
+  }
+
+  uploadFile(file:File){
+     this.imagenSubir = file;
+     this.uploadFileService.actualizarImagen(this.imagenSubir,this.list['id'])
+     .then();
+  }
+
+  getMunicipio(): void {
+    let request = this.municipioService.getMunicipio();
+    request.subscribe((res: any) => {
+      this.list          = res;
+      this.municipioForm = this._formBuilder.group({
+        nombre   :[ this.list['nombre'],Validators.required],
+        director :[ this.list['director'],Validators.required],
+        id       :[ this.list['id'],Validators.required],
+      })
+    },
+    error => {
+  });
+}  
+
+}

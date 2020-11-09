@@ -1,4 +1,7 @@
 export class MunicipioModel {
-    public giros_id: number;
-    public municipios_id: number;
+    public id: number;
+    public nombre: string;
+    public director: string;
+    
+
 }

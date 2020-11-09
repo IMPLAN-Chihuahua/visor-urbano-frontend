@@ -12,8 +12,7 @@ import { environment } from '@env/environment';
 export class MunicipioService {
   constructor(private http: HttpClient, private _token: TokenService) { } 
 
-  getAll(page: number,query:any): Observable<MunicipioModel[]> {
- 
+  getAll(page: number,query:any): Observable<MunicipioModel[]> { 
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
@@ -21,6 +20,25 @@ export class MunicipioService {
     };
     return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios?page=${page}&oder=${JSON.stringify(query.order)}&filter=${query.filter}`,httpOptions);
   }
+
+  getMunicipio(): Observable<MunicipioModel[]> {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/auth`,httpOptions);
+  }
+
+  actualizarMunicipio(data:{name:string,director:string,id:number}){
+
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.put<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/${data.id}`,data,httpOptions);
+  } 
 
 }
 

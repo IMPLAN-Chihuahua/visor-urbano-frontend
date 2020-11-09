@@ -24,6 +24,9 @@ import { RolesListComponent } from './roles/roles-list/roles-list.component';
 import { RolesDialogComponent } from './roles/roles-dialog/roles-dialog.component';
 import { MunicipioListComponent } from './municipios/municipio-list/municipio-list.component';
 
+import { DialogMunicipioComponent } from './municipios/dialog-municipio/dialog-municipio.component';
+import { MunicipioFormComponent } from './municipios/municipio-form/municipio-form.component';
+
 const routes = [
     {
         path     : 'usuarios',
@@ -40,6 +43,10 @@ const routes = [
     {
         path     : 'municipios',
         component: MunicipioListComponent
+    },
+    {
+        path     : 'municipios-edit',
+        component: MunicipioFormComponent
     },
     {
         path     : 'requisitos',
@@ -61,6 +68,8 @@ const routes = [
         RolesListComponent,
         RolesDialogComponent,
         MunicipioListComponent,
+        DialogMunicipioComponent,
+        MunicipioFormComponent,
         
     ],
     imports     : [
