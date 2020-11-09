@@ -5,7 +5,7 @@ import { MunicipioService } from 'app/services/administrador/municipios/municipi
 import { FileUploadService } from 'app/services/administrador/municipios/file-upload.service';
 import { MunicipioModel } from '../../../../models/administrador/municipio.models';
 import { LocalStorageService } from '@shared/services/storage.service';
-
+import Swal from 'sweetalert2';
 @Component({
   selector: 'app-municipio-form',
   templateUrl: './municipio-form.component.html',
@@ -45,7 +45,13 @@ export class MunicipioFormComponent implements OnInit {
     console.log(this.municipioForm.value);
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
     .subscribe(resp=>{   
-          console.log(resp);
+      Swal.fire({
+        title: 'Exito!',
+        text: 'Actualizado Correctamente!',
+        icon: 'success',
+        confirmButtonText: 'Ok'
+    });
+
     })
   }
 

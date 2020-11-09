@@ -26,6 +26,8 @@
                     <input name="director" formControlName="director" matInput required>
                 </mat-form-field>
             </div>
+
+            
             <div fxLayout="row" fxLayoutAlign="start start">
                 <input type="file" #UploadFileInput id="fileUpload"  (change)="uploadFile($event.target.files[0])"  name="fileUpload" multiple="multiple" accept="image/*" />
            </div>

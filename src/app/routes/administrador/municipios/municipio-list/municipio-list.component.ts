@@ -41,6 +41,8 @@ export class MunicipioListComponent implements OnInit {
     this.columns = [
       { header: 'Nombre', field: 'nombre', sortable: true},
       { header: 'Director', field: 'director', sortable: true  },
+      { header: 'Owner Avatar', field: 'avatar', 
+         formatter: (data: any) => `<img src="${data.image}" alt="${data.nombre}"  width="60" height="60">`, },
       {
         header: 'Acciones',
         field: 'acciones',

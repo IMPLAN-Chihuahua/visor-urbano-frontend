@@ -4,6 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { MunicipioService } from 'app/services/administrador/municipios/municipio.service';
 import { FileUploadService } from 'app/services/administrador/municipios/file-upload.service';
 import { MunicipioModel } from '../../../../models/administrador/municipio.models';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-dialog-municipio',
@@ -39,7 +40,13 @@ export class DialogMunicipioComponent implements OnInit {
   actualizarMunicipio(){
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
     .subscribe(resp=>{   
-          console.log(resp);
+  
+      Swal.fire({
+          title: 'Exito!',
+          text: 'Actualizado Correctamente!',
+          icon: 'success',
+          confirmButtonText: 'Ok'
+      });
     })
   }
   uploadFile(file:File){
