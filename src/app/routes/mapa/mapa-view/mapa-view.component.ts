@@ -22,7 +22,7 @@ export class MapaViewComponent implements OnInit {
   active: boolean;
   nombre: string;
   constructor(private apivujService: MapaService,
-    private router: Router ) {
+    private router: Router) {
   }
   municipioControl = new FormControl();
   mapaBaseControl = new FormControl();
@@ -33,7 +33,7 @@ export class MapaViewComponent implements OnInit {
   predioCoords = [];
   coord: any;
   prediocoord: any;
-  direccionInput:boolean = true;
+  direccionInput: boolean = true;
   capasMunicipio: Observable<CapaMapa[]>;
   // tslint:disable-next-line:max-line-length
   capasWMS: CapaWMS[] = [];
@@ -58,10 +58,19 @@ export class MapaViewComponent implements OnInit {
     id: 0,
     nombre: ''
   };
+
+  
   filteredOptions: Observable<Municipio[]>;
+  filteredActividades: Observable<any[]>;
   mapasBasefilteredOptions: Observable<MapaBase[]>;
 
-  pasoT:number = 1;
+  pasoT: number = 1;
+
+  actividadesEconomicas: any;
+
+  actividaddSeleccionada: any;
+
+  controlActividades = new FormControl();
 
   // @ViewChild('aolview') aolview: ElementRef;
   @ViewChild('aolview') aolview: any;
@@ -74,7 +83,7 @@ export class MapaViewComponent implements OnInit {
   @Input('idMunicipio') idActualIngresado: string;
 
   ngOnInit(): void {
-    console.log(this.idActualIngresado,'Municipio acutal');
+    console.log(this.idActualIngresado, 'Municipio acutal');
     /* this.capasWMS = [
       {
         value: 'manzanas',
@@ -122,12 +131,12 @@ export class MapaViewComponent implements OnInit {
         this.municipios = response;
         console.log('this.municipios');
         console.log(this.municipios);
-        if(this.idActualIngresado!=''){
-          this.idActualIngresado = this.idActualIngresado.replace(/-/g," ")
-        let i=  FuseUtils.filterArrayByString(this.municipios,this.idActualIngresado);
-        console.log(i,'Información del actual municipio filter array');
-        this.municipio= i[0];
-        this.municipioSelected();
+        if (this.idActualIngresado != '') {
+          this.idActualIngresado = this.idActualIngresado.replace(/-/g, " ")
+          let i = FuseUtils.filterArrayByString(this.municipios, this.idActualIngresado);
+          console.log(i, 'Información del actual municipio filter array');
+          this.municipio = i[0];
+          this.municipioSelected();
         }
       },
       error => console.log(error)
@@ -152,6 +161,7 @@ export class MapaViewComponent implements OnInit {
       map(value => typeof value === 'string' ? value : value.label),
       map(label => label ? this._mapaBaseFilter(label) : this.mapasBase.slice())
     );
+    
   }
 
   displayFn(municipio: Municipio): string {
@@ -173,10 +183,24 @@ export class MapaViewComponent implements OnInit {
 
   municipioSelected(): void {
     console.log('changed');
-    this.direccionInput=false;
-    console.log(this.filteredOptions,'Opciones');
-    this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g,"-")}`]);
+    this.direccionInput = false;
+    console.log(this.filteredOptions, 'Opciones');
+    this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
     console.log(this.municipio);
+    this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
+
+      this.actividadesEconomicas = response;
+      this.filteredActividades = response;
+      console.log(this.actividadesEconomicas);
+      this.filteredActividades = this.controlActividades.valueChanges
+      .pipe(
+      
+        startWith(''),
+        
+        map(value => this._filterActividades(value))
+      );
+    }
+      , error => { });
     this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
       response => {
         const capaswms = this.capasWMS;
@@ -201,7 +225,7 @@ export class MapaViewComponent implements OnInit {
           this.capasWMS = capaswms;
           this.aolview.instance.fit(
             extent,
-            {easing: ((t: number) => 10)});
+            { easing: ((t: number) => 10) });
         }, 500);
       },
       error => console.log(error)
@@ -217,29 +241,30 @@ export class MapaViewComponent implements OnInit {
     );
   }
 
-  iniciarTramite():void{
-    this.pasoT=2;
+  iniciarTramite(): void {
+    this.pasoT = 2;
   }
 
   iniciarTramiteButton(): void {
 
-    setTimeout(()=>{ // this will make the execution after the above boolean has changed
+    setTimeout(() => { // this will make the execution after the above boolean has changed
       this.searchElement.nativeElement.focus();
       this.toolTipT.show();
       console.log(this.toolTipT);
-    },0);  
+    }, 0);
   }
-  
+
 
 
   getCoord(event: any): void {
     this.tramiteList.nativeElement.style.cssText = 'display:none';
-    this.pasoT=1;
+    this.pasoT = 1;
     /* // console.log(event);
     // console.log(event.coordinate);
     // const q = ol.proj.transform(event.coordinate, 'EPSG:4326', 'EPSG:3857'); */
     const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
     console.log(w);
+
 
     this.apivujService.getWFSFeature(
       `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
@@ -269,41 +294,41 @@ export class MapaViewComponent implements OnInit {
           // console.log(wktstr);
 
           this.apivujService.getWFSFeature(
-              `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-            ).subscribe(r101 => {
-              this.construccionCoords = [];
-              if (r101.numberMatched > 0) {
-                console.log('r101', r101);
-                this.datosPredio.escuelas = r101;
-              }
-            });
-            this.apivujService.getWFSFeature(
-              `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r102&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-            ).subscribe(r102 => {
-              this.construccionCoords = [];
-              if (r102.numberMatched > 0) {
-                console.log('r102', r102);
-                this.datosPredio.centros_salud = r102;
-              }
-            });
-            this.apivujService.getWFSFeature(
-              `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-            ).subscribe(r104 => {
-              this.construccionCoords = [];
-              if (r104.numberMatched > 0) {
-                console.log('r104', r104);
-                this.datosPredio.edificios_gobierno = r104;
-              }
-            });
-            this.apivujService.getWFSFeature(
-              `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-            ).subscribe(denue => {
-              this.construccionCoords = [];
-              if (denue.numberMatched > 0) {
-                console.log('denue', denue);
-                this.datosPredio.denue = denue;
-              }
-            });
+            `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+          ).subscribe(r101 => {
+            this.construccionCoords = [];
+            if (r101.numberMatched > 0) {
+              console.log('r101', r101);
+              this.datosPredio.escuelas = r101;
+            }
+          });
+          this.apivujService.getWFSFeature(
+            `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r102&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+          ).subscribe(r102 => {
+            this.construccionCoords = [];
+            if (r102.numberMatched > 0) {
+              console.log('r102', r102);
+              this.datosPredio.centros_salud = r102;
+            }
+          });
+          this.apivujService.getWFSFeature(
+            `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+          ).subscribe(r104 => {
+            this.construccionCoords = [];
+            if (r104.numberMatched > 0) {
+              console.log('r104', r104);
+              this.datosPredio.edificios_gobierno = r104;
+            }
+          });
+          this.apivujService.getWFSFeature(
+            `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+          ).subscribe(denue => {
+            this.construccionCoords = [];
+            if (denue.numberMatched > 0) {
+              console.log('denue', denue);
+              this.datosPredio.denue = denue;
+            }
+          });
 
           this.apivujService.getWFSFeature(
             `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
@@ -324,7 +349,7 @@ export class MapaViewComponent implements OnInit {
               this.construccionCoords = bloques;
             }
             this.tramiteList.nativeElement.style.cssText = 'display:inline';
-           // alert(JSON.stringify(this.datosPredio));
+            // alert(JSON.stringify(this.datosPredio));
           });
         }
       },
@@ -332,10 +357,11 @@ export class MapaViewComponent implements OnInit {
     );
   }
 
-  
+
 
   private _filter(nombre: string): Municipio[] {
     const filterValue = nombre.toLowerCase();
+    console.log(filterValue)
     return this.municipios.filter(option => option.nombre.toLowerCase().indexOf(filterValue) === 0);
   }
 
@@ -348,5 +374,11 @@ export class MapaViewComponent implements OnInit {
   private _mapaBaseFilter(nombre: string): MapaBase[] {
     const filterValue = nombre.toLowerCase();
     return this.mapasBase.filter(option => option.label.toLowerCase().indexOf(filterValue) === 0);
+  }
+
+  private _filterActividades(value){
+    const filterValue = value.toLowerCase();
+    console.log(filterValue);
+    return this.actividadesEconomicas.filter(option=> option.SCIAN.toLowerCase().includes(filterValue)); 
   }
 }

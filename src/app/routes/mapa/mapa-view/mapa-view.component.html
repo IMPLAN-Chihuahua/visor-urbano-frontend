@@ -119,9 +119,14 @@
             <label for="Municipio">Municipio </label>
             <input type="text" name="Municipio" disabled>
         </div>
-        <div class="input-b">
+        <div class="input-b" *ngIf="actividadesEconomicas">
             <label for="actividad">Actividad comercial a solicitar</label>
-            <input type="text" name="actividad">
+            <input name="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad">
+            <mat-autocomplete #actividad="matAutocomplete">
+                <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN">
+                    {{option.SCIAN}}
+                </mat-option>
+            </mat-autocomplete>
         </div>
         <div class="input-b">
             <label for="superficie">Superficie  m2 a solicitar</label>

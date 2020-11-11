@@ -3,6 +3,8 @@ import {HttpClient, HttpHeaders} from '@angular/common/http';
 import { CapaMapa } from 'app/models/mapa/CapaMapa';
 import { MapaBase } from 'app/models/mapa/MapaBase';
 import { Municipio } from 'app/models/mapa/Muinicipio';
+import { environment } from '@env/environment';
+import { map } from 'rxjs/operators';
 
 
 @Injectable({
@@ -34,5 +36,13 @@ export class MapaService {
     const headers = new HttpHeaders();
     headers.append('Access-Control-Allow-Origin', '*');
     return this.httpClient.get(url);
+  }
+
+  getGirosMunicipio(municipio){
+    return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}giros_public/getEncendidos?municipio_id=${municipio}`).pipe(
+      map(data=>{
+      return data.data;
+    })
+    );
   }
 }
