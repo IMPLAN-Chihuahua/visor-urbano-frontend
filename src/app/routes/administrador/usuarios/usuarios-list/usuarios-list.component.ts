@@ -78,12 +78,12 @@ export class UsuariosListComponent implements OnInit {
     );
   }
 
-  edtiUser(contact)
+  edtiUser(user)
     {
       this.dialogRef = this._matDialog.open(DialogUserComponent, {
         panelClass: 'contact-form-dialog',
         data      : {
-          user:contact,
+          user,
             action: 'edit'
         }
     });

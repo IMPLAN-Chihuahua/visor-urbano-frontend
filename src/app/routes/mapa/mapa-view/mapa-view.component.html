@@ -1,15 +1,16 @@
 <div class="map-logo">
-    <img class="img-logo" src="./assets/images/logo.png" alt="" />
+    <div fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
+        <img class="img-logo" src="./assets/images/logo.png" alt="" />
+    </div>
+    <div fxFlex="0 1 auto" fxLayout="row" fxLayoutAlign="end center">
+        <img class="" src="./assets/images/jalisco.svg" style="width: 150px;margin-right: 20px;" alt="" />
+        <img class="" src="./assets/images/bloomberg-black.png" style="width: 100px;margin-right: 100px;" alt="" />
+    </div>
 </div>
 
 <div class="barra">
     <div class="items-barra">
-        <button
-            mat-button
-            color="primary"
-            class="margin"
-            matTooltip="Nuevo tramite"
-        >
+        <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()">
             <mat-icon class="mat-icon2">add_circle_outline</mat-icon>
         </button>
         <button mat-button color="primary" class="margin">
@@ -25,173 +26,218 @@
 </div>
 
 
-<div class="i1"></div>
-
-
-        <div class="search-wrapper">
-            <div class="search" fxLayout="row" fxLayoutAlign="start center">
-                <input
-                    placeholder="Buscar"
-                    fxFlex
-                    [(ngModel)]="municipio"
-                    [placeholder]="'Municipio'"
-                    [id]="'municipios'"
-                    matInput
-                    [formControl]="municipioControl"
-                    [matAutocomplete]="autoMunicipio"
-                />
-                <mat-autocomplete
-                    #autoMunicipio="matAutocomplete"
-                    (optionSelected)="municipioSelected()"
-                    [displayWith]="displayFn"
-                >
-                    <mat-option
-                        *ngFor="let option of filteredOptions | async"
-                        [value]="option"
-                    >
-                        {{ option.nombre }}
-                    </mat-option>
-                </mat-autocomplete>
-                <mat-icon style="margin-left: 10px; margin-right: 10px"
-                    >search</mat-icon
-                >
-            </div>
+<div class="i1" style="display: none;" #tramiteList>
+    <div class="paso1" *ngIf="pasoT==1">
+        <div>
+            <h2>
+                <mat-icon>room</mat-icon> <b>Av. Patria #2245</b>
+            </h2>
         </div>
-        <div class="map-container" style="height: 100%; width: 100%">
-            <aol-map
-                style="background-color: #b6e6f6"
-                #aolmap
-                [width]="'100%'"
-                [height]="'100%'"
-                (onSingleClick)="getCoord($event)"
-                [loadTilesWhileAnimating]="true"
-                [loadTilesWhileInteracting]="true"
-            >
-                <aol-view
-                    #aolview
-                    [zoom]="7.8"
-                    [minZoom]="7.8"
-                    [maxZoom]="22"
-                    [projection]="'EPSG:4326'"
-                >
-                    <aol-coordinate
-                        [x]="-103.5"
-                        [y]="20.7"
-                        [srid]="'EPSG:4326'"
-                    ></aol-coordinate>
-                </aol-view>
-                <aol-interaction-default></aol-interaction-default>
-                <aol-layer-tile>
-                    <aol-source-xyz
-                        [url]="
+        <mat-divider></mat-divider>
+        <div>
+            Municipio
+            <h3 class="text-m1">
+                <b> {{municipio.nombre}} </b>
+            </h3>
+        </div>
+        <mat-divider></mat-divider>
+        <div>
+            Localidad
+            <h3 class="text-m1">
+                <b> {{municipio.nombre}} </b>
+            </h3>
+        </div>
+        <mat-divider></mat-divider>
+        <div>
+            Código Postal
+            <h3 class="text-m1">
+                <b> {{municipio.nombre}} </b>
+            </h3>
+        </div>
+        <mat-divider></mat-divider>
+        <div>
+            Colonia
+            <h3 class="text-m1">
+                <b> {{municipio.nombre}} </b>
+            </h3>
+        </div>
+        <mat-divider></mat-divider>
+        <div>
+            Calle
+            <h3 class="text-m1">
+                <b> {{municipio.nombre}} </b>
+            </h3>
+        </div>
+        <mat-divider></mat-divider>
+        <div>
+            Área del predio
+            <h3 class="text-m1">
+                <b> {{datosPredio.area_predio | number:'1.2-2'}} m<sup>2</sup></b>
+            </h3>
+        </div>
+        <mat-divider></mat-divider>
+        <div>
+            Bloque de construcción
+            <h3 class="text-m1">
+                <b> {{datosPredio.area_construccion | number:'1.2-2'}} m<sup>2</sup></b>
+            </h3>
+        </div>
+        <mat-divider></mat-divider>
+
+        <div class="botones-acciones">
+            <button mat-raised-button color="green" (click)="iniciarTramite()">
+                <mat-icon class="mat-icon2" style="margin: 10px;">add_circle_outline</mat-icon>
+                Solicitar licencia
+            </button>
+            <button mat-raised-button color="green" style="margin-top: 20px;">
+                <mat-icon class="mat-icon2" style="margin: 10px;">get_app</mat-icon>
+                Descargar Ficha
+            </button>
+        </div>
+    </div>
+
+    <div class="paso2" *ngIf="pasoT==2">
+        <h2><b>Solicitar licencia</b></h2>
+        <h3 style="color: #63C25B;"><b>Información general</b></h3>
+        <div class="input-b">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" name="nombre">
+        </div>
+        <div class="input-b">
+            <label for="calle">Calle</label>
+            <input type="text" name="calle">
+        </div>
+        <div class="input-b">
+            <label for="colonia">Colonia</label>
+            <input type="text" name="colonia">
+        </div>
+        <div class="input-b">
+            <label for="localidad">Localidad</label>
+            <input type="text" name="localidad">
+        </div>
+        <div class="input-b">
+            <label for="Municipio">Municipio </label>
+            <input type="text" name="Municipio" disabled>
+        </div>
+        <div class="input-b">
+            <label for="actividad">Actividad comercial a solicitar</label>
+            <input type="text" name="actividad">
+        </div>
+        <div class="input-b">
+            <label for="superficie">Superficie  m2 a solicitar</label>
+            <input type="text" name="superficie">
+        </div>
+        <mat-divider style="color: green; margin: 20px;"></mat-divider>
+
+        <h3 style="color: #63C25B;"><b>Información del trámite</b></h3>
+
+
+
+
+    </div>
+
+
+
+</div>
+
+
+<div class="search-wrapper">
+    <div class="search" fxLayout="row" fxLayoutAlign="start center">
+        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio" />
+        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()" [displayWith]="displayFn">
+            <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+                {{ option.nombre }}
+            </mat-option>
+        </mat-autocomplete>
+        <mat-icon style="margin-left: 10px; margin-right: 10px;color: white;" matTooltip="Ingresa el municipio" #toolTipT="matTooltip"> search</mat-icon>
+    </div>
+</div>
+<div class="search-wrapper2" *ngIf="!direccionInput">
+    <div class="search2" fxLayout="row" fxLayoutAlign="start center">
+        <input placeholder="Buscar" fxFlex [placeholder]="'Buscar por direccion'" [id]="'municipios2'" matInput />
+
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white; ">room</mat-icon>
+    </div>
+</div>
+<div class="map-container" style="height: 100%; width: 100%">
+    <aol-map style="background-color: #b6e6f6" #aolmap [width]="'100%'" [height]="'100%'" (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
+        <aol-view #aolview [zoom]="7.8" [minZoom]="7.8" [maxZoom]="22" [projection]="'EPSG:4326'">
+            <aol-coordinate [x]="-103.5" [y]="20.7" [srid]="'EPSG:4326'"></aol-coordinate>
+        </aol-view>
+        <aol-interaction-default></aol-interaction-default>
+        <aol-layer-tile>
+            <aol-source-xyz [url]="
                             'https://api.mapbox.com/styles/v1/mapbox/light-v10/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA'
-                        "
-                    ></aol-source-xyz>
-                </aol-layer-tile>
-                <!-- <aol-layer-tile>
+                        "></aol-source-xyz>
+        </aol-layer-tile>
+        <!-- <aol-layer-tile>
       <aol-source-tilewms [url]="'https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows'"
                           [projection]="'EPSG:4326'" [params]="{LAYERS: 'vjal:MapaBase'}" [serverType]="'geoserver'">
       </aol-source-tilewms>
     </aol-layer-tile> -->
 
-                <aol-layer-tile
-                    *ngFor="let capa of capasMunicipio; let indice = index"
-                >
-                    <aol-source-tilewms
-                        *ngIf="
+        <aol-layer-tile *ngFor="let capa of capasMunicipio; let indice = index">
+            <aol-source-tilewms *ngIf="
                             capa.type === 'wms' &&
                             capa.version === '1.3.0' &&
                             indice === 0
-                        "
-                        [url]="capa.url"
-                        [params]="{
+                        " [url]="capa.url" [params]="{
                             LAYERS: capa.layers,
                             FORMAT: capa.format,
                             CRS: capa.projection
-                        }"
-                        [serverType]="'geoserver'"
-                    >
-                    </aol-source-tilewms>
-                    <aol-source-tilewms
-                        *ngIf="
+                        }" [serverType]="'geoserver'">
+            </aol-source-tilewms>
+            <aol-source-tilewms *ngIf="
                             capa.type === 'wms' &&
                             capa.version === '1.1.1' &&
                             indice === 0
-                        "
-                        [url]="capa.url"
-                        [params]="{
+                        " [url]="capa.url" [params]="{
                             LAYERS: capa.layers,
                             FORMAT: capa.format,
                             SRS: capa.projection
-                        }"
-                        [serverType]="'geoserver'"
-                    >
-                    </aol-source-tilewms>
-                </aol-layer-tile>
+                        }" [serverType]="'geoserver'">
+            </aol-source-tilewms>
+        </aol-layer-tile>
 
-                <aol-layer-tile
-                    *ngFor="let capa of capasWMS; let indice = index"
-                >
-                    <aol-source-tilewms
-                        [url]="capa.url"
-                        [params]="{
+        <aol-layer-tile *ngFor="let capa of capasWMS; let indice = index">
+            <aol-source-tilewms [url]="capa.url" [params]="{
                             LAYERS: capa.layers,
                             VERSION: '1.3.0',
                             FORMAT: 'image/png8',
                             CRS: 'EPSG:32613',
                             CQL_FILTER: capa.cqlFilter
-                        }"
-                        [serverType]="'geoserver'"
-                    >
-                    </aol-source-tilewms>
-                </aol-layer-tile>
+                        }" [serverType]="'geoserver'">
+            </aol-source-tilewms>
+        </aol-layer-tile>
 
-                <aol-layer-vector>
-                    <aol-source-vector>
-                        <aol-feature #aolfeature>
-                            <aol-geometry-polygon>
-                                <aol-collection-coordinates
-                                    [coordinates]="municipioCoords"
-                                    [srid]="'EPSG:4326'"
-                                    [id]="coord"
-                                >
-                                </aol-collection-coordinates>
-                                <aol-style>
-                                    <aol-style-stroke
-                                        [color]="'blue'"
-                                        [width]="5"
-                                    ></aol-style-stroke>
-                                    <aol-style-fill
-                                        [color]="[0, 0, 255, 0.01]"
-                                    ></aol-style-fill>
-                                </aol-style>
-                            </aol-geometry-polygon>
-                        </aol-feature>
-                    </aol-source-vector>
-                </aol-layer-vector>
+        <aol-layer-vector>
+            <aol-source-vector>
+                <aol-feature #aolfeature>
+                    <aol-geometry-polygon>
+                        <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'" [id]="coord">
+                        </aol-collection-coordinates>
+                        <aol-style>
+                            <aol-style-stroke [color]="'blue'" [width]="5"></aol-style-stroke>
+                            <aol-style-fill [color]="[0, 0, 255, 0.01]"></aol-style-fill>
+                        </aol-style>
+                    </aol-geometry-polygon>
+                </aol-feature>
+            </aol-source-vector>
+        </aol-layer-vector>
 
-                <aol-layer-vector zIndex="10">
-                    <aol-source-vector>
-                        <aol-feature #aolfeaturePredio>
-                            <aol-geometry-polygon>
-                                <aol-collection-coordinates
-                                    [coordinates]="predioCoords"
-                                    [srid]="'EPSG:4326'"
-                                    [id]="prediocoord"
-                                >
-                                </aol-collection-coordinates>
-                                <aol-style>
-                                    <aol-style-stroke
-                                        [color]="'green'"
-                                        [width]="3"
-                                    ></aol-style-stroke>
-                                    <aol-style-fill
-                                        [color]="[0, 0, 255, 0.1]"
-                                    ></aol-style-fill>
-                                </aol-style>
-                            </aol-geometry-polygon>
-                        </aol-feature>
-                    </aol-source-vector>
-                </aol-layer-vector>
-            </aol-map>
-        </div>
+        <aol-layer-vector zIndex="10">
+            <aol-source-vector>
+                <aol-feature #aolfeaturePredio>
+                    <aol-geometry-polygon>
+                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'" [id]="prediocoord">
+                        </aol-collection-coordinates>
+                        <aol-style>
+                            <aol-style-stroke [color]="'green'" [width]="3"></aol-style-stroke>
+                            <aol-style-fill [color]="[0, 0, 255, 0.1]"></aol-style-fill>
+                        </aol-style>
+                    </aol-geometry-polygon>
+                </aol-feature>
+            </aol-source-vector>
+        </aol-layer-vector>
+    </aol-map>
+</div>

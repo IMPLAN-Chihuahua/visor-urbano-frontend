@@ -22,6 +22,13 @@ export const navigation: FuseNavigation[] = [
                 }
             },
             {
+                id       : 'mapa',
+                title    : 'Mapa',
+                type     : 'item',
+                icon     : 'map',
+                url      : '/mapa',
+            },
+            {
                 id       : 'administrador',
                 title    : 'Administrador',
                 type     : 'collapsable',
@@ -50,6 +57,12 @@ export const navigation: FuseNavigation[] = [
                         title: 'Giros',
                         type : 'item',
                         url  : '/administrador/giros'
+                    },
+                    {
+                        id   : 'municipios',
+                        title: 'Municipios',
+                        type : 'item',
+                        url  : '/administrador/municipios'
                     }
                 ]
             },

@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from 'app/services/administrador/requisitos/requisitos.service';
 import { RolesService } from '../../../../services/administrador/roles/roles.service';
+import { RolesDialogComponent } from '../roles-dialog/roles-dialog.component';
 
 @Component({
   selector: 'app-roles-list',
@@ -44,7 +46,8 @@ export class RolesListComponent implements OnInit {
   dialogRef;
   constructor(
     private _matDialog: MatDialog,
-    private _roles: RolesService
+    private _roles: RolesService,
+    
     ) { }
 
   ngOnInit(): void {
@@ -72,6 +75,22 @@ export class RolesListComponent implements OnInit {
         console.log(error);
       }
     );
+  }
+
+  editRole(role): void
+  {
+      this.dialogRef = this._matDialog.open(RolesDialogComponent, {
+          panelClass: 'role-form-dialog',
+          data      : {
+            role,
+            action: 'edit'
+          }
+      });
+
+      this.dialogRef.afterClosed()
+          .subscribe((response: FormGroup) => {
+
+          });
   }
 
 }

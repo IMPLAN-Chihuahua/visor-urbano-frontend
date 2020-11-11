@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { FuseConfigService } from '@fuse/services/config.service';
 import { map } from 'rxjs/operators';
+import { MapaService } from '../../services/mapa/mapa.service';
 
 @Component({
   selector: 'app-mapa',
@@ -12,6 +13,7 @@ export class MapaComponent implements OnInit {
   id;
   constructor(
     private _fuseConfigService: FuseConfigService,
+    private _mapa:MapaService,
     private route: ActivatedRoute) {
     this._fuseConfigService.config = {
       layout: {
@@ -48,7 +50,7 @@ export class MapaComponent implements OnInit {
   }
 
   change(id){
-    this._fuseConfigService.config = {
+   this._fuseConfigService.config = {
       layout: {
           navbar: {
               hidden: true
@@ -63,9 +65,9 @@ export class MapaComponent implements OnInit {
               hidden: true
           }
       }
-  };
+  }; 
     this.id=id;
-    console.log(this.id,' ID de la ruta ');
+    //this._mapa.municipioActual.nombre=this.id;
   }
 
 }

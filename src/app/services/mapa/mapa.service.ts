@@ -9,6 +9,10 @@ import { Municipio } from 'app/models/mapa/Muinicipio';
   providedIn: 'root'
 })
 export class MapaService {
+  municipioActual : {
+    id:string,
+    nombre:string,
+  };
   constructor(private httpClient: HttpClient) {
   }
 

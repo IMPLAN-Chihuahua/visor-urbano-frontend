@@ -14,7 +14,7 @@
                 <mat-icon class="secondary-text s-18">person</mat-icon> Roles</div>
         </div>
 
-        <button mat-fab class="warn" id="add-contact-button" aria-label="Agregar Rol" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
+        <button mat-fab class="warn" id="add-contact-button" (click)="newRole()" aria-label="Agregar Rol" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
         <mat-icon>add</mat-icon>
     </button>
 

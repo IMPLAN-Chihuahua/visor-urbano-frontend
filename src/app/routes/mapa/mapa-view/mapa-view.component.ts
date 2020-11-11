@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MapaService } from '../../../services/mapa/mapa.service';
 import { Municipio } from '../../../models/mapa/Muinicipio';
@@ -6,11 +6,12 @@ import { MapaBase } from '../../../models/mapa/MapaBase';
 import { CapaMapa } from '../../../models/mapa/CapaMapa';
 import { Observable } from 'rxjs';
 import { CapaWMS } from '../../../models/mapa/CapaWMS';
-
 // @ts-ignore
 import proj4 from 'proj4';
 import { map, startWith } from 'rxjs/operators';
 import { Router } from '@angular/router';
+import { style } from '@angular/animations';
+import { FuseUtils } from '@fuse/utils/index';
 
 @Component({
   selector: 'app-mapa-view',
@@ -32,6 +33,7 @@ export class MapaViewComponent implements OnInit {
   predioCoords = [];
   coord: any;
   prediocoord: any;
+  direccionInput:boolean = true;
   capasMunicipio: Observable<CapaMapa[]>;
   // tslint:disable-next-line:max-line-length
   capasWMS: CapaWMS[] = [];
@@ -42,6 +44,15 @@ export class MapaViewComponent implements OnInit {
     url: 'https://api.mapbox.com/styles/v1/mapbox/outdoors-v11/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA',
     value: 'mapbox-outdoors-v11'
   };
+  construccionCoords = [];
+  datosPredio = {
+    area_predio: 0,
+    area_construccion: 0,
+    denue: [],
+    escuelas: [],
+    centros_salud: [],
+    edificios_gobierno: [],
+  };
   municipioId = undefined;
   municipio = {
     id: 0,
@@ -50,12 +61,20 @@ export class MapaViewComponent implements OnInit {
   filteredOptions: Observable<Municipio[]>;
   mapasBasefilteredOptions: Observable<MapaBase[]>;
 
+  pasoT:number = 1;
+
   // @ViewChild('aolview') aolview: ElementRef;
   @ViewChild('aolview') aolview: any;
   @ViewChild('aolmap') aolmap: any;
   @ViewChild('aolfeature') aolfeature: any;
+  @ViewChild('municipios') searchElement: ElementRef;
+  @ViewChild('tramiteList') tramiteList: ElementRef;
+  @ViewChild('toolTipT') toolTipT;
+
+  @Input('idMunicipio') idActualIngresado: string;
 
   ngOnInit(): void {
+    console.log(this.idActualIngresado,'Municipio acutal');
     /* this.capasWMS = [
       {
         value: 'manzanas',
@@ -103,6 +122,13 @@ export class MapaViewComponent implements OnInit {
         this.municipios = response;
         console.log('this.municipios');
         console.log(this.municipios);
+        if(this.idActualIngresado!=''){
+          this.idActualIngresado = this.idActualIngresado.replace(/-/g," ")
+        let i=  FuseUtils.filterArrayByString(this.municipios,this.idActualIngresado);
+        console.log(i,'Información del actual municipio filter array');
+        this.municipio= i[0];
+        this.municipioSelected();
+        }
       },
       error => console.log(error)
     );
@@ -147,6 +173,7 @@ export class MapaViewComponent implements OnInit {
 
   municipioSelected(): void {
     console.log('changed');
+    this.direccionInput=false;
     console.log(this.filteredOptions,'Opciones');
     this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g,"-")}`]);
     console.log(this.municipio);
@@ -190,38 +217,122 @@ export class MapaViewComponent implements OnInit {
     );
   }
 
+  iniciarTramite():void{
+    this.pasoT=2;
+  }
+
+  iniciarTramiteButton(): void {
+
+    setTimeout(()=>{ // this will make the execution after the above boolean has changed
+      this.searchElement.nativeElement.focus();
+      this.toolTipT.show();
+      console.log(this.toolTipT);
+    },0);  
+  }
+  
 
 
   getCoord(event: any): void {
-    console.log(event);
-    console.log(event.coordinate);
-    // const q = ol.proj.transform(event.coordinate, 'EPSG:4326', 'EPSG:3857');
+    this.tramiteList.nativeElement.style.cssText = 'display:none';
+    this.pasoT=1;
+    /* // console.log(event);
+    // console.log(event.coordinate);
+    // const q = ol.proj.transform(event.coordinate, 'EPSG:4326', 'EPSG:3857'); */
     const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
     console.log(w);
+
     this.apivujService.getWFSFeature(
       `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
     ).subscribe(
       response => {
         if (response.numberMatched > 0) {
-          console.log('wfs');
-          console.log(response);
-          console.log(response.features[0].geometry.coordinates[0]);
+          /* // console.log('wfs');
+          // console.log(response);
+          // console.log(response.features[0].geometry.coordinates[0]); */
+          this.datosPredio.area_construccion = 0;
+          this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
           const poly = [];
           response.features[0].geometry.coordinates[0].forEach(val => {
             poly.push(proj4('EPSG:32613', 'EPSG:4326', val));
           });
-          console.log(response.features[0].geometry.coordinates[0]);
-          console.log(poly);
+          /* console.log(response.features[0].geometry.coordinates[0]);
+          console.log(poly); */
           this.predioCoords = poly;
-          this.prediocoord = response.features[0].properties.id;
-          console.log(this.predioCoords);
-          console.log(this.prediocoord);
-          // this.openDialog();
+          // console.log('predioCoords', this.predioCoords);
+
+          const wktstr = 'POLYGON (' +
+            response.features[0].geometry.coordinates.map((ring) => {
+              return '(' + ring.map((p) => {
+                return p[0] + ' ' + p[1];
+              }).join(', ') + ')';
+            }).join(', ') + ')';
+          // console.log(wktstr);
+
+          this.apivujService.getWFSFeature(
+              `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+            ).subscribe(r101 => {
+              this.construccionCoords = [];
+              if (r101.numberMatched > 0) {
+                console.log('r101', r101);
+                this.datosPredio.escuelas = r101;
+              }
+            });
+            this.apivujService.getWFSFeature(
+              `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r102&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+            ).subscribe(r102 => {
+              this.construccionCoords = [];
+              if (r102.numberMatched > 0) {
+                console.log('r102', r102);
+                this.datosPredio.centros_salud = r102;
+              }
+            });
+            this.apivujService.getWFSFeature(
+              `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+            ).subscribe(r104 => {
+              this.construccionCoords = [];
+              if (r104.numberMatched > 0) {
+                console.log('r104', r104);
+                this.datosPredio.edificios_gobierno = r104;
+              }
+            });
+            this.apivujService.getWFSFeature(
+              `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+            ).subscribe(denue => {
+              this.construccionCoords = [];
+              if (denue.numberMatched > 0) {
+                console.log('denue', denue);
+                this.datosPredio.denue = denue;
+              }
+            });
+
+          this.apivujService.getWFSFeature(
+            `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+          ).subscribe(res => {
+            this.construccionCoords = [];
+            if (res.numberMatched > 0) {
+              console.log('segundo subscribe', res);
+              const bloques = [];
+              res.features.forEach(feat => {
+                const featpoly = [];
+                feat.geometry.coordinates[0].forEach(coord => {
+                  featpoly.push(proj4('EPSG:32613', 'EPSG:4326', coord));
+                });
+                this.datosPredio.area_construccion += feat.properties.superficie_m2;
+                bloques.push(featpoly);
+              });
+              console.log('this.datosPredio', this.datosPredio);
+              this.construccionCoords = bloques;
+            }
+            this.tramiteList.nativeElement.style.cssText = 'display:inline';
+           // alert(JSON.stringify(this.datosPredio));
+          });
         }
       },
       error => console.log(error)
     );
   }
+
+  
 
   private _filter(nombre: string): Municipio[] {
     const filterValue = nombre.toLowerCase();

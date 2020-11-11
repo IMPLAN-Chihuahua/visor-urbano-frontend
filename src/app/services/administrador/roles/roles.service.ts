@@ -43,7 +43,7 @@ export class RolesService {
         );
     }
     return this.http
-      .post(environment.SERVER_ORIGIN + `roles`, { name,descripcion }, httpOptions)
+      .post(environment.SERVER_ORIGIN + `sub_roles`, { name,descripcion }, httpOptions)
       .pipe(
         tap((respuesta: any) => {
           return respuesta;

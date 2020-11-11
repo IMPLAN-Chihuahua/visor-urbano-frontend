@@ -1,14 +1,35 @@
 import { Component, OnInit } from '@angular/core';
-
+import { FormGroup } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { RolesDialogComponent } from './roles-dialog/roles-dialog.component';
+import { fuseAnimations } from '@fuse/animations';
 @Component({
   templateUrl: './roles.component.html',
-  styleUrls: ['./roles.component.scss']
+  styleUrls: ['./roles.component.scss'],
+  animations:fuseAnimations
 })
 export class RolesComponent implements OnInit {
 
-  constructor() { }
-
+  constructor(
+    private _matDialog: MatDialog,
+  ) { }
+  dialogRef;
   ngOnInit(): void {
+  }
+
+  newRole(): void
+  {
+      this.dialogRef = this._matDialog.open(RolesDialogComponent, {
+          panelClass: 'role-form-dialog',
+          data      : {
+            action: 'new'
+          }
+      });
+
+      this.dialogRef.afterClosed()
+          .subscribe((response: FormGroup) => {
+
+          });
   }
 
 }
