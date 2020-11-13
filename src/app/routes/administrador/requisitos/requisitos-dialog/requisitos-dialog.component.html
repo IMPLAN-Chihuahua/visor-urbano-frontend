@@ -109,7 +109,6 @@
                     <input name="description" formControlName="description" matInput required>
                 </mat-form-field>
             </div>
-
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Descripción larga</mat-label>
@@ -118,9 +117,6 @@
                     <input name="description_rec" formControlName="description_rec" matInput required>
                 </mat-form-field>
             </div>
-
-
-
             <div fxLayout="row" fxLayoutAlign="start start">
                 <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="matDialogRef.close(roleForm)" [disabled]="roleForm.invalid" aria-label="SAVE">
                     Agregar

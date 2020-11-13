@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from 'app/services/administrador/requisitos/requisitos.service';
+import { Requisitos } from '../../../../models/administrador/requisito.models';
 import Swal from 'sweetalert2';
 
 @Component({
@@ -10,6 +11,78 @@ import Swal from 'sweetalert2';
   styleUrls: ['./requisitos-dialog.component.scss']
 })
 export class RequisitosDialogComponent implements OnInit {
+  
+  public modelRequsito :Requisitos = new Requisitos(); 
+  public roleForm   :FormGroup;
+  public action     :string;
+  public dialogTitle:string;
+
+
+  constructor(public matDialogRef: MatDialogRef<RequisitosDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) private _data: any,
+    private fb               : FormBuilder,
+    private requisitoService :RequisitosService){
+      this.action = _data.action;
+  }
+
+  ngOnInit ():void{
+          
+    if(this._data.action == 'new'){
+
+    }else{
+  
+      this.modelRequsito = this._data.role;
+  
+    }
+  
+    this.roleForm =  this.fb.group({
+       id : [  this.modelRequsito.id,Validators.required],
+       name : [  this.modelRequsito.name,Validators.required],
+       opciones_desc : [  this.modelRequsito.opciones_desc,Validators.required],
+       type :   [  this.modelRequsito.type,Validators.required],
+       fundamento : [  this.modelRequsito.fundamento,Validators.required],
+       opciones : [  this.modelRequsito.opciones,Validators.required],
+       description : [  this.modelRequsito.description,Validators.required],
+       secuencia : [  this.modelRequsito.secuencia,Validators.required],
+       requerido : [  this.modelRequsito.requerido,Validators.required],
+       condicion_visible : [  this.modelRequsito.condicion_visible],
+       campo_afectado : [  this.modelRequsito.campo_afectado],
+       tipo_tramite : [  this.modelRequsito.tipo_tramite],
+       step : [  this.modelRequsito.step,Validators.required],
+       description_rec : [  this.modelRequsito.description_rec,Validators.required],
+     });
+  }
+
+
+  
+  saveRequisito(){
+    if(this.action=='edit'){
+      this.requisitoService.storeRequisitos(this.roleForm.value)
+      .subscribe(resp=>{   
+        Swal.fire({
+            title: 'Exito!',
+            text: 'Guardado Correctamente!',
+            icon: 'success',
+            confirmButtonText: 'Ok'
+        });
+      })
+    }else{
+      this.requisitoService.storeRequisitos(this.roleForm.value)
+        .subscribe(resp=>{   
+        Swal.fire({
+            title: 'Exito!',
+            text: 'Guardado Correctamente!',
+            icon: 'success',
+            confirmButtonText: 'Ok'
+        });
+      })
+    }
+  }
+}
+
+  /*
+
+  
  
   action: string;
   dialogTitle: string;
@@ -78,6 +151,7 @@ export class RequisitosDialogComponent implements OnInit {
     }
 
   this.roleForm=  this.fb.group({
+    id : [ this.id,Validators.required],
      name : [ this.name,Validators.required],
      opciones_desc : [ this.opciones_desc,Validators.required],
      type :   [ this.type,Validators.required],
@@ -119,4 +193,5 @@ export class RequisitosDialogComponent implements OnInit {
     }
 
   }
-}
+  */
+

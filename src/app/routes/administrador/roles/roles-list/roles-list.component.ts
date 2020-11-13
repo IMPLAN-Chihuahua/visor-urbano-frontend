@@ -76,13 +76,13 @@ export class RolesListComponent implements OnInit {
     );
   }
 
-  editRole(requisito): void
+  editRole(role): void
   {  
      
       this.dialogRef = this._matDialog.open(RolesDialogComponent, {
           panelClass: 'role-form-dialog',
           data      : {
-            requisito,
+            role,
             action: 'edit'
           }
       });
