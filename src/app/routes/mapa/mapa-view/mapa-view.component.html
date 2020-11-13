@@ -58,28 +58,28 @@
         <div>
             Localidad
             <h3 class="text-m1">
-                <b> {{ municipio.nombre }} </b>
+                <b> {{ datosPredio.localidad.nombre }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
         <div>
             Código Postal
             <h3 class="text-m1">
-                <b> {{ municipio.nombre }} </b>
+                <b> {{ datosPredio.colonia.codigo_postal }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
         <div>
             Colonia
             <h3 class="text-m1">
-                <b> {{ municipio.nombre }} </b>
+                <b> {{ datosPredio.colonia.nombre }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
         <div>
             Calle
             <h3 class="text-m1">
-                <b> {{ municipio.nombre }} </b>
+                <b> {{ datosPredio.calle }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
@@ -239,8 +239,8 @@
                         <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'" [id]="coord">
                         </aol-collection-coordinates>
                         <aol-style>
-                            <aol-style-stroke [color]="'blue'" [width]="5"></aol-style-stroke>
-                            <aol-style-fill [color]="[0, 0, 255, 0.01]"></aol-style-fill>
+                            <aol-style-stroke [color]="'#7edd76'" [width]="4"></aol-style-stroke>
+
                         </aol-style>
                     </aol-geometry-polygon>
                 </aol-feature>
@@ -255,8 +255,8 @@
                             [id]="prediocoord">
                         </aol-collection-coordinates>
                         <aol-style>
-                            <aol-style-stroke [color]="'green'" [width]="3"></aol-style-stroke>
-                            <aol-style-fill [color]="[0, 0, 255, 0.1]"></aol-style-fill>
+                            <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
+                            <aol-style-fill [color]="'#7edd7622'"></aol-style-fill>
                         </aol-style>
                     </aol-geometry-polygon>
                 </aol-feature>

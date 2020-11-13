@@ -53,6 +53,7 @@
         "ngx-color-picker": "9.1.0",
         "ngx-cookie-service": "3.1.2",
         "ngx-openlayers": "0.8.22",
+        "openlayers": "4.6.5",
         "perfect-scrollbar": "1.5.0",
         "prismjs": "1.20.0",
         "proj4": "2.6.2",
