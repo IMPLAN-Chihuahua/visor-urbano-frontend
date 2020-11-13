@@ -37,7 +37,9 @@ export class MapaService {
     headers.append('Access-Control-Allow-Origin', '*');
     return this.httpClient.get(url);
   }
-
+  getGoogleMapsGeo(url: string): any {
+    return this.httpClient.get(url);
+  }
   getGirosMunicipio(municipio){
     return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}giros_public/getEncendidos?municipio_id=${municipio}`).pipe(
       map(data=>{
