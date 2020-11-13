@@ -3,14 +3,12 @@
         <img class="img-logo" src="./assets/icons/visor/visor_urbano_logo.svg" alt="" />
     </div>
     <div fxFlex="0 1 auto" fxLayout="row" fxLayoutAlign="end center">
-        <img class="" src="./assets/icons/visor/jalisco_logo.svg" style=" width: 120px; height: 39px;top: 17px;"
-            alt="" />
-        <img class="" src="./assets/icons/visor/bloomberg_logo.svg"
-            style="width: 110px; height: 34px;top: 23px;margin-left: 25px;margin-right: 25px;" alt="" />
+        <img class="" src="./assets/icons/visor/jalisco_logo.svg" style=" width: 120px; height: 39px;top: 17px;" alt="" />
+        <img class="" src="./assets/icons/visor/bloomberg_logo.svg" style="width: 110px; height: 34px;top: 23px;margin-left: 25px;margin-right: 25px;" alt="" />
     </div>
 </div>
 
-<div class="barra">
+<div class="barra-lateral">
     <div class="items-barra">
         <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()">
             <mat-icon class="mat-icon2 icon-b">
@@ -29,10 +27,10 @@
     </div>
 </div>
 
-<div class="i1" style="display: none" #tramiteList>
+<div class="menu-informacion" style="display: none" #tramiteList>
     <div>
         <div fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
- 
+
         </div>
         <div fxFlex="0 1 auto" fxLayout="row" fxLayoutAlign="end center">
             <button mat-icon-button aria-label="Cerrar">
@@ -114,7 +112,7 @@
 
     <div class="paso2" *ngIf="pasoT == 2">
         <h2><b>Solicitar licencia</b></h2>
-        <h3 style="color: #63c25b"><b>Información general</b></h3>
+        <h3 class="titulo"><b>Información general</b></h3>
         <div class="input-b">
             <label for="nombre">Nombre completo</label>
             <input type="text" name="nombre" />
@@ -137,8 +135,7 @@
         </div>
         <div class="input-b" *ngIf="actividadesEconomicas">
             <label for="actividad">Actividad comercial a solicitar</label>
-            <input name="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput
-                [formControl]="controlActividades" [matAutocomplete]="actividad" />
+            <input name="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
             <mat-autocomplete #actividad="matAutocomplete">
                 <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN">
                     {{ option.SCIAN }}
@@ -151,22 +148,19 @@
         </div>
         <mat-divider style="color: green; margin: 20px"></mat-divider>
 
-        <h3 style="color: #63c25b"><b>Información del trámite</b></h3>
+        <h3 class="titulo"><b>Información del trámite</b></h3>
     </div>
 </div>
 
 <div class="search-wrapper">
     <div class="search" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios
-            [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio" />
-        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()"
-            [displayWith]="displayFn">
+        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio" />
+        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()" [displayWith]="displayFn">
             <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
                 {{ option.nombre }}
             </mat-option>
         </mat-autocomplete>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio"
-            #toolTipT="matTooltip">
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
             <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg" />
         </mat-icon>
 
@@ -176,13 +170,11 @@
     <div class="search2" fxLayout="row" fxLayoutAlign="start center">
         <input placeholder="Buscar" fxFlex [placeholder]="'Buscar por direccion'" [id]="'municipios2'" matInput />
 
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white"><img class=""
-                src="./assets/icons/visor/Ico_busqueda.svg" /></mat-icon>
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white"><img class="" src="./assets/icons/visor/Ico_busqueda.svg" /></mat-icon>
     </div>
 </div>
 <div class="map-container" style="height: 100%; width: 100%">
-    <aol-map style="background-color: #b6e6f6" #aolmap [width]="'100%'" [height]="'100%'"
-        (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
+    <aol-map style="background-color: #b6e6f6" #aolmap [width]="'100%'" [height]="'100%'" (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
         <aol-view #aolview [zoom]="7.8" [minZoom]="7.8" [maxZoom]="22" [projection]="'EPSG:4326'">
             <aol-coordinate [x]="-103.5" [y]="20.7" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
@@ -251,8 +243,7 @@
             <aol-source-vector>
                 <aol-feature #aolfeaturePredio>
                     <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'"
-                            [id]="prediocoord">
+                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'" [id]="prediocoord">
                         </aol-collection-coordinates>
                         <aol-style>
                             <aol-style-stroke [color]="'green'" [width]="3"></aol-style-stroke>

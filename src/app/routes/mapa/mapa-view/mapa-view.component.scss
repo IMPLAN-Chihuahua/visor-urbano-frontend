@@ -1,7 +1,8 @@
 @import "src/@fuse/scss/fuse";
-body{
+body {
     font-family: 'Red Hat Text', sans-serif;
 }
+
 .img-logo {
     margin-left: 10%;
     width: 14vh;
@@ -48,12 +49,13 @@ botones-acciones .mat-icon2 {
     opacity: 1;
 }
 
-.barra {
+.barra-lateral {
     z-index: 4;
     position: fixed;
     top: 0;
     left: 0;
-    display: flex;
+    padding-top: 100px;
+    //display: flex;
     justify-content: center;
     flex-direction: column;
     align-self: center;
@@ -64,7 +66,7 @@ botones-acciones .mat-icon2 {
     box-shadow: 0px -1px 26px #464E3A1A;
     border-radius: 0px 25px 25px 0px;
     opacity: 1;
-    .icon-b{
+    .icon-b {
         font-size: 32px;
     }
 }
@@ -78,11 +80,18 @@ mat-divider {
     border-top-width: 1px !important;
 }
 
-.i1 {
-    b{
-        color:#48494B;
+.titulo {
+    b {
+        color: #63c25b !important;
     }
-    font-family: 'Red Hat Text', sans-serif;
+}
+
+.menu-informacion {
+    b {
+        color: #48494B;
+    }
+    font-family: 'Red Hat Text',
+    sans-serif;
     z-index: 3;
     position: fixed;
     top: 1;
@@ -90,7 +99,7 @@ mat-divider {
     display: flex;
     align-self: center;
     //text-align: center;
-    width: 450px;
+    width: 400px;
     height: 100%;
     background: #F2F2F2 0% 0% no-repeat padding-box;
     box-shadow: 0px 10px 20px #90969529;
@@ -101,7 +110,6 @@ mat-divider {
     .botones-acciones {
         padding-top: 30px;
         text-align: center;
-
         button {
             width: 100%;
             background: #65C65D 0% 0% no-repeat padding-box;
@@ -174,7 +182,7 @@ mat-divider {
             border-radius: 21px 0 0 21px;
             background-color: white;
             height: 36px;
-            min-height: 42px;
+            min-height: 41px;
             max-height: 36px;
             //padding: 0 16px;
             border: none;
@@ -212,7 +220,7 @@ mat-divider {
             border-radius: 21px 0 0 21px;
             background-color: white;
             height: 37px;
-            min-height: 42px;
+            min-height: 41px;
             max-height: 37px;
             //padding: 0 16px;
             border: none;
