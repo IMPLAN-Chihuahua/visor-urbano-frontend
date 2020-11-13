@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from '../../../../services/administrador/requisitos/requisitos.service';
+import { RequisitosDialogComponent } from '../requisitos-dialog/requisitos-dialog.component';
 
 @Component({
   selector: 'app-requisitos-list',
@@ -27,7 +29,7 @@ export class RequisitosListComponent implements OnInit {
       field: 'acciones',
       type: 'button',
       buttons: [
-        { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' },
+      { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create', click:(data)=>this.editRequisito(data) },
       //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
       ],
     }
@@ -61,14 +63,12 @@ export class RequisitosListComponent implements OnInit {
         return true;
       }return false;
     }
-  
     getType(data){
       switch (data) {
         case 'file':
             return 'Archivo'
           break;
         case 'radio':
-          
         return 'Opciones';
         break;  
       
@@ -76,7 +76,6 @@ export class RequisitosListComponent implements OnInit {
           break;
       }
     }
-
     getOpciones(data){
       const arrayDeCadenas = data.split(',');
       if(arrayDeCadenas.length>1){
@@ -90,6 +89,19 @@ export class RequisitosListComponent implements OnInit {
       }
      
     }
+
+  editRequisito(role): void{  
+      this.dialogRef = this._matDialog.open(RequisitosDialogComponent, {
+          panelClass: 'role-form-dialog',
+          data      : {
+            role,
+            action: 'edit'
+          }
+      });
+      this.dialogRef.afterClosed()
+          .subscribe((response: FormGroup) => {
+          });
+  }
 
     getNextPage(e: PageEvent) {
       console.log(e);

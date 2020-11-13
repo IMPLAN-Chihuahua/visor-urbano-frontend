@@ -72,7 +72,7 @@ export class MunicipioFormComponent implements OnInit {
       })
     },
     error => {
-  });
-}  
+    });
+  }  
 
 }

@@ -1,19 +1,122 @@
-import { Component, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MtxGridColumn } from '@ng-matero/extensions';
+import { RequisitosService } from 'app/services/administrador/requisitos/requisitos.service';
+import Swal from 'sweetalert2';
 
 @Component({
   templateUrl: './requisitos-dialog.component.html',
   styleUrls: ['./requisitos-dialog.component.scss']
 })
 export class RequisitosDialogComponent implements OnInit {
+ 
+  action: string;
+  dialogTitle: string;
+  roleForm: FormGroup;
+  id:number;
+  name:string;
+  type:string;
+  desc:string;
+  fundamento :string;
+  opciones :string;
+  opciones_desc:string;
+  description :string;
+  secuencia :string;
+  requerido :string;
+  condicion_visible:string;
+  campo_afectado:string;
+  tipo_tramite:string;
+  step :string;
 
-
+  description_rec :string;
   constructor(
-    private _matDialog: MatDialog
-    ) { }
+    private _matDialog: MatDialog,
+    public matDialogRef: MatDialogRef<RequisitosDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) private _data: any,
+    private fb: FormBuilder,
+    private requisitoService:RequisitosService,
+    ) { 
+      this.action = _data.action;
+    }
 
   ngOnInit(): void {
+    
+    if(this._data.action=='new'){
+
+      this.id = null;
+      this.name='';
+      this.type;
+      this.fundamento;
+      this.opciones;
+      this.description;
+      this.description;
+      this.secuencia;
+      this.requerido;
+      this.condicion_visible;
+      this.campo_afectado;
+      this.tipo_tramite;
+      this.step;
+    
+    }else{
+    
+    
+      this.id=this._data.role.id
+      this.name=this._data.role.name
+      this.description=this._data.role.description  
+      this.type=this._data.role.type  
+      this.fundamento=this._data.role.fundamento  
+      this.opciones=this._data.role.opciones  
+      this.description_rec=this._data.role.description_rec  
+      this.description=this._data.role.description  
+      this.secuencia=this._data.role.secuencia  
+      this.requerido=this._data.role.requerido  
+      this.condicion_visible=this._data.role.condicion_visible  
+      this.campo_afectado=this._data.role.campo_afectado  
+      this.tipo_tramite=this._data.role.tipo_tramite  
+      this.step=this._data.role.step    
+    }
+
+  this.roleForm=  this.fb.group({
+     name : [ this.name,Validators.required],
+     opciones_desc : [ this.opciones_desc,Validators.required],
+     type :   [ this.type,Validators.required],
+     fundamento : [ this.fundamento,Validators.required],
+     opciones : [ this.opciones,Validators.required],
+     description : [ this.description,Validators.required],
+     secuencia : [ this.secuencia,Validators.required],
+     requerido : [ this.requerido,Validators.required],
+     condicion_visible : [ this.condicion_visible],
+     campo_afectado : [ this.campo_afectado],
+     tipo_tramite : [ this.tipo_tramite],
+     step : [ this.step,Validators.required],
+     description_rec : [ this.description_rec,Validators.required],
+   });
   }
 
+  saveRequisito(){
+    if(this.action=='edit'){
+      this.requisitoService.storeRequisitos(this.roleForm.value,this._data.role.id)
+      .subscribe(resp=>{   
+        Swal.fire({
+            title: 'Exito!',
+            text: 'Guardado Correctamente!',
+            icon: 'success',
+            confirmButtonText: 'Ok'
+        });
+      })
+    }else{
+      this.requisitoService.storeRequisitos(this.roleForm.value,null)
+        .subscribe(resp=>{   
+        Swal.fire({
+            title: 'Exito!',
+            text: 'Guardado Correctamente!',
+            icon: 'success',
+            confirmButtonText: 'Ok'
+        });
+      })
+
+    }
+
+  }
 }

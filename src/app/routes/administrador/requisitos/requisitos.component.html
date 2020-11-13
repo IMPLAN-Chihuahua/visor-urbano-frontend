@@ -14,7 +14,7 @@
                 <mat-icon class="secondary-text s-18">assignment_turned_in</mat-icon> Requsitos</div>
         </div>
 
-        <button mat-fab class="warn" id="add-contact-button" aria-label="Agregar requisito" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
+        <button mat-fab class="warn"   (click)="newRequisito()"id="add-contact-button" aria-label="Agregar requisito" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
         <mat-icon>add</mat-icon>
     </button>
 

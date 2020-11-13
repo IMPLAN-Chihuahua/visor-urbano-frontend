@@ -96,18 +96,11 @@ export class MunicipioListComponent implements OnInit {
               const formData: FormGroup = response[1];
               switch ( actionType )
               {
-                  /**
-                   * Save
-                   */
                   case 'save':
 
-                   //   this._contactsService.updateContact(formData.getRawValue());
-
+               
                       break;
-                  /**
-                   * Delete
-                   */
-
+               
               }
           });
   }

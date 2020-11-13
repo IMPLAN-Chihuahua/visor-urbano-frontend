@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
@@ -13,24 +13,8 @@ import { RolesDialogComponent } from '../roles-dialog/roles-dialog.component';
   styleUrls: ['./roles-list.component.scss']
 })
 export class RolesListComponent implements OnInit {
-
-  columns: MtxGridColumn[] = [
-    {
-      header: 'Nombre rol',
-      field: 'nombre',
-    },
-    { header: 'Descripción', field: 'descripcion', },
-    {
-      header: 'Acciones',
-      field: 'acciones',
-      type: 'button',
-      buttons: [
-        { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' },
-      //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
-      ],
-    }
-    
-  ];
+  columns: MtxGridColumn[] = [];
+ 
 
 
   updateUser=false;
@@ -43,14 +27,29 @@ export class RolesListComponent implements OnInit {
     order: 'desc',
     page: 0,
   };
+  roleForm: FormGroup;
   dialogRef;
-  constructor(
-    private _matDialog: MatDialog,
-    private _roles: RolesService,
-    
-    ) { }
+  constructor( private _matDialog: MatDialog, 
+              private _roles: RolesService,
+              private _formBuilder: FormBuilder) { }
 
   ngOnInit(): void {
+    this.columns = [
+      {
+        header: 'Nombre rol',
+        field: 'nombre',
+      },
+      { header: 'Descripción', field: 'descripcion', },
+      {
+        header: 'Acciones',
+        field: 'acciones',
+        type: 'button',
+        buttons: [
+          { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' , click:(data)=>this.editRole(data)},
+        //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
+        ],
+      } 
+    ];
     this.getData();
   }
 
@@ -65,9 +64,9 @@ export class RolesListComponent implements OnInit {
     this.isLoading = true;
     this._roles.getRoles(this.page).subscribe(
       (res: any) => {
-        console.log(res);
+        console.log(res.data['data']);
         this.total =res.total;
-        this.list = res.data;
+        this.list =res.data['data'];
         this.isLoading = false;
       },
       error => {
@@ -77,19 +76,18 @@ export class RolesListComponent implements OnInit {
     );
   }
 
-  editRole(role): void
-  {
+  editRole(requisito): void
+  {  
+     
       this.dialogRef = this._matDialog.open(RolesDialogComponent, {
           panelClass: 'role-form-dialog',
           data      : {
-            role,
+            requisito,
             action: 'edit'
           }
       });
-
       this.dialogRef.afterClosed()
           .subscribe((response: FormGroup) => {
-
           });
   }
 

@@ -8,20 +8,20 @@
         </mat-toolbar-row>
 
         <mat-toolbar-row class="toolbar-bottom py-16" fxLayout="column" fxLayoutAlign="center center">
-            <img src="assets/images/avatars/profile.jpg" class="avatar user-avatar huge m-0" [alt]="role.name" />
-            <div class="user-name mt-8">{{role.name}} </div>
+            <img src="assets/images/avatars/profile.jpg" class="avatar user-avatar huge m-0"/>
+            <div class="user-name mt-8"></div>
         </mat-toolbar-row>
     </mat-toolbar>
 
     <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
-
-        <form [formGroup]="roleForm" class="formulario">
+  
+        <form  class="formulario"  [formGroup]="roleForm" (submit)="saveRole()"> 
 
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Nombre</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                    <input name="name" formControlName="name" matInput required>
+                    <input name="nombre" formControlName="nombre" matInput required>
                 </mat-form-field>
             </div>
 
@@ -33,27 +33,26 @@
                 </mat-form-field>
             </div>
 
-
-
+            <div fxLayout="row" fxLayoutAlign="start start">
+                <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="matDialogRef.close(roleForm)" [disabled]="roleForm.invalid" aria-label="SAVE">
+                    Agregar
+                </button>
+                <button *ngIf="action !== 'new'" mat-button class="save-button" (click)="matDialogRef.close(roleForm)" [disabled]="roleForm.invalid" aria-label="SAVE">
+                    Editar
+                </button>
+                <button  mat-button class="save-button" (click)="matDialogRef.close()"  aria-label="cancelar">
+                    Cancelar
+                </button>
+            </div>
 
 
         </form>
+
 
     </div>
 
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
 
-        <!-- <button *ngIf="action === 'edit'" mat-button class="mr-8" (click)="matDialogRef.close(['delete',userForm])" aria-label="Delete" matTooltip="Delete">
-            Eliminar
-        </button> -->
-
-        <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="matDialogRef.close(roleForm)" [disabled]="roleForm.invalid" aria-label="SAVE">
-            Agregar
-        </button>
-
-        <button *ngIf="action === 'edit'" mat-button class="save-button" (click)="matDialogRef.close(['save',roleForm])" [disabled]="roleForm.invalid" aria-label="SAVE">
-            Editar
-        </button>
-
+      
     </div>
 </div>

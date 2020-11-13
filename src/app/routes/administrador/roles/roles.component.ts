@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { RolesDialogComponent } from './roles-dialog/roles-dialog.component';
 import { fuseAnimations } from '@fuse/animations';
@@ -10,22 +10,27 @@ import { fuseAnimations } from '@fuse/animations';
 })
 export class RolesComponent implements OnInit {
 
+ 
   constructor(
     private _matDialog: MatDialog,
+   
   ) { }
   dialogRef;
   ngOnInit(): void {
+  
   }
 
   newRole(): void
   {
+ 
+    /*this.giroService.apagarGiro(id_giro,id_municipio).subscribe((res) => {
+    });  */
       this.dialogRef = this._matDialog.open(RolesDialogComponent, {
           panelClass: 'role-form-dialog',
           data      : {
             action: 'new'
           }
       });
-
       this.dialogRef.afterClosed()
           .subscribe((response: FormGroup) => {
 

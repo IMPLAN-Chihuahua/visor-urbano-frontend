@@ -5,10 +5,8 @@ export class Role {
     constructor(
         Role
         ){
-
         this.id = Role.id || 0;
         this.name = Role.name || '';
-        this.descripcion = Role.descripcion || '';
-      
+        this.descripcion = Role.descripcion || '';      
     }
 }

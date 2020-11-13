@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { TokenService } from '@core/authentication/token.service';
 import { environment } from '@env/environment.prod';
-
+import { Role } from '../../../models/administrador/role';
 import { tap } from 'rxjs/operators';
 
 @Injectable({
@@ -11,9 +11,21 @@ import { tap } from 'rxjs/operators';
 export class RolesService {
 
   constructor(private http: HttpClient, private _token: TokenService) {
-    console.log();
+  
   }
 
+  getRole(id: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN + `sub_roles/${id}`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+  }
 
   getRoles(page: number) {
     const httpOptions = {
@@ -27,27 +39,24 @@ export class RolesService {
       })
     );
   }
-  storeRoles(name: string, descripcion?: string, id: number = 0) {
+  storeRoles(data:{name:string,descripcion:string,id:number}) {
+
+    if (data.id) {
+     
+        const httpOptions = {
+          headers: new HttpHeaders({
+            'Authorization': this._token.get().token,
+          }),
+        };
+        return this.http.put<Role[]>(environment.SERVER_ORIGIN +`sub_roles/${data.id}`,data,httpOptions);
+    }else{ 
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    if (id) {
-      return this.http
-        .put(environment.SERVER_ORIGIN + `sub_roles/${id}`, { name,descripcion }, httpOptions)
-        .pipe(
-          tap((respuesta: any) => {
-            return respuesta;
-          })
-        );
-    }
-    return this.http
-      .post(environment.SERVER_ORIGIN + `sub_roles`, { name,descripcion }, httpOptions)
-      .pipe(
-        tap((respuesta: any) => {
-          return respuesta;
-        })
-      );
+    return this.http.post<Role[]>(environment.SERVER_ORIGIN +`sub_roles`,data,httpOptions);
+  }
+   
   }
 }

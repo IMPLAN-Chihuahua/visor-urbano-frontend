@@ -32,15 +32,14 @@ export class DialogMunicipioComponent implements OnInit {
   dialogTitle: string;
   ngOnInit(): void {
      this.municipioForm = this._formBuilder.group({  
-     nombre   :[this.municipio.nombre,Validators.required],
-     director :[this.municipio.director,Validators.required],
-     id      :[this.municipio.id,Validators.required],
+      nombre   :[this.municipio.nombre,Validators.required],
+      director :[this.municipio.director,Validators.required],
+      id      :[this.municipio.id,Validators.required],
    })
   }
   actualizarMunicipio(){
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
     .subscribe(resp=>{   
-  
       Swal.fire({
           title: 'Exito!',
           text: 'Actualizado Correctamente!',
