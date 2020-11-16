@@ -26,39 +26,24 @@ export class RequisitosService {
   }
 
 
-  storeRequisitos(
-    data:{name:string,
-          descripcion:string,
-          type: string,
-          description_rec: string,
-          fundamento: string,
-          opciones: string,
-          opciones_desc: string,
-          step: number,
-          secuencia: number,
-          requerido: number,
-          condicion_visible: string,
-          campo_afectado: string,
-          tipo_tramite: string,
-         
-    },id) {
+  storeRequisitos(model:Requisitos) {
 
-      console.log(id);
-    if (id) {
-     
+    if (model.id) {
+        delete model.name;  
         const httpOptions = {
           headers: new HttpHeaders({
             'Authorization': this._token.get().token,
           }),
         };
-        return this.http.put<Requisitos[]>(environment.SERVER_ORIGIN +`campos/${id}`,data,httpOptions);
+        return this.http.put<Requisitos[]>(environment.SERVER_ORIGIN +`campos/${model.id}`,model,httpOptions);
     }else{ 
+     
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<Requisitos[]>(environment.SERVER_ORIGIN +`campos`,data,httpOptions);
+    return this.http.post<Requisitos[]>(environment.SERVER_ORIGIN +`campos`,model,httpOptions);
   }
    
   }

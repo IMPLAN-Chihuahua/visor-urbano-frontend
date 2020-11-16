@@ -11,9 +11,8 @@ import { tap } from 'rxjs/operators';
 export class RolesService {
 
   constructor(private http: HttpClient, private _token: TokenService) {
-  
   }
-
+  
   getRole(id: number) {
     const httpOptions = {
       headers: new HttpHeaders({
@@ -39,24 +38,24 @@ export class RolesService {
       })
     );
   }
-  storeRoles(data:{name:string,descripcion:string,id:number}) {
 
-    if (data.id) {
-     
-        const httpOptions = {
+  storeRoles(model:Role) {
+    if (model.id) {
+      const httpOptions = {
           headers: new HttpHeaders({
             'Authorization': this._token.get().token,
           }),
-        };
-        return this.http.put<Role[]>(environment.SERVER_ORIGIN +`sub_roles/${data.id}`,data,httpOptions);
+      };
+      return this.http.put<Role[]>(environment.SERVER_ORIGIN +`sub_roles/${model.id}`,model,httpOptions);
     }else{ 
-    const httpOptions = {
-      headers: new HttpHeaders({
-        'Authorization': this._token.get().token,
-      }),
-    };
-    return this.http.post<Role[]>(environment.SERVER_ORIGIN +`sub_roles`,data,httpOptions);
+      delete model.id;  
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return this.http.post<Role[]>(environment.SERVER_ORIGIN +`sub_roles`,model,httpOptions);
+    }
   }
-   
-  }
+  
 }
