@@ -40,9 +40,9 @@
     </div>
     <div class="paso1" *ngIf="pasoT == 1">
         <div>
-            <h2 style="font-family: 'Red Hat Text', bold;color:#48494B;">
+            <h2 style="color:#48494B;">
                 <mat-icon><img class="" src="./assets/icons/visor/ico_busqueda_verde.svg" />
-                </mat-icon> <b>Av. Patria #2245</b>
+                </mat-icon> <b>{{ datosPredio.calle }} </b>
             </h2>
         </div>
         <mat-divider></mat-divider>
@@ -113,42 +113,116 @@
     <div class="paso2" *ngIf="pasoT == 2">
         <h2><b>Solicitar licencia</b></h2>
         <h3 class="titulo"><b>Información general</b></h3>
-        <div class="input-b">
-            <label for="nombre">Nombre completo</label>
-            <input type="text" name="nombre" />
-        </div>
-        <div class="input-b">
-            <label for="calle">Calle</label>
-            <input type="text" name="calle" />
-        </div>
-        <div class="input-b">
-            <label for="colonia">Colonia</label>
-            <input type="text" name="colonia" />
-        </div>
-        <div class="input-b">
-            <label for="localidad">Localidad</label>
-            <input type="text" name="localidad" />
-        </div>
-        <div class="input-b">
-            <label for="Municipio">Municipio </label>
-            <input type="text" name="Municipio" disabled />
-        </div>
-        <div class="input-b" *ngIf="actividadesEconomicas">
-            <label for="actividad">Actividad comercial a solicitar</label>
-            <input name="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
-            <mat-autocomplete #actividad="matAutocomplete">
-                <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN">
-                    {{ option.SCIAN }}
-                </mat-option>
-            </mat-autocomplete>
-        </div>
-        <div class="input-b">
-            <label for="superficie">Superficie m2 a solicitar</label>
-            <input type="text" name="superficie" />
-        </div>
+        <form [formGroup]="dataForm">
+
+
+            <div class="input-b">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" name="nombre" />
+            </div>
+            <div class="input-b">
+                <label for="calle">Calle</label>
+                <input type="text" name="calle" />
+            </div>
+            <div class="input-b">
+                <label for="colonia">Colonia</label>
+                <input type="text" name="colonia" />
+            </div>
+            <div class="input-b">
+                <label for="localidad">Localidad</label>
+                <input type="text" name="localidad" />
+                <mat-error></mat-error>
+            </div>
+            <div class="input-b">
+                <label for="Municipio">Municipio </label>
+                <input type="text" name="Municipio" [value]="municipio.nombre" disabled />
+            </div>
+            <div class="input-b" *ngIf="actividadesEconomicas">
+                <label for="actividad">Actividad comercial a solicitar</label>
+                <input name="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
+                <mat-autocomplete #actividad="matAutocomplete">
+                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN">
+                        {{ option.SCIAN }}
+                    </mat-option>
+                </mat-autocomplete>
+            </div>
+            <div class="input-b">
+                <label for="superficie">Superficie m2 a solicitar</label>
+                <input type="text" name="superficie" />
+            </div>
+        </form>
         <mat-divider style="color: green; margin: 20px"></mat-divider>
 
         <h3 class="titulo"><b>Información del trámite</b></h3>
+        <div>
+            <div *ngFor="let d of camposDiamicosMunicipio" [ngSwitch]="true">
+                <div *ngSwitchCase="d.type=='number'">
+                    <mat-form-field appearance="standard" *ngIf="d.requerido==1">
+                        <mat-label>{{d.description}}</mat-label>
+                        <input matInput placeholder="">
+                        <mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help</mat-icon>
+                        <mat-hint></mat-hint>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="standard" *ngIf="d.requerido==3">
+                        <mat-label>{{d.description}}</mat-label>
+                        <input matInput placeholder="">
+                        <mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help</mat-icon>
+                        <mat-hint></mat-hint>
+                    </mat-form-field>
+                </div>
+                <div *ngSwitchCase="d.type=='radio'">
+                    <div *ngIf="d.requerido==1">
+                        <label id="example-radio-group-label">{{d.description}} <mat-icon matTooltip="{{d.description}}" color="" matTooltipPosition="after">help</mat-icon></label>
+                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
+                            <mat-radio-button class="example-radio-button" *ngFor="let item of d.opciones.split(','); let i = index" [value]="d.opciones_desc.split(',')[i]">
+                                {{item}}
+
+                            </mat-radio-button>
+
+                        </mat-radio-group>
+                        <mat-divider></mat-divider>
+                    </div>
+
+                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosACtual[d.name].visible">
+                        <label>{{d.description}}</label>
+                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group flex-wrap" [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
+                            <mat-radio-button class="example-radio-button" *ngFor="let item of d.opciones.split(','); let i = index" [value]="d.opciones_desc.split(',')[i]">
+                                {{item}}
+                                <mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help</mat-icon>
+                            </mat-radio-button>
+                        </mat-radio-group>
+                        <mat-divider></mat-divider>
+                    </div>
+
+
+                </div>
+                <div *ngSwitchCase="d.type=='booleano'" fxFlex="50" fxFlex.lt-sm="100">
+                    <div *ngIf="d.requerido==1">
+
+                        <label>{{d.description}}</label>
+                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
+                            <mat-radio-button value="true">Si</mat-radio-button>
+                            <mat-radio-button value="false">No</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosACtual[d.name].visible">
+                        <label>{{d.description}}</label>
+                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
+                            <mat-radio-button value="true">Si</mat-radio-button>
+                            <mat-radio-button value="false">No</mat-radio-button>
+                        </mat-radio-group>
+                    </div>
+                </div>
+
+            </div>
+            <div class="botones-acciones" style="margin-bottom: 70px;">
+                <button mat-raised-button color="green" (click)="consultarRequisitos()">
+                    <mat-icon class="mat-icon2" style="margin: 10px">assignment</mat-icon>
+                    Consultar requisitos
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 

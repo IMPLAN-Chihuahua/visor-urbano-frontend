@@ -1,8 +1,4 @@
 @import "src/@fuse/scss/fuse";
-body {
-    font-family: 'Red Hat Text', sans-serif;
-}
-
 .img-logo {
     margin-left: 10%;
     width: 14vh;
@@ -90,8 +86,6 @@ mat-divider {
     b {
         color: #48494B;
     }
-    font-family: 'Red Hat Text',
-    sans-serif;
     z-index: 3;
     position: fixed;
     top: 1;
@@ -159,7 +153,6 @@ mat-divider {
 }
 
 .search-wrapper {
-    font-family: 'Red Hat Text', sans-serif;
     z-index: 1;
     position: fixed!important;
     top: 100px!important;
@@ -197,7 +190,6 @@ mat-divider {
 }
 
 .search-wrapper2 {
-    font-family: 'Red Hat Text', sans-serif;
     z-index: 1;
     position: fixed!important;
     top: 149px!important;
@@ -226,5 +218,34 @@ mat-divider {
             border: none;
             outline: none;
         }
+    }
+}
+
+::ng-deep {
+    .example-radio-group {
+        display: flex;
+        flex-direction: column;
+        white-space: normal !important;
+        margin: 15px 0;
+    }
+    .example-radio-button {
+        margin: 5px;
+        white-space: normal !important;
+    }
+    .mat-radio-label {
+        white-space: normal !important;
+        word-break: break-word !important;
+        font-size: 15px !important;
+    }
+    .mat-radio-outer-circle {
+        .mat-radio-checked & {
+            border-color: #54a14d !important;
+        }
+    }
+    .mat-radio-inner-circle {
+        background-color: #54a14d !important;
+    }
+    .mat-radio-ripple .mat-ripple-element {
+        background-color: rgba(#54a14d, 0.26) !important;
     }
 }

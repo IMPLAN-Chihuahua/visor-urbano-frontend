@@ -1,5 +1,5 @@
 import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
-import {FormControl} from '@angular/forms';
+import {FormControl, FormGroup} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
 import {MapaBase} from '../../../models/mapa/MapaBase';
@@ -48,7 +48,7 @@ export class MapaViewComponent implements OnInit {
         value: 'mapbox-outdoors-v11'
     };
     construccionCoords = [];
-    datosPredio = {
+    datosPredio:any = {
         localidad: {},
         colonia: {},
         domicilio: {},
@@ -66,6 +66,7 @@ export class MapaViewComponent implements OnInit {
         nombre: ''
     };
 
+    dataForm: FormGroup;
 
     filteredOptions: Observable<Municipio[]>;
     filteredActividades: Observable<any[]>;
@@ -78,6 +79,9 @@ export class MapaViewComponent implements OnInit {
     actividaddSeleccionada: any;
 
     controlActividades = new FormControl();
+
+    camposDiamicosMunicipio:any;
+    datosDinamicosACtual= new Object();
 
     // @ViewChild('aolview') aolview: ElementRef;
     @ViewChild('aolview') aolview: any;
@@ -208,6 +212,7 @@ export class MapaViewComponent implements OnInit {
             }
             , error => {
             });
+
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
                 const capaswms = this.capasWMS;
@@ -263,6 +268,7 @@ export class MapaViewComponent implements OnInit {
 
 
     getCoord(event: any): void {
+        this.datosDinamicosACtual= new Object();
         this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
         const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
@@ -364,6 +370,22 @@ export class MapaViewComponent implements OnInit {
                         this.tramiteList.nativeElement.style.cssText = 'display:inline';
                         // alert(JSON.stringify(this.datosPredio));
                     });
+                    this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+
+                        console.log(response);
+                        response.data.forEach(element => {
+                            console.log(element);
+                            this.datosDinamicosACtual[element.name]=element;
+                            if(element.requerido==3){
+                              this.datosDinamicosACtual[element.name].visible=false;
+                            }
+                          });
+                          this.camposDiamicosMunicipio = response.data;
+                          console.log(this.datosDinamicosACtual);
+                          console.log(this.datosDinamicosACtual);
+                    }
+                    , error => {
+                    });
 
                     this.apivujService.getGoogleMapsGeo(
                         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${event.coordinate[1]},${event.coordinate[0]}&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
@@ -385,6 +407,41 @@ export class MapaViewComponent implements OnInit {
         );
     }
 
+    campoDinamicoFunction(e){
+
+        if(e.campo_afectado!=''){
+          if(e.campo_afectado.includes(',')){
+            let arrayAfectado = e.campo_afectado.split(',');
+            for (let index = 0; index < arrayAfectado.length; index++) {
+              const element = arrayAfectado[index];
+              if(e.value==this.datosDinamicosACtual[element].condicion_visible){
+    
+                this.datosDinamicosACtual[element].visible=true;
+              }else{
+                this.datosDinamicosACtual[element].visible=false;
+                this.datosDinamicosACtual[element].value=null;
+                
+              }
+              
+            }
+            
+          }else{
+            if(e.value==this.datosDinamicosACtual[e.campo_afectado].condicion_visible){
+    
+              this.datosDinamicosACtual[e.campo_afectado].visible=true;
+            }else{
+              this.datosDinamicosACtual[e.campo_afectado].visible=false;
+              this.datosDinamicosACtual[e.campo_afectado].value=null;
+              
+            }
+          }
+          
+        }
+      }
+
+      consultarRequisitos(){
+          
+      }
 
     private _filter(nombre: string): Municipio[] {
         const filterValue = nombre.toLowerCase();

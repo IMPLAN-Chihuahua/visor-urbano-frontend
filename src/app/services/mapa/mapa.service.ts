@@ -40,6 +40,11 @@ export class MapaService {
   getGoogleMapsGeo(url: string): any {
     return this.httpClient.get(url);
   }
+
+  getRequisitosMunicipio(municipio){
+    return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}campos_public/campo_requisito_tramite/${municipio}`);
+  }
+
   getGirosMunicipio(municipio){
     return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}giros_public/getEncendidos?municipio_id=${municipio}`).pipe(
       map(data=>{
