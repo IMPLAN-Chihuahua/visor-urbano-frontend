@@ -5,6 +5,7 @@ import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { UseradminService } from 'app/services/administrador/usuarios/useradmin.service';
 import { DialogUserComponent } from '../dialog-user/dialog-user.component';
+import { DialogUserRoleComponent } from '../dialog-user-role/dialog-user-role.component';
 
 @Component({
   selector: 'app-usuarios-list',
@@ -29,6 +30,7 @@ export class UsuariosListComponent implements OnInit {
       width:'200px',
       buttons: [
         { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' , click:(data)=>this.edtiUser(data) },
+        { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'supervised_user_circle' , click:(data)=>this.setRoleUser(data) },
       //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
       ],
     }
@@ -78,8 +80,40 @@ export class UsuariosListComponent implements OnInit {
     );
   }
 
-  edtiUser(user)
-    {
+  
+  setRoleUser(user){
+        this.dialogRef = this._matDialog.open(DialogUserRoleComponent, {
+          panelClass: 'contact-form-dialog',
+          data      : {
+              user,
+              action: 'edit'
+          }
+      });
+
+      this.dialogRef.afterClosed()
+          .subscribe(response => {
+              if ( !response )
+              {
+                  return;
+              }
+              const actionType: string = response[0];
+              const formData: FormGroup = response[1];
+              switch ( actionType )
+              {
+                  /**
+                   * Save
+                   */
+                  case 'save':
+                   //   this._contactsService.updateContact(formData.getRawValue());
+                      break;
+                  /**
+                   * Delete
+                   */
+              }
+          });
+}
+
+  edtiUser(user){
       this.dialogRef = this._matDialog.open(DialogUserComponent, {
         panelClass: 'contact-form-dialog',
         data      : {
@@ -102,16 +136,13 @@ export class UsuariosListComponent implements OnInit {
                      * Save
                      */
                     case 'save':
-
                      //   this._contactsService.updateContact(formData.getRawValue());
-
                         break;
                     /**
                      * Delete
                      */
-
                 }
             });
-    }
+  }
 
 }

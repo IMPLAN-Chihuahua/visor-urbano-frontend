@@ -26,6 +26,7 @@ import { MunicipioListComponent } from './municipios/municipio-list/municipio-li
 
 import { DialogMunicipioComponent } from './municipios/dialog-municipio/dialog-municipio.component';
 import { MunicipioFormComponent } from './municipios/municipio-form/municipio-form.component';
+import { DialogUserRoleComponent } from './usuarios/dialog-user-role/dialog-user-role.component';
 
 const routes = [
     {
@@ -70,6 +71,7 @@ const routes = [
         MunicipioListComponent,
         DialogMunicipioComponent,
         MunicipioFormComponent,
+        DialogUserRoleComponent,
         
     ],
     imports     : [
