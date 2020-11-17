@@ -45,6 +45,11 @@ export class MapaService {
     return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}campos_public/campo_requisito_tramite/${municipio}`);
   }
 
+
+  consultaRequisitos(data){
+    return this.httpClient.post<any>(`${environment.SERVER_ORIGIN}consulta_requisitos/requisitos`,data);
+  }
+
   getGirosMunicipio(municipio){
     return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}giros_public/getEncendidos?municipio_id=${municipio}`).pipe(
       map(data=>{

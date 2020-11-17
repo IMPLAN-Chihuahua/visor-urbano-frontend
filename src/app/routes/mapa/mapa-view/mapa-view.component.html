@@ -113,25 +113,28 @@
     <div class="paso2" *ngIf="pasoT == 2">
         <h2><b>Solicitar licencia</b></h2>
         <h3 class="titulo"><b>Información general</b></h3>
-        <form [formGroup]="dataForm">
+        <form [formGroup]="predioForm" novalidate>
 
 
             <div class="input-b">
                 <label for="nombre">Nombre completo</label>
-                <input type="text" name="nombre" />
+                <input type="text" name="nombre" formControlName="nombre" required />
+                <mat-error *ngIf="predioForm.get('nombre').invalid && predioForm.get('nombre').touched">El nombre obligatorio</mat-error>
             </div>
             <div class="input-b">
                 <label for="calle">Calle</label>
-                <input type="text" name="calle" />
+                <input type="text" name="calle" formControlName="calle" />
+                <mat-error *ngIf="predioForm.get('calle').invalid && predioForm.get('calle').touched">La calle es obligatoria</mat-error>
             </div>
             <div class="input-b">
                 <label for="colonia">Colonia</label>
-                <input type="text" name="colonia" />
+                <input type="text" name="colonia" formControlName="colonia" />
+                <mat-error *ngIf="predioForm.get('colonia').invalid && predioForm.get('colonia').touched">La colonia es obligatoria</mat-error>
             </div>
             <div class="input-b">
                 <label for="localidad">Localidad</label>
-                <input type="text" name="localidad" />
-                <mat-error></mat-error>
+                <input type="text" name="localidad" formControlName="localidad" />
+                <mat-error *ngIf="predioForm.get('localidad').invalid && predioForm.get('localidad').touched">La localidad es obligatoria</mat-error>
             </div>
             <div class="input-b">
                 <label for="Municipio">Municipio </label>
@@ -139,16 +142,17 @@
             </div>
             <div class="input-b" *ngIf="actividadesEconomicas">
                 <label for="actividad">Actividad comercial a solicitar</label>
-                <input name="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
+                <input name="actividad" formControlName="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
                 <mat-autocomplete #actividad="matAutocomplete">
-                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN">
+                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN" (onSelectionChange)="actividadSeleccionada(option)">
                         {{ option.SCIAN }}
                     </mat-option>
                 </mat-autocomplete>
             </div>
             <div class="input-b">
                 <label for="superficie">Superficie m2 a solicitar</label>
-                <input type="text" name="superficie" />
+                <input type="number" formControlName="superficie" name="superficie" />
+                <mat-error *ngIf="predioForm.get('superficie').invalid && predioForm.get('superficie').touched">La superficie es obligatoria</mat-error>
             </div>
         </form>
         <mat-divider style="color: green; margin: 20px"></mat-divider>

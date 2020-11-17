@@ -1,5 +1,5 @@
 import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
+import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
 import {MapaBase} from '../../../models/mapa/MapaBase';
@@ -12,6 +12,8 @@ import {map, startWith} from 'rxjs/operators';
 import {Router} from '@angular/router';
 import {style} from '@angular/animations';
 import {FuseUtils} from '@fuse/utils/index';
+import { ErrorStateMatcher } from '@angular/material/core';
+
 
 
 @Component({
@@ -24,7 +26,8 @@ export class MapaViewComponent implements OnInit {
     nombre: string;
 
     constructor(private apivujService: MapaService,
-                private router: Router) {
+                private router: Router,
+                private _formBuilder: FormBuilder,) {
     }
 
     municipioControl = new FormControl();
@@ -66,7 +69,7 @@ export class MapaViewComponent implements OnInit {
         nombre: ''
     };
 
-    dataForm: FormGroup;
+    predioForm: FormGroup;
 
     filteredOptions: Observable<Municipio[]>;
     filteredActividades: Observable<any[]>;
@@ -82,6 +85,10 @@ export class MapaViewComponent implements OnInit {
 
     camposDiamicosMunicipio:any;
     datosDinamicosACtual= new Object();
+
+    actividadSelected;
+
+    dataEnvioPredio:any = new Object();
 
     // @ViewChild('aolview') aolview: ElementRef;
     @ViewChild('aolview') aolview: any;
@@ -175,6 +182,19 @@ export class MapaViewComponent implements OnInit {
 
     }
 
+    createFromPredio(){
+
+        this.predioForm = this._formBuilder.group({
+            nombre:['',Validators.required],
+            calle:['',Validators.required],
+            colonia:['',Validators.required],
+            localidad:['',Validators.required],
+            actividad:['',Validators.required],
+            superficie:['',[Validators.required,Validators.min(1)]],
+        });
+        console.log(this.predioForm);
+    }
+
     displayFn(municipio: Municipio): string {
         if (municipio) {
             console.log(municipio);
@@ -186,6 +206,7 @@ export class MapaViewComponent implements OnInit {
             return municipio && municipio.nombre ? municipio.nombre : '';
         }
     }
+
 
     getMunicipioId(): number {
         console.log('getMunicipioId aqui', this.municipio.id);
@@ -255,6 +276,7 @@ export class MapaViewComponent implements OnInit {
 
     iniciarTramite(): void {
         this.pasoT = 2;
+        this.createFromPredio();
     }
 
     iniciarTramiteButton(): void {
@@ -440,7 +462,67 @@ export class MapaViewComponent implements OnInit {
       }
 
       consultarRequisitos(){
+          console.log(this.predioForm.get('nombre'));
+          if(this.predioForm.valid){
+            this.dataEnvioPredio = this.predioForm.value;
+          }
           
+
+          let camposDinamicos = new Object();
+          this.dataEnvioPredio['id_municipio']=this.municipio.id;
+          this.dataEnvioPredio['municipio']=this.municipio.nombre;
+          this.dataEnvioPredio['codigo_scian']=this.actividadSelected;
+          this.dataEnvioPredio['nombre_scian']=this.actividaddSeleccionada;
+          this.dataEnvioPredio['superficie_propiedad']=this.datosPredio.area_predio;
+          /*
+          switch (this.datosDinamicosACtual['quien_tramita']) {
+              case 'carta_poder':
+                this.dataEnvioPredio['caracter']='Carta poder';
+                if(this.datosDinamicosACtual['carta_poder_rad']=='persona_fisica'){
+                    this.dataEnvioPredio['tipo_persona']='Fisica';
+                }else{
+                    this.dataEnvioPredio['tipo_persona']='Moral';
+                }
+                  break;
+              case 'propietario':
+                this.dataEnvioPredio['caracter']='Propietario';
+                if(this.datosDinamicosACtual['propietario_rad']=='propietario_i'){
+                    this.dataEnvioPredio['tipo_persona']='Fisica';
+                }else{
+                    this.dataEnvioPredio['tipo_persona']='Moral';
+                }
+                  break;
+              case 'arrendatario':
+                this.dataEnvioPredio['caracter']='Arrendatario';
+                if(this.camposDiamicosMunicipio['arrendatario_rad']=='arrendatario_i'){
+                    this.dataEnvioPredio['tipo_persona']='Fisica';
+                }else{
+                    this.dataEnvioPredio['tipo_persona']='Moral';
+                }
+                  break;
+          
+          }
+          */
+
+          this.camposDiamicosMunicipio.forEach(element => {
+            if(element.value){
+                camposDinamicos[element.name]=element.value;
+            }
+          });
+          this.dataEnvioPredio['camposDinamicos']= camposDinamicos;
+          
+          console.log(this.dataEnvioPredio);
+          this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe(r=>{
+              console.log(r);
+          });
+          console.log(JSON.stringify(this.dataEnvioPredio));
+          
+      }
+      actividadSeleccionada(v){
+          console.log(v);
+          this.actividadSelected =v.codigo;
+          this.actividaddSeleccionada =v.SCIAN;
+        this.predioForm.get('nombre').errors
       }
 
     private _filter(nombre: string): Municipio[] {
@@ -465,4 +547,5 @@ export class MapaViewComponent implements OnInit {
         console.log(filterValue);
         return this.actividadesEconomicas.filter(option => option.SCIAN.toLowerCase().includes(filterValue));
     }
+    
 }
