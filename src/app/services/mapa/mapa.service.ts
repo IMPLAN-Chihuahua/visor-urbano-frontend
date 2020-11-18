@@ -47,7 +47,7 @@ export class MapaService {
 
 
   consultaRequisitos(data){
-    return this.httpClient.post<any>(`${environment.SERVER_ORIGIN}consulta_requisitos/requisitos`,data);
+    return this.httpClient.post<any>(`${environment.SERVER_ORIGIN}consulta_requisitos/requisitos`,data,{headers:{'Content-Type': 'application/json'}});
   }
 
   getGirosMunicipio(municipio){
