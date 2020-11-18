@@ -79,8 +79,6 @@ export class UsuariosListComponent implements OnInit {
       }
     );
   }
-
-  
   setRoleUser(user){
         this.dialogRef = this._matDialog.open(DialogUserRoleComponent, {
           panelClass: 'contact-form-dialog',
@@ -89,7 +87,6 @@ export class UsuariosListComponent implements OnInit {
               action: 'edit'
           }
       });
-
       this.dialogRef.afterClosed()
           .subscribe(response => {
               if ( !response )

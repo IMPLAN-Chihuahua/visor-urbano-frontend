@@ -1,21 +1,20 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
-import {MatListOption} from '@angular/material/list';
 import Swal from 'sweetalert2';
+
 @Component({
   selector: 'app-dialog-user-role',
   templateUrl: './dialog-user-role.component.html',
   styleUrls: ['./dialog-user-role.component.scss']
 })
 export class DialogUserRoleComponent implements OnInit {
-
   constructor( private _role:UserroleService,
     public matDialogRef: MatDialogRef<DialogUserRoleComponent>,
-    @Inject(MAT_DIALOG_DATA) private _data: any) {
-    
+    @Inject(MAT_DIALOG_DATA) private _data: any) {    
   }
   public dialogTitle:string;
+  favoriteSeason: string;
   updateUser=false;
   list = [];
   total = 0;
@@ -28,16 +27,16 @@ export class DialogUserRoleComponent implements OnInit {
   };
   data = { };
   
+  public checkboxModel = [];
   dialogRef;
   ngOnInit(): void {
     this.getData();
+    
   }
 
-  selectedItem(evento,id,idr) {
-    console.log(evento.checked,id);
+  selectedItem(evento,id,idr,i) {
+    
     if(evento.checked){
-     
-      
       this._role.setRole(id,this._data.user.id)
       .subscribe(resp=>{   
         Swal.fire({
@@ -47,9 +46,8 @@ export class DialogUserRoleComponent implements OnInit {
             confirmButtonText: 'Ok'
         });
       })
-      
     }else{
-     
+
         this._role.delRole(idr)
         .subscribe(resp=>{   
           Swal.fire({
@@ -62,10 +60,6 @@ export class DialogUserRoleComponent implements OnInit {
         
     }
     return false;
-    /*
-   
-    */
-
   }
  getData() {
     this.isLoading = true;
