@@ -8,13 +8,31 @@
             </button>
         </mat-toolbar-row>
     </mat-toolbar>
+    
     <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
-            <mat-selection-list #shoes>
-                <mat-list-option *ngFor="let shoe of list" (click)="setRole($event,shoe.id)" [selected]="true" >
-                  {{shoe.name}}
-                </mat-list-option>
-              </mat-selection-list>              
-    </div>
+  
+    <section class="example-section">
+      <table mat-table [dataSource]="data" class="mat-elevation-z8">
+        <ng-container >
+          <th mat-header-cell *matHeaderCellDef> <mat-checkbox *ngFor="let option of list; let i = index"
+            value="option"
+            [checked]="option.user_id" 
+          
+            (change)="selectedItem( $event,option.id,option.idr)">  
+            {{option.name}}
+          </mat-checkbox> </th>
+
+        </ng-container>
+      
+       
+      </table>
+      
+      
+        
+    </section>
+
+  </div>
+
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center"> 
     </div>
 </div>
