@@ -33,7 +33,7 @@
 
         </div>
         <div fxFlex="0 1 auto" fxLayout="row" fxLayoutAlign="end center">
-            <button mat-icon-button aria-label="Cerrar">
+            <button mat-icon-button aria-label="Cerrar" (click)="cancelarTramite()">
                 <mat-icon class="mat-icon2"> highlight_off </mat-icon>
             </button>
         </div>
@@ -144,7 +144,7 @@
                 <label for="actividad">Actividad comercial a solicitar</label>
                 <input name="actividad" formControlName="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
                 <mat-autocomplete #actividad="matAutocomplete">
-                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN" (onSelectionChange)="actividadSeleccionada(option)">
+                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN" (onSelectionChange)="actividadSeleccionada(option)" [matTooltip]="option.SCIAN">
                         {{ option.SCIAN }}
                     </mat-option>
                 </mat-autocomplete>

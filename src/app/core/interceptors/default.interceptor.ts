@@ -42,7 +42,7 @@ console.log(123);
 
     // All APIs need JWT authorization
     const headers = {
-      'Accept': 'application/json',
+      //'Accept': 'application/json',
       //'Accept-Language': this.settings.language,
     };
 
@@ -63,7 +63,7 @@ console.log(123);
   private handleOkReq(event: HttpEvent<any>): Observable<any> {
     if (event instanceof HttpResponse) {
       const body: any = event.body;
-      console.log(event);
+      console.log(body);
       //this._splash.hide();
       // failure: { code: **, msg: 'failure' }
       // success: { code: 0,  msg: 'success', data: {} }
@@ -80,6 +80,7 @@ console.log(123);
 
   private handleErrorReq(error: HttpErrorResponse): Observable<never> {
     //this._splash.hide();
+    console.log(error);
     switch (error.status) {
       case 401:
         this.goto(`auth/login`);
