@@ -2,19 +2,51 @@
 login {
     #login {
         width: 100%;
-        background: url('/assets/images/backgrounds/dark-material-bg.jpg') no-repeat;
-        background-size: cover;
+        background-size: cover !important; 
+        background-image: url('/assets/images/backgrounds/img_back.svg')
+                                 ;
+            background-repeat: no-repeat,
+                no-repeat,
+                no-repeat;
+            background-position: bottom right,
+            right,left;
+              .over-img{
+                position: absolute;
+                top: 2%;
+                left: 2.5%;
+                width: 97px;
+                height: 97px;
+              }
         #login-form-wrapper {
             flex: 1 0 auto;
             padding: 32px;
+            position: relative; z-index: 1;
             @include media-breakpoint('xs') {
                 padding: 16px;
+            }
+            .over-image{
+                position: absolute;
+                width: 637px;
+                height: 492px;
+                top: 30%;
+                left: 60%;
+                z-index: -3;
+            }
+            .over-image1{
+                position: absolute;
+                top: 90%;
+                left: 87%;
+                z-index: -3;
             }
             #login-form {
                 width: 384px;
                 max-width: 384px;
                 padding: 32px;
                 text-align: center;
+                box-shadow: 0px -2px 40px #18621229;
+                border: 1px solid #E4F0EC;
+                border-radius: 20px;
+                opacity: 1;
                 @include mat-elevation(16);
                 @include media-breakpoint('xs') {
                     padding: 24px;
@@ -40,29 +72,71 @@ login {
                     .remember-forgot-password {
                         font-size: 13px;
                         margin-top: 8px;
+                        
                         .remember-me {
                             margin-bottom: 16px
                         }
                         .forgot-password {
                             font-size: 13px;
                             font-weight: 600;
-                            margin-bottom: 16px
+                            margin: 16px auto;
+
+                            text-align: center;
+                            font: normal normal bold 16px/21px Red Hat Display;
+                            letter-spacing: 0px;
+                            color: #6ABF4B;
+                            opacity: 1;
                         }
                     }
                     .submit-button {
-                        width: 220px;
-                        margin: 16px auto;
-                        display: block;
+                      
+                       
+                        width: 280px;
+                        height: 40px;
+                        background: #70CE68 0% 0% no-repeat padding-box;
+                        box-shadow: 0px 10px 20px #90969514;
+                        border-radius: 20px;
+                        opacity: 1;
+                        text-align: center;
+
+                        
+                        font: normal normal bold 16px/21px Red Hat Display;
+                        letter-spacing: 0.4px;
+                        color: #FFFFFF;
+                        opacity: 1;
                         @include media-breakpoint('xs') {
                             width: 90%;
                         }
                     }
+                   
                 }
                 .register {
                     margin: 32px auto 24px auto;
                     font-weight: 600;
                     .text {
                         margin-right: 8px;
+                        text-align: center;
+                        font: normal normal medium 16px/21px Red Hat Display;
+                        letter-spacing: 0px;
+                        color: #9B9B9B;
+                        opacity: 1;
+
+                        
+    
+                    }
+                    .link{
+                       
+                        width: 280px;
+                        height: 40px;
+                        text-align: center;
+                        padding-top: 10px;
+                        color: #618D5E;
+                        background: #ADD6A9 0% 0% no-repeat padding-box;
+                        box-shadow: 0px 10px 20px #90969514;
+                        border-radius: 20px;
+                        opacity: 1;
+                        margin-top: 15px;
+
                     }
                 }
                 .separator {
@@ -116,4 +190,6 @@ login {
             }
         }
     }
+
 }
+
