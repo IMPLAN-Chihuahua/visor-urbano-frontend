@@ -14,13 +14,13 @@ export class UserroleService {
 
   data ={};
   
-  getRoles(page: number,id_usuario) {
+  getRoles(page: number) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get(environment.SERVER_ORIGIN + `roles/${id_usuario}/role_user`, httpOptions).pipe(
+    return this.http.get(environment.SERVER_ORIGIN + `roles/role_user`, httpOptions).pipe(
       tap((respuesta: any) => {
         return respuesta;
       })

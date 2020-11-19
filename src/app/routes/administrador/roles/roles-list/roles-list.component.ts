@@ -1,12 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
-import { RequisitosService } from 'app/services/administrador/requisitos/requisitos.service';
 import { RolesService } from '../../../../services/administrador/roles/roles.service';
 import { RolesDialogComponent } from '../roles-dialog/roles-dialog.component';
-
+import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
 @Component({
   selector: 'app-roles-list',
   templateUrl: './roles-list.component.html',
@@ -14,8 +13,7 @@ import { RolesDialogComponent } from '../roles-dialog/roles-dialog.component';
 })
 export class RolesListComponent implements OnInit {
   columns: MtxGridColumn[] = [];
- 
-
+  columnsRole: MtxGridColumn[] = [];
 
   updateUser=false;
   list = [];
@@ -29,9 +27,22 @@ export class RolesListComponent implements OnInit {
   };
   roleForm: FormGroup;
   dialogRef;
+
+  listRole = [];
+  totalRole = 0;
+  isLoadingRole = true;
+  pageRole = 0;
+  editIdRole=0;
+  queryRole = {
+    order: 'desc',
+    page: 0,
+  };
+
   constructor( private _matDialog: MatDialog, 
               private _roles: RolesService,
-              private _formBuilder: FormBuilder) { }
+              private _formBuilder: FormBuilder,
+              private _userRole: UserroleService,
+             ) { }
 
   ngOnInit(): void {
     this.columns = [
@@ -50,19 +61,46 @@ export class RolesListComponent implements OnInit {
         ],
       } 
     ];
+
+    this.columnsRole = [
+      {
+        header: 'Role',
+        field: 'name',
+      },
+   
+    ];
     this.getData();
+    this.getRole();
   }
 
   getNextPage(e: PageEvent) {
-    console.log(e);
     this.page = e.pageIndex + 1;
     this.query.page = e.pageIndex;
     this.getData();
   }
 
+  getRole() {
+    this.isLoadingRole = true;
+    
+    this._userRole.getRoles(this.pageRole).subscribe(
+      (res: any) => {
+        console.log(res.data);
+        this.totalRole     = res.total;
+        this.listRole      = res.data;
+        this.isLoadingRole = false;
+      },
+      error => {
+        this.isLoadingRole = false;
+        console.log(error);
+      }
+    );
+  }
+
+
+
   getData() {
     this.isLoading = true;
-    this._roles.getRoles(this.page).subscribe(
+    this._roles.getSubRoles(this.page).subscribe(
       (res: any) => {
         console.log(res.data['data']);
         this.total =res.total;
