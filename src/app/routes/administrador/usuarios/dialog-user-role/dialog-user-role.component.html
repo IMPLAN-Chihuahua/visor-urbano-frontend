@@ -12,13 +12,19 @@
     
   <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
    <mat-accordion *ngFor="let option of list; let i = index">
-      <mat-expansion-panel hideToggle>
+      <mat-expansion-panel >
         <mat-expansion-panel-header>
           <mat-panel-title>
+            
           <mat-checkbox [checked]="selected === i" (change)="selected = i; selectedItem( $event,option.id,option.idr,i)"> {{option.name}}</mat-checkbox>
           </mat-panel-title>    
         </mat-expansion-panel-header>
+         <ul *ngFor="let optionrole of list_subrole; let j = index">
+              <li *ngIf="i == 2" ><mat-checkbox [checked]="subSelected === 12" (change)="subSelected = 12; selectedSubrole($event,optionrole.id,j)" > {{optionrole.nombre}}</mat-checkbox>
+        </li>   
+       </ul>
       </mat-expansion-panel>
+   
     </mat-accordion>
   </div>
   <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center"> 

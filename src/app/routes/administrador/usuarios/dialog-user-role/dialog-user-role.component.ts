@@ -13,28 +13,29 @@ export class DialogUserRoleComponent implements OnInit {
     public matDialogRef: MatDialogRef<DialogUserRoleComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any) {    
   }
-
   public dialogTitle:string;
   favoriteSeason: string;
   updateUser=false;
   list = [];
+  list_subrole = [];
   total = 0;
   isLoading = true;
   page = 0;
   editId=0;
   selected=-1;
+  subSelected=12;
   query = {
     order: 'desc',
     page: 0,
   };
   data = { };
   panelOpenState = false;
-  
   public checkboxModel = [];
   dialogRef;
   
   ngOnInit(): void {
-    this.getData();    
+    this.getData(); 
+    this.getSubroles();   
   }
 
   selectedItem(evento,id,idr,i) {
@@ -62,7 +63,34 @@ export class DialogUserRoleComponent implements OnInit {
     }
     return false;
   }
- getData() {
+  
+  selectedSubrole(evento,id) {
+    if(evento.checked){
+      this._role.setSubRole(id)
+      .subscribe(resp=>{   
+        Swal.fire({
+            title: 'Exito!',
+            text: 'Guardado Correctamente!',
+            icon: 'success',
+            confirmButtonText: 'Ok'
+        });
+      })
+    }else{
+        this._role.delSubRole()
+        .subscribe(resp=>{   
+          Swal.fire({
+              title: 'Exito!',
+              text: 'Eliminado Correctamente!',
+              icon: 'error',
+              confirmButtonText: 'Ok'
+          });
+        })
+
+    }
+    return false;
+  }
+  
+  getData() {
     this.isLoading = true;
     this._role.getRoles(this.page).subscribe(
       (res: any) => {
@@ -81,14 +109,23 @@ export class DialogUserRoleComponent implements OnInit {
       }
     );
   }
+  
   getSubroles() {
-    this.isLoading = true;
-    this._role.getRoles(this.page).subscribe(
+    this._role.getSubroles(this.page).subscribe(
       (res: any) => {
-        console.log(res,'test');
+        
+        this.list_subrole = res.data['data'];
+        this.list_subrole.forEach(element => {
+          console.log(element.id);
+          if(element.id){
+            console.log(element.id);
+              this.subSelected = element.id-1;
+          }
+    });
+        /*
         this.total =res.total;
-        this.list = res.data;
-        this.isLoading = false;
+       
+        this.isLoading = false;*/
       },
       error => {
         this.isLoading = false;
