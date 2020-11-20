@@ -14,13 +14,27 @@ export class UserroleService {
 
   data ={};
   
-  getRoles(page: number,id_usuario) {
+  getRoles(page: number) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get(environment.SERVER_ORIGIN + `roles/${id_usuario}/role_user`, httpOptions).pipe(
+    return this.http.get(environment.SERVER_ORIGIN + `roles/role_user`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+  }
+
+
+  getSubroles(page: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN + `sub_roles/municipio`, httpOptions).pipe(
       tap((respuesta: any) => {
         return respuesta;
       })
@@ -39,15 +53,35 @@ export class UserroleService {
  }
 
  setRole(role_id,id){         
- this.data = {
-    role_id:role_id
-  };
+      this.data = {
+         role_id:role_id
+      };
       const httpOptions = {
           headers: new HttpHeaders({
             'Authorization': this._token.get().token,
           }),
       };
       return this.http.post<UserRole[]>(environment.SERVER_ORIGIN +`control_roles/asignar/${id}`,this.data,httpOptions);
+  }
+
+    setSubRole(role_id){          
+       
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+          return this.http.post(environment.SERVER_ORIGIN +`control_suboles/asignar/${role_id}`,this.data,httpOptions);
     }
+
+    delSubRole(){         
+          const httpOptions = {
+              headers: new HttpHeaders({
+                'Authorization': this._token.get().token,
+              }),
+          };
+          return this.http.post<UserRole[]>(environment.SERVER_ORIGIN +`control_suboles/quitar`,this.data,httpOptions);
+    }
+
   
 }

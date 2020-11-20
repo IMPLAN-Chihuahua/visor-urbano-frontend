@@ -1,43 +1,45 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
-import {MatListOption} from '@angular/material/list';
 import Swal from 'sweetalert2';
+
 @Component({
   selector: 'app-dialog-user-role',
   templateUrl: './dialog-user-role.component.html',
   styleUrls: ['./dialog-user-role.component.scss']
 })
 export class DialogUserRoleComponent implements OnInit {
-
   constructor( private _role:UserroleService,
     public matDialogRef: MatDialogRef<DialogUserRoleComponent>,
-    @Inject(MAT_DIALOG_DATA) private _data: any) {
-    
+    @Inject(MAT_DIALOG_DATA) private _data: any) {    
   }
   public dialogTitle:string;
+  favoriteSeason: string;
   updateUser=false;
   list = [];
+  list_subrole = [];
   total = 0;
   isLoading = true;
   page = 0;
   editId=0;
+  selected=-1;
+  subSelected=12;
   query = {
     order: 'desc',
     page: 0,
   };
   data = { };
-  
+  panelOpenState = false;
+  public checkboxModel = [];
   dialogRef;
+  
   ngOnInit(): void {
-    this.getData();
+    this.getData(); 
+    this.getSubroles();   
   }
 
-  selectedItem(evento,id,idr) {
-    console.log(evento.checked,id);
+  selectedItem(evento,id,idr,i) {
     if(evento.checked){
-     
-      
       this._role.setRole(id,this._data.user.id)
       .subscribe(resp=>{   
         Swal.fire({
@@ -47,9 +49,7 @@ export class DialogUserRoleComponent implements OnInit {
             confirmButtonText: 'Ok'
         });
       })
-      
     }else{
-     
         this._role.delRole(idr)
         .subscribe(resp=>{   
           Swal.fire({
@@ -59,22 +59,73 @@ export class DialogUserRoleComponent implements OnInit {
               confirmButtonText: 'Ok'
           });
         })
-        
+
     }
     return false;
-    /*
-   
-    */
-
   }
- getData() {
+  
+  selectedSubrole(evento,id) {
+    if(evento.checked){
+      this._role.setSubRole(id)
+      .subscribe(resp=>{   
+        Swal.fire({
+            title: 'Exito!',
+            text: 'Guardado Correctamente!',
+            icon: 'success',
+            confirmButtonText: 'Ok'
+        });
+      })
+    }else{
+        this._role.delSubRole()
+        .subscribe(resp=>{   
+          Swal.fire({
+              title: 'Exito!',
+              text: 'Eliminado Correctamente!',
+              icon: 'error',
+              confirmButtonText: 'Ok'
+          });
+        })
+
+    }
+    return false;
+  }
+  
+  getData() {
     this.isLoading = true;
-    this._role.getRoles(this.page,this._data.user.id).subscribe(
+    this._role.getRoles(this.page).subscribe(
       (res: any) => {
-        console.log(res);
         this.total =res.total;
         this.list = res.data;
+        this.list.forEach(element => {
+              if(element.idr){
+                  this.selected = element.id-1;
+              }
+        });
         this.isLoading = false;
+      },
+      error => {
+        this.isLoading = false;
+        console.log(error);
+      }
+    );
+  }
+  
+  getSubroles() {
+    this._role.getSubroles(this.page).subscribe(
+      (res: any) => {
+        
+        this.list_subrole = res.data['data'];
+        this.list_subrole.forEach(element => {
+          console.log(element.id);
+          if(element.id){
+            console.log(element.id);
+              this.subSelected = element.id-1;
+          }
+    });
+        /*
+        this.total =res.total;
+       
+        this.isLoading = false;*/
       },
       error => {
         this.isLoading = false;
