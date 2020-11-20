@@ -20,7 +20,8 @@
           </mat-panel-title>    
         </mat-expansion-panel-header>
          <ul *ngFor="let optionrole of list_subrole; let j = index">
-              <li *ngIf="i == 2" ><mat-checkbox [checked]="subSelected === 12" (change)="subSelected = 12; selectedSubrole($event,optionrole.id,j)" > {{optionrole.nombre}}</mat-checkbox>
+          
+              <li *ngIf="i == 2" ><mat-checkbox [checked]="subSelected === optionrole.id" (change)="subSelected = optionrole.id; selectedSubrole($event,optionrole.id,j)" > {{optionrole.nombre}}</mat-checkbox>
         </li>   
        </ul>
       </mat-expansion-panel>
