@@ -14,6 +14,7 @@ import { MapaViewComponent } from './mapa-view/mapa-view.component';
 
 import { AngularOpenlayersModule } from 'ngx-openlayers';
 import { MaterialModule } from '../../material.module';
+import { DialogSuccessComponent } from './dialog-success/dialog-success.component';
 
 const routes = [
     {
@@ -31,7 +32,8 @@ const routes = [
 @NgModule({
     declarations: [
       MapaComponent,
-      MapaViewComponent
+      MapaViewComponent,
+      DialogSuccessComponent
     ],
     imports     : [
         RouterModule.forChild(routes),

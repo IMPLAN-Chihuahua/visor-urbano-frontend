@@ -68,7 +68,7 @@ export class AppComponent implements OnInit, OnDestroy
         this._translateService.setDefaultLang('esp');
 
         // Set the navigation translations
-        this._fuseTranslationLoaderService.loadTranslations(navigationEnglish, navigationTurkish,navigationEs);
+        this._fuseTranslationLoaderService.loadTranslations(navigationEs,navigationEnglish, navigationTurkish);
 
         // Use a language
         this._translateService.use('esp');
