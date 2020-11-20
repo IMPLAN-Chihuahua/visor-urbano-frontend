@@ -1,8 +1,19 @@
 <div id="login" fxLayout="column">
 
-    <div id="login-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+     <img src="assets/images/backgrounds/Grupo2237.svg" class="over-img" >
 
-        <div id="login-form" class="" [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
+     <div id="login-form-wrapper" fxLayout="column" fxLayoutAlign="center center" >
+       
+        <img src="assets/images/backgrounds/Grupo2374.svg" class="over-image">
+        
+        <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image1" style=" position: absolute;
+        top: 90%;
+        left: 87%;
+        z-index: -3;">
+        
+        <div id="login-form" class="" [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}" >
+
+           
 
             <div class="logo">
                 <img src="assets/images/logo.svg">
@@ -34,26 +45,26 @@
                     </mat-error>
                 </mat-form-field>
 
-                <div class="remember-forgot-password" fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center">
+                <div class="remember-forgot-password" fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" >
                     <!--
                     <mat-checkbox class="remember-me" aria-label="Remember Me">
                         Recuerdame
                     </mat-checkbox>-->
 
-                    <a class="forgot-password" [routerLink]="'/auth/forgot-password'">
+                    <a class="forgot-password" [routerLink]="'/auth/forgot-password'" style="text-align: center;">
                         Olvidaste tu contraseña ?
                     </a>
                 </div>
-
+                <div style="text-align: center;">
                 <button mat-raised-button color="accent" class="submit-button" (click)="login()" aria-label="LOG IN" [disabled]="loginForm.invalid">
                     Ingresar
                 </button>
-
+            </div>
             </form>
 
 
             <div class="register" fxLayout="column" fxLayoutAlign="center center">
-                <span class="text">No tienes cuenta ?</span>
+                <span class="text">¿Aún no tienes cuenta?</span>
                 <a class="link" [routerLink]="'/auth/register'">Crear una cuenta</a>
             </div>
 
@@ -61,4 +72,7 @@
 
     </div>
 
+
+    
 </div>
+

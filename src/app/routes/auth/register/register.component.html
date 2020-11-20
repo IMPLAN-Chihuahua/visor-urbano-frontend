@@ -1,6 +1,12 @@
 <div id="register" fxLayout="column">
 
+    <img src="assets/images/backgrounds/Grupo2237.svg" class="over-img" >
+
+
     <div id="register-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+        <img src="assets/images/backgrounds/Grupo2374.svg" class="over-image">
+        <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image1" >
+
 
         <div id="register-form" [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
 
@@ -13,7 +19,7 @@
             <form name="registerForm" [formGroup]="registerForm" novalidate>
 
                 <mat-form-field appearance="outline">
-                    <mat-label>Nombre</mat-label>
+                    <mat-label >Nombre</mat-label>
                     <input matInput formControlName="nombre">
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <mat-error>
@@ -64,7 +70,7 @@
                     </mat-error>
                 </mat-form-field>
 
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" >
                     <mat-label>Confirmar contraseña</mat-label>
                     <input matInput type="password" formControlName="passwordConfirm">
                     <mat-icon matSuffix class="secondary-text">vpn_key</mat-icon>
@@ -79,20 +85,20 @@
 
                 <div class="terms" fxLayout="row" fxLayoutAlign="center center">
                     <mat-checkbox name="terms" aria-label="I read and accept" required>
-                        <span>He leído los terminos y condiciones</span>
+                        <span>He leído los </span>
                     </mat-checkbox>
-                    <a href="#">Ver</a>
+                    <a href="#"> terminos y condiciones</a>
                 </div>
 
                 <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="registro()" [disabled]="registerForm.invalid">
-                    Crear
+                    Crear mi cuenta
                 </button>
 
             </form>
 
             <div class="register" fxLayout="column" fxLayoutAlign="center center">
-                <span class="text">¿Ya cuentas una cuenta?</span>
-                <a class="link" [routerLink]="'/auth/login'">Ingresar</a>
+                <span class="text">¿Ya tienes una cuenta registrada?</span>
+                <a class="link" [routerLink]="'/auth/login'">Inicia Sesion</a>
             </div>
 
         </div>

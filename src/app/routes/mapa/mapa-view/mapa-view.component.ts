@@ -13,8 +13,9 @@ import { Router } from '@angular/router';
 import { style } from '@angular/animations';
 import { FuseUtils } from '@fuse/utils/index';
 import { ErrorStateMatcher } from '@angular/material/core';
-
+import {MatDialog} from '@angular/material/dialog';
 import { saveAs } from 'file-saver';
+import { DialogSuccessComponent } from '../dialog-success/dialog-success.component';
 
 
 @Component({
@@ -28,7 +29,8 @@ export class MapaViewComponent implements OnInit {
 
     constructor(private apivujService: MapaService,
         private router: Router,
-        private _formBuilder: FormBuilder,) {
+        private _formBuilder: FormBuilder,
+        private dialog: MatDialog) {
     }
 
     municipioControl = new FormControl();
@@ -553,6 +555,17 @@ export class MapaViewComponent implements OnInit {
         });
         console.log(JSON.stringify(this.dataEnvioPredio));
 
+    }
+
+    openSuccessDialog(errore: string): void{
+        let dialogRef = this.dialog.open(DialogSuccessComponent, {
+            width: '505px',
+            height:'479px',
+            id:'successDialog',
+            disableClose:true,
+
+            panelClass: 'myDialogStyle'
+        });
     }
     actividadSeleccionada(v) {
         console.log(v);
