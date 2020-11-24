@@ -1,0 +1,141 @@
+<article [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
+    
+  
+    <mat-drawer-container class="example-container">
+          <mat-drawer-content fxLayout="column" style="margin-top: 80px; margin-left: 15%; margin-right: 15%;">
+
+
+               <div class="row "
+                    fxLayout
+                    fxLayoutAlign="center"
+                    fxLayoutGap="10px"
+                    fxLayoutGap.xs="0"
+                >
+                <div class="item item-1" fxFlex="50" >
+                    <h1 class="jalisco">Visor Urbano Jalisco</h1>
+                    <p class="description">
+                    Podras conocer los requisitps aplicables para abrir tu negocio y tramitar tu licencia totalmente en linea
+                    </p>
+                    <button  mat-raised-button color="accent" class="submit-button"  >
+                        Conocer los requisitos
+                    </button>
+                   
+                    <div fxLayout="row"style="margin-top: 50px;" >
+                        <div fxFlex="50" class= "img1" >
+                            <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image">
+    
+                        </div>
+                        <div fxFlex="50" style=" width: 20px;">
+                            <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image">
+    
+    
+                        </div>
+                    </div>
+                </div>
+
+                <div class="item item-1" fxFlex="50" >  
+                      
+                </div>
+               
+ </div>
+
+    </mat-drawer-content>
+
+
+
+
+    <mat-drawer-content>
+
+        <h1 class="consulta">Que puedes consultar en la plataforma de visor Urbano</h1>
+    </mat-drawer-content>
+
+    <mat-drawer-content class="licencia-requisitos" style="margin-left:23%;">
+
+        <div fxLayout="row"  >
+            <div fxFlex="33">dddddd</div>
+            <div fxFlex="33">dddddd</div>
+            <div fxFlex="33">dddddd</div>
+        </div>
+    </mat-drawer-content>
+
+    <mat-drawer-content >
+
+        <div fxLayout="row"style="margin-left:45%; margin-top:50px; margin-right:45%" >
+            <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" >
+                Ir al mapa
+            </button>
+           
+        </div>
+    </mat-drawer-content>
+
+    <mat-drawer-content>
+
+        <div fxLayout="row" fxLayoutAlign="center center" >
+            <div fxFlex="50"></div>
+            <div fxFlex="50">
+                <h1>Beneficio al tramitar tu licencia</h1>
+                <ul>
+                    <li>Tramita desde la comodidad de tu casa</li>
+                    <li>Tramita desde la comodidad de tu casa</li>
+                    <li>Tramita desde la comodidad de tu casa</li>
+                    <li>Tramita desde la comodidad de tu casa</li>
+
+                </ul>
+            </div>
+          
+        </div>
+    </mat-drawer-content>
+
+    <mat-drawer-content>
+
+        <div fxLayout="colum" fxLayoutAlign="center center" >
+            <div>
+                <h1>Como se utiliza visor?</h1>
+                <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" >
+                    Ver mas tutoriales
+                </button>
+            </div>
+            
+        </div>
+    </mat-drawer-content>
+    <mat-drawer-content>
+        <div class="example-sidenav-content" fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="space-evenly center" style="margin-top: 50px;">
+
+        <mat-card class="example-card" *ngFor="let i of [].constructor(3)" >
+      
+            <img mat-card-image src="https://material.angular.io/assets/img/examples/shiba2.jpg"
+              alt="Photo of a Shiba Inu">
+            <mat-card-content>
+              <p>
+                The Shiba Inu is the smallest of the six original and distinct spitz breeds of dog from Japan.
+                A small, agile dog that copes very well with mountainous terrain, the Shiba Inu was originally
+                bred for hunting.
+              </p>
+            </mat-card-content>
+            
+          </mat-card>
+          </div>
+    </mat-drawer-content>
+
+    <mat-drawer-content>
+
+        <div fxLayout="colum" fxLayoutAlign="center center" style="margin-top: 50px;">
+            <div>
+                
+                <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" >
+                    Ver mas noticias
+                </button>
+            </div>
+            
+        </div>
+    </mat-drawer-content>
+    <mat-drawer-content>
+
+        <div fxLayout="row" fxLayoutAlign="center center" style="margin-left: 23%;">
+            <div fxFlex="33">dddddd</div>
+            <div fxFlex="33">dddddddd</div>
+            <div fxFlex="33">ddddddddd</div>
+        </div>
+    </mat-drawer-content>
+    </mat-drawer-container>
+  </article>
