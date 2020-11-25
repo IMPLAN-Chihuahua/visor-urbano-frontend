@@ -119,7 +119,7 @@ export class DialogUserRoleComponent implements OnInit {
           console.log(element.id);
           if(element.id){
             console.log(element.id);
-              this.subSelected = element.id-1;
+              this.subSelected = element.id;
           }
     });
         /*
