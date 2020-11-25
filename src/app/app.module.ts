@@ -54,7 +54,7 @@ const appRoutes: Routes = [
     },
     {
         path      : '**',
-        redirectTo: 'administrador/giros',
+        redirectTo: 'mapa',
     }
     
         
@@ -68,7 +68,7 @@ const appRoutes: Routes = [
         BrowserModule,
         BrowserAnimationsModule,
         HttpClientModule,
-        RouterModule.forRoot(appRoutes),
+        RouterModule.forRoot(appRoutes,{useHash:false}),
         TranslateModule.forRoot(),
         // Material moment date module
         MatMomentDateModule,

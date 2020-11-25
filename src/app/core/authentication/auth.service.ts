@@ -6,7 +6,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { tap } from 'rxjs/operators';
 
 import { User } from '../../models/user';
-import { environment } from '../../../environments/environment.prod';
+import { environment } from '@env/environment';
 
 const TOKEN_KEY = 'jwt';
 

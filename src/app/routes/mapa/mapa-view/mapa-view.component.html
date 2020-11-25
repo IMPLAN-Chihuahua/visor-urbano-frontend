@@ -257,16 +257,20 @@
             <aol-coordinate [x]="-103.5" [y]="20.7" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
         <aol-interaction-default></aol-interaction-default>
-        <aol-layer-tile>
+        <!-- <aol-layer-tile>
             <aol-source-xyz [url]="
                     'https://api.mapbox.com/styles/v1/mapbox/light-v10/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA'
                 "></aol-source-xyz>
+        </aol-layer-tile>-->
+        <!--<aol-layer-tile>
+            <aol-source-xyz [url]="
+                    'https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA'
+                "></aol-source-xyz>
+        </aol-layer-tile> -->
+        <aol-layer-tile>
+            <aol-source-tilewms [url]="'https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'vjal:MapaBase'}" [serverType]="'geoserver'">
+            </aol-source-tilewms>
         </aol-layer-tile>
-        <!-- <aol-layer-tile>
-      <aol-source-tilewms [url]="'https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows'"
-                          [projection]="'EPSG:4326'" [params]="{LAYERS: 'vjal:MapaBase'}" [serverType]="'geoserver'">
-      </aol-source-tilewms>
-    </aol-layer-tile> -->
 
         <aol-layer-tile *ngFor="let capa of capasMunicipio; let indice = index">
             <aol-source-tilewms *ngIf="
@@ -301,6 +305,11 @@
                 }" [serverType]="'geoserver'">
             </aol-source-tilewms>
         </aol-layer-tile>
+        <aol-layer-vector>
+            <aol-source-geojson [url]="'https://api.vuj.maptitude.xyz/api/v1/municipios-geom/67'">
+            </aol-source-geojson>
+        </aol-layer-vector>
+
 
         <aol-layer-vector>
             <aol-source-vector>
@@ -310,7 +319,6 @@
                         </aol-collection-coordinates>
                         <aol-style>
                             <aol-style-stroke [color]="'#7edd76'" [width]="4"></aol-style-stroke>
-
                         </aol-style>
                     </aol-geometry-polygon>
                 </aol-feature>
