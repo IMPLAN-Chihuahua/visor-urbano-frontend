@@ -1,4 +1,4 @@
-<div class="map-logo">
+<div class="map-logo" *ngIf="activeMedia!='xs'">
     <div fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
         <img class="img-logo" src="./assets/icons/visor/visor_urbano_logo.svg" alt=""/>
     </div>
@@ -9,8 +9,13 @@
              style="width: 110px; height: 34px;top: 23px;margin-left: 25px;margin-right: 25px;" alt=""/>
     </div>
 </div>
+<div class="map-logo" *ngIf="activeMedia=='xs'">
+    <div fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="center center">
+        <img class="img-logo" src="./assets/icons/visor/visor_urbano_logo.svg" alt=""/>
+    </div>
+</div>
 
-<div class="barra-lateral">
+<div class="barra-lateral" *ngIf="activeMedia!='xs'">
     <div class="items-barra">
         <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()">
             <mat-icon class="mat-icon2 icon-b">

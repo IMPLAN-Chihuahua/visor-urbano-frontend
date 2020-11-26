@@ -4,7 +4,7 @@ import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
 import {MapaBase} from '../../../models/mapa/MapaBase';
 import {CapaMapa} from '../../../models/mapa/CapaMapa';
-import {Observable} from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import {CapaWMS} from '../../../models/mapa/CapaWMS';
 // @ts-ignore
 import proj4 from 'proj4';
@@ -15,6 +15,8 @@ import { FuseUtils } from '@fuse/utils/index';
 import * as ol from 'openlayers';
 import {MatDialog} from '@angular/material/dialog';
 import { DialogSuccessComponent } from '../dialog-success/dialog-success.component';
+import { FuseMatchMediaService } from '@fuse/services/match-media.service';
+import { MediaObserver, MediaChange } from '@angular/flex-layout';
 
 
 @Component({
@@ -25,13 +27,20 @@ import { DialogSuccessComponent } from '../dialog-success/dialog-success.compone
 export class MapaViewComponent implements OnInit {
     active: boolean;
     nombre: string;
-
+    private mediaSub: Subscription;
     constructor(private apivujService: MapaService,
                 private router: Router,
                 private _formBuilder: FormBuilder,
-                private dialog: MatDialog) {
+                private dialog: MatDialog,
+                private _fuseMatchMediaService: FuseMatchMediaService,
+                private _mediaObserver: MediaObserver,
+                ) {
+                    this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
+                        console.log(res.mqAlias,'Alias');
+                        this.activeMedia = res.mqAlias ;
+                      })
     }
-
+    activeMedia;
     municipioControl = new FormControl();
     mapaBaseControl = new FormControl();
     municipios: Municipio[] = [];
@@ -126,7 +135,7 @@ export class MapaViewComponent implements OnInit {
                 this.municipios = response;
                 console.log('this.municipios');
                 console.log(this.municipios);
-                if (this.idActualIngresado != '') {
+                if (this.idActualIngresado) {
                     this.idActualIngresado = this.idActualIngresado.replace(/-/g, " ")
                     let i = FuseUtils.filterArrayByString(this.municipios, this.idActualIngresado);
                     console.log(i, 'Información del actual municipio filter array');
@@ -169,6 +178,7 @@ export class MapaViewComponent implements OnInit {
         });
         console.log(this.predioForm);
     }
+  
 
     displayFn(municipio: Municipio): string {
         if (municipio) {

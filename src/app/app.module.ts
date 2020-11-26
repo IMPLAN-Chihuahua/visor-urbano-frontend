@@ -28,6 +28,8 @@ import { AuthGuard } from './core/authentication/auth.guard';
 import { DefaultInterceptor } from './core/interceptors/default.interceptor';
 
 import { AngularOpenlayersModule } from 'ngx-openlayers';
+import { MapaModule } from './routes/mapa/mapa.module';
+import { AuthModule } from './routes/auth/auth.module';
 
 const appRoutes: Routes = [
     {
@@ -47,7 +49,7 @@ const appRoutes: Routes = [
         path      : 'tablas',
         loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
     },
-
+/*
     {
         path      : 'auth',
         loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
@@ -55,10 +57,10 @@ const appRoutes: Routes = [
     {
         path      : 'mapa',
         loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
-    },
+    },*/
     {
         path      : '**',
-        redirectTo: 'mapa',
+        redirectTo: '',
     }
     
         
@@ -90,7 +92,8 @@ const appRoutes: Routes = [
         PagesModule,
         LayoutModule,
         SampleModule,
-    
+        MapaModule,
+        AuthModule,
 
         //extensions
         MaterialExtensionsModule

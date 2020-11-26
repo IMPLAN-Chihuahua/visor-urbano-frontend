@@ -11,13 +11,13 @@
         <button *ngIf="deviceXs" mat-icon-button [matMenuTriggerFor]="menu">
           <mat-icon>more_vert</mat-icon>
         </button>
-        <div *ngIf="!deviceXs" fxLayout="row" style="padding-right: 10%;" >
-            <button mat-button>Inicio</button>
-            <button mat-button>¿Qué es VU?</button>
-            <button mat-button>Mapa</button>
-            <button mat-button>Tutoriales</button>
-            <button mat-button>Noticias</button>
-            <button mat-button>Contactos</button>
+        <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;" >
+            <button mat-button class="button-b">Inicio</button>
+            <button mat-button class="button-b">¿Qué es VU?</button>
+            <button mat-button class="button-b">Mapa</button>
+            <button mat-button class="button-b">Tutoriales</button>
+            <button mat-button class="button-b">Noticias</button>
+            <button mat-button class="button-b">Contactos</button>
 
             <button mat-button>
                 <mat-icon>account_circle</mat-icon>
