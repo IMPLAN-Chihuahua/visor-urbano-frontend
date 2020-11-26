@@ -140,8 +140,6 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getMapasBase().subscribe(
             response => {
                 this.mapasBase = response;
-                console.log('this.mapasBase');
-                console.log(this.mapasBase);
             },
             error => console.log(error)
         );
@@ -217,14 +215,6 @@ export class MapaViewComponent implements OnInit {
                     const pro = proj4('EPSG:32613', 'EPSG:4326', val)
                     this.municipioCoords.push(pro);
                 });
-                console.log('municipioCoords', this.municipioCoords);
-                console.log('municipio', this.municipio);
-                console.log(this.municipioCoords);
-                console.log(this.aolmap.instance);
-                console.log('this.aolview.instance', this.aolview.instance);
-                console.log('this.aolview', this.aolview);
-                console.log('this.aolview', response.geometry.coordinates);
-                console.log('this.aolfeature', this.aolfeature.instance.O.geometry);
                 const extent = this.aolfeature.instance.O.geometry.getExtent();
                 setTimeout(() => {
                     this.capasWMS = capaswms;

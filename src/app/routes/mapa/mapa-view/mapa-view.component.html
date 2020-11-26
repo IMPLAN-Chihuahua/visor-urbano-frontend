@@ -305,7 +305,7 @@
       </aol-source-tilewms>
     </aol-layer-tile> -->
 
-        <aol-layer-tile *ngFor="let capa of capasMunicipio; let indice = index">
+        <aol-layer-tile zIndex="3"  *ngFor="let capa of capasMunicipio; let indice = index">
             <aol-source-tilewms *ngIf="
                     capa.type === 'wms' &&
                     capa.version === '1.3.0' &&
@@ -328,12 +328,11 @@
             </aol-source-tilewms>
         </aol-layer-tile>
 
-        <aol-layer-tile zIndex="4" *ngFor="let capa of capasWMS; let indice = index">
+        <aol-layer-tile zIndex="4" *ngFor="let capa of capasWMS">
             <aol-source-tilewms [url]="capa.url" [params]="{
                     LAYERS: capa.layers,
                     VERSION: '1.3.0',
                     FORMAT: 'image/png8',
-                    CRS: 'EPSG:32613',
                     CQL_FILTER: capa.cqlFilter
                 }" [serverType]="'geoserver'">
             </aol-source-tilewms>
