@@ -209,11 +209,11 @@ export class MapaViewComponent implements OnInit {
             response => {
                 const capaswms = this.capasWMS;
                 capaswms[0].cqlFilter = `municipio_id=${this.municipio.id}`;
+                this.capasWMS = [];
                 console.log('capasWMS', this.capasWMS);
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
-                    const pro = proj4('EPSG:32613', 'EPSG:4326', val)
-                    this.municipioCoords.push(pro);
+                    this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
                 const extent = this.aolfeature.instance.O.geometry.getExtent();
                 setTimeout(() => {
