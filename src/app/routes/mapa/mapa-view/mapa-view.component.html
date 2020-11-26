@@ -196,7 +196,7 @@
                             <mat-icon matTooltip="{{d.description}}" color="" matTooltipPosition="after">help</mat-icon>
                         </label>
                         <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
-                                         [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value"
+                                         [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
                                          (ngModelChange)="campoDinamicoFunction(d)">
                             <mat-radio-button class="example-radio-button"
                                               *ngFor="let item of d.opciones.split(','); let i = index"
@@ -209,11 +209,11 @@
                         <mat-divider></mat-divider>
                     </div>
 
-                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosACtual[d.name].visible">
+                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosActual[d.name].visible">
                         <label>{{d.description}}</label>
                         <mat-radio-group aria-labelledby="example-radio-group-label"
                                          class="example-radio-group flex-wrap" [name]="d.name"
-                                         [(ngModel)]="datosDinamicosACtual[d.name].value"
+                                         [(ngModel)]="datosDinamicosActual[d.name].value"
                                          (ngModelChange)="campoDinamicoFunction(d)">
                             <mat-radio-button class="example-radio-button"
                                               *ngFor="let item of d.opciones.split(','); let i = index"
@@ -233,16 +233,16 @@
 
                         <label>{{d.description}}</label>
                         <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
-                                         [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value"
+                                         [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
                                          (ngModelChange)="campoDinamicoFunction(d)">
                             <mat-radio-button value="true">Si</mat-radio-button>
                             <mat-radio-button value="false">No</mat-radio-button>
                         </mat-radio-group>
                     </div>
-                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosACtual[d.name].visible">
+                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosActual[d.name].visible">
                         <label>{{d.description}}</label>
                         <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
-                                         [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value"
+                                         [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
                                          (ngModelChange)="campoDinamicoFunction(d)">
                             <mat-radio-button value="true">Si</mat-radio-button>
                             <mat-radio-button value="false">No</mat-radio-button>

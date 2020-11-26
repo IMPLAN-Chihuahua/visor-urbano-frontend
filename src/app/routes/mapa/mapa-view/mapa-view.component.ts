@@ -87,7 +87,7 @@ export class MapaViewComponent implements OnInit {
     controlActividades = new FormControl();
 
     camposDiamicosMunicipio: any;
-    datosDinamicosACtual = new Object();
+    datosDinamicosActual = new Object();
 
     actividadSelected;
 
@@ -258,7 +258,7 @@ export class MapaViewComponent implements OnInit {
 
     getCoord(event: any): void {
         this.actividaddSeleccionada = '';
-        this.datosDinamicosACtual = new Object();
+        this.datosDinamicosActual = new Object();
         this.datosPredio = {
             localidad: {},
             colonia: {},
@@ -384,9 +384,9 @@ export class MapaViewComponent implements OnInit {
                             console.log(response);
                             response.data.forEach(element => {
                                 console.log(element);
-                                this.datosDinamicosACtual[element.name] = element;
+                                this.datosDinamicosActual[element.name] = element;
                                 if (element.requerido == 3) {
-                                    this.datosDinamicosACtual[element.name].visible = false;
+                                    this.datosDinamicosActual[element.name].visible = false;
                                 }
                             });
                             this.camposDiamicosMunicipio = response.data;
@@ -421,24 +421,24 @@ export class MapaViewComponent implements OnInit {
                 let arrayAfectado = e.campo_afectado.split(',');
                 for (let index = 0; index < arrayAfectado.length; index++) {
                     const element = arrayAfectado[index];
-                    if (e.value == this.datosDinamicosACtual[element].condicion_visible) {
+                    if (e.value == this.datosDinamicosActual[element].condicion_visible) {
 
-                        this.datosDinamicosACtual[element].visible = true;
+                        this.datosDinamicosActual[element].visible = true;
                     } else {
-                        this.datosDinamicosACtual[element].visible = false;
-                        this.datosDinamicosACtual[element].value = null;
+                        this.datosDinamicosActual[element].visible = false;
+                        this.datosDinamicosActual[element].value = null;
 
                     }
 
                 }
 
             } else {
-                if (e.value == this.datosDinamicosACtual[e.campo_afectado].condicion_visible) {
+                if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
 
-                    this.datosDinamicosACtual[e.campo_afectado].visible = true;
+                    this.datosDinamicosActual[e.campo_afectado].visible = true;
                 } else {
-                    this.datosDinamicosACtual[e.campo_afectado].visible = false;
-                    this.datosDinamicosACtual[e.campo_afectado].value = null;
+                    this.datosDinamicosActual[e.campo_afectado].visible = false;
+                    this.datosDinamicosActual[e.campo_afectado].value = null;
 
                 }
             }
