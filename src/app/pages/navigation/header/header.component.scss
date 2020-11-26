@@ -1,0 +1,19 @@
+.mat-toolbar{
+    button .mat-button-wrapper {
+        font: normal normal normal 14px/18px Red Hat Display;
+        letter-spacing: 0px;
+        color: #48494B;
+    
+    }
+    button .mat-button-wrapper:hover{
+        color:#65C65D;
+        border-style:solid;
+        border-width: 0px 0px 3px 0px;
+        padding:8px;
+    }
+    .mat-icon{
+        color: #65C65D;
+        width: 30px;  
+        height: 30px;
+    }
+}

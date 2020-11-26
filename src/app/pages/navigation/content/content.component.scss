@@ -1,0 +1,189 @@
+article{
+ 
+    .banner{
+        background-image: url('/assets/images/landing/img_banner_home.png')
+                                 ;
+            background-repeat: no-repeat,
+                no-repeat,
+                no-repeat;
+                background-size: contain;
+
+    }
+    .submit-button{
+        width: 280px;
+        color:  #FFFFFF !important;
+
+                            height: 40px;
+                            background: #70CE68 0% 0% no-repeat padding-box !important;
+                            box-shadow: 0px 10px 20px #90969514;
+                            border-radius: 20px;
+                            opacity: 1;
+                            text-align: center;
+    }
+    .parte1 p{
+        margin: 50px 0 12px;
+        font-size: 25px;
+        line-height: 47px;
+    }
+    .container{
+        justify-content: center;
+
+    }
+    .jalisco{
+        font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-bold) 50px/66px var(--unnamed-font-family-red-hat-display);
+        letter-spacing: var(--unnamed-character-spacing-0);
+        text-align: left;
+        font: normal normal bold 50px/66px Red Hat Display;
+        letter-spacing: 0px;
+        color: #161617;
+    }
+        
+        
+        
+
+        body.theme-default .mat-raised-button.mat-accent{
+            background-color: #70CE68 0% 0% no-repeat padding-box !important;
+        }
+          
+        .footer{
+            font-size: 18px;
+            font-weight: bold;
+            background-image: url('/assets/images/landing/img_footer.svg')
+                                 ;
+            background-repeat: no-repeat,
+                no-repeat,
+                no-repeat;
+                height: 323px;
+                background-size: cover;
+                font-weight: bold;
+                padding-top: 100px;
+                margin-top:80px;
+                color: #70CE68;
+        }
+
+        .footer p{
+            text-align: left;
+
+        }
+        .videos h1{
+            font-size: 40px;
+            font-weight: bold;
+        }
+       .noticias{
+         font-weight: bold;
+       }
+        
+       .noticias p{
+           width: 340px;
+       }
+       
+       .noticias span{
+        color: #70CE68;
+        font-weight: bold;
+        font-size: 13px;
+        margin-bottom: 10px;
+       }
+    .consulta{
+        margin: auto;
+        margin-top: 30px;
+        width: 598px;
+        height: 110px;
+        font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-bold) var(--unnamed-font-size-44)/52px var(--unnamed-font-family-red-hat-display);
+        letter-spacing: var(--unnamed-character-spacing-0);
+        font: normal normal bold 44px/52px Red Hat Display;
+        letter-spacing: 0px;
+        color: #161617;
+        opacity: 1;
+        text-align: center;
+            font-size: 100px bold;
+    }
+    
+    .licencia-requisitos{
+        margin-left: 10%;
+        margin-right: 10%;
+        background-color: #F6FAFA;
+    }
+     
+    .licencia-items{
+        margin-left: 15%;
+        margin-right: 15%;
+    }
+
+    img.over-image1{
+      margin-bottom: 20px;
+    }
+
+    .licencia-requisitos span{
+        font-weight: bold;
+        text-align: center;
+        font: normal normal bold 16px/21px Red Hat Display;
+        letter-spacing: 0px;
+        color: #327274;
+        
+    }
+
+    .beneficio h1{
+
+        font: normal normal 900 50px/66px Red Hat Display;
+        height: 66px;
+        letter-spacing: 0px;
+        color: #161617;
+        opacity: 1;
+    }
+  
+  
+    .beneficio ul{
+       
+            list-style: none; /* Remove default bullets */
+            font-size: 20px;
+            line-height: 50px;
+          
+    }
+
+    .beneficio ul li::before {
+        content: "\2022";  
+        color: #70CE68; 
+        font-weight: bold; 
+        display: inline-block; 
+        width: 1em;
+        margin-left: -1em; 
+      }
+
+    .content-mob {
+        position: absolute;
+        top: 113px;
+        left: 0px;
+        right: 0px;
+        bottom: 0px;
+        overflow-y: scroll;
+    
+    }
+    
+    .example-card {
+        max-width: 320px;
+        margin: 0px 5px 5px 0px;
+    }
+    
+    .example-header-image {
+        background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+        background-size: cover;
+    }
+    
+
+    .example-sidenav-content:first-child {
+        margin: 10px 5px 5px 5px;
+    }
+    
+    .list-width {
+        width: 200px;
+    
+    }
+    
+    .list-item:hover {
+        background-color: rgba(83, 83, 83, 0.178);
+        cursor: pointer;
+    }
+
+  
+    
+}
