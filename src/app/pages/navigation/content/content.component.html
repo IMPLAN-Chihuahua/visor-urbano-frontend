@@ -7,10 +7,9 @@
                 <div class="" fxFlex="45">
                     <h1 class="jalisco">Visor Urbano Jalisco</h1>
                     <p class="description">
-                        Podras conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia totalmente
-                        en linea
+                        Podras conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia totalmente en linea
                     </p>
-                    <button mat-raised-button color="accent" class="submit-button">
+                    <button mat-raised-button color="accent" class="submit-button" routerLink="/mapa">
                         Conocer los requisitos
                     </button>
 
@@ -55,7 +54,7 @@
 
             </div>
             <div fxLayout="row" fxLayoutAlign="center center" style="margin: 50px 0 50px; ">
-                <button mat-raised-button color="accent" class="submit-button">
+                <button mat-raised-button color="accent" class="submit-button" routerLink="/mapa">
                     Ir al mapa
                 </button>
 
@@ -76,10 +75,8 @@
                     <ul>
                         <li>Tramita desde la comodidad de tu casa</li>
                         <li>Conoce los requisitos en linea</li>
-                        <li>Envia tu documentation en digital de forma facil,
-                            acesible y seguara</li>
-                        <li>Evita filas y vueltas
-                            a las dependencias municipales</li>
+                        <li>Envia tu documentation en digital de forma facil, acesible y seguara</li>
+                        <li>Evita filas y vueltas a las dependencias municipales</li>
 
                     </ul>
                 </div>
@@ -88,16 +85,14 @@
         </mat-drawer-content>
 
 
-        <mat-drawer-content style="width: 100%;">
+        <mat-drawer-content style="width: 100%;" id="tutoriales">
 
             <div fxLayout="row" class="videos" fxLayoutAlign="center center">
                 <div fxLayout="column" fxLayoutAlign="center center">
                     <h1>Como se utiliza visor Urbano?</h1>
-                    <iframe width="900" height="450" style="border-radius: 20px;"
-                        src="https://www.youtube.com/embed/V5dLVBpsg7o">
+                    <iframe width="900" height="450" style="border-radius: 20px;" src="https://www.youtube.com/embed/V5dLVBpsg7o">
                     </iframe>
-                    <button mat-raised-button color="accent" class="submit-button" *ngIf="false"
-                        style="margin-top: 25px;">
+                    <button mat-raised-button color="accent" class="submit-button" *ngIf="false" style="margin-top: 25px;">
                         Ver mas tutoriales
                     </button>
                 </div>
@@ -106,33 +101,26 @@
         </mat-drawer-content>
 
 
-        <mat-drawer-content>
+        <mat-drawer-content #noticias id="noticias">
 
-            <div class="example-sidenav-content" class="noticias" fxLayout="row wrap" fxLayout.xs="column"
-                fxLayoutAlign="space-evenly center">
+            <div class="example-sidenav-content" class="noticias" fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="space-evenly center">
                 <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <img mat-card-image src="assets/images/landing/Grupo24.png" alt="Photo of Visor" >
+                    <img mat-card-image src="assets/images/landing/Grupo24.png" alt="Photo of Visor">
                     <h1>Titulo de la noticia</h1>
                     <span>17 Enero, 2020</span>
-                    <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore et dolore magna aliqua.
-                        Ut enim ad minim veniam.</p>
+                    <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
                 </div>
                 <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
                     <img mat-card-image src="assets/images/landing/Captura_2020.png" alt="Photo of Visor">
                     <h1>Titulo de la noticia</h1>
                     <span>17 Enero, 2020</span>
-                    <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore et dolore magna aliqua.
-                        Ut enim ad minim veniam.</p>
+                    <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
                 </div>
                 <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
                     <img mat-card-image src="assets/images/landing/photo_2020.png" alt="Photo of Visor">
                     <h1 style="text-align: left;">Titulo de la noticia</h1>
                     <span>17 Enero, 2020</span>
-                    <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                        labore et dolore magna aliqua.
-                        Ut enim ad minim veniam.</p>
+                    <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p>
                 </div>
             </div>
 
@@ -140,22 +128,22 @@
 
         <mat-drawer-content>
 
-            <div fxLayout="row" class="footer" fxLayoutAlign="center center" fxLayoutAlign.gt-xs="space-between center"
-                fxFlex>
+            <div fxLayout="row" class="footer" fxLayoutAlign="center center" fxLayoutAlign.gt-xs="space-between center" fxLayoutAlign.gt-md="space-between" fxLayoutAlign.gt-sm="space-between" fxFlex>
 
-                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                <div fxFlex="33" fxLayoutAlign="center center">
                     <p>Aviso de Privacidad</p>
                     <p>SCIAN</p>
-                    <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-imagef" >
+                    <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-imagef">
                 </div>
 
-                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
-                    <p>Reglamentos</p>
-                    <p>Datos Abiertos</p>
+                <div fxFlex="33" fxLayoutAlign="center center">
+                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm" target="_blank">Normatividad</a> </p>
+                    <p>
+                        <a href="https://datos.jalisco.gob.mx/" target="_blank">Datos Abiertos</a> </p>
                     <img src="assets/images/jalisco.svg" class="over-imagef">
                 </div>
 
-                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                <div fxFlex="33" fxLayoutAlign="center center">
                     <img src="assets/images/logo.svg" class="over-imagef1">
                 </div>
             </div>
