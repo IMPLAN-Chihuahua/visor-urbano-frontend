@@ -2,8 +2,7 @@
 
 
     <mat-drawer-container>
-        <mat-drawer-content fxLayout="column" layout="column"
-            style="width: 100%; height: 450px; margin-top: 40px; margin-left: 20%;" class="inicio-banner">
+        <mat-drawer-content fxLayout="column" fxLayout.xs="column" layout="column" class="inicio-banner">
             <div class="row parte1" fxLayout fxLayoutAlign="center" fxLayoutGap.xs="0">
                 <div class="" fxFlex="45">
                     <h1 class="jalisco">Visor Urbano Jalisco</h1>
@@ -16,22 +15,16 @@
                     </button>
 
                     <div fxLayout="row" style="margin-top: 70px;">
-                        <div fxFlex="50" class="img1">
+                        <div fxFlex="50">
                             <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image">
-
                         </div>
                         <div fxFlex="50">
                             <img src="assets/images/landing/logo_jalisco.svg" class="over-image">
-                            
-
-
                         </div>
                     </div>
                 </div>
 
-                <div fxFlex="55" class="banner">
-
-                </div>
+                <div fxFlex="55" class="banner"></div>
 
             </div>
 
@@ -43,15 +36,12 @@
             <h1 class="consulta">Que puedes consultar en la plataforma de visor Urbano</h1>
 
 
-            <div fxLayout="row" fxLayoutAlign="center center" class="licencia-items" style="margin-top: 80px;">
+            <div fxLayout="row" fxLayoutAlign="center center" class="licencia-items">
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
                     <img src="assets/images/landing/ico_licencia_negocio.svg" class="over-image1">
 
                     <span>Licencia de negocios </span>
                     <span>en el estado de Jalisco</span>
-
-
-
                 </div>
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
                     <img src="assets/images/landing/ico_requisitos.svg" class="over-image1">
@@ -79,17 +69,11 @@
             <div fxLayout="row" fxLayoutAlign="center center" fxLayout.xs="column" class="beneficio" style="margin-top:50px;
         margin-left: 10%; margin-right: 10%; margin-bottom: 50px;">
                 <div fxFlex="60" class="">
-                    <img src="assets/images/landing/img_banner_home.png" class="over-image">
+                    <img src="assets/images/landing/iphone.png" class="over-image">
                 </div>
                 <div fxFlex="40">
-                    <h2 style="margin-bottom: 30px; 
-                font-size: 40px;
-                line-height: 50px;
-                font-weight: bolder;
-            ">Beneficio al tramitar tu licencia en linea</h2>
+                    <h2>Beneficio al tramitar tu licencia en linea</h2>
                     <ul>
-
-
                         <li>Tramita desde la comodidad de tu casa</li>
                         <li>Conoce los requisitos en linea</li>
                         <li>Envia tu documentation en digital de forma facil,
@@ -125,11 +109,9 @@
         <mat-drawer-content>
 
             <div class="example-sidenav-content" class="noticias" fxLayout="row wrap" fxLayout.xs="column"
-                fxLayoutAlign="space-evenly center" style="margin-top: 50px; margin-left: 10%; margin-right: 10%;">
+                fxLayoutAlign="space-evenly center">
                 <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <img mat-card-image src="assets/images/landing/Grupo24.png" alt="Photo of a Shiba Inu" style="border-radius: 20px;
-                  width: 340px;
-                 height: 260px;">
+                    <img mat-card-image src="assets/images/landing/Grupo24.png" alt="Photo of Visor" >
                     <h1>Titulo de la noticia</h1>
                     <span>17 Enero, 2020</span>
                     <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
@@ -137,9 +119,7 @@
                         Ut enim ad minim veniam.</p>
                 </div>
                 <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <img mat-card-image src="assets/images/landing/Captura_2020.png" alt="Photo of a Shiba Inu" style="border-radius: 20px;
-              width: 340px;
-             height: 260px;">
+                    <img mat-card-image src="assets/images/landing/Captura_2020.png" alt="Photo of Visor">
                     <h1>Titulo de la noticia</h1>
                     <span>17 Enero, 2020</span>
                     <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
@@ -147,9 +127,7 @@
                         Ut enim ad minim veniam.</p>
                 </div>
                 <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <img mat-card-image src="assets/images/landing/photo_2020.png" alt="Photo of a Shiba Inu" style="border-radius: 20px;
-              width: 340px;
-             height: 260px;">
+                    <img mat-card-image src="assets/images/landing/photo_2020.png" alt="Photo of Visor">
                     <h1 style="text-align: left;">Titulo de la noticia</h1>
                     <span>17 Enero, 2020</span>
                     <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
@@ -168,17 +146,17 @@
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
                     <p>Aviso de Privacidad</p>
                     <p>SCIAN</p>
-                    <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image" style="width: 150px">
+                    <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-imagef" >
                 </div>
 
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
                     <p>Reglamentos</p>
                     <p>Datos Abiertos</p>
-                    <img src="assets/images/jalisco.svg" class="over-image" style="width: 150px;">
+                    <img src="assets/images/jalisco.svg" class="over-imagef">
                 </div>
 
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
-                    <img src="assets/images/logo.svg" class="over-image" style="width: 240px; height: 114px;">
+                    <img src="assets/images/logo.svg" class="over-imagef1">
                 </div>
             </div>
 
