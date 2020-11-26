@@ -15,7 +15,7 @@
     </div>
 </div>
 
-<div class="barra-lateral" *ngIf="activeMedia!='xs'">
+<div class="barra-lateral" >
     <div class="items-barra">
         <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()">
             <mat-icon class="mat-icon2 icon-b">
@@ -50,42 +50,42 @@
             <h2 style="color:#48494B;">
                 <mat-icon><img class="" src="./assets/icons/visor/ico_busqueda_verde.svg"/>
                 </mat-icon>
-                <b>{{ datosPredio.calle }} </b>
+                <b>{{ datosPredio.calle || 'Sin datos' }} </b>
             </h2>
         </div>
         <mat-divider></mat-divider>
         <div>
             Municipio
             <h3 class="text-m1">
-                <b> {{ municipio.nombre }} </b>
+                <b> {{ municipio.nombre || 'Sin datos' }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
         <div>
             Localidad
             <h3 class="text-m1">
-                <b> {{ datosPredio.localidad.nombre }} </b>
+                <b> {{ datosPredio.localidad.nombre || 'Sin datos' }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
         <div>
             Código Postal
             <h3 class="text-m1">
-                <b> {{ datosPredio.colonia.codigo_postal }} </b>
+                <b> {{ datosPredio.colonia.codigo_postal || 'Sin datos' }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
         <div>
             Colonia
             <h3 class="text-m1">
-                <b> {{ datosPredio.colonia.nombre }} </b>
+                <b> {{ datosPredio.colonia.nombre || 'Sin datos' }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
         <div>
             Calle
             <h3 class="text-m1">
-                <b> {{ datosPredio.calle }} </b>
+                <b> {{ datosPredio.calle || 'Sin datos' }} </b>
             </h3>
         </div>
         <mat-divider></mat-divider>
@@ -299,20 +299,20 @@
             <aol-coordinate [x]="-103.5" [y]="20.7" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
         <aol-interaction-default></aol-interaction-default>
-        <!-- <aol-layer-tile>
+         <aol-layer-tile>
             <aol-source-xyz [url]="
                     'https://api.mapbox.com/styles/v1/mapbox/light-v10/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA'
                 "></aol-source-xyz>
-        </aol-layer-tile>-->
+        </aol-layer-tile>
         <!--<aol-layer-tile>
             <aol-source-xyz [url]="
                     'https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA'
                 "></aol-source-xyz>
         </aol-layer-tile> -->
-        <aol-layer-tile>
+        <!--<aol-layer-tile>
             <aol-source-tilewms [url]="'https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'vjal:MapaBase'}" [serverType]="'geoserver'">
             </aol-source-tilewms>
-        </aol-layer-tile>
+        </aol-layer-tile> -->
 
         <aol-layer-tile zIndex="3"  *ngFor="let capa of capasMunicipio; let indice = index">
             <aol-source-tilewms *ngIf="
