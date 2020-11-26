@@ -48,14 +48,13 @@ export class MapaViewComponent implements OnInit {
     mapaBaseControl = new FormControl();
     municipios: Municipio[] = [];
     mapasBase: MapaBase[] = [];
-    // municipioGeom = {geometry: undefined};
     municipioCoords = [];
+    estadoCoords = [];
     predioCoords = [];
     coord: any;
     prediocoord: any;
     direccionInput: boolean = true;
     capasMunicipio: Observable<CapaMapa[]>;
-    // tslint:disable-next-line:max-line-length
     capasWMS: CapaWMS[] = [];
     mapaBase = {
         bgcolor: '#75cff0',
@@ -82,6 +81,7 @@ export class MapaViewComponent implements OnInit {
         id: 0,
         nombre: ''
     };
+    buscar_domicilio = "";
 
     
 
@@ -100,7 +100,7 @@ export class MapaViewComponent implements OnInit {
     controlActividades = new FormControl();
 
     camposDiamicosMunicipio: any;
-    datosDinamicosACtual = new Object();
+    datosDinamicosActual = new Object();
 
     actividadSelected;
 
@@ -118,6 +118,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('barraLateral', {static: true}) barraLateral:ElementRef;
 
     @Input('idMunicipio') idActualIngresado: string;
+
 
     ngOnInit(): void {
         console.log(this.barraLateral);
@@ -162,6 +163,16 @@ export class MapaViewComponent implements OnInit {
             },
             error => console.log(error)
         );
+
+        this.apivujService.getWFSFeature(
+            `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
+        ).subscribe(estado => {
+            console.log("Estado: ", estado)
+            this.estadoCoords = [];
+            estado.features[0].geometry.coordinates[0].forEach(val => {
+                this.estadoCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
+            });
+        })
 
         this.filteredOptions = this.municipioControl.valueChanges.pipe(
             startWith(''),
@@ -275,10 +286,14 @@ export class MapaViewComponent implements OnInit {
         this.pasoT = 1;
     }
 
+    ubicar_domicilio(domicilio) {
+        console.log("domicilio", domicilio)
+    }
+
 
     getCoord(event: any): void {
         this.actividaddSeleccionada = '';
-        this.datosDinamicosACtual = new Object();
+        this.datosDinamicosActual = new Object();
         this.datosPredio = {
             localidad: {},
             colonia: {},
@@ -309,7 +324,7 @@ export class MapaViewComponent implements OnInit {
                     const extent = this.aolfeaturePredio.instance.O.geometry.getExtent();
                     setTimeout(() => {
                         this.aolview.instance.fit(
-                            extent, {easing: ol.easing.upAndDown(0.5), padding: [100, 100, 100, 100]});
+                            extent, {easing: ol.easing.easeIn(0.5), padding: [100, 100, 100, 100]});
                     }, 100);
 
                     if(this.activeMedia=='xs'){
@@ -401,9 +416,9 @@ export class MapaViewComponent implements OnInit {
                             console.log(response);
                             response.data.forEach(element => {
                                 console.log(element);
-                                this.datosDinamicosACtual[element.name] = element;
+                                this.datosDinamicosActual[element.name] = element;
                                 if (element.requerido == 3) {
-                                    this.datosDinamicosACtual[element.name].visible = false;
+                                    this.datosDinamicosActual[element.name].visible = false;
                                 }
                             });
                             this.camposDiamicosMunicipio = response.data;
@@ -425,6 +440,8 @@ export class MapaViewComponent implements OnInit {
                             this.datosPredio.calle = formaddr;
                         }
                     });
+
+                    console.log("mostrar mapa")
                 }
             },
             error => console.log(error)
@@ -438,24 +455,24 @@ export class MapaViewComponent implements OnInit {
                 let arrayAfectado = e.campo_afectado.split(',');
                 for (let index = 0; index < arrayAfectado.length; index++) {
                     const element = arrayAfectado[index];
-                    if (e.value == this.datosDinamicosACtual[element].condicion_visible) {
+                    if (e.value == this.datosDinamicosActual[element].condicion_visible) {
 
-                        this.datosDinamicosACtual[element].visible = true;
+                        this.datosDinamicosActual[element].visible = true;
                     } else {
-                        this.datosDinamicosACtual[element].visible = false;
-                        this.datosDinamicosACtual[element].value = null;
+                        this.datosDinamicosActual[element].visible = false;
+                        this.datosDinamicosActual[element].value = null;
 
                     }
 
                 }
 
             } else {
-                if (e.value == this.datosDinamicosACtual[e.campo_afectado].condicion_visible) {
+                if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
 
-                    this.datosDinamicosACtual[e.campo_afectado].visible = true;
+                    this.datosDinamicosActual[e.campo_afectado].visible = true;
                 } else {
-                    this.datosDinamicosACtual[e.campo_afectado].visible = false;
-                    this.datosDinamicosACtual[e.campo_afectado].value = null;
+                    this.datosDinamicosActual[e.campo_afectado].visible = false;
+                    this.datosDinamicosActual[e.campo_afectado].value = null;
 
                 }
             }
@@ -477,10 +494,10 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
         this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
         
-        switch (this.datosDinamicosACtual['quien_tramita'].value) {
+        switch (this.datosDinamicosActual['quien_tramita'].value) {
             case 'carta_poder':
               this.dataEnvioPredio['caracter']='Carta poder';
-              if(this.datosDinamicosACtual['carta_poder_rad'].value=='persona_fisica'){
+              if(this.datosDinamicosActual['carta_poder_rad'].value=='persona_fisica'){
                   this.dataEnvioPredio['tipo_persona']='Fisica';
               }else{
                   this.dataEnvioPredio['tipo_persona']='Moral';
@@ -488,7 +505,7 @@ export class MapaViewComponent implements OnInit {
                 break;
             case 'propietario':
               this.dataEnvioPredio['caracter']='Propietario';
-              if(this.datosDinamicosACtual['propietario_rad'].value=='propietario_i'){
+              if(this.datosDinamicosActual['propietario_rad'].value=='propietario_i'){
                   this.dataEnvioPredio['tipo_persona']='Fisica';
               }else{
                   this.dataEnvioPredio['tipo_persona']='Moral';
@@ -496,7 +513,7 @@ export class MapaViewComponent implements OnInit {
                 break;
             case 'arrendatario':
               this.dataEnvioPredio['caracter']='Arrendatario';
-              if(this.datosDinamicosACtual['arrendatario_rad'].value=='arrendatario_i'){
+              if(this.datosDinamicosActual['arrendatario_rad'].value=='arrendatario_i'){
                   this.dataEnvioPredio['tipo_persona']='Fisica';
               }else{
                   this.dataEnvioPredio['tipo_persona']='Moral';
@@ -552,12 +569,6 @@ export class MapaViewComponent implements OnInit {
         const filterValue = nombre.toLowerCase();
         console.log(filterValue)
         return this.municipios.filter(option => option.nombre.toLowerCase().indexOf(filterValue) === 0);
-    }
-
-    displayMapaBaseFn(mapaBase: MapaBase): string {
-        this.mapaBase = mapaBase;
-        console.log('mapaBase', this.mapaBase);
-        return mapaBase && mapaBase.label ? mapaBase.label : '';
     }
 
     private _mapaBaseFilter(nombre: string): MapaBase[] {

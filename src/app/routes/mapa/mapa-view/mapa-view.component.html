@@ -201,8 +201,12 @@
                         <label id="example-radio-group-label">{{d.description}}
                             <mat-icon matTooltip="{{d.description}}" color="" matTooltipPosition="after">help</mat-icon>
                         </label>
-                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
-                            <mat-radio-button class="example-radio-button" *ngFor="let item of d.opciones.split(','); let i = index" [value]="d.opciones_desc.split(',')[i]">
+                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
+                                         [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
+                                         (ngModelChange)="campoDinamicoFunction(d)">
+                            <mat-radio-button class="example-radio-button"
+                                              *ngFor="let item of d.opciones.split(','); let i = index"
+                                              [value]="d.opciones_desc.split(',')[i]">
                                 {{item}}
 
                             </mat-radio-button>
@@ -211,10 +215,15 @@
                         <mat-divider></mat-divider>
                     </div>
 
-                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosACtual[d.name].visible">
+                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosActual[d.name].visible">
                         <label>{{d.description}}</label>
-                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group flex-wrap" [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
-                            <mat-radio-button class="example-radio-button" *ngFor="let item of d.opciones.split(','); let i = index" [value]="d.opciones_desc.split(',')[i]">
+                        <mat-radio-group aria-labelledby="example-radio-group-label"
+                                         class="example-radio-group flex-wrap" [name]="d.name"
+                                         [(ngModel)]="datosDinamicosActual[d.name].value"
+                                         (ngModelChange)="campoDinamicoFunction(d)">
+                            <mat-radio-button class="example-radio-button"
+                                              *ngFor="let item of d.opciones.split(','); let i = index"
+                                              [value]="d.opciones_desc.split(',')[i]">
                                 {{item}}
                                 <mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help
                                 </mat-icon>
@@ -229,14 +238,18 @@
                     <div *ngIf="d.requerido==1">
 
                         <label>{{d.description}}</label>
-                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
+                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
+                                         [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
+                                         (ngModelChange)="campoDinamicoFunction(d)">
                             <mat-radio-button value="true">Si</mat-radio-button>
                             <mat-radio-button value="false">No</mat-radio-button>
                         </mat-radio-group>
                     </div>
-                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosACtual[d.name].visible">
+                    <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosActual[d.name].visible">
                         <label>{{d.description}}</label>
-                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosACtual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
+                        <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
+                                         [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
+                                         (ngModelChange)="campoDinamicoFunction(d)">
                             <mat-radio-button value="true">Si</mat-radio-button>
                             <mat-radio-button value="false">No</mat-radio-button>
                         </mat-radio-group>
@@ -270,9 +283,10 @@
 </div>
 <div class="search-wrapper2" *ngIf="!direccionInput">
     <div class="search2" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [placeholder]="'Buscar por direccion'" [id]="'municipios2'" matInput/>
-
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white"><img class="" src="./assets/icons/visor/Ico_busqueda.svg" />
+        <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'"
+               [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)"/>
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white">
+            <img class="" src="./assets/icons/visor/Ico_busqueda.svg"/>
         </mat-icon>
     </div>
 </div>
@@ -329,17 +343,26 @@
                 }" [serverType]="'geoserver'">
             </aol-source-tilewms>
         </aol-layer-tile>
-        <aol-layer-vector>
-            <aol-source-geojson [url]="'https://api.vuj.maptitude.xyz/api/v1/municipios-geom/67'">
-            </aol-source-geojson>
-        </aol-layer-vector>
-
 
         <aol-layer-vector zIndex="11">
             <aol-source-vector>
                 <aol-feature #aolfeature>
                     <aol-geometry-polygon>
                         <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'" [id]="coord">
+                        </aol-collection-coordinates>
+                        <aol-style>
+                            <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
+                        </aol-style>
+                    </aol-geometry-polygon>
+                </aol-feature>
+            </aol-source-vector>
+        </aol-layer-vector>
+
+        <aol-layer-vector zIndex="12">
+            <aol-source-vector>
+                <aol-feature #limiteEstatal>
+                    <aol-geometry-polygon>
+                        <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
                         </aol-collection-coordinates>
                         <aol-style>
                             <aol-style-stroke [color]="'#7edd76'" [width]="4"></aol-style-stroke>
