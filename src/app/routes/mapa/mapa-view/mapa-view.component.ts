@@ -1,11 +1,11 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { MapaService } from '../../../services/mapa/mapa.service';
-import { Municipio } from '../../../models/mapa/Muinicipio';
-import { MapaBase } from '../../../models/mapa/MapaBase';
-import { CapaMapa } from '../../../models/mapa/CapaMapa';
-import { Observable } from 'rxjs';
-import { CapaWMS } from '../../../models/mapa/CapaWMS';
+import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {MapaService} from '../../../services/mapa/mapa.service';
+import {Municipio} from '../../../models/mapa/Muinicipio';
+import {MapaBase} from '../../../models/mapa/MapaBase';
+import {CapaMapa} from '../../../models/mapa/CapaMapa';
+import {Observable} from 'rxjs';
+import {CapaWMS} from '../../../models/mapa/CapaWMS';
 // @ts-ignore
 import proj4 from 'proj4';
 import { map, startWith } from 'rxjs/operators';
@@ -27,9 +27,9 @@ export class MapaViewComponent implements OnInit {
     nombre: string;
 
     constructor(private apivujService: MapaService,
-        private router: Router,
-        private _formBuilder: FormBuilder,
-        private dialog: MatDialog) {
+                private router: Router,
+                private _formBuilder: FormBuilder,
+                private dialog: MatDialog) {
     }
 
     municipioControl = new FormControl();
@@ -105,32 +105,6 @@ export class MapaViewComponent implements OnInit {
 
     ngOnInit(): void {
         console.log(this.idActualIngresado, 'Municipio acutal');
-        /* this.capasWMS = [
-          {
-            value: 'manzanas',
-            label: 'Manzanas',
-            url: 'https://api.vuj.maptitude.xyz/geoserver/VUJ/ows',
-            layers: 'VUJ:manzanas',
-            visible: true,
-            attribution: 'Gobierno de Jalisco',
-            opacity: 1.0,
-            serverType: 'geoserver',
-            format: 'image/png8',
-            cqlFilter: 'municipio_id=1'
-          },
-          {
-            value: 'predios',
-            label: 'Predios',
-            url: 'https://api.vuj.maptitude.xyz/geoserver/VUJ/ows',
-            layers: 'VUJ:predios',
-            visible: true,
-            attribution: 'Gobierno de Jalisco',
-            opacity: 1.0,
-            serverType: 'geoserver',
-            format: 'image/png8',
-            cqlFilter: 'municipio_id=1'
-          },
-        ]; */
         this.capasWMS = [
             {
                 value: 'catastro',
@@ -165,8 +139,6 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getMapasBase().subscribe(
             response => {
                 this.mapasBase = response;
-                console.log('this.mapasBase');
-                console.log(this.mapasBase);
             },
             error => console.log(error)
         );
@@ -224,45 +196,31 @@ export class MapaViewComponent implements OnInit {
         console.log(this.municipio);
         this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
 
-            this.actividadesEconomicas = response;
-            this.filteredActividades = response;
-            console.log(this.actividadesEconomicas);
-            this.filteredActividades = this.controlActividades.valueChanges
-                .pipe(
-                    startWith(''),
-
-                    map(value => this._filterActividades(value))
-                );
-        }
-            , error => {
+                this.actividadesEconomicas = response;
+                this.filteredActividades = response;
+                console.log(this.actividadesEconomicas);
+                this.filteredActividades = this.controlActividades.valueChanges
+                    .pipe(startWith(''), map(value => this._filterActividades(value)));
+            }, error => {
             });
 
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
                 const capaswms = this.capasWMS;
                 capaswms[0].cqlFilter = `municipio_id=${this.municipio.id}`;
-                // capaswms[1].cqlFilter = `municipio_id=${this.municipio.id}`;
                 this.capasWMS = [];
-                console.log('capasWMS');
                 console.log('capasWMS', this.capasWMS);
-                // this.municipioGeom = response;
-                this.municipioCoords = response.geometry.coordinates[0][0];
-                console.log('this.municipioGeom');
-                console.log('municipio', this.municipio);
-                // console.log(this.municipioGeom);
-                console.log(this.municipioCoords);
-                console.log(this.aolmap.instance);
-                console.log('this.aolview.instance', this.aolview.instance);
-                console.log('this.aolview', this.aolview);
-                console.log('this.aolview', response.geometry.coordinates);
-                console.log('this.aolfeature', this.aolfeature.instance.O.geometry);
+                this.municipioCoords = [];
+                response.geometry.coordinates[0].forEach(val => {
+                    this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
+                });
                 const extent = this.aolfeature.instance.O.geometry.getExtent();
                 setTimeout(() => {
                     this.capasWMS = capaswms;
                     this.aolview.instance.fit(
                         extent,
-                        { easing: ((t: number) => 10) });
-                }, 200);
+                        {easing: ((t: number) => 10)});
+                }, 300);
             },
             error => console.log(error)
         );
@@ -291,7 +249,7 @@ export class MapaViewComponent implements OnInit {
         }, 0);
     }
 
-    cancelarTramite(){
+    cancelarTramite() {
         this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
     }
@@ -300,7 +258,7 @@ export class MapaViewComponent implements OnInit {
     getCoord(event: any): void {
         this.actividaddSeleccionada = '';
         this.datosDinamicosACtual = new Object();
-        this.datosPredio= {
+        this.datosPredio = {
             localidad: {},
             colonia: {},
             domicilio: {},
@@ -415,16 +373,16 @@ export class MapaViewComponent implements OnInit {
                     });
                     this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
 
-                        console.log(response);
-                        response.data.forEach(element => {
-                            console.log(element);
-                            this.datosDinamicosACtual[element.name] = element;
-                            if (element.requerido == 3) {
-                                this.datosDinamicosACtual[element.name].visible = false;
-                            }
-                        });
-                        this.camposDiamicosMunicipio = response.data;
-                    }
+                            console.log(response);
+                            response.data.forEach(element => {
+                                console.log(element);
+                                this.datosDinamicosACtual[element.name] = element;
+                                if (element.requerido == 3) {
+                                    this.datosDinamicosACtual[element.name].visible = false;
+                                }
+                            });
+                            this.camposDiamicosMunicipio = response.data;
+                        }
                         , error => {
                         });
 
@@ -543,13 +501,14 @@ export class MapaViewComponent implements OnInit {
     openSuccessDialog(): void{
         let dialogRef = this.dialog.open(DialogSuccessComponent, {
             width: '505px',
-            height:'479px',
-            id:'successDialog',
-            disableClose:true,
+            height: '479px',
+            id: 'successDialog',
+            disableClose: true,
 
             panelClass: 'myDialogStyle'
         });
     }
+
     actividadSeleccionada(v) {
         console.log(v);
         this.actividadSelected = v.codigo;
