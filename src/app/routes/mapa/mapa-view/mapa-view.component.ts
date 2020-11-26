@@ -8,14 +8,13 @@ import {Observable} from 'rxjs';
 import {CapaWMS} from '../../../models/mapa/CapaWMS';
 // @ts-ignore
 import proj4 from 'proj4';
-import {map, startWith} from 'rxjs/operators';
-import {Router} from '@angular/router';
-import {style} from '@angular/animations';
-import {FuseUtils} from '@fuse/utils/index';
-import {ErrorStateMatcher} from '@angular/material/core';
+import { map, startWith } from 'rxjs/operators';
+import { Router } from '@angular/router';
+import { style } from '@angular/animations';
+import { FuseUtils } from '@fuse/utils/index';
+import * as ol from 'openlayers';
 import {MatDialog} from '@angular/material/dialog';
-import {saveAs} from 'file-saver';
-import {DialogSuccessComponent} from '../dialog-success/dialog-success.component';
+import { DialogSuccessComponent } from '../dialog-success/dialog-success.component';
 
 
 @Component({
@@ -280,9 +279,6 @@ export class MapaViewComponent implements OnInit {
         ).subscribe(
             response => {
                 if (response.numberMatched > 0) {
-                    /* // console.log('wfs');
-                    // console.log(response);
-                    // console.log(response.features[0].geometry.coordinates[0]); */
                     this.datosPredio.area_construccion = 0;
                     this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
                     const poly = [];
@@ -291,15 +287,11 @@ export class MapaViewComponent implements OnInit {
                     });
                     const extent = this.aolfeaturePredio.instance.O.geometry.getExtent();
                     setTimeout(() => {
-
                         this.aolview.instance.fit(
-                            extent,
-                            {easing: ((t: number) => 10)});
+                            extent, {easing: ol.easing.upAndDown(0.5), padding: [100, 100, 100, 100]});
                     }, 100);
-                    /* console.log(response.features[0].geometry.coordinates[0]);
-                    console.log(poly); */
+
                     this.predioCoords = poly;
-                    // console.log('predioCoords', this.predioCoords);
 
                     const wktstr = 'POLYGON (' +
                         response.features[0].geometry.coordinates.map((ring) => {
@@ -459,11 +451,11 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['codigo_scian'] = this.actividadSelected;
         this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
         this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
-        /*
-        switch (this.datosDinamicosACtual['quien_tramita']) {
+        
+        switch (this.datosDinamicosACtual['quien_tramita'].value) {
             case 'carta_poder':
               this.dataEnvioPredio['caracter']='Carta poder';
-              if(this.datosDinamicosACtual['carta_poder_rad']=='persona_fisica'){
+              if(this.datosDinamicosACtual['carta_poder_rad'].value=='persona_fisica'){
                   this.dataEnvioPredio['tipo_persona']='Fisica';
               }else{
                   this.dataEnvioPredio['tipo_persona']='Moral';
@@ -471,7 +463,7 @@ export class MapaViewComponent implements OnInit {
                 break;
             case 'propietario':
               this.dataEnvioPredio['caracter']='Propietario';
-              if(this.datosDinamicosACtual['propietario_rad']=='propietario_i'){
+              if(this.datosDinamicosACtual['propietario_rad'].value=='propietario_i'){
                   this.dataEnvioPredio['tipo_persona']='Fisica';
               }else{
                   this.dataEnvioPredio['tipo_persona']='Moral';
@@ -479,7 +471,7 @@ export class MapaViewComponent implements OnInit {
                 break;
             case 'arrendatario':
               this.dataEnvioPredio['caracter']='Arrendatario';
-              if(this.camposDiamicosMunicipio['arrendatario_rad']=='arrendatario_i'){
+              if(this.datosDinamicosACtual['arrendatario_rad'].value=='arrendatario_i'){
                   this.dataEnvioPredio['tipo_persona']='Fisica';
               }else{
                   this.dataEnvioPredio['tipo_persona']='Moral';
@@ -487,7 +479,7 @@ export class MapaViewComponent implements OnInit {
                 break;
         
         }
-        */
+        
 
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.value) {
@@ -497,25 +489,16 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
 
         console.log(this.dataEnvioPredio);
-        this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
+        this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x:any) => {
+            this.cancelarTramite();
+            this.openSuccessDialog();
             window.open(x.data.url, "_blank");
-            /*  saveAs(new Blob([x.], {type: MIME_TYPES[EXT]}), fileName);
-              var file = new Blob([x.data], {
-                  type: 'application/pdf'
-                });
-                var fileURL = URL.createObjectURL(file);
-                var a = document.createElement('a');
-                a.href = fileURL;
-                a.target = '_blank';
-                a.download = 'pdfFile.pdf';
-                document.body.appendChild(a);
-                a.click(); */
         });
         console.log(JSON.stringify(this.dataEnvioPredio));
 
     }
 
-    openSuccessDialog(errore: string): void {
+    openSuccessDialog(): void{
         let dialogRef = this.dialog.open(DialogSuccessComponent, {
             width: '505px',
             height: '479px',

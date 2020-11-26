@@ -9,6 +9,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { MaterialExtensionsModule } from '@ng-matero/extensions';
 
+import { PagesModule } from 'app/pages/pages.module';
 import { FuseModule } from '@fuse/fuse.module';
 import { FuseSharedModule } from '@fuse/shared.module';
 import { FuseProgressBarModule, FuseSidebarModule, FuseThemeOptionsModule } from '@fuse/components';
@@ -16,6 +17,9 @@ import { fuseConfig } from 'app/fuse-config';
 import { AppComponent } from 'app/app.component';
 import { LayoutModule } from 'app/layout/layout.module';
 import { SampleModule } from 'app/main/sample/sample.module';
+
+
+
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -54,7 +58,7 @@ const appRoutes: Routes = [
     },
     {
         path      : '**',
-        redirectTo: 'administrador/giros',
+        redirectTo: 'mapa',
     }
     
         
@@ -68,7 +72,7 @@ const appRoutes: Routes = [
         BrowserModule,
         BrowserAnimationsModule,
         HttpClientModule,
-        RouterModule.forRoot(appRoutes),
+        RouterModule.forRoot(appRoutes,{useHash:false}),
         TranslateModule.forRoot(),
         // Material moment date module
         MatMomentDateModule,
@@ -83,8 +87,10 @@ const appRoutes: Routes = [
         FuseThemeOptionsModule,
 
         // App modules
+        PagesModule,
         LayoutModule,
         SampleModule,
+    
 
         //extensions
         MaterialExtensionsModule
