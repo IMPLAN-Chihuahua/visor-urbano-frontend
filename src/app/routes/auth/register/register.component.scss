@@ -2,31 +2,28 @@
 register {
     #register {
         width: 100%;
-        background-size: cover !important; 
-        background-image: url('/assets/images/backgrounds/img_back.svg')
-                                 ;
-            background-repeat: no-repeat,
-                no-repeat,
-                no-repeat;
-            background-position: bottom right,
-            right,left;
-            .over-img{
-                position: absolute;
-                top: 2%;
-                left: 2.5%;
-                width: 97px;
-                height: 97px;
-              }
-             
+        background-size: cover !important;
+        background-image: url('/assets/images/backgrounds/img_back.svg');
+        background-repeat: no-repeat, no-repeat, no-repeat;
+        background-position: bottom right, right, left;
+        background-attachment: fixed;
+        .over-img {
+            position: absolute;
+            top: 2%;
+            left: 2.5%;
+            width: 97px;
+            height: 97px;
+            background-attachment: fixed;
+        }
         #register-form-wrapper {
             flex: 1 0 auto;
             padding: 32px;
-            position: relative; z-index: 1;
-
+            position: relative;
+            z-index: 1;
             @include media-breakpoint('xs') {
                 padding: 16px;
             }
-            .over-image{
+            .over-image {
                 position: absolute;
                 width: 637px;
                 height: 492px;
@@ -34,7 +31,7 @@ register {
                 left: 60%;
                 z-index: -3;
             }
-            .over-image1{
+            .over-image1 {
                 position: absolute;
                 top: 67%;
                 left: 87%;
@@ -45,7 +42,6 @@ register {
                 max-width: 384px;
                 padding: 32px;
                 text-align: center;
-
                 background: #FFFFFF 0% 0% no-repeat padding-box;
                 box-shadow: 0px -2px 40px #18621229;
                 border: 1px solid #E4F0EC;
@@ -68,9 +64,7 @@ register {
                     width: 100%;
                     text-align: left;
                     mat-form-field {
-                    width: 100%;
-
-                    
+                        width: 100%;
                     }
                     mat-checkbox {
                         margin: 0;
@@ -80,11 +74,10 @@ register {
                         text-align: left;
                         letter-spacing: 0px;
                         color: #9B9B9B;
-                        span{
+                        span {
                             font: normal normal bold 14px/18px Red Hat Display !important;
                             margin: 2px;
                         }
-                      
                         a {
                             text-align: left;
                             letter-spacing: 0px;
@@ -102,7 +95,6 @@ register {
                         box-shadow: 0px 10px 20px #90969514;
                         border-radius: 20px;
                         opacity: 1;
-
                         text-align: center;
                         font: normal normal bold 16px/21px Red Hat Display;
                         letter-spacing: 0.4px;
@@ -115,17 +107,15 @@ register {
                 .register {
                     margin: 32px auto 24px auto;
                     font-weight: 600;
-                    span{
+                    span {
                         text-align: center;
                         font: normal normal medium 16px/21px Red Hat Display;
                         letter-spacing: 0px;
                         color: #9B9B9B;
                         opacity: 1;
                         margin-bottom: 15px;
-
                     }
-                    a{
-
+                    a {
                         width: 280px;
                         height: 40px;
                         padding-top: 9px;
@@ -138,7 +128,7 @@ register {
                         letter-spacing: 0.4px;
                         color: #618D5E;
                         opacity: 1;
-                     }
+                    }
                     .text {
                         margin-right: 8px;
                     }
