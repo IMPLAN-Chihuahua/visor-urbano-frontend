@@ -46,15 +46,43 @@ article{
         }
           
         .footer{
+            font-size: 18px;
+            font-weight: bold;
             background-image: url('/assets/images/landing/img_footer.svg')
                                  ;
             background-repeat: no-repeat,
                 no-repeat,
                 no-repeat;
-                height: 200px;
-                align-items: center;
+                height: 323px;
+                background-size: cover;
+                font-weight: bold;
+                padding-top: 100px;
+                margin-top:80px;
+                color: #70CE68;
         }
 
+        .footer p{
+            text-align: left;
+
+        }
+        .videos h1{
+            font-size: 40px;
+            font-weight: bold;
+        }
+       .noticias{
+         font-weight: bold;
+       }
+        
+       .noticias p{
+           width: 340px;
+       }
+       
+       .noticias span{
+        color: #70CE68;
+        font-weight: bold;
+        font-size: 13px;
+        margin-bottom: 10px;
+       }
     .consulta{
         margin: auto;
         margin-top: 30px;
@@ -69,9 +97,29 @@ article{
         text-align: center;
             font-size: 100px bold;
     }
-
+    
     .licencia-requisitos{
+        margin-left: 10%;
+        margin-right: 10%;
         background-color: #F6FAFA;
+    }
+     
+    .licencia-items{
+        margin-left: 15%;
+        margin-right: 15%;
+    }
+
+    img.over-image1{
+      margin-bottom: 20px;
+    }
+
+    .licencia-requisitos span{
+        font-weight: bold;
+        text-align: center;
+        font: normal normal bold 16px/21px Red Hat Display;
+        letter-spacing: 0px;
+        color: #327274;
+        
     }
 
     .beneficio h1{
@@ -93,12 +141,12 @@ article{
     }
 
     .beneficio ul li::before {
-        content: "\2022";  /* Add content: \2022 is the CSS Code/unicode for a bullet */
-        color: #70CE68; /* Change the color */
-        font-weight: bold; /* If you want it to be bold */
-        display: inline-block; /* Needed to add space between the bullet and the text */
-        width: 1em; /* Also needed for space (tweak if needed) */
-        margin-left: -1em; /* Also needed for space (tweak if needed) */
+        content: "\2022";  
+        color: #70CE68; 
+        font-weight: bold; 
+        display: inline-block; 
+        width: 1em;
+        margin-left: -1em; 
       }
 
     .content-mob {
