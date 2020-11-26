@@ -21,7 +21,7 @@ import { ContentComponent } from './navigation/content/content.component';
 
 const routes = [
   {
-      path     : 'landing',
+      path     : '',
       component: LandingComponent
   },
 ]

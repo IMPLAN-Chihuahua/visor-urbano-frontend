@@ -1,188 +1,160 @@
 <article [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
-    
-  
-    <mat-drawer-container class="example-container">
-        <mat-drawer-content fxLayout="column" layout="column"	 style=" height: 450px; margin-top: 40px; margin-left: 20%;">
-            <div class="row parte1" fxLayout  fxLayoutAlign="center" fxLayoutGap.xs="0" >
-                <div class="" fxFlex="45" >
-                    <h1 class="jalisco" >Visor Urbano Jalisco</h1>
-                    <p class="description" >
-                    Podras conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia totalmente en linea
+
+
+    <mat-drawer-container>
+        <mat-drawer-content fxLayout="column" fxLayout.xs="column" layout="column" class="inicio-banner">
+            <div class="row parte1" fxLayout fxLayoutAlign="center" fxLayoutGap.xs="0">
+                <div class="" fxFlex="45">
+                    <h1 class="jalisco">Visor Urbano Jalisco</h1>
+                    <p class="description">
+                        Podras conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia totalmente en linea
                     </p>
-                    <button  mat-raised-button color="accent" class="submit-button"  >
+                    <button mat-raised-button color="accent" class="submit-button" routerLink="/mapa">
                         Conocer los requisitos
                     </button>
-                   
-                    <div fxLayout="row"style="margin-top: 70px;" >
-                        <div fxFlex="50" class= "img1" >
+
+                    <div fxLayout="row" style="margin-top: 70px;">
+                        <div fxFlex="50">
                             <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image">
-    
                         </div>
-                        <div fxFlex="50" >
+                        <div fxFlex="50">
                             <img src="assets/images/landing/logo_jalisco.svg" class="over-image">
-    
-    
                         </div>
                     </div>
                 </div>
 
-                <div fxFlex="55" class="banner" >  
-                      
-                </div>
-               
+                <div fxFlex="55" class="banner"></div>
+
             </div>
 
         </mat-drawer-content>
 
 
 
-    <mat-drawer-content class="licencia-requisitos" >
-        <h1 class="consulta">Que puedes consultar en la plataforma de visor Urbano</h1> 
-         
-      
-        <div fxLayout="row" fxLayoutAlign="center center"  class ="licencia-items" style="margin-top: 80px;"  >
-            <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
-                <img src="assets/images/landing/ico_licencia_negocio.svg" class="over-image1">
+        <mat-drawer-content class="licencia-requisitos">
+            <h1 class="consulta">Que puedes consultar en la plataforma de visor Urbano</h1>
 
-                <span>Licencia de negocios </span>
-                <span>en el estado de Jalisco</span>
 
-               
-    
-            </div>
-            <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center"  > 
-                <img src="assets/images/landing/ico_requisitos.svg" class="over-image1">
-                <span>Requisitos para tu licencia</span>
-            </div>
-            <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center" > 
-                <img src="assets/images/landing/ico_analisis.svg" class="over-image1">
-                <span>Analisis Comercial</span>
-                <span>de un predio.</span>
-            </div>
-           
-        </div>
-        <div fxLayout="row" fxLayoutAlign="center center" style="margin: 50px 0 50px; ">
-            <button mat-raised-button color="accent" class="submit-button"  >
-                Ir al mapa
-            </button>
-           
-        </div>
+            <div fxLayout="row" fxLayoutAlign="center center" class="licencia-items">
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <img src="assets/images/landing/ico_licencia_negocio.svg" class="over-image1">
 
-       
-    </mat-drawer-content>
-
-    <mat-drawer-content>
-
-        <div fxLayout="row" fxLayoutAlign="center center"  fxLayout.xs="column" class="beneficio" style="margin-top:50px;
-        margin-left: 15%; margin-right: 15%;" >
-            <div fxFlex="60">
+                    <span>Licencia de negocios </span>
+                    <span>en el estado de Jalisco</span>
+                </div>
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <img src="assets/images/landing/ico_requisitos.svg" class="over-image1">
+                    <span>Requisitos para tu licencia</span>
+                </div>
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <img src="assets/images/landing/ico_analisis.svg" class="over-image1">
+                    <span>Analisis Comercial</span>
+                    <span>de un predio.</span>
+                </div>
 
             </div>
-            <div fxFlex="40" >
-                <h2 style="margin-bottom: 30px; 
-                font-size: 40px;
-                line-height: 50px;
-                font-weight: bolder;
-            ">Beneficio al tramitar tu licencia en linea</h2>
-                <ul>
-
-                    
-                    <li>Tramita desde la comodidad de tu casa</li>
-                    <li>Conoce los requisitos en linea</li>
-                    <li>Envia tu documentation en digital de forma facil,
-                         acesible y seguara</li>
-                    <li>Evita filas y vueltas
-                         a las dependencias municipales</li>
-
-                </ul>
-            </div>
-          
-        </div>
-    </mat-drawer-content>
-
-
-    <mat-drawer-content>
- 
-        <div fxLayout="row" class="videos" fxLayoutAlign="center center" >
-            <div  fxLayout="column"  fxLayoutAlign="center center">
-                <h1>Como se utiliza visor Urbano?</h1>
-                <iframe width="900" height="450" style="border-radius: 20px;"
-                      src="https://www.youtube.com/embed/tgbNymZ7vqY?autoplay=1&mute=1">
-                </iframe>
-                <button mat-raised-button color="accent" class="submit-button" style="margin-top: 25px;" >
-                    Ver mas tutoriales
+            <div fxLayout="row" fxLayoutAlign="center center" style="margin: 50px 0 50px; ">
+                <button mat-raised-button color="accent" class="submit-button" routerLink="/mapa">
+                    Ir al mapa
                 </button>
-            </div>
-            
-        </div>
-    </mat-drawer-content>
 
-
-    <mat-drawer-content>
-        
-        <div class="example-sidenav-content" class="noticias" fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="space-evenly center" style="margin-top: 50px; margin-left: 10%; margin-right: 10%;">
-            <div fxFlex="33"  fxLayout="column" class= "img1" fxLayoutAlign="center center" >
-                <img mat-card-image src="assets/images/landing/Grupo24.png"
-                  alt="Photo of a Shiba Inu"
-                  style="border-radius: 20px;
-                  width: 340px;
-                 height: 260px;">
-                 <h1>Titulo de la noticia</h1>
-                 <span>17 Enero, 2020</span>
-                 <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                     Ut enim ad minim veniam.</p>
-            </div>
-        <div fxFlex="33" fxLayout="column" class= "img1" fxLayoutAlign="center center">
-            <img mat-card-image src="assets/images/landing/Captura_2020.png"
-              alt="Photo of a Shiba Inu"
-              style="border-radius: 20px;
-              width: 340px;
-             height: 260px;">
-             <h1>Titulo de la noticia</h1>
-             <span>17 Enero, 2020</span>
-             <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                 Ut enim ad minim veniam.</p>
-        </div>
-        <div fxFlex="33"  fxLayout="column" class= "img1" fxLayoutAlign="center center" >
-            <img mat-card-image src="assets/images/landing/photo_2020.png"
-              alt="Photo of a Shiba Inu"
-              style="border-radius: 20px;
-              width: 340px;
-             height: 260px;">
-             <h1>Titulo de la noticia</h1>
-             <span>17 Enero, 2020</span>
-             <p>"Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. 
-                 Ut enim ad minim veniam.</p>
-        </div>
-    </div>
-        
-    </mat-drawer-content>
-
-    <mat-drawer-content>
-
-        <div fxLayout="row" class="footer" fxLayoutAlign="center center" fxLayoutAlign.gt-xs="space-between center" fxFlex>
-            
-            <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center" >
-                <p>Aviso de Privacidad</p>
-                <p>SCIAN</p>
-                <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image" style="width: 150px">
             </div>
 
-            <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
-                 <p>Reglamentos</p>
-                 <p>Datos Abiertos</p>
-                <img src="assets/images/jalisco.svg" class="over-image" style="width: 150px;">
+
+        </mat-drawer-content>
+
+        <mat-drawer-content style="width: 100%;">
+
+            <div fxLayout="row" fxLayoutAlign="center center" fxLayout.xs="column" class="beneficio" style="margin-top:50px;
+        margin-left: 10%; margin-right: 10%; margin-bottom: 50px;">
+                <div fxFlex="60" class="">
+                    <img src="assets/images/landing/iphone.png" class="over-image">
+                </div>
+                <div fxFlex="40">
+                    <h2>Beneficio al tramitar tu licencia en linea</h2>
+                    <ul>
+                        <li>Tramita desde la comodidad de tu casa</li>
+                        <li>Conoce los requisitos en linea</li>
+                        <li>Envia tu documentation en digital de forma facil, acesible y seguara</li>
+                        <li>Evita filas y vueltas a las dependencias municipales</li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </mat-drawer-content>
+
+
+        <mat-drawer-content style="width: 100%;" id="tutoriales">
+
+            <div fxLayout="row" class="videos" fxLayoutAlign="center center">
+                <div fxLayout="column" fxLayoutAlign="center center">
+                    <h1>Como se utiliza visor Urbano?</h1>
+                    <iframe width="900" height="450" style="border-radius: 20px;" src="https://www.youtube.com/embed/V5dLVBpsg7o">
+                    </iframe>
+                    <button mat-raised-button color="accent" class="submit-button" *ngIf="false" style="margin-top: 25px;">
+                        Ver mas tutoriales
+                    </button>
+                </div>
+
+            </div>
+        </mat-drawer-content>
+
+
+        <mat-drawer-content #noticias id="noticias">
+
+            <div class="example-sidenav-content" class="noticias" fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="space-evenly center">
+                <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
+                    <img mat-card-image src="assets/images/landing/photo_2020.png" alt="Photo of Visor">
+                    <h2>Llega Visor Urbano a Colombia</h2>
+                    <span>Octubre 20, 2020</span>
+                    <p>Se lleva a cabo la firma de convenio entre Gobierno de Jalisco & CAS Santander para replicar Visor Urbano.</p>
+                    <a href="https://www.facebook.com/watch/live/?v=262389338527937&ref=watch_permalink" target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                </div>
+                <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
+                    <img mat-card-image src="assets/images/landing/mike.png" alt="Photo of Visor">
+                    <h2>Visor Urbano: Transparency in a Crisis</h2>
+                    <span>Octubre 21, 2020</span>
+                    <p>Conoce cómo Visor Urbano está ayudando a la ciudad durante COVID19 y por qué está siendo replicando a nivel estatal.</p>
+                    <a href="https://www.facebook.com/bloombergdotorg/videos/2798341093820903/" target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                </div>
+                <div fxFlex="33" fxLayout="column" class="img1" fxLayoutAlign="center center">
+                    <img mat-card-image src="assets/images/landing/captura_foro.jpg" alt="Photo of Visor">
+                    <h2 style="text-align: left;">Foro Internacional</h2>
+                    <span>Noviembre 05, 2020</span>
+                    <p>Presentación sobre Visor Urbano y los beneficios la digitalización del catastro en el ordenamiento territorial de una ciudad, en la mesa temática "Institucionalidad y Gobernanza para la Descentralización.</p>
+                    <a href="https://youtu.be/lAH045beGE0?t=15458 " target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                </div>
             </div>
 
-            <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
-                <img src="assets/images/logo.svg" class="over-image" style="width: 240px; height: 114px;">
+        </mat-drawer-content>
+
+        <mat-drawer-content>
+
+            <div fxLayout="row" class="footer" fxLayoutAlign="center center" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <p>Aviso de Privacidad</p>
+                    <p>SCIAN</p>
+                    <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-imagef">
+                </div>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm" target="_blank">Normatividad</a> </p>
+                    <p>
+                        <a href="https://datos.jalisco.gob.mx/" target="_blank">Datos Abiertos</a> </p>
+                    <img src="assets/images/jalisco.svg" class="over-imagef">
+                </div>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <img src="assets/images/logo.svg" class="over-imagef1">
+                </div>
             </div>
-        </div>
-        
-      
-    </mat-drawer-content>
+
+
+        </mat-drawer-content>
     </mat-drawer-container>
 
 
-    
-  </article>
+
+</article>

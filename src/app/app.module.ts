@@ -2,10 +2,8 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterModule, Routes } from '@angular/router';
+import { RouterModule, Routes,ExtraOptions } from '@angular/router';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
-import { MatButtonModule } from '@angular/material/button';
-import { MatIconModule } from '@angular/material/icon';
 import { TranslateModule } from '@ngx-translate/core';
 import { MaterialExtensionsModule } from '@ng-matero/extensions';
 
@@ -19,16 +17,17 @@ import { LayoutModule } from 'app/layout/layout.module';
 import { SampleModule } from 'app/main/sample/sample.module';
 
 
-
-import { MatCheckboxModule } from '@angular/material/checkbox';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
 import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
 import { DefaultInterceptor } from './core/interceptors/default.interceptor';
 
 import { AngularOpenlayersModule } from 'ngx-openlayers';
-
+import { MapaModule } from './routes/mapa/mapa.module';
+import { AuthModule } from './routes/auth/auth.module';
+const routerOptions: ExtraOptions = {
+    anchorScrolling: "enabled",
+    scrollPositionRestoration: 'enabled'
+  }
 const appRoutes: Routes = [
     {
         path      : 'administrador',
@@ -47,7 +46,7 @@ const appRoutes: Routes = [
         path      : 'tablas',
         loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
     },
-
+/*
     {
         path      : 'auth',
         loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
@@ -55,11 +54,12 @@ const appRoutes: Routes = [
     {
         path      : 'mapa',
         loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
-    },
+    },*/
     {
         path      : '**',
-        redirectTo: 'mapa',
+        redirectTo: '',
     }
+    
     
         
 ];
@@ -72,7 +72,7 @@ const appRoutes: Routes = [
         BrowserModule,
         BrowserAnimationsModule,
         HttpClientModule,
-        RouterModule.forRoot(appRoutes,{useHash:false}),
+        RouterModule.forRoot(appRoutes,routerOptions),
         TranslateModule.forRoot(),
         // Material moment date module
         MatMomentDateModule,
@@ -90,7 +90,8 @@ const appRoutes: Routes = [
         PagesModule,
         LayoutModule,
         SampleModule,
-    
+        MapaModule,
+        AuthModule,
 
         //extensions
         MaterialExtensionsModule

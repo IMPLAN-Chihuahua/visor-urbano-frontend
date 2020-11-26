@@ -47,10 +47,6 @@ botones-acciones .mat-icon2 {
 
 .barra-lateral {
     z-index: 4;
-    position: fixed;
-    top: 0;
-    left: 0;
-    padding-top: 100px;
     //display: flex;
     justify-content: center;
     flex-direction: column;
@@ -65,6 +61,13 @@ botones-acciones .mat-icon2 {
     .icon-b {
         font-size: 32px;
     }
+}
+
+.active {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 100px;
 }
 
 .mat-autocomplete-panel {

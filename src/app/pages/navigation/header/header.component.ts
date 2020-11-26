@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewEncapsulation,Input } from '@angular/core';
+import { Component, OnInit,ViewEncapsulation,Input, ViewChild } from '@angular/core';
 import { FuseConfigService } from '@fuse/services/config.service';
 
 
@@ -11,6 +11,7 @@ import { FuseConfigService } from '@fuse/services/config.service';
 })
 export class HeaderComponent implements OnInit {
   @Input() deviceXs: boolean;
+  private section: string;
   constructor(
     private _fuseConfigService: FuseConfigService ,
     
@@ -37,6 +38,15 @@ export class HeaderComponent implements OnInit {
 
 
   ngOnInit(): void {
+  }
+
+  sectionView(section){
+    try {
+        
+        document.querySelector(`#${section}`).scrollIntoView();
+      } catch (e) {
+        console.log(e);
+      }
   }
 
 }
