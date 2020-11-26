@@ -209,13 +209,9 @@ export class MapaViewComponent implements OnInit {
 
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
-                // const capaswms = this.capasWMS;
-                this.capasWMS[0].cqlFilter = `municipio_id=${this.municipio.id}`;
-                // this.capasWMS = [];
+                const capaswms = this.capasWMS;
+                capaswms[0].cqlFilter = `municipio_id=${this.municipio.id}`;
                 console.log('capasWMS', this.capasWMS);
-
-                // this.municipioGeom = response;
-
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
                     const pro = proj4('EPSG:32613', 'EPSG:4326', val)
@@ -231,11 +227,11 @@ export class MapaViewComponent implements OnInit {
                 console.log('this.aolfeature', this.aolfeature.instance.O.geometry);
                 const extent = this.aolfeature.instance.O.geometry.getExtent();
                 setTimeout(() => {
-                    // this.capasWMS = capaswms;
+                    this.capasWMS = capaswms;
                     this.aolview.instance.fit(
                         extent,
                         {easing: ((t: number) => 10)});
-                }, 500);
+                }, 300);
             },
             error => console.log(error)
         );
