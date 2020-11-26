@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ViewChild, Renderer2} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
@@ -34,10 +34,13 @@ export class MapaViewComponent implements OnInit {
                 private dialog: MatDialog,
                 private _fuseMatchMediaService: FuseMatchMediaService,
                 private _mediaObserver: MediaObserver,
+                private _renderer: Renderer2,
                 ) {
+                    console.log(this.barraLateral);
                     this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
                         console.log(res.mqAlias,'Alias');
                         this.activeMedia = res.mqAlias ;
+                        
                       })
     }
     activeMedia;
@@ -80,6 +83,8 @@ export class MapaViewComponent implements OnInit {
         nombre: ''
     };
 
+    
+
     predioForm: FormGroup;
 
     filteredOptions: Observable<Municipio[]>;
@@ -110,9 +115,15 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('tramiteList') tramiteList: ElementRef;
     @ViewChild('toolTipT') toolTipT;
 
+    @ViewChild('barraLateral', {static: true}) barraLateral:ElementRef;
+
     @Input('idMunicipio') idActualIngresado: string;
 
     ngOnInit(): void {
+        console.log(this.barraLateral);
+        if(this.activeMedia=='xs'){
+            this.removeActive();
+        }
         console.log(this.idActualIngresado, 'Municipio acutal');
         this.capasWMS = [
             {
@@ -300,6 +311,10 @@ export class MapaViewComponent implements OnInit {
                         this.aolview.instance.fit(
                             extent, {easing: ol.easing.upAndDown(0.5), padding: [100, 100, 100, 100]});
                     }, 100);
+
+                    if(this.activeMedia=='xs'){
+                        this.addActive();
+                    }
 
                     this.predioCoords = poly;
 
@@ -524,6 +539,13 @@ export class MapaViewComponent implements OnInit {
         this.actividadSelected = v.codigo;
         this.actividaddSeleccionada = v.SCIAN;
         this.predioForm.get('nombre').errors
+    }
+
+    addActive(){
+        this._renderer.addClass(this.barraLateral.nativeElement, 'active');
+    }
+    removeActive(){
+        this._renderer.removeClass(this.barraLateral.nativeElement, 'active');
     }
 
     private _filter(nombre: string): Municipio[] {
