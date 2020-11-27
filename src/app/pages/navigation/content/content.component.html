@@ -2,7 +2,7 @@
 
 
     <mat-drawer-container>
-        <mat-drawer-content fxLayout="column" fxLayout.xs="column" layout="column" class="inicio-banner">
+        <mat-drawer-content fxLayout="column" layout="column" class="inicio-banner">
             <div class="row parte1" fxLayout fxLayoutAlign="center" fxLayoutGap.xs="0">
                 <div class="" fxFlex="45">
                     <h1 class="jalisco">Visor Urbano Jalisco</h1>
@@ -144,8 +144,9 @@
                 fxFlex>
 
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
-                    <p>Aviso de Privacidad</p>
-                    <p>SCIAN</p>
+
+                    <p (click)="openDialogAvisos()">Aviso de Privacidad</p>
+                    <p (click)="openDialogScian()"> SCIAN</p>
                     <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-imagef" >
                 </div>
 

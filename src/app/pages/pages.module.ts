@@ -14,6 +14,10 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MaterialModule } from 'app/material.module';
 import { MatListModule } from '@angular/material/list';
 import { ContentComponent } from './navigation/content/content.component';
+import { DialogContactosComponent } from './dialogs/dialog-contactos/dialog-contactos.component';
+import { DialogVUComponent } from './dialogs/dialog-vu/dialog-vu.component';
+import { DialogAvisosPrivacidadComponent } from './dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component';
+import { DialogScianComponent } from './dialogs/dialog-scian/dialog-scian.component';
 
 
 
@@ -30,7 +34,11 @@ const routes = [
   declarations: [
     LandingComponent,
     HeaderComponent,
-    ContentComponent
+    ContentComponent,
+    DialogContactosComponent,
+    DialogVUComponent,
+    DialogAvisosPrivacidadComponent,
+    DialogScianComponent
   ],
   imports: [
     RouterModule.forChild(routes),
