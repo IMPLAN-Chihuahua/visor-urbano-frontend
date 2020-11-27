@@ -390,18 +390,18 @@
         </aol-layer-vector>
 
 
-        <aol-layer-vector zIndex="10">
+        <aol-layer-vector zIndex="10" *ngIf="busquedaDomicilioCoords.length > 0">
             <aol-source-vector>
                 <aol-feature #puntoDomicilio>
-                    <aol-geometry-point>
-                        <aol-coordinate [x]="-102.5" [y]="20.5" [srid]="'EPSG:4326'"></aol-coordinate>
+                    <aol-geometry-point >
+                        <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]" [srid]="'EPSG:4326'"></aol-coordinate>
                     </aol-geometry-point>
                     <aol-style>
                         <aol-style-icon [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
                         </aol-style-icon>
                         <aol-style-circle [radius]="10">
-                            <aol-style-stroke [color]="'black'" [width]="2"></aol-style-stroke>
-                            <aol-style-fill [color]="'green'"></aol-style-fill>
+                            <aol-style-stroke [color]="'white'" [width]="2"></aol-style-stroke>
+                            <aol-style-fill [color]="'#7edd76'"></aol-style-fill>
                         </aol-style-circle>
                     </aol-style>
                 </aol-feature>
