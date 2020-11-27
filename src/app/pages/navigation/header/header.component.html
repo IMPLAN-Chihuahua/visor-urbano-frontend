@@ -12,15 +12,14 @@
             <button *ngIf="deviceXs" mat-icon-button [matMenuTriggerFor]="menu">
           <mat-icon>more_vert</mat-icon>
         </button>
-        <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;" >
-            <button mat-button class="button-b">Inicio</button>
-            <button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button>
-            <button mat-button class="button-b">Mapa</button>
-            <button mat-button class="button-b">Tutoriales</button>
-            <button mat-button class="button-b">Noticias</button>
-            <button mat-button (click)="openDialog()" class="button-b">Contactos</button>
-
-            <button mat-button  *ngIf="false">
+            <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;">
+                <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>
+                <button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button>
+                <button mat-button class="button-b" routerLink="/mapa" routerLinkActive="active">Mapa</button>
+                <button mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</button>
+                <button mat-button class="button-b" (click)="sectionView('noticias')">Noticias</button>
+                <button mat-button (click)="openDialog()" class="button-b">Contactos</button>
+                <button mat-button *ngIf="false">
                 <mat-icon>account_circle</mat-icon>
               </button>
             </div>
@@ -28,19 +27,14 @@
         </div>
     </mat-toolbar-row>
     <mat-toolbar-row *ngIf="deviceXs" fxLayoutAlign="space-between end">
-      <button mat-button>Home</button>
-      <button mat-button>About us</button>
-      <button mat-button>Contact us</button>
+        <button mat-button>Home</button>
+        <button mat-button>About us</button>
+        <button mat-button>Contact us</button>
 
     </mat-toolbar-row>
-  </mat-toolbar>
-  <!-- Menu Items -->
-  <mat-menu #menu="matMenu" fxLayoutAlign="end">
-    <button mat-menu-item>Item 1</button>
-    <button mat-menu-item>Item 2</button>
-  </mat-menu>
-
 </mat-toolbar>
+
+
 <!-- Menu Items -->
 <mat-menu #menu="matMenu" fxLayoutAlign="end">
     <button mat-button class="button-b">Inicio</button>

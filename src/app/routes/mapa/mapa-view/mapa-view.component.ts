@@ -17,12 +17,14 @@ import {MatDialog} from '@angular/material/dialog';
 import { DialogSuccessComponent } from '../dialog-success/dialog-success.component';
 import { FuseMatchMediaService } from '@fuse/services/match-media.service';
 import { MediaObserver, MediaChange } from '@angular/flex-layout';
+import { fuseAnimations } from '@fuse/animations';
 
 
 @Component({
     selector: 'app-mapa-view',
     templateUrl: './mapa-view.component.html',
-    styleUrls: ['./mapa-view.component.scss']
+    styleUrls: ['./mapa-view.component.scss'],
+    animations : fuseAnimations
 })
 export class MapaViewComponent implements OnInit {
     active: boolean;
@@ -40,10 +42,18 @@ export class MapaViewComponent implements OnInit {
                     this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
                         console.log(res.mqAlias,'Alias');
                         this.activeMedia = res.mqAlias ;
-                        
+                        if(this.activeMedia=='xs'){
+                            this.removeActive();
+                        }else{
+                            this.addActive();
+                            this.barraOpen=true;
+                        }
                       })
     }
+    errorFormulario=false;
     activeMedia;
+    barraOpen=false;
+    barraIOpen=false;
     municipioControl = new FormControl();
     mapaBaseControl = new FormControl();
     municipios: Municipio[] = [];
@@ -121,10 +131,7 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
-        console.log(this.barraLateral);
-        if(this.activeMedia=='xs'){
-            this.removeActive();
-        }
+        
         console.log(this.idActualIngresado, 'Municipio acutal');
         this.capasWMS = [
             {
@@ -282,7 +289,8 @@ export class MapaViewComponent implements OnInit {
     }
 
     cancelarTramite() {
-        this.tramiteList.nativeElement.style.cssText = 'display:none';
+        this.barraIOpen=false;
+        //this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
     }
 
@@ -306,7 +314,8 @@ export class MapaViewComponent implements OnInit {
             centros_salud: [],
             edificios_gobierno: [],
         };
-        this.tramiteList.nativeElement.style.cssText = 'display:none';
+        this.barraIOpen=false;
+        //this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
         const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
         console.log(w);
@@ -327,9 +336,6 @@ export class MapaViewComponent implements OnInit {
                             extent, {easing: ol.easing.easeIn(0.5), padding: [100, 100, 100, 100]});
                     }, 100);
 
-                    if(this.activeMedia=='xs'){
-                        this.addActive();
-                    }
 
                     this.predioCoords = poly;
 
@@ -408,7 +414,8 @@ export class MapaViewComponent implements OnInit {
                             console.log('this.datosPredio', this.datosPredio);
                             this.construccionCoords = bloques;
                         }
-                        this.tramiteList.nativeElement.style.cssText = 'display:inline';
+                        this.barraIOpen=true;
+                        //this.tramiteList.nativeElement.style.cssText = 'display:inline';
                         // alert(JSON.stringify(this.datosPredio));
                     });
                     this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
@@ -481,9 +488,12 @@ export class MapaViewComponent implements OnInit {
     }
 
     consultarRequisitos() {
-        console.log(this.predioForm.get('nombre'));
+        console.log(this.predioForm);
         if (this.predioForm.valid) {
+            this.errorFormulario=false;
             this.dataEnvioPredio = this.predioForm.value;
+        }else{
+            this.errorFormulario = true;;
         }
 
 
@@ -559,10 +569,12 @@ export class MapaViewComponent implements OnInit {
     }
 
     addActive(){
-        this._renderer.addClass(this.barraLateral.nativeElement, 'active');
+        this.barraOpen=true;
+       // this._renderer.addClass(this.barraLateral.nativeElement, 'active');
     }
     removeActive(){
-        this._renderer.removeClass(this.barraLateral.nativeElement, 'active');
+        this.barraOpen=false;
+      //  this._renderer.removeClass(this.barraLateral.nativeElement, 'active');
     }
 
     private _filter(nombre: string): Municipio[] {
