@@ -6,6 +6,9 @@ export const environment = {
     production: false,
     hmr       : false,
     SERVER_ORIGIN: 'http://localhost:8000/',
+    SERVER_ORIGIN_GEO_SERVER: 'http://localhost:8000/',
+    SERVER_ORIGIN_MAPA_JALISCO: 'http://localhost:8000/',
+    SERVER_ORIGIN_DJANGO: 'http://localhost:8000/',
 };
 
 /*
