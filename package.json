@@ -1,6 +1,6 @@
 {
-    "name": "fuse",
-    "version": "10.0.0",
+    "name": "visoru-urbano-jalisco",
+    "version": "0.1.1",
     "license": "https://themeforest.net/licenses/terms/regular",
     "scripts": {
         "ng": "ng",

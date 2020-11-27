@@ -11,7 +11,7 @@ article {
         z-index: -1;
         overflow-x: hidden;
         overflow-y: scroll;
-        transform: translateZ(-1px) scale(2);
+        // transform: translateZ(-1px) scale(2);
     }
     .banner {
         background-image: url('/assets/images/landing/img_banner_home.png');
@@ -70,8 +70,9 @@ article {
     }
     .footer p {
         text-align: left;
+        cursor: pointer;
         a {
-            color: #70CE68;
+            color: #70CE68!important;
         }
     }
     .videos {
