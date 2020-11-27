@@ -1,10 +1,10 @@
-import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ViewChild, Renderer2} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
 import {MapaBase} from '../../../models/mapa/MapaBase';
 import {CapaMapa} from '../../../models/mapa/CapaMapa';
-import {Observable} from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import {CapaWMS} from '../../../models/mapa/CapaWMS';
 // @ts-ignore
 import proj4 from 'proj4';
@@ -29,7 +29,7 @@ import { fuseAnimations } from '@fuse/animations';
 export class MapaViewComponent implements OnInit {
     active: boolean;
     nombre: string;
-
+    private mediaSub: Subscription;
     constructor(private apivujService: MapaService,
                 private router: Router,
                 private _formBuilder: FormBuilder,
@@ -50,6 +50,7 @@ export class MapaViewComponent implements OnInit {
                         }
                       })
     }
+    @ViewChild('barraLateral', {static: true}) barraLateral:ElementRef;
     errorFormulario=false;
     activeMedia;
     barraOpen=false;
