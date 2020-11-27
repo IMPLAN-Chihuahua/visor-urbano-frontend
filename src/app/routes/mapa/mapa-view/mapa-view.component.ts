@@ -1,17 +1,17 @@
-import {Component, ElementRef, Input, OnInit, ViewChild, Renderer2} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
 import {MapaBase} from '../../../models/mapa/MapaBase';
 import {CapaMapa} from '../../../models/mapa/CapaMapa';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {CapaWMS} from '../../../models/mapa/CapaWMS';
 // @ts-ignore
 import proj4 from 'proj4';
-import { map, startWith } from 'rxjs/operators';
-import { Router } from '@angular/router';
-import { style } from '@angular/animations';
-import { FuseUtils } from '@fuse/utils/index';
+import {map, startWith} from 'rxjs/operators';
+import {Router} from '@angular/router';
+import {style} from '@angular/animations';
+import {FuseUtils} from '@fuse/utils/index';
 import * as ol from 'openlayers';
 import {MatDialog} from '@angular/material/dialog';
 import { DialogSuccessComponent } from '../dialog-success/dialog-success.component';
@@ -29,7 +29,7 @@ import { fuseAnimations } from '@fuse/animations';
 export class MapaViewComponent implements OnInit {
     active: boolean;
     nombre: string;
-    private mediaSub: Subscription;
+
     constructor(private apivujService: MapaService,
                 private router: Router,
                 private _formBuilder: FormBuilder,
@@ -93,8 +93,6 @@ export class MapaViewComponent implements OnInit {
     };
     buscar_domicilio = "";
 
-    
-
     predioForm: FormGroup;
 
     filteredOptions: Observable<Municipio[]>;
@@ -125,8 +123,6 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('tramiteList') tramiteList: ElementRef;
     @ViewChild('toolTipT') toolTipT;
 
-    @ViewChild('barraLateral', {static: true}) barraLateral:ElementRef;
-
     @Input('idMunicipio') idActualIngresado: string;
 
 
@@ -152,12 +148,9 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getMunicipios().subscribe(
             response => {
                 this.municipios = response;
-                console.log('this.municipios');
-                console.log(this.municipios);
-                if (this.idActualIngresado) {
+                if (this.idActualIngresado != '') {
                     this.idActualIngresado = this.idActualIngresado.replace(/-/g, " ")
                     let i = FuseUtils.filterArrayByString(this.municipios, this.idActualIngresado);
-                    console.log(i, 'Información del actual municipio filter array');
                     this.municipio = i[0];
                     this.municipioSelected();
                 }
@@ -174,7 +167,6 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getWFSFeature(
             `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
         ).subscribe(estado => {
-            console.log("Estado: ", estado)
             this.estadoCoords = [];
             estado.features[0].geometry.coordinates[0].forEach(val => {
                 this.estadoCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
@@ -207,48 +199,36 @@ export class MapaViewComponent implements OnInit {
         });
         console.log(this.predioForm);
     }
-  
 
     displayFn(municipio: Municipio): string {
         if (municipio) {
-            console.log(municipio);
             this.municipioId = municipio.id;
             this.municipio = municipio;
-            console.log(this);
-            console.log(this.municipioId);
-            // this.getMunicipios(municipio.id);
             return municipio && municipio.nombre ? municipio.nombre : '';
         }
     }
 
 
     getMunicipioId(): number {
-        console.log('getMunicipioId aqui', this.municipio.id);
         return this.municipio.id;
     }
 
     municipioSelected(): void {
-        console.log('changed');
         this.direccionInput = false;
-        console.log(this.filteredOptions, 'Opciones');
         this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
-        console.log(this.municipio);
         this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
-
-                this.actividadesEconomicas = response;
-                this.filteredActividades = response;
-                console.log(this.actividadesEconomicas);
-                this.filteredActividades = this.controlActividades.valueChanges
-                    .pipe(startWith(''), map(value => this._filterActividades(value)));
-            }, error => {
-            });
+            this.actividadesEconomicas = response;
+            this.filteredActividades = response;
+            this.filteredActividades = this.controlActividades.valueChanges
+                .pipe(startWith(''), map(value => this._filterActividades(value)));
+        }, error => {
+        });
 
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
                 const capaswms = this.capasWMS;
                 capaswms[0].cqlFilter = `municipio_id=${this.municipio.id}`;
                 this.capasWMS = [];
-                console.log('capasWMS', this.capasWMS);
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
@@ -266,9 +246,6 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getCapasMunicipio(this.municipio.id).subscribe(
             response => {
                 this.capasMunicipio = response;
-                console.log('this.capasMunicipio');
-                console.log(response);
-                console.log(this.capasMunicipio);
             },
             error => console.log(error)
         );
@@ -296,12 +273,30 @@ export class MapaViewComponent implements OnInit {
 
     ubicar_domicilio(domicilio) {
         console.log("domicilio", domicilio)
+        console.log("municipio", this.municipio)
+
+        this.apivujService.getGoogleMapsGeo(
+            `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+        ).subscribe(res_domicilio => {
+            console.log("google", res_domicilio)
+            if (res_domicilio.results.length > 0) {
+                console.log("coord, ", res_domicilio.results)
+                const coord = {coordinate: [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]}
+                console.log("coord: ", coord)
+                console.log("aolmap", this.aolmap.instance.getView().calculateExtent(this.aolmap.instance.getSize()))
+                //const mapExtent = this.aolview.getView().calculateExtent(this.aolview.getSize());
+                //console.log("mapExtent", mapExtent)
+                this.getCoord(coord)
+
+            }
+        });
     }
 
 
     getCoord(event: any): void {
         this.actividaddSeleccionada = '';
         this.datosDinamicosActual = new Object();
+        console.log("event.coordinate", event.coordinate)
         this.datosPredio = {
             localidad: {},
             colonia: {},
@@ -345,12 +340,10 @@ export class MapaViewComponent implements OnInit {
                                 return p[0] + ' ' + p[1];
                             }).join(', ') + ')';
                         }).join(', ') + ')';
-                    // console.log(wktstr);
                     this.apivujService.getWFSFeature(
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
                         if (r101.numberMatched > 0) {
-                            console.log('r101', r101);
                             this.datosPredio.escuelas = r101;
                         }
                     });
@@ -358,7 +351,6 @@ export class MapaViewComponent implements OnInit {
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r102&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r102 => {
                         if (r102.numberMatched > 0) {
-                            console.log('r102', r102);
                             this.datosPredio.centros_salud = r102;
                         }
                     });
@@ -366,7 +358,6 @@ export class MapaViewComponent implements OnInit {
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r104 => {
                         if (r104.numberMatched > 0) {
-                            console.log('r104', r104);
                             this.datosPredio.edificios_gobierno = r104;
                         }
                     });
@@ -375,7 +366,6 @@ export class MapaViewComponent implements OnInit {
                     ).subscribe(localidad => {
                         this.datosPredio.localidad = {}
                         if (localidad.numberMatched > 0) {
-                            console.log('localidad', localidad);
                             this.datosPredio.localidad = localidad.features[0].properties;
                         }
                     });
@@ -384,7 +374,6 @@ export class MapaViewComponent implements OnInit {
                     ).subscribe(colonia => {
                         this.datosPredio.colonia = {}
                         if (colonia.numberMatched > 0) {
-                            console.log('colonia', colonia);
                             this.datosPredio.colonia = colonia.features[0].properties;
                         }
                     });
@@ -392,7 +381,6 @@ export class MapaViewComponent implements OnInit {
                         `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(denue => {
                         if (denue.numberMatched > 0) {
-                            console.log('denue', denue);
                             this.datosPredio.denue = denue;
                         }
                     });
@@ -401,7 +389,6 @@ export class MapaViewComponent implements OnInit {
                     ).subscribe(res => {
                         this.construccionCoords = [];
                         if (res.numberMatched > 0) {
-                            console.log('segundo subscribe', res);
                             const bloques = [];
                             res.features.forEach(feat => {
                                 const featpoly = [];
@@ -419,10 +406,8 @@ export class MapaViewComponent implements OnInit {
                         // alert(JSON.stringify(this.datosPredio));
                     });
                     this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
-
                             console.log(response);
                             response.data.forEach(element => {
-                                console.log(element);
                                 this.datosDinamicosActual[element.name] = element;
                                 if (element.requerido == 3) {
                                     this.datosDinamicosActual[element.name].visible = false;
@@ -503,35 +488,35 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['codigo_scian'] = this.actividadSelected;
         this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
         this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
-        
+
         switch (this.datosDinamicosActual['quien_tramita'].value) {
             case 'carta_poder':
-              this.dataEnvioPredio['caracter']='Carta poder';
-              if(this.datosDinamicosActual['carta_poder_rad'].value=='persona_fisica'){
-                  this.dataEnvioPredio['tipo_persona']='Fisica';
-              }else{
-                  this.dataEnvioPredio['tipo_persona']='Moral';
-              }
+                this.dataEnvioPredio['caracter'] = 'Carta poder';
+                if (this.datosDinamicosActual['carta_poder_rad'].value == 'persona_fisica') {
+                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                } else {
+                    this.dataEnvioPredio['tipo_persona'] = 'Moral';
+                }
                 break;
             case 'propietario':
-              this.dataEnvioPredio['caracter']='Propietario';
-              if(this.datosDinamicosActual['propietario_rad'].value=='propietario_i'){
-                  this.dataEnvioPredio['tipo_persona']='Fisica';
-              }else{
-                  this.dataEnvioPredio['tipo_persona']='Moral';
-              }
+                this.dataEnvioPredio['caracter'] = 'Propietario';
+                if (this.datosDinamicosActual['propietario_rad'].value == 'propietario_i') {
+                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                } else {
+                    this.dataEnvioPredio['tipo_persona'] = 'Moral';
+                }
                 break;
             case 'arrendatario':
-              this.dataEnvioPredio['caracter']='Arrendatario';
-              if(this.datosDinamicosActual['arrendatario_rad'].value=='arrendatario_i'){
-                  this.dataEnvioPredio['tipo_persona']='Fisica';
-              }else{
-                  this.dataEnvioPredio['tipo_persona']='Moral';
-              }
+                this.dataEnvioPredio['caracter'] = 'Arrendatario';
+                if (this.datosDinamicosActual['arrendatario_rad'].value == 'arrendatario_i') {
+                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                } else {
+                    this.dataEnvioPredio['tipo_persona'] = 'Moral';
+                }
                 break;
-        
+
         }
-        
+
 
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.value) {
@@ -541,7 +526,7 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
 
         console.log(this.dataEnvioPredio);
-        this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x:any) => {
+        this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
             this.cancelarTramite();
             this.openSuccessDialog();
             window.open(x.data.url, "_blank");
@@ -550,7 +535,7 @@ export class MapaViewComponent implements OnInit {
 
     }
 
-    openSuccessDialog(): void{
+    openSuccessDialog(): void {
         let dialogRef = this.dialog.open(DialogSuccessComponent, {
             width: '505px',
             height: '479px',
