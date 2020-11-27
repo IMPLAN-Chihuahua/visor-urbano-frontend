@@ -1,19 +1,34 @@
-.mat-toolbar{
+.mat-toolbar {
     button .mat-button-wrapper {
-        font: normal normal normal 14px/18px Red Hat Display;
+        font: Red Hat Display;
         letter-spacing: 0px;
         color: #48494B;
-    
+        padding: 8px;
+        height: 100% !important;
     }
-    button .mat-button-wrapper:hover{
-        color:#65C65D;
+    .active {
+        .mat-button-wrapper {
+            font: Red Hat Display;
+            color: #65C65D;
+            padding: 8px;
+        }
         border-style:solid;
         border-width: 0px 0px 3px 0px;
-        padding:8px;
+        border-color: #65C65D !important;
     }
-    .mat-icon{
+    .button-b:hover {
+        .mat-button-wrapper {
+            font: Red Hat Display;
+            color: #65C65D;
+            padding: 8px;
+        }
+        border-style:solid;
+        border-width: 0px 0px 3px 0px;
+        border-color: #65C65D !important;
+    }
+    .mat-icon {
         color: #65C65D;
-        width: 30px;  
+        width: 30px;
         height: 30px;
     }
 }

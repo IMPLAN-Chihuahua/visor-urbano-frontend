@@ -18,15 +18,17 @@ import { DialogSuccessComponent } from './dialog-success/dialog-success.componen
 
 const routes = [
     {
-        path     : '',
+        path     : 'mapa',
         redirectTo: '/mapa/',
-        component: MapaComponent,
         pathMatch: 'full'
+        
     },
     {
-        path     : ':id',
-        component: MapaComponent
-    }
+        path     : 'mapa/:id',
+        //redirectTo: '/mapa/',
+        component: MapaComponent,
+        
+    },
 ];
 
 @NgModule({

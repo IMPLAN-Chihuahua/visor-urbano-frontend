@@ -1,35 +1,42 @@
-article{
- 
-    .banner{
-        background-image: url('/assets/images/landing/img_banner_home.png')
-                                 ;
-            background-repeat: no-repeat,
-                no-repeat,
-                no-repeat;
-                background-size: contain;
-
+article {
+    perspective: 1px;
+    transform-style: preserve-3d;
+    .inicio-banner {
+        width: 100%;
+        height: 450px;
+        margin-top: 40px;
+        margin-left: 20%;
+        flex: 1 0 auto;
+        position: relative;
+        z-index: -1;
+        overflow-x: hidden;
+        overflow-y: scroll;
+        transform: translateZ(-1px) scale(2);
     }
-    .submit-button{
+    .banner {
+        background-image: url('/assets/images/landing/img_banner_home.png');
+        background-repeat: no-repeat, no-repeat, no-repeat;
+        background-size: contain;
+    }
+    .submit-button {
         width: 280px;
-        color:  #FFFFFF !important;
-
-                            height: 40px;
-                            background: #70CE68 0% 0% no-repeat padding-box !important;
-                            box-shadow: 0px 10px 20px #90969514;
-                            border-radius: 20px;
-                            opacity: 1;
-                            text-align: center;
+        color: #FFFFFF !important;
+        height: 40px;
+        background: #70CE68 0% 0% no-repeat padding-box !important;
+        box-shadow: 0px 10px 20px #90969514;
+        border-radius: 20px;
+        opacity: 1;
+        text-align: center;
     }
-    .parte1 p{
+    .parte1 p {
         margin: 50px 0 12px;
         font-size: 25px;
         line-height: 47px;
     }
-    .container{
+    .container {
         justify-content: center;
-
     }
-    .jalisco{
+    .jalisco {
         font: var(--unnamed-font-style-normal) normal var(--unnamed-font-weight-bold) 50px/66px var(--unnamed-font-family-red-hat-display);
         letter-spacing: var(--unnamed-character-spacing-0);
         text-align: left;
@@ -37,53 +44,60 @@ article{
         letter-spacing: 0px;
         color: #161617;
     }
-        
-        
-        
-
-        body.theme-default .mat-raised-button.mat-accent{
-            background-color: #70CE68 0% 0% no-repeat padding-box !important;
+    body.theme-default .mat-raised-button.mat-accent {
+        background-color: #70CE68 0% 0% no-repeat padding-box !important;
+    }
+    .footer {
+        font-size: 18px;
+        font-weight: bold;
+        background-image: url('/assets/images/landing/img_footer.svg');
+        background-repeat: no-repeat, no-repeat, no-repeat;
+        height: 323px;
+        background-size: cover;
+        font-weight: bold;
+        padding-top: 100px;
+        margin-top: 80px;
+        color: #70CE68;
+    }
+    .footer {
+        .over-imagef {
+            width: 150px;
         }
-          
-        .footer{
-            font-size: 18px;
-            font-weight: bold;
-            background-image: url('/assets/images/landing/img_footer.svg')
-                                 ;
-            background-repeat: no-repeat,
-                no-repeat,
-                no-repeat;
-                height: 323px;
-                background-size: cover;
-                font-weight: bold;
-                padding-top: 100px;
-                margin-top:80px;
-                color: #70CE68;
+        .over-imagef1 {
+            width: 240px;
+            height: 114px;
         }
-
-        .footer p{
-            text-align: left;
-
+    }
+    .footer p {
+        text-align: left;
+        a {
+            color: #70CE68;
         }
-        .videos h1{
-            font-size: 40px;
-            font-weight: bold;
-        }
-       .noticias{
-         font-weight: bold;
-       }
-        
-       .noticias p{
-           width: 340px;
-       }
-       
-       .noticias span{
+    }
+    .videos {
+        background: #F6FAFA 0% 0% no-repeat padding-box;
+        padding-bottom: 10px;
+    }
+    .videos h1 {
+        font-size: 40px;
+        font-weight: bold;
+    }
+    .noticias {
+        font-weight: bold;
+        margin-top: 50px;
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+    .noticias p {
+        width: 340px;
+    }
+    .noticias span {
         color: #70CE68;
         font-weight: bold;
         font-size: 13px;
         margin-bottom: 10px;
-       }
-    .consulta{
+    }
+    .consulta {
         margin: auto;
         margin-top: 30px;
         width: 598px;
@@ -95,60 +109,60 @@ article{
         color: #161617;
         opacity: 1;
         text-align: center;
-            font-size: 100px bold;
+        font-size: 100px bold;
     }
-    
-    .licencia-requisitos{
-        margin-left: 10%;
-        margin-right: 10%;
+    .licencia-requisitos {
+        //margin-left: 10%;
+        //margin-right: 10%;
         background-color: #F6FAFA;
     }
-     
-    .licencia-items{
+    .licencia-items {
         margin-left: 15%;
         margin-right: 15%;
+        margin-top: 80px;
     }
-
-    img.over-image1{
-      margin-bottom: 20px;
+    img.over-image1 {
+        margin-bottom: 20px;
     }
-
-    .licencia-requisitos span{
+    .img1 img {
+        border-radius: 20px;
+        width: 340px;
+        height: 260px;
+    }
+    .licencia-requisitos span {
         font-weight: bold;
         text-align: center;
         font: normal normal bold 16px/21px Red Hat Display;
         letter-spacing: 0px;
         color: #327274;
-        
     }
-
-    .beneficio h1{
-
+    .beneficio h1 {
         font: normal normal 900 50px/66px Red Hat Display;
         height: 66px;
         letter-spacing: 0px;
         color: #161617;
         opacity: 1;
     }
-  
-  
-    .beneficio ul{
-       
-            list-style: none; /* Remove default bullets */
-            font-size: 20px;
-            line-height: 50px;
-          
+    .beneficio h2 {
+        margin-bottom: 30px;
+        font-size: 40px;
+        line-height: 50px;
+        font-weight: bolder;
     }
-
+    .beneficio ul {
+        list-style: none;
+        /* Remove default bullets */
+        font-size: 20px;
+        line-height: 50px;
+    }
     .beneficio ul li::before {
-        content: "\2022";  
-        color: #70CE68; 
-        font-weight: bold; 
-        display: inline-block; 
+        content: "\2022";
+        color: #70CE68;
+        font-weight: bold;
+        display: inline-block;
         width: 1em;
-        margin-left: -1em; 
-      }
-
+        margin-left: -1em;
+    }
     .content-mob {
         position: absolute;
         top: 113px;
@@ -156,34 +170,23 @@ article{
         right: 0px;
         bottom: 0px;
         overflow-y: scroll;
-    
     }
-    
     .example-card {
         max-width: 320px;
         margin: 0px 5px 5px 0px;
     }
-    
     .example-header-image {
         background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
         background-size: cover;
     }
-    
-
     .example-sidenav-content:first-child {
         margin: 10px 5px 5px 5px;
     }
-    
     .list-width {
         width: 200px;
-    
     }
-    
     .list-item:hover {
         background-color: rgba(83, 83, 83, 0.178);
         cursor: pointer;
     }
-
-  
-    
 }
