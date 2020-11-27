@@ -51,7 +51,9 @@ export class MapaViewComponent implements OnInit {
                       })
     }
     @ViewChild('barraLateral', {static: true}) barraLateral:ElementRef;
+    @ViewChild('formularioDinamico') formularioDinamico:ElementRef;
     errorFormulario=false;
+    errorFormularioMessage=[];
     activeMedia;
     barraOpen=false;
     barraIOpen=false;
@@ -95,6 +97,7 @@ export class MapaViewComponent implements OnInit {
     buscar_domicilio = "";
 
     predioForm: FormGroup;
+    predioForm2: FormGroup;
 
     filteredOptions: Observable<Municipio[]>;
     filteredActividades: Observable<any[]>;
@@ -112,7 +115,7 @@ export class MapaViewComponent implements OnInit {
     datosDinamicosActual = new Object();
 
     actividadSelected;
-
+    cargandoMunicipio=false;
     dataEnvioPredio: any = new Object();
 
     // @ViewChild('aolview') aolview: ElementRef;
@@ -218,6 +221,7 @@ export class MapaViewComponent implements OnInit {
         this.direccionInput = false;
         this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
         this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
+            this.cargandoMunicipio=true;
             this.actividadesEconomicas = response;
             this.filteredActividades = response;
             this.filteredActividades = this.controlActividades.valueChanges
@@ -406,17 +410,21 @@ export class MapaViewComponent implements OnInit {
                         //this.tramiteList.nativeElement.style.cssText = 'display:inline';
                         // alert(JSON.stringify(this.datosPredio));
                     });
+                    this.cargandoMunicipio=true;
                     this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
                             console.log(response);
+                            
                             response.data.forEach(element => {
                                 this.datosDinamicosActual[element.name] = element;
                                 if (element.requerido == 3) {
                                     this.datosDinamicosActual[element.name].visible = false;
                                 }
                             });
+                            this.cargandoMunicipio=false;
                             this.camposDiamicosMunicipio = response.data;
                         }
                         , error => {
+                            this.cargandoMunicipio=false;
                         });
 
                     this.apivujService.getGoogleMapsGeo(
@@ -518,12 +526,30 @@ export class MapaViewComponent implements OnInit {
 
         }
 
-
+        
+        
         this.camposDiamicosMunicipio.forEach(element => {
-            if (element.value) {
-                camposDinamicos[element.name] = element.value;
+            if(element.requerido==1){
+                if (element.value) {
+                    camposDinamicos[element.name] = element.value;
+                }else{
+                    this.errorFormularioMessage.push(element.description);
+                    this.errorFormulario=true;
+                }
+            }if(element.requerido==3 && this.datosDinamicosActual[element.name].visible){
+                if (element.value) {
+                    camposDinamicos[element.name] = element.value;
+                }else{
+                    this.errorFormularioMessage.push(element.description);
+                    this.errorFormulario=true;
+                }
             }
+            
         });
+        console.log(this.errorFormularioMessage);
+        if(this.errorFormulario==true){
+            return;
+        }
         this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
 
         console.log(this.dataEnvioPredio);
