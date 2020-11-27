@@ -1,10 +1,10 @@
-import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ViewChild, Renderer2} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
 import {MapaBase} from '../../../models/mapa/MapaBase';
 import {CapaMapa} from '../../../models/mapa/CapaMapa';
-import {Observable} from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import {CapaWMS} from '../../../models/mapa/CapaWMS';
 // @ts-ignore
 import proj4 from 'proj4';
@@ -14,21 +14,23 @@ import {style} from '@angular/animations';
 import {FuseUtils} from '@fuse/utils/index';
 import * as ol from 'openlayers';
 import {MatDialog} from '@angular/material/dialog';
-import { DialogSuccessComponent } from '../dialog-success/dialog-success.component';
-import { FuseMatchMediaService } from '@fuse/services/match-media.service';
-import { MediaObserver, MediaChange } from '@angular/flex-layout';
-import { fuseAnimations } from '@fuse/animations';
+import {DialogSuccessComponent} from '../dialog-success/dialog-success.component';
+import {FuseMatchMediaService} from '@fuse/services/match-media.service';
+import {MediaObserver, MediaChange} from '@angular/flex-layout';
+import {fuseAnimations} from '@fuse/animations';
+import * as turf from '@turf/turf';
 
 
 @Component({
     selector: 'app-mapa-view',
     templateUrl: './mapa-view.component.html',
     styleUrls: ['./mapa-view.component.scss'],
-    animations : fuseAnimations
+    animations: fuseAnimations
 })
 export class MapaViewComponent implements OnInit {
     active: boolean;
     nombre: string;
+    private mediaSub: Subscription;
 
     constructor(private apivujService: MapaService,
                 private router: Router,
@@ -37,28 +39,31 @@ export class MapaViewComponent implements OnInit {
                 private _fuseMatchMediaService: FuseMatchMediaService,
                 private _mediaObserver: MediaObserver,
                 private _renderer: Renderer2,
-                ) {
-                    console.log(this.barraLateral);
-                    this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
-                        console.log(res.mqAlias,'Alias');
-                        this.activeMedia = res.mqAlias ;
-                        if(this.activeMedia=='xs'){
-                            this.removeActive();
-                        }else{
-                            this.addActive();
-                            this.barraOpen=true;
-                        }
-                      })
+    ) {
+        console.log(this.barraLateral);
+        this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
+            console.log(res.mqAlias, 'Alias');
+            this.activeMedia = res.mqAlias;
+            if (this.activeMedia == 'xs') {
+                this.removeActive();
+            } else {
+                this.addActive();
+                this.barraOpen = true;
+            }
+        })
     }
-    errorFormulario=false;
+
+    @ViewChild('barraLateral', {static: true}) barraLateral: ElementRef;
+    errorFormulario = false;
     activeMedia;
-    barraOpen=false;
-    barraIOpen=false;
+    barraOpen = false;
+    barraIOpen = false;
     municipioControl = new FormControl();
     mapaBaseControl = new FormControl();
     municipios: Municipio[] = [];
     mapasBase: MapaBase[] = [];
     municipioCoords = [];
+    busquedaDomicilioCoords = [];
     estadoCoords = [];
     predioCoords = [];
     coord: any;
@@ -127,7 +132,7 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
-        
+
         console.log(this.idActualIngresado, 'Municipio acutal');
         this.capasWMS = [
             {
@@ -215,14 +220,15 @@ export class MapaViewComponent implements OnInit {
 
     municipioSelected(): void {
         this.direccionInput = false;
+        this.buscar_domicilio = "";
+        this.busquedaDomicilioCoords = [];
         this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
         this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
             this.actividadesEconomicas = response;
             this.filteredActividades = response;
             this.filteredActividades = this.controlActividades.valueChanges
                 .pipe(startWith(''), map(value => this._filterActividades(value)));
-        }, error => {
-        });
+        }, error => {});
 
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
@@ -238,14 +244,14 @@ export class MapaViewComponent implements OnInit {
                     this.capasWMS = capaswms;
                     this.aolview.instance.fit(
                         extent,
-                        {easing: ((t: number) => 10)});
+                        {duration: 1000});
                 }, 300);
             },
             error => console.log(error)
         );
         this.apivujService.getCapasMunicipio(this.municipio.id).subscribe(
             response => {
-                this.capasMunicipio = response;
+                // this.capasMunicipio = response; <<------ este hay que regresarlo, solo está comentado para ver las calles
             },
             error => console.log(error)
         );
@@ -266,7 +272,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     cancelarTramite() {
-        this.barraIOpen=false;
+        this.barraIOpen = false;
         //this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
     }
@@ -280,14 +286,23 @@ export class MapaViewComponent implements OnInit {
         ).subscribe(res_domicilio => {
             console.log("google", res_domicilio)
             if (res_domicilio.results.length > 0) {
-                console.log("coord, ", res_domicilio.results)
-                const coord = {coordinate: [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]}
-                console.log("coord: ", coord)
-                console.log("aolmap", this.aolmap.instance.getView().calculateExtent(this.aolmap.instance.getSize()))
-                //const mapExtent = this.aolview.getView().calculateExtent(this.aolview.getSize());
-                //console.log("mapExtent", mapExtent)
-                this.getCoord(coord)
+                console.log("coord, ", res_domicilio)
+                const viewport = res_domicilio.results[0].geometry.viewport;
+                this.busquedaDomicilioCoords = [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]
 
+                const punto = turf.point(this.busquedaDomicilioCoords)
+
+                console.log("this.punto", punto)
+                console.log("this.municipioCoords", this.municipioCoords)
+                const municipio = turf.polygon([this.municipioCoords])
+                console.log("this.municipioCoords", municipio)
+                if (turf.booleanWithin(punto, municipio)) {
+                    const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
+                    this.aolview.instance.fit(extent, {duration: 1000})
+                } else {
+                    this.busquedaDomicilioCoords = [];
+                    console.log("no está dentro del municipio");
+                }
             }
         });
     }
@@ -309,7 +324,7 @@ export class MapaViewComponent implements OnInit {
             centros_salud: [],
             edificios_gobierno: [],
         };
-        this.barraIOpen=false;
+        this.barraIOpen = false;
         //this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
         const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
@@ -328,18 +343,20 @@ export class MapaViewComponent implements OnInit {
                     const extent = this.aolfeaturePredio.instance.O.geometry.getExtent();
                     setTimeout(() => {
                         this.aolview.instance.fit(
-                            extent, {easing: ol.easing.easeIn(0.5), padding: [100, 100, 100, 100]});
+                            extent, {duration: 1000, padding: [100, 100, 100, 100]});
                     }, 100);
-
-
                     this.predioCoords = poly;
-
                     const wktstr = 'POLYGON (' +
                         response.features[0].geometry.coordinates.map((ring) => {
                             return '(' + ring.map((p) => {
                                 return p[0] + ' ' + p[1];
                             }).join(', ') + ')';
                         }).join(', ') + ')';
+                    console.log("GEOMETRY: ", response.features[0].geometry.coordinates)
+                    console.log("extent: ", extent)
+                    const resPredioCoord = response.features[0].geometry.coordinates
+                    const bufPredioCoord = turf.polygon(resPredioCoord)
+                    console.log("bufPredioCoord", bufPredioCoord)
                     this.apivujService.getWFSFeature(
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
@@ -401,7 +418,7 @@ export class MapaViewComponent implements OnInit {
                             console.log('this.datosPredio', this.datosPredio);
                             this.construccionCoords = bloques;
                         }
-                        this.barraIOpen=true;
+                        this.barraIOpen = true;
                         //this.tramiteList.nativeElement.style.cssText = 'display:inline';
                         // alert(JSON.stringify(this.datosPredio));
                     });
@@ -475,10 +492,11 @@ export class MapaViewComponent implements OnInit {
     consultarRequisitos() {
         console.log(this.predioForm);
         if (this.predioForm.valid) {
-            this.errorFormulario=false;
+            this.errorFormulario = false;
             this.dataEnvioPredio = this.predioForm.value;
-        }else{
-            this.errorFormulario = true;;
+        } else {
+            this.errorFormulario = true;
+            ;
         }
 
 
@@ -553,13 +571,14 @@ export class MapaViewComponent implements OnInit {
         this.predioForm.get('nombre').errors
     }
 
-    addActive(){
-        this.barraOpen=true;
-       // this._renderer.addClass(this.barraLateral.nativeElement, 'active');
+    addActive() {
+        this.barraOpen = true;
+        // this._renderer.addClass(this.barraLateral.nativeElement, 'active');
     }
-    removeActive(){
-        this.barraOpen=false;
-      //  this._renderer.removeClass(this.barraLateral.nativeElement, 'active');
+
+    removeActive() {
+        this.barraOpen = false;
+        //  this._renderer.removeClass(this.barraLateral.nativeElement, 'active');
     }
 
     private _filter(nombre: string): Municipio[] {
