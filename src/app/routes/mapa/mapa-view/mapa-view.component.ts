@@ -356,11 +356,12 @@ export class MapaViewComponent implements OnInit {
                     console.log("GEOMETRY: ", response.features[0].geometry.coordinates);
                     console.log("extent: ", extent);
                     const resPredioCoord = response.features[0].geometry.coordinates;
-                    const turfPolygon = turf.polygon(resPredioCoord);
+                    const turfPolygon = turf.polygon(this.predioCoords);
                     console.log("resPredioCoord", resPredioCoord);
                     console.log("turfPolygon", turfPolygon);
+                    console.log("turfPoint", turf.point(this.busquedaDomicilioCoords));
 
-                    const buffer = turf.buffer(turf.point(this.busquedaDomicilioCoords), 300, {units: 'meters'});
+                    const buffer = turf.buffer(turfPolygon, 300, {units: 'meters'});
                     //console.log("Polygon", bufPredioCoord);
                     console.log("buffer", buffer)
                     this.apivujService.getWFSFeature(
