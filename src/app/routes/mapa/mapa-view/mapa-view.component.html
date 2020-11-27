@@ -305,11 +305,13 @@
                 "></aol-source-xyz>
         </aol-layer-tile> -->
         <aol-layer-tile>
-            <aol-source-tilewms [url]="'https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'vjal:MapaBase'}" [serverType]="'geoserver'">
+            <aol-source-tilewms [url]="'https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows'"
+                                [projection]="'EPSG:4326'" [params]="{LAYERS: 'vjal:MapaBase'}"
+                                [serverType]="'geoserver'">
             </aol-source-tilewms>
         </aol-layer-tile>
 
-        <aol-layer-tile zIndex="3"  *ngFor="let capa of capasMunicipio; let indice = index">
+        <aol-layer-tile zIndex="3" *ngFor="let capa of capasMunicipio; let indice = index">
             <aol-source-tilewms *ngIf="
                     capa.type === 'wms' &&
                     capa.version === '1.3.0' &&
@@ -385,5 +387,25 @@
                 </aol-feature>
             </aol-source-vector>
         </aol-layer-vector>
+
+
+        <aol-layer-vector zIndex="10">
+            <aol-source-vector>
+                <aol-feature #puntoDomicilio>
+                    <aol-geometry-point>
+                        <aol-coordinate  [x]="-102.5" [y]="20.5" [srid]="'EPSG:4326'"></aol-coordinate>
+                    </aol-geometry-point>
+                    <aol-style>
+                        <aol-style-icon [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
+                        </aol-style-icon>
+                        <aol-style-circle [radius]="10">
+                            <aol-style-stroke [color]="'black'" [width]="2"></aol-style-stroke>
+                            <aol-style-fill [color]="'green'"></aol-style-fill>
+                        </aol-style-circle>
+                    </aol-style>
+                </aol-feature>
+            </aol-source-vector>
+        </aol-layer-vector>
+
     </aol-map>
 </div>
