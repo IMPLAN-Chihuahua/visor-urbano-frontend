@@ -1,14 +1,15 @@
 <mat-toolbar color="basic" class="sticky">
     <mat-toolbar-row fxLayoutAlign="space-between center">
-      <div fxLayout="row" style="padding-left: 15%;">
-        <div class="logo" >
-            <img class="logo" src="assets/images/logo.svg">
-            <span class="logo-text secondary-text ">Visor Urbano</span>
-        </div>    
-        
-      </div>
-      <div>
-        <button *ngIf="deviceXs" mat-icon-button [matMenuTriggerFor]="menu">
+        <div fxLayout="row" style="padding-left: 15%;">
+            <div class="logo">
+                <a routerLink="/">
+                    <img class="logo" src="assets/images/logo.svg">
+                    <span class="logo-text secondary-text ">Visor Urbano</span></a>
+            </div>
+
+        </div>
+        <div>
+            <button *ngIf="deviceXs" mat-icon-button [matMenuTriggerFor]="menu">
           <mat-icon>more_vert</mat-icon>
         </button>
         <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;" >
@@ -22,9 +23,9 @@
             <button mat-button  *ngIf="false">
                 <mat-icon>account_circle</mat-icon>
               </button>
-          </div>
-        
-      </div>
+            </div>
+
+        </div>
     </mat-toolbar-row>
     <mat-toolbar-row *ngIf="deviceXs" fxLayoutAlign="space-between end">
       <button mat-button>Home</button>
@@ -39,4 +40,13 @@
     <button mat-menu-item>Item 2</button>
   </mat-menu>
 
- 
+</mat-toolbar>
+<!-- Menu Items -->
+<mat-menu #menu="matMenu" fxLayoutAlign="end">
+    <button mat-button class="button-b">Inicio</button>
+    <button mat-button class="button-b">¿Qué es VU?</button>
+    <button mat-button class="button-b" routerLink="/mapa">Mapa</button>
+    <button mat-button class="button-b">Tutoriales</button>
+    <button mat-button class="button-b">Noticias</button>
+    <button mat-button class="button-b">Contactos</button>
+</mat-menu>
