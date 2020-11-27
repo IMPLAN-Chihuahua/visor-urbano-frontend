@@ -1,4 +1,9 @@
 import { Component, OnInit, Input } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogAvisosPrivacidadComponent } from 'app/pages/dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component';
+import { DialogScianComponent } from 'app/pages/dialogs/dialog-scian/dialog-scian.component';
+
+
 
 @Component({
   selector: 'app-content',
@@ -6,6 +11,14 @@ import { Component, OnInit, Input } from '@angular/core';
   styleUrls: ['./content.component.scss']
 })
 export class ContentComponent  {
+
+  constructor(
+    public dialog: MatDialog,
+
+    
+){}
+
+
 
   @Input() deviceXs: boolean;
   topVal = 0;
@@ -21,5 +34,10 @@ export class ContentComponent  {
     let e = this.deviceXs ? 160 : 130;
     return e - this.topVal;
   }
-
+  openDialogAvisos(){
+    this.dialog.open(DialogAvisosPrivacidadComponent);
+  }
+  openDialogScian(){
+    this.dialog.open(DialogScianComponent);
+  }
 }
