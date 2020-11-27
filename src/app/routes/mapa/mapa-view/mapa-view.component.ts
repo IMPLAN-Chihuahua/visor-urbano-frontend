@@ -191,11 +191,9 @@ export class MapaViewComponent implements OnInit {
             map(value => typeof value === 'string' ? value : value.label),
             map(label => label ? this._mapaBaseFilter(label) : this.mapasBase.slice())
         );
-
     }
 
     createFromPredio() {
-
         this.predioForm = this._formBuilder.group({
             nombre: ['', Validators.required],
             calle: [this.datosPredio.calle, Validators.required],
@@ -355,11 +353,16 @@ export class MapaViewComponent implements OnInit {
                                 return p[0] + ' ' + p[1];
                             }).join(', ') + ')';
                         }).join(', ') + ')';
-                    console.log("GEOMETRY: ", response.features[0].geometry.coordinates)
-                    console.log("extent: ", extent)
-                    const resPredioCoord = response.features[0].geometry.coordinates
-                    const bufPredioCoord = turf.polygon(resPredioCoord)
-                    console.log("bufPredioCoord", bufPredioCoord)
+                    console.log("GEOMETRY: ", response.features[0].geometry.coordinates);
+                    console.log("extent: ", extent);
+                    const resPredioCoord = response.features[0].geometry.coordinates;
+                    const turfPolygon = turf.polygon(resPredioCoord);
+                    console.log("resPredioCoord", resPredioCoord);
+                    console.log("turfPolygon", turfPolygon);
+
+                    const buffer = turf.buffer(turf.point(this.busquedaDomicilioCoords), 300, {units: 'meters'});
+                    //console.log("Polygon", bufPredioCoord);
+                    console.log("buffer", buffer)
                     this.apivujService.getWFSFeature(
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
