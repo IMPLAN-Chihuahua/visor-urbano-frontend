@@ -308,7 +308,6 @@ export class MapaViewComponent implements OnInit {
         });
     }
 
-
     getCoord(event: any): void {
         this.actividaddSeleccionada = '';
         this.datosDinamicosActual = new Object();
@@ -355,15 +354,15 @@ export class MapaViewComponent implements OnInit {
                         }).join(', ') + ')';
                     console.log("GEOMETRY: ", response.features[0].geometry.coordinates);
                     console.log("extent: ", extent);
-                    const resPredioCoord = response.features[0].geometry.coordinates;
+
                     const turfPolygon = turf.polygon(this.predioCoords);
-                    console.log("resPredioCoord", resPredioCoord);
+
                     console.log("turfPolygon", turfPolygon);
                     console.log("turfPoint", turf.point(this.busquedaDomicilioCoords));
 
-                    const buffer = turf.buffer(turfPolygon, 300, {units: 'meters'});
+                    const buffer = turf.buffer(poly, 300, {units: 'meters'});
                     //console.log("Polygon", bufPredioCoord);
-                    console.log("buffer", buffer)
+                    console.log("buffer", poly)
                     this.apivujService.getWFSFeature(
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
