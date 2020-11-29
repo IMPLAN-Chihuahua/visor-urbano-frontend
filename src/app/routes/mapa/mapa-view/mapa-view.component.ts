@@ -341,10 +341,7 @@ export class MapaViewComponent implements OnInit {
                         poly.push(proj4('EPSG:32613', 'EPSG:4326', val));
                     });
                     const extent = this.aolfeaturePredio.instance.O.geometry.getExtent();
-                    setTimeout(() => {
-                        this.aolview.instance.fit(
-                            extent, {duration: 1000, padding: [100, 100, 100, 100]});
-                    }, 100);
+
                     this.predioCoords = poly;
                     const wktstr = 'POLYGON (' +
                         response.features[0].geometry.coordinates.map((ring) => {
@@ -355,14 +352,18 @@ export class MapaViewComponent implements OnInit {
                     console.log("GEOMETRY: ", response.features[0].geometry.coordinates);
                     console.log("extent: ", extent);
 
-                    const turfPolygon = turf.polygon(this.predioCoords);
+                    const turfPolygon = turf.polygon([poly]);
 
                     console.log("turfPolygon", turfPolygon);
-                    console.log("turfPoint", turf.point(this.busquedaDomicilioCoords));
 
-                    const buffer = turf.buffer(poly, 300, {units: 'meters'});
-                    //console.log("Polygon", bufPredioCoord);
-                    console.log("buffer", poly)
+                    const buffer30 = turf.buffer(turfPolygon, 10, {units: 'meters'});
+                    const buffer50 = turf.buffer(turfPolygon, 50, {units: 'meters'});
+                    console.log("buffer", buffer30)
+                    console.log("buffer", buffer50)
+                    setTimeout(() => {
+                        this.aolview.instance.fit(
+                            turf.bbox(buffer30), {duration: 500, padding: [0, 0, 0, 300]});
+                    }, 100);
                     this.apivujService.getWFSFeature(
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
