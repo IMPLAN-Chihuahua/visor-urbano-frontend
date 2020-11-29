@@ -10,9 +10,7 @@ import {CapaWMS} from '../../../models/mapa/CapaWMS';
 import proj4 from 'proj4';
 import {map, startWith} from 'rxjs/operators';
 import {Router} from '@angular/router';
-import {style} from '@angular/animations';
 import {FuseUtils} from '@fuse/utils/index';
-import * as ol from 'openlayers';
 import {MatDialog} from '@angular/material/dialog';
 import {DialogSuccessComponent} from '../dialog-success/dialog-success.component';
 import {FuseMatchMediaService} from '@fuse/services/match-media.service';
@@ -115,11 +113,11 @@ export class MapaViewComponent implements OnInit {
     controlActividades = new FormControl();
 
     camposDiamicosMunicipio: any;
-    datosDinamicosActual = new Object();
+    datosDinamicosActual = {};
 
     actividadSelected;
     cargandoMunicipio=false;
-    dataEnvioPredio: any = new Object();
+    dataEnvioPredio: any = {};
 
     // @ViewChild('aolview') aolview: ElementRef;
     @ViewChild('aolview') aolview: any;
@@ -140,7 +138,7 @@ export class MapaViewComponent implements OnInit {
             {
                 value: 'catastro',
                 label: 'Catastro',
-                url: 'https://api.vuj.maptitude.xyz/geoserver/VUJ/ows',
+                url: 'https://api-visorurbano.jalisco.gob.mx/geoserver/VUJ/ows',
                 layers: 'VUJ:catastro',
                 visible: true,
                 attribution: 'Gobierno de Jalisco',
@@ -172,7 +170,7 @@ export class MapaViewComponent implements OnInit {
         );
 
         this.apivujService.getWFSFeature(
-            `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
+            `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
         ).subscribe(estado => {
             this.estadoCoords = [];
             estado.features[0].geometry.coordinates[0].forEach(val => {
@@ -310,7 +308,7 @@ export class MapaViewComponent implements OnInit {
 
     getCoord(event: any): void {
         this.actividaddSeleccionada = '';
-        this.datosDinamicosActual = new Object();
+        this.datosDinamicosActual = {};
         console.log("event.coordinate", event.coordinate)
         this.datosPredio = {
             localidad: {},
@@ -330,7 +328,7 @@ export class MapaViewComponent implements OnInit {
         const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
         console.log(w);
         this.apivujService.getWFSFeature(
-            `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
+            `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
         ).subscribe(
             response => {
                 if (response.numberMatched > 0) {
@@ -341,7 +339,6 @@ export class MapaViewComponent implements OnInit {
                         poly.push(proj4('EPSG:32613', 'EPSG:4326', val));
                     });
                     const extent = this.aolfeaturePredio.instance.O.geometry.getExtent();
-
                     this.predioCoords = poly;
                     const wktstr = 'POLYGON (' +
                         response.features[0].geometry.coordinates.map((ring) => {
@@ -349,21 +346,14 @@ export class MapaViewComponent implements OnInit {
                                 return p[0] + ' ' + p[1];
                             }).join(', ') + ')';
                         }).join(', ') + ')';
-                    console.log("GEOMETRY: ", response.features[0].geometry.coordinates);
-                    console.log("extent: ", extent);
-
                     const turfPolygon = turf.polygon([poly]);
-
-                    console.log("turfPolygon", turfPolygon);
-
                     const buffer30 = turf.buffer(turfPolygon, 10, {units: 'meters'});
                     const buffer50 = turf.buffer(turfPolygon, 50, {units: 'meters'});
-                    console.log("buffer", buffer30)
-                    console.log("buffer", buffer50)
                     setTimeout(() => {
                         this.aolview.instance.fit(
                             turf.bbox(buffer30), {duration: 500, padding: [0, 0, 0, 300]});
                     }, 100);
+                    console.log(``)
                     this.apivujService.getWFSFeature(
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
@@ -386,7 +376,7 @@ export class MapaViewComponent implements OnInit {
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:localidades&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
+                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:localidades&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
                     ).subscribe(localidad => {
                         this.datosPredio.localidad = {}
                         if (localidad.numberMatched > 0) {
@@ -394,7 +384,7 @@ export class MapaViewComponent implements OnInit {
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:colonias&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
+                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:colonias&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
                     ).subscribe(colonia => {
                         this.datosPredio.colonia = {}
                         if (colonia.numberMatched > 0) {
@@ -402,14 +392,14 @@ export class MapaViewComponent implements OnInit {
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(denue => {
                         if (denue.numberMatched > 0) {
                             this.datosPredio.denue = denue;
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(res => {
                         this.construccionCoords = [];
                         if (res.numberMatched > 0) {
@@ -432,7 +422,6 @@ export class MapaViewComponent implements OnInit {
                     this.cargandoMunicipio=true;
                     this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
                             console.log(response);
-                            
                             response.data.forEach(element => {
                                 this.datosDinamicosActual[element.name] = element;
                                 if (element.requerido == 3) {
@@ -441,11 +430,9 @@ export class MapaViewComponent implements OnInit {
                             });
                             this.cargandoMunicipio=false;
                             this.camposDiamicosMunicipio = response.data;
-                        }
-                        , error => {
+                        }, error => {
                             this.cargandoMunicipio=false;
                         });
-
                     this.apivujService.getGoogleMapsGeo(
                         `https://maps.googleapis.com/maps/api/geocode/json?latlng=${event.coordinate[1]},${event.coordinate[0]}&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
                     ).subscribe(domicilio => {
@@ -460,8 +447,6 @@ export class MapaViewComponent implements OnInit {
                             this.datosPredio.calle = formaddr;
                         }
                     });
-
-                    console.log("mostrar mapa")
                 }
             },
             error => console.log(error)
@@ -507,11 +492,10 @@ export class MapaViewComponent implements OnInit {
             this.dataEnvioPredio = this.predioForm.value;
         } else {
             this.errorFormulario = true;
-            ;
         }
 
 
-        let camposDinamicos = new Object();
+        let camposDinamicos = {};
         this.dataEnvioPredio['id_municipio'] = this.municipio.id;
         this.dataEnvioPredio['municipio'] = this.municipio.nombre;
         this.dataEnvioPredio['codigo_scian'] = this.actividadSelected;
@@ -583,12 +567,11 @@ export class MapaViewComponent implements OnInit {
     }
 
     openSuccessDialog(): void {
-        let dialogRef = this.dialog.open(DialogSuccessComponent, {
+        this.dialog.open(DialogSuccessComponent, {
             width: '505px',
             height: '479px',
             id: 'successDialog',
             disableClose: true,
-
             panelClass: 'myDialogStyle'
         });
     }
