@@ -89,6 +89,7 @@ export class MapaViewComponent implements OnInit {
         escuelas: [],
         centros_salud: [],
         edificios_gobierno: [],
+        url_minimapa: "",
     };
     municipioId = undefined;
     municipio = {
@@ -211,7 +212,6 @@ export class MapaViewComponent implements OnInit {
         }
     }
 
-
     getMunicipioId(): number {
         return this.municipio.id;
     }
@@ -242,17 +242,16 @@ export class MapaViewComponent implements OnInit {
                 setTimeout(() => {
                     this.capasWMS = capaswms;
                     this.aolview.instance.fit(
-                        extent,
-                        {duration: 1000});
-                }, 300);
+                        extent,{duration: 1000});
+                },300);
             },
             error => console.log(error)
         );
         this.apivujService.getCapasMunicipio(this.municipio.id).subscribe(
             response => {
-                // this.capasMunicipio = response; <<------ este hay que regresarlo, solo está comentado para ver las calles
+                this.capasMunicipio = response; //<<------ este hay que regresarlo, solo está comentado para ver las calles
             },
-            error => console.log(error)
+            error => {console.log(error)}
         );
     }
 
@@ -321,6 +320,7 @@ export class MapaViewComponent implements OnInit {
             escuelas: [],
             centros_salud: [],
             edificios_gobierno: [],
+            url_minimapa: "",
         };
         this.barraIOpen = false;
         //this.tramiteList.nativeElement.style.cssText = 'display:none';
@@ -346,16 +346,14 @@ export class MapaViewComponent implements OnInit {
                                 return p[0] + ' ' + p[1];
                             }).join(', ') + ')';
                         }).join(', ') + ')';
-                    const turfPolygon = turf.polygon([poly]);
-                    const buffer30 = turf.buffer(turfPolygon, 10, {units: 'meters'});
-                    const buffer50 = turf.buffer(turfPolygon, 50, {units: 'meters'});
-                    const bbox = turf.bbox(buffer50);
+                    const bbox = turf.bbox(turf.buffer(turf.polygon([poly]), 50, {units: 'meters'}));
                     setTimeout(() => {
                         this.aolview.instance.fit(
-                            turf.bbox(buffer30), {duration: 500, padding: [0, 0, 0, 300]});
+                            turf.bbox(turf.buffer(turf.polygon([poly]), 10, {units: 'meters'})), {duration: 500, padding: [0, 0, 0, 300]});
                     }, 100);
                     console.log("Imprimir mapa")
-                    console.log(`https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`)
+                    this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+                    console.log(this.datosPredio.url_minimapa)
                     this.apivujService.getWFSFeature(
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
