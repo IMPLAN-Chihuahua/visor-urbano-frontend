@@ -26,16 +26,16 @@
 
         </div>
     </mat-toolbar-row>
-    
+
 </mat-toolbar>
 
 
 <!-- Menu Items -->
 <mat-menu #menu="matMenu" fxLayoutAlign="end">
-  <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>
-  <button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button>
-  <button mat-button class="button-b" routerLink="/mapa" routerLinkActive="active">Mapa</button>
-  <button mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</button>
-  <button mat-button class="button-b" (click)="sectionView('noticias')">Noticias</button>
-  <button mat-button (click)="openDialog()" class="button-b">Contacto</button>
+    <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>
+    <button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button>
+    <button mat-button class="button-b" routerLink="/mapa" routerLinkActive="active">Mapa</button>
+    <button mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</button>
+    <button mat-button class="button-b" (click)="sectionView('noticias')">Noticias</button>
+    <button mat-button (click)="openDialog()" class="button-b">Contacto</button>
 </mat-menu>

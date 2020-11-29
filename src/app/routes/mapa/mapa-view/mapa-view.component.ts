@@ -10,7 +10,6 @@ import {CapaWMS} from '../../../models/mapa/CapaWMS';
 import proj4 from 'proj4';
 import {map, startWith} from 'rxjs/operators';
 import {Router} from '@angular/router';
-import {style} from '@angular/animations';
 import {FuseUtils} from '@fuse/utils/index';
 import * as ol from 'openlayers';
 import {MatDialog} from '@angular/material/dialog';
@@ -202,7 +201,7 @@ export class MapaViewComponent implements OnInit {
             colonia: [this.datosPredio.colonia.nombre || '', Validators.required],
             localidad: [this.datosPredio.localidad.nombre || '', Validators.required],
             actividad: ['', Validators.required],
-            superficie: ['', [Validators.required, Validators.min(1)]],
+            superficie: ['', [Validators.required, Validators.min(1),Validators.max(1000)]],
         });
         console.log(this.predioForm);
     }
@@ -513,7 +512,7 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['codigo_scian'] = this.actividadSelected;
         this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
         this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
-
+        this.dataEnvioPredio['restricciones'] = new Object();
         switch (this.datosDinamicosActual['quien_tramita'].value) {
             case 'carta_poder':
                 this.dataEnvioPredio['caracter'] = 'Carta poder';
@@ -542,7 +541,18 @@ export class MapaViewComponent implements OnInit {
 
         }
 
-        
+        if(this.datosPredio.area_predio<this.dataEnvioPredio.superficie){
+            if((this.datosPredio.area_predio*.7)>this.datosPredio.area_construccion){
+                console.log('Error es mayor la superficie y menor del 70 %');
+                this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= true;
+                
+            }
+        }else{
+            this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= false;
+        }
+        this.dataEnvioPredio['restricciones']['escuelas']= this.datosPredio.escuelas.length > 0 ? true: false;
+        this.dataEnvioPredio['restricciones']['edificios_gobierno']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
+        this.dataEnvioPredio['restricciones']['centros_salud']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
         
         this.camposDiamicosMunicipio.forEach(element => {
             if(element.requerido==1){

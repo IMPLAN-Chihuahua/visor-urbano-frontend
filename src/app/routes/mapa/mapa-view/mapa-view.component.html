@@ -26,7 +26,7 @@
         </button>
     </div>
     <div class="items-barra">
-        <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()">
+        <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()" [disabled]="barraIOpen">
             <mat-icon class="mat-icon2 icon-b">
                 <img class="" src="./assets/icons/visor/ico_nuevo_tramite.svg"/>
             </mat-icon>
@@ -118,11 +118,11 @@
         <mat-divider></mat-divider>
 
         <div class="botones-acciones">
-            <button mat-raised-button color="green" (click)="iniciarTramite()">
+            <button mat-raised-button color="green" (click)="iniciarTramite()" style="margin-bottom: 20px;;">
                 <mat-icon class="mat-icon2" style="margin: 10px">add_circle_outline</mat-icon>
                 Solicitar licencia
             </button>
-            <button mat-raised-button color="green" (click)="openSuccessDialog()" style="margin-top: 20px">
+            <button mat-raised-button color="green" (click)="openSuccessDialog()" *ngIf="false" style="margin-top: 20px">
                 <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
                 Descargar Ficha
             </button>
@@ -393,7 +393,7 @@
         <aol-layer-vector zIndex="10" *ngIf="busquedaDomicilioCoords.length > 0">
             <aol-source-vector>
                 <aol-feature #puntoDomicilio>
-                    <aol-geometry-point >
+                    <aol-geometry-point>
                         <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]" [srid]="'EPSG:4326'"></aol-coordinate>
                     </aol-geometry-point>
                     <aol-style>
