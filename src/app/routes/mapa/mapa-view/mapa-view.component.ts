@@ -90,6 +90,7 @@ export class MapaViewComponent implements OnInit {
         centros_salud: [],
         edificios_gobierno: [],
         url_minimapa: "",
+        cuerpos_agua: {},
     };
     municipioId = undefined;
     municipio = {
@@ -321,12 +322,12 @@ export class MapaViewComponent implements OnInit {
             centros_salud: [],
             edificios_gobierno: [],
             url_minimapa: "",
+            datosPredio: {},
         };
         this.barraIOpen = false;
         //this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
         const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
-        console.log(w);
         this.apivujService.getWFSFeature(
             `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
         ).subscribe(
@@ -353,7 +354,6 @@ export class MapaViewComponent implements OnInit {
                     }, 100);
                     console.log("Imprimir mapa")
                     this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
-                    console.log(this.datosPredio.url_minimapa)
                     this.apivujService.getWFSFeature(
                         `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
@@ -396,6 +396,13 @@ export class MapaViewComponent implements OnInit {
                     ).subscribe(denue => {
                         if (denue.numberMatched > 0) {
                             this.datosPredio.denue = denue;
+                        }
+                    });
+                    this.apivujService.getWFSFeature(
+                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:cuerposagua&outputFormat=application/json&cql_filter=DWITHIN(geom, ${wktstr}, 25, meters)`
+                    ).subscribe(agua => {
+                        if (agua.numberMatched > 0) {
+                            this.datosPredio.cuerpos_agua = agua;
                         }
                     });
                     this.apivujService.getWFSFeature(
