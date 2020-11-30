@@ -17,6 +17,7 @@ import {FuseMatchMediaService} from '@fuse/services/match-media.service';
 import {MediaObserver, MediaChange} from '@angular/flex-layout';
 import {fuseAnimations} from '@fuse/animations';
 import * as turf from '@turf/turf';
+import { environment } from '@env/environment';
 
 
 @Component({
@@ -501,6 +502,7 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['codigo_scian'] = this.actividadSelected;
         this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
         this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
+        this.dataEnvioPredio['url_minimapa'] = this.datosPredio.url_minimapa;
         this.dataEnvioPredio['restricciones'] = new Object();
         switch (this.datosDinamicosActual['quien_tramita'].value) {
             case 'carta_poder':
@@ -571,7 +573,7 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
             this.cancelarTramite();
             this.openSuccessDialog();
-            window.open(x.data.url, "_blank");
+            window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
         });
         console.log(JSON.stringify(this.dataEnvioPredio));
 
