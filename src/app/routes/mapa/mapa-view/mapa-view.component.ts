@@ -140,7 +140,7 @@ export class MapaViewComponent implements OnInit {
             {
                 value: 'catastro',
                 label: 'Catastro',
-                url: 'https://api-visorurbano.jalisco.gob.mx/geoserver/VUJ/ows',
+                url: '${environment.SERVER_ORIGIN_GEO_SERVER}VUJ/ows',
                 layers: 'VUJ:catastro',
                 visible: true,
                 attribution: 'Gobierno de Jalisco',
@@ -172,7 +172,7 @@ export class MapaViewComponent implements OnInit {
         );
 
         this.apivujService.getWFSFeature(
-            `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
+            `${environment.SERVER_ORIGIN_GEO_SERVER}ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
         ).subscribe(estado => {
             this.estadoCoords = [];
             estado.features[0].geometry.coordinates[0].forEach(val => {
@@ -329,7 +329,7 @@ export class MapaViewComponent implements OnInit {
         const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
         console.log(w);
         this.apivujService.getWFSFeature(
-            `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
+            `${environment.SERVER_ORIGIN_GEO_SERVER}ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
         ).subscribe(
             response => {
                 if (response.numberMatched > 0) {
@@ -353,31 +353,31 @@ export class MapaViewComponent implements OnInit {
                             turf.bbox(turf.buffer(turf.polygon([poly]), 10, {units: 'meters'})), {duration: 500, padding: [0, 0, 0, 300]});
                     }, 100);
                     console.log("Imprimir mapa")
-                    this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+                    this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
                     console.log(this.datosPredio.url_minimapa)
                     this.apivujService.getWFSFeature(
-                        `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                        `${environment.SERVER_ORIGIN_MAPA_JALISCO}geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r101 => {
                         if (r101.numberMatched > 0) {
                             this.datosPredio.escuelas = r101;
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r102&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                        `${environment.SERVER_ORIGIN_MAPA_JALISCO}geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r102&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r102 => {
                         if (r102.numberMatched > 0) {
                             this.datosPredio.centros_salud = r102;
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                        `${environment.SERVER_ORIGIN_MAPA_JALISCO}geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(r104 => {
                         if (r104.numberMatched > 0) {
                             this.datosPredio.edificios_gobierno = r104;
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:localidades&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
+                        `${environment.SERVER_ORIGIN_GEO_SERVER}ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:localidades&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
                     ).subscribe(localidad => {
                         this.datosPredio.localidad = {}
                         if (localidad.numberMatched > 0) {
@@ -385,7 +385,7 @@ export class MapaViewComponent implements OnInit {
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:colonias&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
+                        `${environment.SERVER_ORIGIN_GEO_SERVER}ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:colonias&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
                     ).subscribe(colonia => {
                         this.datosPredio.colonia = {}
                         if (colonia.numberMatched > 0) {
@@ -393,14 +393,14 @@ export class MapaViewComponent implements OnInit {
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                        `${environment.SERVER_ORIGIN_GEO_SERVER}ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(denue => {
                         if (denue.numberMatched > 0) {
                             this.datosPredio.denue = denue;
                         }
                     });
                     this.apivujService.getWFSFeature(
-                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                        `${environment.SERVER_ORIGIN_GEO_SERVER}ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                     ).subscribe(res => {
                         this.construccionCoords = [];
                         if (res.numberMatched > 0) {
