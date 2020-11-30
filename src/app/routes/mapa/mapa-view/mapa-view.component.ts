@@ -359,8 +359,9 @@ export class MapaViewComponent implements OnInit {
                                         padding: [0, 0, 0, 300]
                                     });
                             }, 100);
-                            console.log("Imprimir mapa")
-                            this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+                            this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios,VUJ:RedVialOSM&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio,&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id};INCLUDE&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+                            console.log("Imprimir mapa", this.datosPredio.url_minimapa)
+
                             this.apivujService.getWFSFeature(
                                 `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
                             ).subscribe(r101 => {
