@@ -314,7 +314,7 @@
                 "></aol-source-xyz>
         </aol-layer-tile> -->
         <aol-layer-tile>
-            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'" [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', VERSION:'1.1.1'}" [serverType]="'geoserver'">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'" [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}" [serverType]="'geoserver'">
             </aol-source-tilewms>
         </aol-layer-tile>
 
@@ -330,7 +330,9 @@
                     SRS: capa.projection,
                     CRS: capa.projection,
                     VERSION: capa.version,
-                    TILED: true
+                    TILED: true,
+                    WIDTH:256,
+                    HEIGHT:256,
                     }">
             </aol-source-tilewms>
             <aol-source-tilewms *ngIf="
@@ -343,7 +345,9 @@
                     SRS: capa.projection,
                     CRS: capa.projection,
                     VERSION: capa.version,
-                    TILED: true
+                    TILED: true,
+                    WIDTH:256,
+                    HEIGHT:256,
                 }" [serverType]="'geoserver'">
             </aol-source-tilewms>
         </aol-layer-tile>
