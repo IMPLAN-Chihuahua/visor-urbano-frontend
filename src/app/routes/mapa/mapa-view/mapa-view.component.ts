@@ -571,7 +571,7 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['restricciones']['escuelas']= this.datosPredio.escuelas.length > 0 ? true: false;
         this.dataEnvioPredio['restricciones']['edificios_gobierno']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
         this.dataEnvioPredio['restricciones']['centros_salud']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
-        this.dataEnvioPredio['restricciones']['cuerpos_agua']= this.datosPredio.cuerpos_agua  ? true: false;
+        this.dataEnvioPredio['restricciones']['cuerpos_agua']= ( typeof this.datosPredio.cuerpos_agua =='undefined' ) ? false: true;
         console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
