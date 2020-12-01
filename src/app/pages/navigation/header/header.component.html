@@ -11,7 +11,7 @@
         <div>
             <button *ngIf="deviceXs" mat-icon-button [matMenuTriggerFor]="menu">
           <mat-icon>more_vert</mat-icon>
-        </button>
+           </button>
             <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;">
                 <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>
                 <button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button>
