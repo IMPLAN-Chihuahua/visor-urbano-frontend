@@ -2,7 +2,7 @@
 
 
     <mat-drawer-container>
-        <mat-drawer-content fxLayout="column wrap" layout="column" class="inicio-banner" layout-xs="row">
+        <mat-drawer-content fxLayout="column wrap" layout="column" class="inicio-banner" layout-xs="row" @animate @slideIn>
             <div class="row parte1" fxLayout fxLayout="row" fxLayoutAlign="center" fxLayoutGap.xs="0" fxLayout.xs="column">
                 <div class="" fxFlex="45">
 
@@ -42,7 +42,7 @@
 
 
 
-        <mat-drawer-content class="licencia-requisitos" fxLayout.xs="column">
+        <mat-drawer-content class="licencia-requisitos" fxLayout.xs="column" @animate @slideIn>
             <h1 class="consulta">¿Qué puedes consultar en la plataforma de Visor Urbano? </h1>
 
 
@@ -58,7 +58,7 @@
                 </div>
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
                     <img src="assets/images/landing/ico_analisis.svg" class="over-image1">
-                    <span>Análisis comercialde un predio</span>
+                    <span>Análisis comercial de un predio</span>
                 </div>
 
             </div>
@@ -111,7 +111,7 @@
         </mat-drawer-content>
 
 
-        <mat-drawer-content #noticias id="noticias">
+        <mat-drawer-content #noticias id="noticias" @animate @slideInLeft>
 
             <div class="noticias" fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="space-evenly center">
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">

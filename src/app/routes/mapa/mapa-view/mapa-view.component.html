@@ -323,9 +323,7 @@
             <aol-source-tilewms *ngIf="
                     capa.type === 'wms' &&
                     capa.version === '1.3.0' &&
-                    indice === 0"
-                    [url]="capa.url"
-                    [params]="{
+                    indice === 0" [url]="capa.url" [params]="{
                     LAYERS: capa.layers,
                     FORMAT: capa.format,
                     SRS: capa.projection,
@@ -333,7 +331,7 @@
                     VERSION: capa.version,
                     TILED: true,
                     WIDTH:256,
-                    HEIGHT:256,
+                    HEIGHT:256
                     }">
             </aol-source-tilewms>
             <aol-source-tilewms *ngIf="
@@ -348,7 +346,7 @@
                     VERSION: capa.version,
                     TILED: true,
                     WIDTH:256,
-                    HEIGHT:256,
+                    HEIGHT:256
                 }" [serverType]="'geoserver'">
             </aol-source-tilewms>
         </aol-layer-tile>

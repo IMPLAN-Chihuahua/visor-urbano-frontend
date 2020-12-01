@@ -1,5 +1,6 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { fuseAnimations } from '@fuse/animations';
 import { DialogAvisosPrivacidadComponent } from 'app/pages/dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component';
 import { DialogScianComponent } from 'app/pages/dialogs/dialog-scian/dialog-scian.component';
 
@@ -8,7 +9,8 @@ import { DialogScianComponent } from 'app/pages/dialogs/dialog-scian/dialog-scia
 @Component({
   selector: 'app-content',
   templateUrl: './content.component.html',
-  styleUrls: ['./content.component.scss']
+  styleUrls: ['./content.component.scss'],
+  animations: fuseAnimations
 })
 export class ContentComponent  {
 
