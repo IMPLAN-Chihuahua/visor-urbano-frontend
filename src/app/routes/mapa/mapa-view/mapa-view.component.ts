@@ -51,10 +51,11 @@ export class MapaViewComponent implements OnInit {
             }
         })
     }
-    @ViewChild('barraLateral', {static: true}) barraLateral:ElementRef;
-    @ViewChild('formularioDinamico') formularioDinamico:ElementRef;
-    errorFormulario=false;
-    errorFormularioMessage=[];
+
+    @ViewChild('barraLateral', {static: true}) barraLateral: ElementRef;
+    @ViewChild('formularioDinamico') formularioDinamico: ElementRef;
+    errorFormulario = false;
+    errorFormularioMessage = [];
     activeMedia;
     barraOpen = false;
     barraIOpen = false;
@@ -91,6 +92,7 @@ export class MapaViewComponent implements OnInit {
         centros_salud: [],
         edificios_gobierno: [],
         url_minimapa: "",
+        cuerpos_agua: {},
     };
     municipioId = undefined;
     municipio = {
@@ -118,7 +120,7 @@ export class MapaViewComponent implements OnInit {
     datosDinamicosActual = {};
 
     actividadSelected;
-    cargandoMunicipio=false;
+    cargandoMunicipio = false;
     dataEnvioPredio: any = {};
 
     // @ViewChild('aolview') aolview: ElementRef;
@@ -223,12 +225,13 @@ export class MapaViewComponent implements OnInit {
         this.busquedaDomicilioCoords = [];
         this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
         this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
-            this.cargandoMunicipio=true;
+            this.cargandoMunicipio = true;
             this.actividadesEconomicas = response;
             this.filteredActividades = response;
             this.filteredActividades = this.controlActividades.valueChanges
                 .pipe(startWith(''), map(value => this._filterActividades(value)));
-        }, error => {});
+        }, error => {
+        });
 
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
@@ -243,8 +246,8 @@ export class MapaViewComponent implements OnInit {
                 setTimeout(() => {
                     this.capasWMS = capaswms;
                     this.aolview.instance.fit(
-                        extent,{duration: 1000});
-                },300);
+                        extent, {duration: 1000});
+                }, 300);
             },
             error => console.log(error)
         );
@@ -252,7 +255,9 @@ export class MapaViewComponent implements OnInit {
             response => {
                 this.capasMunicipio = response; //<<------ este hay que regresarlo, solo está comentado para ver las calles
             },
-            error => {console.log(error)}
+            error => {
+                console.log(error)
+            }
         );
     }
 
@@ -262,7 +267,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     iniciarTramiteButton(): void {
-
         setTimeout(() => { // this will make the execution after the above boolean has changed
             this.searchElement.nativeElement.focus();
             this.toolTipT.show();
@@ -279,11 +283,9 @@ export class MapaViewComponent implements OnInit {
     ubicar_domicilio(domicilio) {
         console.log("domicilio", domicilio)
         console.log("municipio", this.municipio)
-
         this.apivujService.getGoogleMapsGeo(
             `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
         ).subscribe(res_domicilio => {
-            console.log("google", res_domicilio)
             if (res_domicilio.results.length > 0) {
                 console.log("coord, ", res_domicilio)
                 const viewport = res_domicilio.results[0].geometry.viewport;
@@ -410,68 +412,51 @@ export class MapaViewComponent implements OnInit {
                                 feat.geometry.coordinates[0].forEach(coord => {
                                     featpoly.push(proj4('EPSG:32613', 'EPSG:4326', coord));
                                 });
-                                this.datosPredio.area_construccion += feat.properties.superficie_m2;
-                                bloques.push(featpoly);
+                                this.cargandoMunicipio = false;
+                                this.camposDiamicosMunicipio = response.data;
+                            }, error => {
+                                this.cargandoMunicipio = false;
                             });
-                            console.log('this.datosPredio', this.datosPredio);
-                            this.construccionCoords = bloques;
-                        }
-                        this.barraIOpen = true;
-                        //this.tramiteList.nativeElement.style.cssText = 'display:inline';
-                        // alert(JSON.stringify(this.datosPredio));
-                    });
-                    this.cargandoMunicipio=true;
-                    this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
-                            console.log(response);
-                            response.data.forEach(element => {
-                                this.datosDinamicosActual[element.name] = element;
-                                if (element.requerido == 3) {
-                                    this.datosDinamicosActual[element.name].visible = false;
+                            this.apivujService.getGoogleMapsGeo(
+                                `https://maps.googleapis.com/maps/api/geocode/json?latlng=${event.coordinate[1]},${event.coordinate[0]}&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+                            ).subscribe(domicilio => {
+                                this.datosPredio.domicilio = {}
+                                this.datosPredio.calle = ""
+                                console.log("google", domicilio)
+                                if (domicilio.results.length > 0) {
+                                    console.log('domicilio', domicilio.results[0]);
+                                    const addr = domicilio.results[0]
+                                    const formaddr = addr.formatted_address.split(",")[0];
+                                    this.datosPredio.domicilio = domicilio.results[0];
+                                    this.datosPredio.calle = formaddr;
                                 }
                             });
-                            this.cargandoMunicipio=false;
-                            this.camposDiamicosMunicipio = response.data;
-                        }, error => {
-                            this.cargandoMunicipio=false;
-                        });
-                    this.apivujService.getGoogleMapsGeo(
-                        `https://maps.googleapis.com/maps/api/geocode/json?latlng=${event.coordinate[1]},${event.coordinate[0]}&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
-                    ).subscribe(domicilio => {
-                        this.datosPredio.domicilio = {}
-                        this.datosPredio.calle = ""
-                        console.log("google", domicilio)
-                        if (domicilio.results.length > 0) {
-                            console.log('domicilio', domicilio.results[0]);
-                            const addr = domicilio.results[0]
-                            const formaddr = addr.formatted_address.split(",")[0];
-                            this.datosPredio.domicilio = domicilio.results[0];
-                            this.datosPredio.calle = formaddr;
+                        } else {
+                            this.predioCoords = []
                         }
-                    });
-                }
-            },
-            error => console.log(error)
-        );
+                    } else {
+                        this.predioCoords = []
+                    }
+                },
+                error => console.log(error)
+            );
+
+        }
     }
 
     campoDinamicoFunction(e) {
-
         if (e.campo_afectado != '') {
             if (e.campo_afectado.includes(',')) {
                 let arrayAfectado = e.campo_afectado.split(',');
                 for (let index = 0; index < arrayAfectado.length; index++) {
                     const element = arrayAfectado[index];
                     if (e.value == this.datosDinamicosActual[element].condicion_visible) {
-
                         this.datosDinamicosActual[element].visible = true;
                     } else {
                         this.datosDinamicosActual[element].visible = false;
                         this.datosDinamicosActual[element].value = null;
-
                     }
-
                 }
-
             } else {
                 if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
 
@@ -494,7 +479,6 @@ export class MapaViewComponent implements OnInit {
         } else {
             this.errorFormulario = true;
         }
-
 
         let camposDinamicos = {};
         this.dataEnvioPredio['id_municipio'] = this.municipio.id;
@@ -546,25 +530,26 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['restricciones']['centros_salud']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
         
         this.camposDiamicosMunicipio.forEach(element => {
-            if(element.requerido==1){
+            if (element.requerido == 1) {
                 if (element.value) {
                     camposDinamicos[element.name] = element.value;
-                }else{
+                } else {
                     this.errorFormularioMessage.push(element.description);
-                    this.errorFormulario=true;
-                }
-            }if(element.requerido==3 && this.datosDinamicosActual[element.name].visible){
-                if (element.value) {
-                    camposDinamicos[element.name] = element.value;
-                }else{
-                    this.errorFormularioMessage.push(element.description);
-                    this.errorFormulario=true;
+                    this.errorFormulario = true;
                 }
             }
-            
+            if (element.requerido == 3 && this.datosDinamicosActual[element.name].visible) {
+                if (element.value) {
+                    camposDinamicos[element.name] = element.value;
+                } else {
+                    this.errorFormularioMessage.push(element.description);
+                    this.errorFormulario = true;
+                }
+            }
+
         });
         console.log(this.errorFormularioMessage);
-        if(this.errorFormulario==true){
+        if (this.errorFormulario == true) {
             return;
         }
         this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;

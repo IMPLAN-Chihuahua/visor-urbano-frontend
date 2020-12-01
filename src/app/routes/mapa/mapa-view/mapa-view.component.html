@@ -314,7 +314,7 @@
                 "></aol-source-xyz>
         </aol-layer-tile> -->
         <aol-layer-tile>
-            <aol-source-tilewms [url]="'https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'vjal:MapaBase'}" [serverType]="'geoserver'">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase'}" [serverType]="'geoserver'">
             </aol-source-tilewms>
         </aol-layer-tile>
 
@@ -348,6 +348,16 @@
                     FORMAT: 'image/png8',
                     CQL_FILTER: capa.cqlFilter
                 }" [serverType]="'geoserver'">
+            </aol-source-tilewms>
+        </aol-layer-tile>
+
+        <!-- <aol-layer-tile>
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:cuerposagua'}" [serverType]="'geoserver'">
+            </aol-source-tilewms>
+        </aol-layer-tile> -->
+
+        <aol-layer-tile zIndex="10">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:RedVialOSM'}" [serverType]="'geoserver'">
             </aol-source-tilewms>
         </aol-layer-tile>
 
