@@ -142,14 +142,14 @@ export class MapaViewComponent implements OnInit {
             {
                 value: 'catastro',
                 label: 'Catastro',
-                url: `${environment.SERVER_ORIGIN_GEO_SERVER}VUJ/ows`,
+                url: `${environment.SERVER_ORIGIN_GEO_SERVER}/gwc/service/wms?`,
                 layers: 'VUJ:catastro',
                 visible: true,
                 attribution: 'Gobierno de Jalisco',
                 opacity: 1.0,
                 serverType: 'geoserver',
                 format: 'image/png8',
-                cqlFilter: 'municipio_id=0'
+                cqlFilter: 'municipio_id>0'
             },
         ];
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
@@ -174,7 +174,7 @@ export class MapaViewComponent implements OnInit {
         );
 
         this.apivujService.getWFSFeature(
-            `${environment.SERVER_ORIGIN_GEO_SERVER}ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
+            `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
         ).subscribe(estado => {
             this.estadoCoords = [];
             estado.features[0].geometry.coordinates[0].forEach(val => {
