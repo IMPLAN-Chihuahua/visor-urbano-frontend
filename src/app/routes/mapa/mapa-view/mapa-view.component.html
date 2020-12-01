@@ -120,7 +120,7 @@
         <div class="botones-acciones">
             <button mat-raised-button color="green" (click)="iniciarTramite()" style="margin-bottom: 20px;;">
                 <mat-icon class="mat-icon2" style="margin: 10px">add_circle_outline</mat-icon>
-                Solicitar licencia
+                 Consultar requisitos
             </button>
             <button mat-raised-button color="green" (click)="openSuccessDialog()" *ngIf="false" style="margin-top: 20px">
                 <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
@@ -173,8 +173,9 @@
                         {{ option.SCIAN }}
                     </mat-option>
                 </mat-autocomplete>
-                <mat-error @animate *ngIf="(predioForm.get('actividad').invalid && predioForm.get('actividad').touched) || (predioForm.get('actividad').invalid && errorFormulario)">La superficie es obligatoria
+                <mat-error @animate *ngIf="(errorActividadSelected) || (predioForm.get('actividad').invalid && predioForm.get('actividad').touched) || (predioForm.get('actividad').invalid && errorFormulario)">Seleccionar una actividad valida
                 </mat-error>
+
             </div>
             <div class="input-b">
                 <label for="superficie">Superficie m2 a solicitar</label>

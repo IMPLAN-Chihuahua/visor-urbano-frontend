@@ -56,6 +56,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('formularioDinamico') formularioDinamico: ElementRef;
     errorFormulario = false;
     errorFormularioMessage = [];
+    errorActividadSelected=false;
     activeMedia;
     barraOpen = false;
     barraIOpen = false;
@@ -504,13 +505,23 @@ export class MapaViewComponent implements OnInit {
     }
 
     consultarRequisitos() {
-        console.log(this.predioForm);
+        console.log(this.predioForm,typeof this.actividadSelected);
         if (this.predioForm.valid) {
             this.errorFormulario = false;
             this.dataEnvioPredio = this.predioForm.value;
         } else {
             this.errorFormulario = true;
         }
+        if(typeof this.actividadSelected=='undefined'){
+        
+            this.errorFormulario = true;
+            this.errorActividadSelected=true;
+          //  return;
+        }else{
+          //  this.errorFormulario = false;
+            this.errorActividadSelected=false;
+        }
+        this.errorFormularioMessage=[];
 
         let camposDinamicos = {};
         this.dataEnvioPredio['id_municipio'] = this.municipio.id;
@@ -560,7 +571,8 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['restricciones']['escuelas']= this.datosPredio.escuelas.length > 0 ? true: false;
         this.dataEnvioPredio['restricciones']['edificios_gobierno']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
         this.dataEnvioPredio['restricciones']['centros_salud']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
-        
+        this.dataEnvioPredio['restricciones']['cuerpos_agua']= this.datosPredio.cuerpos_agua  ? true: false;
+        console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
                 if (element.value) {

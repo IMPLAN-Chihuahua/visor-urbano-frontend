@@ -64,16 +64,6 @@ const routes = [
     BrowserAnimationsModule,
     FlexLayoutModule,
     MatListModule
-
-
-
-   
-   
-    
-
-
-
-
   ]
 })
 

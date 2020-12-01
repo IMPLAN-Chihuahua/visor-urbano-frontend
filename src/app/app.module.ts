@@ -29,7 +29,7 @@ const routerOptions: ExtraOptions = {
     scrollPositionRestoration: 'enabled'
   }
 const appRoutes: Routes = [
-    {
+   /* {
         path      : 'administrador',
         loadChildren: () => import('./routes/administrador/administrador.module').then(m => m.AdministradorModule),
         canActivate: [AuthGuard],
@@ -45,7 +45,7 @@ const appRoutes: Routes = [
     {
         path      : 'tablas',
         loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
-    },
+    }, */
 /*
     {
         path      : 'auth',
@@ -89,9 +89,9 @@ const appRoutes: Routes = [
         // App modules
         PagesModule,
         LayoutModule,
-        SampleModule,
+        //SampleModule,
         MapaModule,
-        AuthModule,
+        //AuthModule,
 
         //extensions
         MaterialExtensionsModule
