@@ -39,9 +39,9 @@ export class MapaViewComponent implements OnInit {
                 private _mediaObserver: MediaObserver,
                 private _renderer: Renderer2,
     ) {
-        console.log(this.barraLateral);
+       // console.log(this.barraLateral);
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
-            console.log(res.mqAlias, 'Alias');
+           // console.log(res.mqAlias, 'Alias');
             this.activeMedia = res.mqAlias;
             if (this.activeMedia == 'xs') {
                 this.removeActive();
@@ -138,7 +138,7 @@ export class MapaViewComponent implements OnInit {
 
     ngOnInit(): void {
 
-        console.log(this.idActualIngresado, 'Municipio acutal');
+        //console.log(this.idActualIngresado, 'Municipio acutal');
         this.capasWMS = [
             {
                 value: 'catastro',
@@ -166,13 +166,17 @@ export class MapaViewComponent implements OnInit {
                     this.municipioSelected();
                 }
             },
-            error => console.log(error)
+            error => {
+                //console.log(error)
+            }
         );
         this.apivujService.getMapasBase().subscribe(
             response => {
                 this.mapasBase = response;
             },
-            error => console.log(error)
+            error => {
+               // console.log(error)
+            }
         );
 
         this.apivujService.getWFSFeature(
@@ -206,7 +210,7 @@ export class MapaViewComponent implements OnInit {
             actividad: ['', Validators.required],
             superficie: ['', [Validators.required, Validators.min(1),Validators.max(1000)]],
         });
-        console.log(this.predioForm);
+        //console.log(this.predioForm);
     }
 
     displayFn(municipio: Municipio): string {
@@ -251,14 +255,16 @@ export class MapaViewComponent implements OnInit {
                         extent, {duration: 1000});
                 }, 300);
             },
-            error => console.log(error)
+            error => {
+               // console.log(error)
+            }
         );
         this.apivujService.getCapasMunicipio(this.municipio.id).subscribe(
             response => {
                 this.capasMunicipio = response; //<<------ este hay que regresarlo, solo está comentado para ver las calles
             },
             error => {
-                console.log(error)
+               // console.log(error)
             }
         );
     }
@@ -272,7 +278,7 @@ export class MapaViewComponent implements OnInit {
         setTimeout(() => { // this will make the execution after the above boolean has changed
             this.searchElement.nativeElement.focus();
             this.toolTipT.show();
-            console.log(this.toolTipT);
+            //console.log(this.toolTipT);
         }, 0);
     }
 
@@ -283,28 +289,28 @@ export class MapaViewComponent implements OnInit {
     }
 
     ubicar_domicilio(domicilio) {
-        console.log("domicilio", domicilio)
-        console.log("municipio", this.municipio)
+        //console.log("domicilio", domicilio)
+        //console.log("municipio", this.municipio)
         this.apivujService.getGoogleMapsGeo(
             `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
         ).subscribe(res_domicilio => {
             if (res_domicilio.results.length > 0) {
-                console.log("coord, ", res_domicilio)
+                //console.log("coord, ", res_domicilio)
                 const viewport = res_domicilio.results[0].geometry.viewport;
                 this.busquedaDomicilioCoords = [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]
 
                 const punto = turf.point(this.busquedaDomicilioCoords)
 
-                console.log("this.punto", punto)
-                console.log("this.municipioCoords", this.municipioCoords)
+                //console.log("this.punto", punto)
+                //console.log("this.municipioCoords", this.municipioCoords)
                 const municipio = turf.polygon([this.municipioCoords])
-                console.log("this.municipioCoords", municipio)
+                //console.log("this.municipioCoords", municipio)
                 if (turf.booleanWithin(punto, municipio)) {
                     const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
                     this.aolview.instance.fit(extent, {duration: 1000})
                 } else {
                     this.busquedaDomicilioCoords = [];
-                    console.log("no está dentro del municipio");
+                    //console.log("no está dentro del municipio");
                 }
             }
         });
@@ -314,7 +320,7 @@ export class MapaViewComponent implements OnInit {
         if (this.municipio.id > 0) {
             this.actividaddSeleccionada = '';
             this.datosDinamicosActual = {};
-            console.log("event.coordinate", event.coordinate)
+            //console.log("event.coordinate", event.coordinate)
             this.datosPredio = {
                 localidad: {},
                 colonia: {},
@@ -338,7 +344,7 @@ export class MapaViewComponent implements OnInit {
             ).subscribe(
                 response => {
                     if (response.numberMatched > 0) {
-                        console.log("response.features[0].properties", response.features[0].properties)
+                        //console.log("response.features[0].properties", response.features[0].properties)
                         if (response.features[0].properties.municipio_id === this.municipio.id) {
                             this.datosPredio.area_construccion = 0;
                             this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
@@ -362,7 +368,7 @@ export class MapaViewComponent implements OnInit {
                                         padding: [0, 0, 0, 300]
                                     });
                             }, 100);
-                            console.log("Imprimir mapa")
+                            //console.log("Imprimir mapa")
                             this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
                             this.apivujService.getWFSFeature(
                                 `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
@@ -429,7 +435,7 @@ export class MapaViewComponent implements OnInit {
                                         this.datosPredio.area_construccion += feat.properties.superficie_m2;
                                         bloques.push(featpoly);
                                     });
-                                    console.log('this.datosPredio', this.datosPredio);
+                                //    console.log('this.datosPredio', this.datosPredio);
                                     this.construccionCoords = bloques;
                                 }
                                 this.barraIOpen = true;
@@ -438,7 +444,7 @@ export class MapaViewComponent implements OnInit {
                             });
                             this.cargandoMunicipio = true;
                             this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
-                                console.log(response);
+                              //  console.log(response);
                                 response.data.forEach(element => {
                                     this.datosDinamicosActual[element.name] = element;
                                     if (element.requerido == 3) {
@@ -455,9 +461,9 @@ export class MapaViewComponent implements OnInit {
                             ).subscribe(domicilio => {
                                 this.datosPredio.domicilio = {}
                                 this.datosPredio.calle = ""
-                                console.log("google", domicilio)
+                                //console.log("google", domicilio)
                                 if (domicilio.results.length > 0) {
-                                    console.log('domicilio', domicilio.results[0]);
+                                   // console.log('domicilio', domicilio.results[0]);
                                     const addr = domicilio.results[0]
                                     const formaddr = addr.formatted_address.split(",")[0];
                                     this.datosPredio.domicilio = domicilio.results[0];
@@ -471,7 +477,9 @@ export class MapaViewComponent implements OnInit {
                         this.predioCoords = []
                     }
                 },
-                error => console.log(error)
+                error => {
+                  //  console.log(error)
+                }
             );
 
         }
@@ -506,7 +514,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     consultarRequisitos() {
-        console.log(this.predioForm,typeof this.actividadSelected);
+        //console.log(this.predioForm,typeof this.actividadSelected);
         if (this.predioForm.valid) {
             this.errorFormulario = false;
             this.dataEnvioPredio = this.predioForm.value;
@@ -562,7 +570,7 @@ export class MapaViewComponent implements OnInit {
 
         if(this.datosPredio.area_predio<this.dataEnvioPredio.superficie){
             if((this.datosPredio.area_predio*.7)>this.datosPredio.area_construccion){
-                console.log('Error es mayor la superficie y menor del 70 %');
+              //  console.log('Error es mayor la superficie y menor del 70 %');
                 this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= true;
                 
             }
@@ -573,7 +581,7 @@ export class MapaViewComponent implements OnInit {
         this.dataEnvioPredio['restricciones']['edificios_gobierno']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
         this.dataEnvioPredio['restricciones']['centros_salud']= this.datosPredio.edificios_gobierno.length > 0 ? true: false;
         this.dataEnvioPredio['restricciones']['cuerpos_agua']= ( typeof this.datosPredio.cuerpos_agua =='undefined' ) ? false: true;
-        console.log(this.datosPredio.cuerpos_agua);
+        //console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
                 if (element.value) {
@@ -593,19 +601,19 @@ export class MapaViewComponent implements OnInit {
             }
 
         });
-        console.log(this.errorFormularioMessage);
+       // console.log(this.errorFormularioMessage);
         if (this.errorFormulario == true) {
             return;
         }
         this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
 
-        console.log(this.dataEnvioPredio);
+        //console.log(this.dataEnvioPredio);
         this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
             this.cancelarTramite();
             this.openSuccessDialog();
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
         });
-        console.log(JSON.stringify(this.dataEnvioPredio));
+      //  console.log(JSON.stringify(this.dataEnvioPredio));
 
     }
 
@@ -620,7 +628,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     actividadSeleccionada(v) {
-        console.log(v);
+        //console.log(v);
         this.actividadSelected = v.codigo;
         this.actividaddSeleccionada = v.SCIAN;
         this.predioForm.get('nombre').errors
@@ -638,7 +646,7 @@ export class MapaViewComponent implements OnInit {
 
     private _filter(nombre: string): Municipio[] {
         const filterValue = nombre.toLowerCase();
-        console.log(filterValue)
+       // console.log(filterValue)
         return this.municipios.filter(option => option.nombre.toLowerCase().indexOf(filterValue) === 0);
     }
 
@@ -649,7 +657,7 @@ export class MapaViewComponent implements OnInit {
 
     private _filterActividades(value) {
         const filterValue = value.toLowerCase();
-        console.log(filterValue);
+        //console.log(filterValue);
         return this.actividadesEconomicas.filter(option => option.SCIAN.toLowerCase().includes(filterValue));
     }
 
