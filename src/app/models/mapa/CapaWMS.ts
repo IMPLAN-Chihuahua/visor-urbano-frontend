@@ -8,5 +8,6 @@ export interface CapaWMS {
     opacity: number;
     serverType: string;
     format: string;
+    tiled: boolean;
     cqlFilter: string;
   }

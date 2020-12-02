@@ -145,6 +145,7 @@ export class MapaViewComponent implements OnInit {
                 label: 'Catastro',
                 url: `${environment.SERVER_ORIGIN_GEO_SERVER}/gwc/service/wms?`,
                 layers: 'VUJ:catastro',
+                tiled: true,
                 visible: true,
                 attribution: 'Gobierno de Jalisco',
                 opacity: 1.0,

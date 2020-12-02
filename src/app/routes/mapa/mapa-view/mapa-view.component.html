@@ -1,20 +1,22 @@
 <div class="map-logo" *ngIf="activeMedia!='xs'">
     <div fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
-        <a routerLink="/"> <img class="img-logo" src="./assets/icons/visor/visor_urbano_logo.svg" alt="" /></a>
+        <a routerLink="/"> <img class="img-logo" src="./assets/icons/visor/visor_urbano_logo.svg" alt=""/></a>
     </div>
     <div fxFlex="0 1 auto" fxLayout="row" fxLayoutAlign="end center">
-        <img class="" src="./assets/icons/visor/jalisco_logo.svg" style=" width: 120px; height: 39px;top: 17px;" alt="" />
-        <img class="" src="./assets/icons/visor/bloomberg_logo.svg" style="width: 110px; height: 34px;top: 23px;margin-left: 25px;margin-right: 25px;" alt="" />
+        <img class="" src="./assets/icons/visor/jalisco_logo.svg" style=" width: 120px; height: 39px;top: 17px;"
+             alt=""/>
+        <img class="" src="./assets/icons/visor/bloomberg_logo.svg"
+             style="width: 110px; height: 34px;top: 23px;margin-left: 25px;margin-right: 25px;" alt=""/>
     </div>
 </div>
 <div class="map-logo" *ngIf="activeMedia=='xs'" fxLayout="row">
     <div fxFlex="20%" fxLayoutAlign="start center">
         <button mat-icon-button (click)="addActive()" style="color:#586b56">
-            <mat-icon > more_vert</mat-icon>
+            <mat-icon> more_vert</mat-icon>
         </button>
     </div>
     <div fxFlex="60%" fxLayoutAlign="center center">
-        <img class="img-logo" src="./assets/icons/visor/visor_urbano_logo.svg" alt="" />
+        <img class="img-logo" src="./assets/icons/visor/visor_urbano_logo.svg" alt=""/>
     </div>
 
 </div>
@@ -22,11 +24,12 @@
 <div class="barra-lateral active" #barraLateral *ngIf="barraOpen" @animate [@slideInLeft]="barraOpen">
     <div *ngIf="activeMedia=='xs'" style="margin-top: -55px;margin-bottom: 20px;">
         <button mat-icon-button aria-label="Cerrar" (click)="removeActive()">
-            <mat-icon > highlight_off</mat-icon>
+            <mat-icon> highlight_off</mat-icon>
         </button>
     </div>
     <div class="items-barra">
-        <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()" [disabled]="barraIOpen">
+        <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()"
+                [disabled]="barraIOpen">
             <mat-icon class="mat-icon2 icon-b">
                 <img class="" src="./assets/icons/visor/ico_nuevo_tramite.svg"/>
             </mat-icon>
@@ -59,7 +62,7 @@
     <div class="paso1" *ngIf="pasoT == 1">
         <div>
             <h2 style="color:#48494B;">
-                <mat-icon><img class="" src="./assets/icons/visor/ico_busqueda_verde.svg" />
+                <mat-icon><img class="" src="./assets/icons/visor/ico_busqueda_verde.svg"/>
                 </mat-icon>
                 <b>{{ datosPredio.calle }} </b>
             </h2>
@@ -120,9 +123,10 @@
         <div class="botones-acciones">
             <button mat-raised-button color="green" (click)="iniciarTramite()" style="margin-bottom: 20px;;">
                 <mat-icon class="mat-icon2" style="margin: 10px">add_circle_outline</mat-icon>
-                 Consultar requisitos
+                Consultar requisitos
             </button>
-            <button mat-raised-button color="green" (click)="openSuccessDialog()" *ngIf="false" style="margin-top: 20px">
+            <button mat-raised-button color="green" (click)="openSuccessDialog()" *ngIf="false"
+                    style="margin-top: 20px">
                 <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
                 Descargar Ficha
             </button>
@@ -140,25 +144,33 @@
             <div class="input-b">
                 <label for="nombre">Nombre completo</label>
                 <input type="text" name="nombre" formControlName="nombre" required/>
-                <mat-error @animate *ngIf="(predioForm.get('nombre').invalid && predioForm.get('nombre').touched) || (predioForm.get('nombre').invalid && errorFormulario) ">El nombre obligatorio
+                <mat-error @animate
+                           *ngIf="(predioForm.get('nombre').invalid && predioForm.get('nombre').touched) || (predioForm.get('nombre').invalid && errorFormulario) ">
+                    El nombre obligatorio
                 </mat-error>
             </div>
             <div class="input-b">
                 <label for="calle">Calle</label>
-                <input type="text" name="calle" formControlName="calle" />
-                <mat-error @animate *ngIf="(predioForm.get('calle').invalid && predioForm.get('calle').touched) || (predioForm.get('calle').invalid && errorFormulario)">La calle es obligatoria
+                <input type="text" name="calle" formControlName="calle"/>
+                <mat-error @animate
+                           *ngIf="(predioForm.get('calle').invalid && predioForm.get('calle').touched) || (predioForm.get('calle').invalid && errorFormulario)">
+                    La calle es obligatoria
                 </mat-error>
             </div>
             <div class="input-b">
                 <label for="colonia">Colonia</label>
-                <input type="text" name="colonia" formControlName="colonia" />
-                <mat-error @animate *ngIf="(predioForm.get('colonia').invalid && predioForm.get('colonia').touched) || (predioForm.get('colonia').invalid && errorFormulario)">La colonia es obligatoria
+                <input type="text" name="colonia" formControlName="colonia"/>
+                <mat-error @animate
+                           *ngIf="(predioForm.get('colonia').invalid && predioForm.get('colonia').touched) || (predioForm.get('colonia').invalid && errorFormulario)">
+                    La colonia es obligatoria
                 </mat-error>
             </div>
             <div class="input-b">
                 <label for="localidad">Localidad</label>
-                <input type="text" name="localidad" formControlName="localidad" />
-                <mat-error @animate *ngIf="(predioForm.get('localidad').invalid && predioForm.get('localidad').touched) || (predioForm.get('localidad').invalid && errorFormulario)">La localidad es obligatoria
+                <input type="text" name="localidad" formControlName="localidad"/>
+                <mat-error @animate
+                           *ngIf="(predioForm.get('localidad').invalid && predioForm.get('localidad').touched) || (predioForm.get('localidad').invalid && errorFormulario)">
+                    La localidad es obligatoria
                 </mat-error>
             </div>
             <div class="input-b">
@@ -167,20 +179,26 @@
             </div>
             <div class="input-b" *ngIf="actividadesEconomicas">
                 <label for="actividad">Actividad comercial a solicitar</label>
-                <input name="actividad" formControlName="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
+                <input name="actividad" formControlName="actividad" [(ngModel)]="actividaddSeleccionada"
+                       #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad"/>
                 <mat-autocomplete #actividad="matAutocomplete">
-                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN" (onSelectionChange)="actividadSeleccionada(option)" [matTooltip]="option.SCIAN">
+                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN"
+                                (onSelectionChange)="actividadSeleccionada(option)" [matTooltip]="option.SCIAN">
                         {{ option.SCIAN }}
                     </mat-option>
                 </mat-autocomplete>
-                <mat-error @animate *ngIf="(errorActividadSelected) || (predioForm.get('actividad').invalid && predioForm.get('actividad').touched) || (predioForm.get('actividad').invalid && errorFormulario)">Seleccionar una actividad valida
+                <mat-error @animate
+                           *ngIf="(errorActividadSelected) || (predioForm.get('actividad').invalid && predioForm.get('actividad').touched) || (predioForm.get('actividad').invalid && errorFormulario)">
+                    Seleccionar una actividad valida
                 </mat-error>
 
             </div>
             <div class="input-b">
                 <label for="superficie">Superficie m2 a solicitar</label>
-                <input type="number" formControlName="superficie" name="superficie" />
-                <mat-error @animate *ngIf="(predioForm.get('superficie').invalid && predioForm.get('superficie').touched) || (predioForm.get('superficie').invalid && errorFormulario)">La superficie es obligatoria
+                <input type="number" formControlName="superficie" name="superficie"/>
+                <mat-error @animate
+                           *ngIf="(predioForm.get('superficie').invalid && predioForm.get('superficie').touched) || (predioForm.get('superficie').invalid && errorFormulario)">
+                    La superficie es obligatoria
                 </mat-error>
             </div>
         </form>
@@ -209,17 +227,22 @@
                         <mat-form-field appearance="standard" *ngIf="d.requerido==3">
                             <mat-label>{{d.description}}</mat-label>
                             <input matInput placeholder="">
-                            <mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help</mat-icon>
+                            <mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help
+                            </mat-icon>
                             <mat-hint></mat-hint>
                         </mat-form-field>
                     </div>
                     <div *ngSwitchCase="d.type=='radio'">
                         <div *ngIf="d.requerido==1">
                             <label id="example-radio-group-label">{{d.description}}
-                           <!--<mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help</mat-icon> -->
-                        </label>
-                            <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
-                                <mat-radio-button class="example-radio-button" *ngFor="let item of d.opciones.split(','); let i = index" [value]="d.opciones_desc.split(',')[i]">
+                                <!--<mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help</mat-icon> -->
+                            </label>
+                            <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
+                                             [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
+                                             (ngModelChange)="campoDinamicoFunction(d)">
+                                <mat-radio-button class="example-radio-button"
+                                                  *ngFor="let item of d.opciones.split(','); let i = index"
+                                                  [value]="d.opciones_desc.split(',')[i]">
                                     {{item}}
 
                                 </mat-radio-button>
@@ -230,8 +253,13 @@
 
                         <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosActual[d.name].visible">
                             <label>{{d.description}}</label>
-                            <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group flex-wrap" [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
-                                <mat-radio-button class="example-radio-button" *ngFor="let item of d.opciones.split(','); let i = index" [value]="d.opciones_desc.split(',')[i]">
+                            <mat-radio-group aria-labelledby="example-radio-group-label"
+                                             class="example-radio-group flex-wrap" [name]="d.name"
+                                             [(ngModel)]="datosDinamicosActual[d.name].value"
+                                             (ngModelChange)="campoDinamicoFunction(d)">
+                                <mat-radio-button class="example-radio-button"
+                                                  *ngFor="let item of d.opciones.split(','); let i = index"
+                                                  [value]="d.opciones_desc.split(',')[i]">
                                     {{item}}
                                     <!--<mat-icon matSuffix matTooltip="{{d.description}}" matTooltipPosition="after">help</mat-icon> -->
                                 </mat-radio-button>
@@ -245,14 +273,18 @@
                         <div *ngIf="d.requerido==1">
 
                             <label>{{d.description}}</label>
-                            <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
+                            <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
+                                             [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
+                                             (ngModelChange)="campoDinamicoFunction(d)">
                                 <mat-radio-button value="true">Si</mat-radio-button>
                                 <mat-radio-button value="false">No</mat-radio-button>
                             </mat-radio-group>
                         </div>
                         <div *ngIf="d.requerido==3" [hidden]="!datosDinamicosActual[d.name].visible">
                             <label>{{d.description}}</label>
-                            <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group" [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value" (ngModelChange)="campoDinamicoFunction(d)">
+                            <mat-radio-group aria-labelledby="example-radio-group-label" class="example-radio-group"
+                                             [name]="d.name" [(ngModel)]="datosDinamicosActual[d.name].value"
+                                             (ngModelChange)="campoDinamicoFunction(d)">
                                 <mat-radio-button value="true">Si</mat-radio-button>
                                 <mat-radio-button value="false">No</mat-radio-button>
                             </mat-radio-group>
@@ -273,28 +305,33 @@
 
 <div class="search-wrapper">
     <div class="search" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio" />
-        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()" [displayWith]="displayFn">
+        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios
+               [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio"/>
+        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()"
+                          [displayWith]="displayFn">
             <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
                 {{ option.nombre }}
             </mat-option>
         </mat-autocomplete>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
-            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg" />
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio"
+                  #toolTipT="matTooltip">
+            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg"/>
         </mat-icon>
 
     </div>
 </div>
 <div class="search-wrapper2" *ngIf="!direccionInput" @animate [@slideInLeft]="direccionInput">
     <div class="search2" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'" [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)" />
+        <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'"
+               [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)"/>
         <mat-icon style="margin-left: 10px; margin-right: 10px; color: white">
-            <img class="" src="./assets/icons/visor/Ico_busqueda.svg" />
+            <img class="" src="./assets/icons/visor/Ico_busqueda.svg"/>
         </mat-icon>
     </div>
 </div>
 <div class="map-container" style="height: 100%; width: 100%">
-    <aol-map style="background-color: #b6e6f6" #aolmap [width]="'100%'" [height]="'100%'" (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
+    <aol-map style="background-color: #b6e6f6" #aolmap [width]="'100%'" [height]="'100%'"
+             (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
         <aol-view #aolview [zoom]="7.8" [minZoom]="7.8" [maxZoom]="22" [projection]="'EPSG:4326'">
             <aol-coordinate [x]="-103.5" [y]="20.7" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
@@ -315,7 +352,9 @@
                 "></aol-source-xyz>
         </aol-layer-tile> -->
         <aol-layer-tile>
-            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'" [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}" [serverType]="'geoserver'">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'"
+                                [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}"
+                                >
             </aol-source-tilewms>
         </aol-layer-tile>
 
@@ -323,7 +362,8 @@
             <aol-source-tilewms *ngIf="
                     capa.type === 'wms' &&
                     capa.version === '1.3.0' &&
-                    indice === 0" [url]="capa.url" [params]="{
+                    indice === 0"
+                    [url]="capa.url" [params]="{
                     LAYERS: capa.layers,
                     FORMAT: capa.format,
                     SRS: capa.projection,
@@ -337,8 +377,8 @@
             <aol-source-tilewms *ngIf="
                     capa.type === 'wms' &&
                     capa.version === '1.1.1' &&
-                    indice === 0
-                " [url]="capa.url" [params]="{
+                    indice === 0"
+                    [url]="capa.url" [params]="{
                     LAYERS: capa.layers,
                     FORMAT: capa.format,
                     SRS: capa.projection,
@@ -347,7 +387,7 @@
                     TILED: true,
                     WIDTH:256,
                     HEIGHT:256
-                }" [serverType]="'geoserver'">
+                }">
             </aol-source-tilewms>
         </aol-layer-tile>
 
@@ -359,17 +399,19 @@
                     SRS: 'EPSG:4326',
                     CRS: 'EPSG:4326',
                     TILED: true
-                }" [serverType]="'geoserver'">
+                }">
             </aol-source-tilewms>
         </aol-layer-tile>
 
         <!-- <aol-layer-tile>
-            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:cuerposagua'}" [serverType]="'geoserver'">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:cuerposagua'}">
             </aol-source-tilewms>
         </aol-layer-tile> -->
 
         <aol-layer-tile zIndex="10">
-            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:RedVialOSM'}" [serverType]="'geoserver'">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'"
+                                [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:RedVialOSM'}"
+                                >
             </aol-source-tilewms>
         </aol-layer-tile>
 
@@ -405,7 +447,8 @@
             <aol-source-vector>
                 <aol-feature #aolfeaturePredio>
                     <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'" [id]="prediocoord">
+                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'"
+                                                    [id]="prediocoord">
                         </aol-collection-coordinates>
                         <aol-style>
                             <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
@@ -421,10 +464,12 @@
             <aol-source-vector>
                 <aol-feature #puntoDomicilio>
                     <aol-geometry-point>
-                        <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]" [srid]="'EPSG:4326'"></aol-coordinate>
+                        <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]"
+                                        [srid]="'EPSG:4326'"></aol-coordinate>
                     </aol-geometry-point>
                     <aol-style>
-                        <aol-style-icon [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
+                        <aol-style-icon
+                            [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
                         </aol-style-icon>
                         <aol-style-circle [radius]="10">
                             <aol-style-stroke [color]="'white'" [width]="2"></aol-style-stroke>
