@@ -573,6 +573,8 @@ export class MapaViewComponent implements OnInit {
               //  console.log('Error es mayor la superficie y menor del 70 %');
                 this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= true;
                 
+            }else{
+                this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= false;
             }
         }else{
             this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= false;
