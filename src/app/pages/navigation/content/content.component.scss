@@ -228,3 +228,21 @@ article {
         cursor: pointer;
     }
 }
+
+.img-hover-zoom {
+    width: 340px;
+    border-radius: 20px !important;
+    height: 260px;
+    overflow: hidden;
+}
+
+.img-hover-zoom img {
+    transform-origin: 50% 65%;
+    transition: transform 1s, filter 3s ease-in-out;
+    filter: brightness(95%);
+}
+
+.img-hover-zoom:hover img {
+    filter: brightness(100%);
+    transform: scale(1.1);
+}
