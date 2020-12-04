@@ -1,0 +1,25 @@
+<div class="barra-lateral active" *ngIf="barraIOpen" @animate [@slideInLeft]="barraIOpen" #barraLateral>
+    <div *ngIf="activeMedia=='xs'" style="margin-top: -55px;margin-bottom: 20px;">
+        <button mat-icon-button aria-label="Cerrar" (click)="removeActive()">
+            <mat-icon> highlight_off</mat-icon>
+        </button>
+    </div>
+    <div class="items-barra">
+        <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()" [disabled]="barraInfoOpen">
+            <mat-icon class="mat-icon2 icon-b">
+                <img class="" src="./assets/icons/visor/ico_nuevo_tramite.svg"/>
+            </mat-icon>
+        </button>
+        <!--
+        <button mat-button color="primary" class="margin">
+            <mat-icon class="mat-icon2"><img class="icon-b" src="./assets/icons/visor/capas.svg"/></mat-icon>
+        </button>
+        <button mat-button color="primary" class="margin">
+            <mat-icon class="mat-icon2"><img class="icon-b" src="./assets/icons/visor/medir.svg"/></mat-icon>
+        </button>
+        <button mat-button color="primary" class="margin">
+            <mat-icon class="mat-icon2"><img class="icon-b" src="./assets/icons/visor/ico_help.svg"/></mat-icon>
+        </button>
+        -->
+    </div>
+</div>

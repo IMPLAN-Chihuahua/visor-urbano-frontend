@@ -273,8 +273,11 @@ export class MapaViewComponent implements OnInit {
         this.pasoT = 2;
         this.createFromPredio();
     }
-
-    iniciarTramiteButton(): void {
+    barraProcesar(event){
+        this.barraOpen = event;
+    }
+    
+    iniciarTramiteButton(event): void {
         setTimeout(() => { // this will make the execution after the above boolean has changed
             this.searchElement.nativeElement.focus();
             this.toolTipT.show();

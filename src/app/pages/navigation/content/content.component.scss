@@ -11,6 +11,10 @@ article {
         //margin-left: 10%;
         flex: 1 0 auto;
         position: relative;
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
         //z-index: -1;
         //overflow-x: hidden;
         //overflow-y: scroll;
@@ -110,6 +114,16 @@ article {
             text-align: center;
         }
     }
+    .noticias2 {
+        margin-top: 30px;
+        font-size: 40px;
+        font-weight: bold;
+        @include media-breakpoint('xs') {
+            width: 70%;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    }
     .videos iframe {
         @include media-breakpoint('xs') {
             width: 90%;
@@ -117,7 +131,7 @@ article {
     }
     .noticias {
         font-weight: bold;
-        margin-top: 50px;
+        margin-top: 20px;
         margin-left: 10%;
         margin-right: 10%;
     }

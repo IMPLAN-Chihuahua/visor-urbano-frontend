@@ -112,8 +112,11 @@
 
 
         <mat-drawer-content #noticias id="noticias" @animate @slideInLeft>
-
+            <div fxLayout="column" fxLayoutAlign="center center">
+                <h1 class="noticias2">Noticias</h1>
+            </div>
             <div class="noticias" fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="space-evenly center">
+
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
                     <a class="img-hover-zoom" href=" https://www.facebook.com/watch/live/?v=262389338527937&ref=watch_permalink" target="_blank" rel="noopener noreferrer">
                         <img mat-card-image src="assets/images/landing/Colombia.jpg" alt="Photo of Visor"></a>

@@ -1,0 +1,22 @@
+.barra-lateral {
+    z-index: 4;
+    //display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-self: center;
+    text-align: center;
+    width: 69px;
+    height: 100% !important;
+    background: #7EDD76 0% 0% no-repeat padding-box;
+    box-shadow: 0px -1px 26px #464E3A1A;
+    border-radius: 0px 25px 25px 0px;
+    opacity: 1;
+    .icon-b {
+        font-size: 32px;
+    }
+    transition: width 2s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 100px;
+}
