@@ -37,37 +37,6 @@ mat-divider {
     }
 }
 
-.menu-informacion {
-    b {
-        color: #48494B;
-    }
-    z-index: 3;
-    position: fixed;
-    top: 0;
-    left: 0;
-    display: block;
-    align-self: center;
-    //text-align: center;
-    width: 400px;
-    height: 100%;
-    background: #F2F2F2 0% 0% no-repeat padding-box;
-    box-shadow: 0px 10px 20px #90969529;
-    padding: 85px 20px 0 90px;
-    word-break: break-word;
-    overflow-y: auto;
-    //background-color: #ffffff;
-    .botones-acciones {
-        padding-top: 30px;
-        text-align: center;
-        button {
-            width: 100%;
-            background: #65C65D 0% 0% no-repeat padding-box;
-            border-radius: 20px;
-            color: white;
-        }
-    }
-}
-
 .input-b {
     position: relative;
     label {
