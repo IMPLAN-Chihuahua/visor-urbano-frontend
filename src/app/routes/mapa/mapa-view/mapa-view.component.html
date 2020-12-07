@@ -5,6 +5,9 @@
 <app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen" (barra)="barraProcesar($event)" [activeMedia]="activeMedia"></app-map-sidebar>
 
 <app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
+<div class="capas" @animate [@slideInRightTwo]="capasDiv">
+    <button (click)="capasDiv=!capasDiv">asd</button>
+</div>
 
 <div class="search-wrapper">
     <div class="search" fxLayout="row" fxLayoutAlign="start center">

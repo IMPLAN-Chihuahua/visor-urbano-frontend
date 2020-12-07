@@ -12,6 +12,17 @@ botones-acciones .mat-icon2 {
     margin-bottom: 15px;
 }
 
+.capas {
+    width: 300px;
+    height: 300px;
+    position: fixed;
+    z-index: 5;
+    background-color: #7EDD76;
+    right: 7px;
+    top: 93px;
+    border-radius: 25px;
+}
+
 .map-container {
     position: fixed;
     top: 0;

@@ -103,7 +103,7 @@ export class MapaViewComponent implements OnInit {
     filteredActividades: Observable<any[]>;
     mapasBasefilteredOptions: Observable<MapaBase[]>;
 
-
+    capasDiv=true;
 
     actividadesEconomicas: any;
 
