@@ -5,8 +5,17 @@
 <app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen" (barra)="barraProcesar($event)" [activeMedia]="activeMedia"></app-map-sidebar>
 
 <app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
-<div class="capas" @animate [@slideInRightTwo]="capasDiv">
-    <button (click)="capasDiv=!capasDiv">asd</button>
+<div class="capas" @animate [@slideInRightTwo]="capasDiv" fxLayout="row">
+
+    <div class="left" fxFlex="20%" fxLayoutAlign="center center">
+        <button mat-icon-button (click)="capasDiv=!capasDiv">
+            <mat-icon *ngIf="!capasDiv">keyboard_arrow_left</mat-icon>
+            <mat-icon *ngIf="capasDiv" >keyboard_arrow_right</mat-icon>
+          </button>
+    </div>
+    <div class="capas-content" fxFlex="80%">
+        asdasdasd 3312295031
+    </div>
 </div>
 
 <div class="search-wrapper">

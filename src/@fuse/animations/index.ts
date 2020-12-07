@@ -141,6 +141,7 @@ export const fuseAnimations = [
         transition('void => *', animate('300ms')),
         transition('* => void', animate('300ms'))
     ]),
+    
     trigger('slideInRightTwo', [
         state('1', style({
             transform: 'translateX(0)',

@@ -21,6 +21,22 @@ botones-acciones .mat-icon2 {
     right: 7px;
     top: 93px;
     border-radius: 25px;
+    display: flex;
+    flex-direction: row;
+    box-shadow: 0px -1px 26px #464E3A1A;
+    .left {
+        width: 25%;
+        height: 100%;
+        padding: 15px;
+        display: block;
+        margin: auto;
+        text-align: center;
+    }
+    .capas-content {
+        width: 75%;
+        height: 100%;
+        padding: 15px;
+    }
 }
 
 .map-container {
