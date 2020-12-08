@@ -411,7 +411,7 @@ export class MapaViewComponent implements OnInit {
                                         this.datosPredio.area_construccion += feat.properties.superficie_m2;
                                         bloques.push(featpoly);
                                     });
-                                //    console.log('this.datosPredio', this.datosPredio);
+                                    console.log('this.datosPredio', this.datosPredio);
                                     this.construccionCoords = bloques;
                                 }
                                 this.barraIOpen = true;
