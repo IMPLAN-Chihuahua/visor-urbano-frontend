@@ -46,7 +46,7 @@ const appRoutes: Routes = [
         path      : 'tablas',
         loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
     }, 
-/*
+/*@
     {
         path      : 'auth',
         loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
