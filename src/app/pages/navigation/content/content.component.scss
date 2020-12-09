@@ -28,16 +28,7 @@ article {
             }
         }
     }
-    .banner {
-        //background-image: url('/assets/images/landing/img_banner_home.png');
-        // background-repeat: no-repeat, no-repeat, no-repeat;
-        //  background-size: contain;
-        //@while condition {
-    }
-    @include media-breakpoint('xs') {
-        //    visibility: hidden;
-        // }
-    }
+ 
     .logos_banner1 {
         @include media-breakpoint('xs') {
             margin-top: 30px;
@@ -54,6 +45,18 @@ article {
         opacity: 1;
         text-align: center;
     }
+    .mat-raised-button{
+        width: 280px;
+        color: #FFFFFF !important;
+        height: 40px;
+        background: #70CE68 0% 0% no-repeat padding-box !important;
+        box-shadow: 0px 10px 20px #90969514;
+        border-radius: 20px;
+        opacity: 1;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
     .parte1 p {
         margin: 50px 0 12px;
         font-size: 25px;
@@ -137,12 +140,25 @@ article {
     }
     .noticias p {
         width: 340px;
+        font-size: 13px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        font-weight: 200;
     }
     .noticias span {
         color: #70CE68;
         font-weight: bold;
-        font-size: 13px;
+        font-size: 11px;
         margin-bottom: 10px;
+    }
+     .noticias h2{
+        font-size: 15px;
+         width: 340px;
+         margin-bottom: 1px;
+  
     }
     .consulta {
         margin: auto;
@@ -158,13 +174,10 @@ article {
             width: 80%;
             margin-bottom: 40px;
         }
-        /* @include media-breakpoint('lt-md') {
-            margin-bottom: 30px;
-         }*/
+      
     }
     .licencia-requisitos {
-        //margin-left: 10%;
-        //margin-right: 10%;
+       
         background-color: #F6FAFA;
     }
     .licencia-items {
