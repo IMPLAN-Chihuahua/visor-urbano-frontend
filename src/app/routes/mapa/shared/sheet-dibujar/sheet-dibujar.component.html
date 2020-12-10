@@ -1,0 +1,11 @@
+<mat-nav-list>
+    <div style="padding: 12px;">
+        <h3>Usted ha dado click en un lugar que no es un predio. ¿Desea dibujar sobre el mapa?</h3>
+
+        <div class="text-right">
+            <button mat-raised-button color="primary" (click)="cancelar($event)">No, cancelar</button>
+            <span style="padding-right: 6px;"></span>
+            <button mat-raised-button color="accent" (click)="dibujar($event)">Sí, dibujar</button>
+        </div>
+    </div>
+</mat-nav-list>

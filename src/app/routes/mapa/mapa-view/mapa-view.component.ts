@@ -1,5 +1,5 @@
 import {Component, ElementRef, Input, OnInit, ViewChild, Renderer2} from '@angular/core';
-import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {FormControl} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
 import {MapaBase} from '../../../models/mapa/MapaBase';
@@ -11,12 +11,17 @@ import proj4 from 'proj4';
 import {map, startWith} from 'rxjs/operators';
 import {Router} from '@angular/router';
 import {FuseUtils} from '@fuse/utils/index';
-import {MatDialog} from '@angular/material/dialog';
+
 import {MediaObserver, MediaChange} from '@angular/flex-layout';
 import {fuseAnimations} from '@fuse/animations';
 import * as turf from '@turf/turf';
 import { environment } from '@env/environment';
 import { InfoComponent } from '../shared/info/info.component';
+import {MatBottomSheet} from '@angular/material/bottom-sheet';
+import {Vector} from "ol/source";
+import {Feature} from "ol";
+import {Polygon} from "ol/geom";
+import { SheetDibujarComponent } from '../shared/sheet-dibujar/sheet-dibujar.component';
 
 
 @Component({
@@ -33,6 +38,7 @@ export class MapaViewComponent implements OnInit {
     constructor(private apivujService: MapaService,
                 private router: Router,
                 private _mediaObserver: MediaObserver,
+                private _bottomSheet: MatBottomSheet
     ) {
        // console.log(this.barraLateral);
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
@@ -65,6 +71,9 @@ export class MapaViewComponent implements OnInit {
     busquedaDomicilioCoords = [];
     estadoCoords = [];
     predioCoords = [];
+    aolInteraction = '';
+    predioCentroide = [];
+    predioArea = '';
     coord: any;
     prediocoord: any;
     direccionInput: boolean = true;
@@ -98,6 +107,12 @@ export class MapaViewComponent implements OnInit {
         nombre: ''
     };
     buscar_domicilio = "";
+    dibujoSource = new Vector({wrapX: false});
+    dibujoFeature = new Feature({
+        geometry: new Polygon([]),
+        name: 'Dibujo'
+    })
+
 
     filteredOptions: Observable<Municipio[]>;
     filteredActividades: Observable<any[]>;
@@ -123,6 +138,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('aolmap') aolmap: any;
     @ViewChild('aolfeature') aolfeature: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
+    @ViewChild('dibujoPredio') dibujoPredio: any;
     @ViewChild('municipios') searchElement: ElementRef;
     @ViewChild('tramiteList') tramiteList: ElementRef;
     @ViewChild('toolTipT') toolTipT;
@@ -208,6 +224,16 @@ export class MapaViewComponent implements OnInit {
     getMunicipioId(): number {
         return this.municipio.id;
     }
+
+    openBottomSheet(): void {
+        let sheet = this._bottomSheet.open(SheetDibujarComponent);
+           sheet.afterDismissed().subscribe(res => {
+               console.log("res", res);
+               this.aolInteraction = res;
+           })
+       }
+   
+   
 
     municipioSelected(): void {
         this.direccionInput = false;
@@ -319,7 +345,7 @@ export class MapaViewComponent implements OnInit {
                 `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
             ).subscribe(
                 response => {
-                    if (response.numberMatched > 0) {
+                    if (response.numberMatched > 0 && this.aolInteraction === '') {
                         //console.log("response.features[0].properties", response.features[0].properties)
                         if (response.features[0].properties.municipio_id === this.municipio.id) {
                             this.datosPredio.area_construccion = 0;
@@ -451,6 +477,10 @@ export class MapaViewComponent implements OnInit {
                         }
                     } else {
                         this.predioCoords = []
+                        if (this.aolInteraction === '') {
+                            this.openBottomSheet();
+                        }
+
                     }
                 },
                 error => {
@@ -472,6 +502,20 @@ export class MapaViewComponent implements OnInit {
         this.barraOpen = false;
         //  this._renderer.removeClass(this.barraLateral.nativeElement, 'active');
     }
+
+    dibujoTerminado(feature): void {
+        console.log("event", [feature.getGeometry().getCoordinates()[0]])
+        console.log("event", feature.getGeometry().getExtent())
+        const polygon = turf.polygon([feature.getGeometry().getCoordinates()[0]])
+        const centroid = turf.centroid(polygon);
+        const area = turf.area(polygon);
+        console.log("polygon", polygon)
+        console.log("centroid", centroid)
+        console.log("area", area)
+        this.aolInteraction = ''; // para terminar de dibujar, dejar de hacer interactivo
+    }
+
+
 
     private _filter(nombre: string): Municipio[] {
         const filterValue = nombre.toLowerCase();
