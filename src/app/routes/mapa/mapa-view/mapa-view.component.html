@@ -51,8 +51,7 @@
         <aol-control-defaults></aol-control-defaults>
         <aol-interaction-default></aol-interaction-default>
         <aol-interaction-draw *ngIf="aolInteraction==='draw'" type="Polygon" [source]="dibujoPredio.instance"
-                              (onDrawEnd)="dibujoTerminado($event.feature)"></aol-interaction-draw>
-
+                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
 
         <aol-control-zoom>
             <aol-content style="position:absolute; top: 24px; left: 24px;" fxLayout="column" fxLayoutGap="48px">
