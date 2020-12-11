@@ -25,4 +25,17 @@ export class UseradminService {
     );
   }
 
+  getMunicipios() {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN + `municipios`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+  }
+
 }

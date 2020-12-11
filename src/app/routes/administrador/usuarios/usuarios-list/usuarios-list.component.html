@@ -1,3 +1,19 @@
 
-<mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+<mtx-grid [data]="list" 
+noResultText="Sin datos" 
+[columns]="columns"
+[length]="total" 
+[loading]="isLoading" 
+[pageOnFront]="false"
+(page)="getNextPage($event)"
+[pageIndex]="query.page" 
+[pageSizeOptions]="[20]"
+pageSize="20">
+<ng-template #statusTpl let-row let-index="index" let-col="colDef" [ngIf]="tipoRole"  > 
+    <select matNativeControl  #mySelect (change)='onOptionsSelected(mySelect.value,list[index].id)'>
+        <option value="{{item.id}}" *ngFor="let item of municipio; let i = index">{{item.nombre}}</option>
+    </select>
+  </ng-template>
+
+  
 </mtx-grid>

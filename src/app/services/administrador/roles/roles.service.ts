@@ -10,8 +10,7 @@ import { tap } from 'rxjs/operators';
 })
 export class RolesService {
 
-  constructor(private http: HttpClient, private _token: TokenService) {
-  }
+  constructor(private http: HttpClient, private _token: TokenService) {}
   
   getRole(id: number) {
     const httpOptions = {
