@@ -126,7 +126,7 @@
             </aol-source-tilewms>
         </aol-layer-tile>
 
-        <aol-layer-vector zIndex="11">
+        <aol-layer-vector zIndex="13">
             <aol-source-vector>
                 <aol-feature #aolfeature>
                     <aol-geometry-polygon>
@@ -152,6 +152,19 @@
         </aol-layer-vector>
 
 
+        <aol-layer-vector zIndex="11">
+            <aol-source-vector>
+                <aol-feature>
+                    <aol-geometry-polygon>
+                        <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
+                        </aol-collection-coordinates>
+                        <aol-style>
+                            <aol-style-stroke [color]="'#434343'" [width]="5"></aol-style-stroke>
+                        </aol-style>
+                    </aol-geometry-polygon>
+                </aol-feature>
+            </aol-source-vector>
+        </aol-layer-vector>
         <aol-layer-vector zIndex="12">
             <aol-source-vector>
                 <aol-feature #limiteEstatal>
@@ -159,7 +172,7 @@
                         <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
                         </aol-collection-coordinates>
                         <aol-style>
-                            <aol-style-stroke [color]="'#7edd76'" [width]="4"></aol-style-stroke>
+                            <aol-style-stroke [color]="'#55d447'" [width]="3"></aol-style-stroke>
                         </aol-style>
                     </aol-geometry-polygon>
                 </aol-feature>
