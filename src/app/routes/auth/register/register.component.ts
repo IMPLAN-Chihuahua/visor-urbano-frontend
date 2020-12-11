@@ -25,6 +25,15 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class RegisterComponent implements OnInit, OnDestroy {
     user: User;
     registerForm: FormGroup;
+    hover:boolean = false;
+    hover1:boolean = false;
+    hover2:boolean = false;
+    hover3:boolean = false;
+    hover4:boolean = false;
+    hover5:boolean = false;
+    hover6:boolean = false;
+
+
 
     // Private
     private _unsubscribeAll: Subject<any>;

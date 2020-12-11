@@ -4,12 +4,9 @@
 
      <div id="login-form-wrapper" fxLayout="column" fxLayoutAlign="center center" >
        
-        <img src="assets/images/backgrounds/Grupo2374.svg" class="over-image">
+        <img src="assets/images/backgrounds/banner.png" class="over-image">
         
-        <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image1" style=" position: absolute;
-        top: 90%;
-        left: 87%;
-        z-index: -3;">
+        <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image1">
         
         <div id="login-form" class="" [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}" >
 
@@ -23,10 +20,13 @@
 
             <form name="loginForm" [formGroup]="loginForm" novalidate>
 
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" (focusin)="hover1=true" (focusout)="hover1=false">
                     <mat-label>Email</mat-label>
                     <input matInput formControlName="email">
-                    <mat-icon matSuffix class="secondary-text">mail</mat-icon>
+                    <mat-icon class="secondary-text" matSuffix  >
+                        <img *ngIf="hover1==true" src="assets/images/icons/ico_mail_active.svg" />
+                        <img *ngIf="hover1==false" src="assets/images/icons/ico_mail.svg"/>
+                    </mat-icon>
                     <mat-error *ngIf="loginForm.get('email').hasError('required')">
                         El correo es requerido
                     </mat-error>
@@ -36,10 +36,13 @@
                     </mat-error>
                 </mat-form-field>
 
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline"  (focusin)="hover2=true" (focusout)="hover2=false">
                     <mat-label>Contraseña</mat-label>
                     <input matInput type="password" formControlName="password">
-                    <mat-icon matSuffix class="secondary-text">vpn_key</mat-icon>
+                    <mat-icon class="secondary-text" matSuffix >
+                        <img *ngIf="hover2==true" src="assets/images/icons/ico_password_active.svg" />
+                        <img *ngIf="hover2==false" src="assets/images/icons/ico_password.svg"/>
+                    </mat-icon>
                     <mat-error>
                         Contraseña es requerida
                     </mat-error>

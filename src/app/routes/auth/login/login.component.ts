@@ -20,6 +20,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 export class LoginComponent implements OnInit {
     loginForm: FormGroup;
     cargando: boolean = true;
+    hover1:boolean = false;
+    hover2:boolean = false;
     /**
      * Constructor
      *
