@@ -349,6 +349,8 @@ export class MapaViewComponent implements OnInit {
                 cuerpos_agua: {},
             };
             this.barraIOpen = false;
+            if (this.predioCoords.length === 0)
+                this.barraIOpen = false;
             //this.tramiteList.nativeElement.style.cssText = 'display:none';
             this.pasoT = 1;
             const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
