@@ -7,6 +7,7 @@ import { UseradminService } from 'app/services/administrador/usuarios/useradmin.
 import { DialogUserComponent } from '../dialog-user/dialog-user.component';
 import { DialogUserRoleComponent } from '../dialog-user-role/dialog-user-role.component';
 import { TokenService } from '@core/authentication/token.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-usuarios-list',
@@ -92,10 +93,22 @@ export class UsuariosListComponent implements OnInit {
       }
     );
   }
-  onOptionsSelected(id,li){
-    console.log(li);
-
+  onOptionsSelected(id_municipio,id){
+        this._user.setMunicipio(Number(id_municipio),id)
+        .subscribe(resp=>{   
+          Swal.fire({
+              title: 'Exito!',
+              text: 'Asiganado Correctamente!',
+              icon: 'success',
+              confirmButtonText: 'Ok'
+          });
+        })
+    
+      return true;
   }
+
+
+
   getData() {
     this.isLoading = true;
     this._user.getUsers(this.page).subscribe(
@@ -111,6 +124,8 @@ export class UsuariosListComponent implements OnInit {
       }
     );
   }
+
+
   setRoleUser(user){
         this.dialogRef = this._matDialog.open(DialogUserRoleComponent, {
           panelClass: 'contact-form-dialog',

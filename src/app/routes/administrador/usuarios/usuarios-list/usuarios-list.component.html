@@ -9,9 +9,10 @@ noResultText="Sin datos"
 [pageIndex]="query.page" 
 [pageSizeOptions]="[20]"
 pageSize="20">
-<ng-template #statusTpl let-row let-index="index" let-col="colDef" [ngIf]="tipoRole"  > 
+<ng-template #statusTpl let-row let-index="index" let-col="colDef" [ngIf]="tipoRole"> 
     <select matNativeControl  #mySelect (change)='onOptionsSelected(mySelect.value,list[index].id)'>
-        <option value="{{item.id}}" *ngFor="let item of municipio; let i = index">{{item.nombre}}</option>
+        
+        <option value="{{item.id}}" *ngFor="let item of municipio; let i = index">{{item.nombre}}--{{list[index].id}}</option>
     </select>
   </ng-template>
 
