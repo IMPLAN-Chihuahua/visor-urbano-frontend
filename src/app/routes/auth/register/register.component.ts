@@ -15,6 +15,10 @@ import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 import Swal from 'sweetalert2';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { MatDialog } from '@angular/material/dialog';
+import { DialogAvisosPrivacidadComponent } from 'app/pages/dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component';
+
+
 @Component({
     selector: 'register',
     templateUrl: './register.component.html',
@@ -37,7 +41,8 @@ export class RegisterComponent implements OnInit, OnDestroy {
         private _splash: FuseSplashScreenService,
         private _settings: SettingsService,
         private router: Router,
-        private _snackBar: MatSnackBar
+        private _snackBar: MatSnackBar,
+        public dialog: MatDialog,
     ) {
         // Configure the layout
         this._fuseConfigService.config = {
@@ -116,6 +121,10 @@ export class RegisterComponent implements OnInit, OnDestroy {
         }
         );
     }
+
+    openDialogAvisos(){
+        this.dialog.open(DialogAvisosPrivacidadComponent);
+      }
 }
 
 /**
