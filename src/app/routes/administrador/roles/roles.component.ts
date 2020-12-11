@@ -23,8 +23,11 @@ export class RolesComponent implements OnInit {
   newRole(): void
   {
  
-    /*this.giroService.apagarGiro(id_giro,id_municipio).subscribe((res) => {
-    });  */
+    /*
+    this.giroService.apagarGiro(id_giro,id_municipio).subscribe((res) => {
+    });
+     */
+
       this.dialogRef = this._matDialog.open(RolesDialogComponent, {
           panelClass: 'role-form-dialog',
           data      : {

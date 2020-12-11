@@ -71,7 +71,7 @@ export class RolesListComponent implements OnInit {
       },
    
     ];
-    this.getData();
+   // this.getData();
     this.getRole();
   }
 
@@ -102,7 +102,7 @@ export class RolesListComponent implements OnInit {
     this.isLoading = true;
     this._roles.getSubRoles(this.page).subscribe(
       (res: any) => {
-        console.log(res.data['data']);
+        
         this.total =res.total;
         this.list =res.data['data'];
         this.isLoading = false;
