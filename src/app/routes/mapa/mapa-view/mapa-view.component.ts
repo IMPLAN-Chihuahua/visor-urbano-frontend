@@ -99,6 +99,7 @@ export class MapaViewComponent implements OnInit {
         escuelas: [],
         centros_salud: [],
         edificios_gobierno: [],
+        espacio_publico: [],
         url_minimapa: "",
         cuerpos_agua: {},
     };
@@ -343,8 +344,9 @@ export class MapaViewComponent implements OnInit {
                 escuelas: [],
                 centros_salud: [],
                 edificios_gobierno: [],
+                espacio_publico: [],
                 url_minimapa: "",
-                datosPredio: {},
+                cuerpos_agua: {},
             };
             this.barraIOpen = false;
             //this.tramiteList.nativeElement.style.cssText = 'display:none';
@@ -425,6 +427,15 @@ export class MapaViewComponent implements OnInit {
                             ).subscribe(denue => {
                                 if (denue.numberMatched > 0) {
                                     this.datosPredio.denue = denue;
+                                }
+                            });
+                            this.apivujService.getWFSFeature(
+                                `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:espaciopublico&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                            ).subscribe(epublico => {
+                                this.datosPredio.espacio_publico = []
+                                if (epublico.numberMatched > 0) {
+                                    console.log('epublico', epublico);
+                                    this.datosPredio.espacio_publico = epublico.features;
                                 }
                             });
                             this.apivujService.getWFSFeature(
@@ -587,7 +598,6 @@ export class MapaViewComponent implements OnInit {
                 this.datosPredio.edificios_gobierno = r104;
             }
         });
-
         this.apivujService.getWFSFeature(
             `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:localidades&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${centroide32613[0]} ${centroide32613[1]}))`
         ).subscribe(localidad => {
@@ -596,8 +606,6 @@ export class MapaViewComponent implements OnInit {
                 this.datosPredio.localidad = localidad.features[0].properties;
             }
         });
-
-
         this.apivujService.getWFSFeature(
             `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:colonias&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${centroide32613[0]} ${centroide32613[1]}))`
         ).subscribe(colonia => {
@@ -606,13 +614,20 @@ export class MapaViewComponent implements OnInit {
                 this.datosPredio.colonia = colonia.features[0].properties;
             }
         });
-
-
         this.apivujService.getWFSFeature(
             `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr32613})`
         ).subscribe(denue => {
             if (denue.numberMatched > 0) {
                 this.datosPredio.denue = denue;
+            }
+        });
+        this.apivujService.getWFSFeature(
+            `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:espaciopublico&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr32613})`
+        ).subscribe(epublico => {
+            this.datosPredio.espacio_publico = []
+            if (epublico.numberMatched > 0) {
+                console.log('epublico', epublico);
+                this.datosPredio.espacio_publico = epublico.features;
             }
         });
         this.apivujService.getWFSFeature(
@@ -653,7 +668,6 @@ export class MapaViewComponent implements OnInit {
         });
         this.barraIOpen = true
 
-
         setTimeout(() => {
             this.aolview.instance.fit(
                 turf.bbox(turf.buffer(polygon, 10, {units: 'meters'})), {
@@ -663,10 +677,6 @@ export class MapaViewComponent implements OnInit {
             this.aolInteraction = ''; // para terminar de dibujar, dejar de hacer interactivo
             console.log("this.datosPredio", this.datosPredio)
         }, 500);
-
-
-
-
     }
 
 
