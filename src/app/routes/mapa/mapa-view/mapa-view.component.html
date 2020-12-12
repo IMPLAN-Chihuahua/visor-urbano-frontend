@@ -52,7 +52,7 @@
 <div class="map-container" style="height: 100%; width: 100%">
     <aol-map #aolmap (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true"
              [loadTilesWhileInteracting]="true">
-        <aol-view #aolview [(zoom)]="zoom" [maxZoom]="22" [minZoom]="7.8" [projection]="'EPSG:4326'">
+        <aol-view #aolview [zoom]="zoom" [maxZoom]="22" [minZoom]="7.8" [projection]="'EPSG:4326'">
             <aol-coordinate [x]="-103.5" [y]="20.7" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
         <aol-control-defaults></aol-control-defaults>

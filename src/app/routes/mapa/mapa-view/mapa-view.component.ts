@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, OnInit, ViewChild, Renderer2, SimpleChanges} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
 import {FormControl} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
@@ -36,12 +36,11 @@ export class MapaViewComponent implements OnInit {
     nombre: string;
     private mediaSub: Subscription;
 
-    constructor(private apivujService: MapaService,
-                private router: Router,
-                private _mediaObserver: MediaObserver,
-                private _bottomSheet: MatBottomSheet
-    ) {
-        // console.log(this.barraLateral);
+    constructor(
+        private apivujService: MapaService,
+        private router: Router,
+        private _mediaObserver: MediaObserver,
+        private _bottomSheet: MatBottomSheet) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
             this.activeMedia = res.mqAlias;
@@ -59,7 +58,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild(InfoComponent) infoComponent: InfoComponent;
     errorFormulario = false;
     errorFormularioMessage = [];
-    zoom: number = 7.8;
+    zoom: Observable<number>;
     pasoT: number = 1;
     errorActividadSelected = false;
     activeMedia;
@@ -150,10 +149,10 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
-
-
-
         //console.log(this.idActualIngresado, 'Municipio acutal');
+        this.zoom.subscribe(next => {
+            console.log("next", next)
+        })
         this.capasWMS = [
             {
                 value: 'catastro',
@@ -216,10 +215,6 @@ export class MapaViewComponent implements OnInit {
         );
     }
 
-    ngOnChanges(changes: SimpleChanges): void {
-        console.log(changes)
-    }
-
 
     displayFn(municipio: Municipio): string {
         if (municipio) {
@@ -227,10 +222,6 @@ export class MapaViewComponent implements OnInit {
             this.municipio = municipio;
             return municipio && municipio.nombre ? municipio.nombre : '';
         }
-    }
-
-    getMunicipioId(): number {
-        return this.municipio.id;
     }
 
     openBottomSheet(): void {
@@ -558,7 +549,9 @@ export class MapaViewComponent implements OnInit {
             `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
         ).subscribe(response => {
             response.numberMatched > 0 ? this.datosPredio.edificios_gobierno = response : this.datosPredio.edificios_gobierno = []
-        }, error => {this.datosPredio.denue = []});
+        }, error => {
+            this.datosPredio.denue = []
+        });
     }
 
     getDatosLocalidad(centroide): void {
