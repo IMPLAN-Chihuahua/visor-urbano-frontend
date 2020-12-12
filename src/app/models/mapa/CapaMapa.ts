@@ -12,4 +12,6 @@ export interface CapaMapa {
     format: string;
     owner: number;
     municipality: any;
+    editable: boolean;
+    type_geom: string;
   }

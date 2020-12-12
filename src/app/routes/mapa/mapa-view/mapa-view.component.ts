@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, OnInit, ViewChild, Renderer2} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ViewChild, Renderer2, SimpleChanges} from '@angular/core';
 import {FormControl} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
@@ -59,6 +59,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild(InfoComponent) infoComponent: InfoComponent;
     errorFormulario = false;
     errorFormularioMessage = [];
+    zoom: number = 7.8;
     pasoT: number = 1;
     errorActividadSelected = false;
     activeMedia;
@@ -150,6 +151,8 @@ export class MapaViewComponent implements OnInit {
 
     ngOnInit(): void {
 
+
+
         //console.log(this.idActualIngresado, 'Municipio acutal');
         this.capasWMS = [
             {
@@ -213,6 +216,10 @@ export class MapaViewComponent implements OnInit {
         );
     }
 
+    ngOnChanges(changes: SimpleChanges): void {
+        console.log(changes)
+    }
+
 
     displayFn(municipio: Municipio): string {
         if (municipio) {
@@ -248,7 +255,6 @@ export class MapaViewComponent implements OnInit {
         })
     }
 
-
     municipioSelected(): void {
         this.direccionInput = false;
         this.buscar_domicilio = "";
@@ -283,9 +289,9 @@ export class MapaViewComponent implements OnInit {
         );
         this.apivujService.getCapasMunicipio(this.municipio.id).subscribe(
             response => {
-                this.capasMunicipio = response; //<<------ este hay que regresarlo, solo está comentado para ver las calles
-            },
-            error => {
+                this.capasMunicipio = response;
+                console.log("this.capasMunicipio", this.capasMunicipio)
+            }, error => {
                 // console.log(error)
             }
         );
