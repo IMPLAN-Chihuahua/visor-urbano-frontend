@@ -18,6 +18,7 @@ export class DialogUserRoleComponent implements OnInit {
   updateUser=false;
   list = [];
   list_subrole = [];
+  roles_id =[];
   total = 0;
   isLoading = true;
   page = 0;
@@ -96,11 +97,17 @@ export class DialogUserRoleComponent implements OnInit {
       (res: any) => {
         this.total =res.total;
         this.list = res.data;
-        this.list.forEach(element => {
-              if(element.idr){
-                  this.selected = element.id-1;
-              }
+        console.log(this._data.user.roles);
+        this.roles_id= this._data.user.roles;
+
+        if (Array.isArray( this.roles_id) &&  this.roles_id.length) {
+          this.selected = 1;
+          console.log('vacios');
+        }else{
+          this.roles_id.forEach(element => {
+            this.selected = element.id;
         });
+        }
         this.isLoading = false;
       },
       error => {
