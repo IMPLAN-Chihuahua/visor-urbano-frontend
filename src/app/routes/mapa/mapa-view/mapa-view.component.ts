@@ -152,24 +152,40 @@ export class MapaViewComponent implements OnInit {
 
     ngOnInit(): void {
 
+        setTimeout(() => {
+            this.aolmap.instance.on('moveend', (e) => {
+                this.mapZoom = e.map.getView().getZoom()
+                const getView = e.map.getView()
+                const center = e.map.getView().getCenter()
+                const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
+                console.log('map-move-end: ' + this.mapZoom)
+                console.log('map-move-end: ', getView)
+                console.log('getCenter: ', center)
+                if (this.mapZoom >= 11) {
+                    // comprobar si el centro está en el poligono del municipio de la ruta
+                    // si no, cambiar la ruta a la del municipio donde cae
+                    // si está fuera del estado no hacer nada
 
-		setTimeout(() => {
-          this.aolmap.instance.on('moveend', (e) => {
-            this.mapZoom = e.map.getView().getZoom()
-            const getView = e.map.getView()
-            const getCenter = e.map.getView().getCenter()
-            console.log('map-move-end: ' + this.mapZoom)
-            console.log('map-move-end: ', getView)
-            console.log('map-move-end: ', getCenter)
-            if (this.mapZoom >= 10) {
-                // comprobar si el centro está en el poligono del municipio de la ruta
-                // si no, cambiar la ruta a la del municipio donde cae
-                // si está fuera del estado no hacer nada
-                console.log("zoom mayor que 11")
-            } else {
-                this.municipioUnselected();
-            }
-          });
+                    this.apivujService.getWFSFeature(
+                        `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
+                    ).subscribe(response => {
+                        if (response.numberReturned === 1) {
+                            const mun = response.features[0]
+                            if (mun.properties.id !== this.municipio.id) {
+                                this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
+                                this.municipioId = mun.properties.id
+                                this.municipioSelected()
+                            }
+                        }
+                    });
+
+
+                    console.log("zoom mayor que 11")
+                } else {
+
+                    this.municipioUnselected();
+                }
+            });
         }, 10)
 
         //console.log(this.idActualIngresado, 'Municipio acutal');
@@ -284,12 +300,18 @@ export class MapaViewComponent implements OnInit {
         this.buscar_domicilio = "";
         this.municipioCoords = [];
         this.capasMunicipio = undefined;
+        this.predioCoords = []
+        this.dibujoPredio.instance.clear()
+        this.barraIOpen = false;
     }
 
     municipioSelected(): void {
         this.direccionInput = false;
         this.buscar_domicilio = "";
         this.busquedaDomicilioCoords = [];
+        this.predioCoords = []
+        this.dibujoPredio.instance.clear()
+        this.barraIOpen = false;
         this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
         this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
             this.cargandoMunicipio = true;
@@ -311,7 +333,7 @@ export class MapaViewComponent implements OnInit {
                 setTimeout(() => {
                     this.capasWMS = capaswms;
                     this.aolview.instance.fit(
-                        extent, {duration: 1000});
+                        extent, {duration: 500});
                 }, 300);
             },
             error => {
@@ -341,22 +363,14 @@ export class MapaViewComponent implements OnInit {
     }
 
     ubicar_domicilio(domicilio) {
-        //console.log("domicilio", domicilio)
-        //console.log("municipio", this.municipio)
         this.apivujService.getGoogleMapsGeo(
             `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
         ).subscribe(res_domicilio => {
             if (res_domicilio.results.length > 0) {
-                //console.log("coord, ", res_domicilio)
                 const viewport = res_domicilio.results[0].geometry.viewport;
                 this.busquedaDomicilioCoords = [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]
-
                 const punto = turf.point(this.busquedaDomicilioCoords)
-
-                //console.log("this.punto", punto)
-                //console.log("this.municipioCoords", this.municipioCoords)
                 const municipio = turf.polygon([this.municipioCoords])
-                //console.log("this.municipioCoords", municipio)
                 if (turf.booleanWithin(punto, municipio)) {
                     const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
                     this.aolview.instance.fit(extent, {duration: 1000})
@@ -371,194 +385,141 @@ export class MapaViewComponent implements OnInit {
     getCoord(event: any): void {
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
         if (this.mapZoom >= 11) {
-        if (this.municipio.id > 0 && this.aolInteraction === '') {
-            this.actividaddSeleccionada = '';
-            this.datosDinamicosActual = {};
-            this.infoComponent.cancelarTramite();
+            if (this.municipio.id > 0 && this.aolInteraction === '' && this.mapZoom >= 18) {
+                this.actividaddSeleccionada = '';
+                this.datosDinamicosActual = {};
+                this.infoComponent.cancelarTramite();
 
-            this.barraIOpen = false;
+                this.barraIOpen = false;
 
-            this.pasoT = 1;
-            const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
-            console.log("event.coordinate", event.coordinate)
-            this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
-            ).subscribe(
-                response => {
-                    if (response.numberMatched > 0 && this.aolInteraction === '' && !this.predioCoords.includes(event.coordinate)) {
-                        //console.log("response.features[0].properties", response.features[0].properties)
-                        this.dibujoPredio.instance.clear()
-                        if (response.features[0].properties.municipio_id === this.municipio.id) {
-                            this.datosPredio.area_construccion = 0;
-                            this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
-                            const poly = [];
-                            response.features[0].geometry.coordinates[0].forEach(val => {
-                                poly.push(proj4('EPSG:32613', 'EPSG:4326', val));
-                            });
-                            // const extent = this.aolfeaturePredio.instance.O.geometry.getExtent();
-                            this.predioCoords = poly;
-                            const wktstr = 'POLYGON (' +
-                                response.features[0].geometry.coordinates.map((ring) => {
-                                    return '(' + ring.map((p) => {
-                                        return p[0] + ' ' + p[1];
+                this.pasoT = 1;
+                const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
+                console.log("event.coordinate", event.coordinate)
+                this.apivujService.getWFSFeature(
+                    `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
+                ).subscribe(
+                    response => {
+                        if (response.numberMatched > 0 && this.aolInteraction === '' && !this.predioCoords.includes(event.coordinate)) {
+                            //console.log("response.features[0].properties", response.features[0].properties)
+                            this.dibujoPredio.instance.clear()
+                            if (response.features[0].properties.municipio_id === this.municipio.id) {
+                                this.datosPredio.area_construccion = 0;
+                                this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
+                                const poly = [];
+                                response.features[0].geometry.coordinates[0].forEach(val => {
+                                    poly.push(proj4('EPSG:32613', 'EPSG:4326', val));
+                                });
+                                // const extent = this.aolfeaturePredio.instance.O.geometry.getExtent();
+                                this.predioCoords = poly;
+                                const wktstr = 'POLYGON (' +
+                                    response.features[0].geometry.coordinates.map((ring) => {
+                                        return '(' + ring.map((p) => {
+                                            return p[0] + ' ' + p[1];
+                                        }).join(', ') + ')';
                                     }).join(', ') + ')';
-                                }).join(', ') + ')';
-                            const bbox = turf.bbox(turf.buffer(turf.polygon([poly]), 50, {units: 'meters'}));
-                            setTimeout(() => {
-                                this.aolview.instance.fit(
-                                    turf.bbox(turf.buffer(turf.polygon([poly]), 10, {units: 'meters'})), {
-                                        duration: 500,
-                                        padding: [0, 0, 0, 300]
-                                    });
-                            }, 100);
-                            //console.log("Imprimir mapa")
-                            this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
-                            this.apivujService.getWFSFeature(
-                                `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-                            ).subscribe(r101 => {
-                                if (r101.numberMatched > 0) {
-                                    this.datosPredio.escuelas = r101;
-                                }
-                            });
-                            this.apivujService.getWFSFeature(
-                                `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r102&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-                            ).subscribe(r102 => {
-                                if (r102.numberMatched > 0) {
-                                    this.datosPredio.centros_salud = r102;
-                                }
-                            });
-                            this.apivujService.getWFSFeature(
-                                `https://mapa.jalisco.gob.mx/geos/vector/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-                            ).subscribe(r104 => {
-                                if (r104.numberMatched > 0) {
-                                    this.datosPredio.edificios_gobierno = r104;
-                                }
-                            });
-                            this.apivujService.getWFSFeature(
-                                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:localidades&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
-                            ).subscribe(localidad => {
-                                this.datosPredio.localidad = {}
-                                if (localidad.numberMatched > 0) {
-                                    this.datosPredio.localidad = localidad.features[0].properties;
-                                }
-                            });
-                            this.apivujService.getWFSFeature(
-                                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:colonias&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
-                            ).subscribe(colonia => {
-                                this.datosPredio.colonia = {}
-                                if (colonia.numberMatched > 0) {
-                                    this.datosPredio.colonia = colonia.features[0].properties;
-                                }
-                            });
-                            this.apivujService.getWFSFeature(
-                                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-                            ).subscribe(denue => {
-                                if (denue.numberMatched > 0) {
-                                    this.datosPredio.denue = denue;
-                                }
-                            });
-                            this.apivujService.getWFSFeature(
-                                `https://api.vuj.maptitude.xyz/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:espaciopublico&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-                            ).subscribe(epublico => {
-                                this.datosPredio.espacio_publico = []
-                                if (epublico.numberMatched > 0) {
-                                    console.log('epublico', epublico);
-                                    this.datosPredio.espacio_publico = epublico.features;
-                                }
-                            });
-                            this.apivujService.getWFSFeature(
-                                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:cuerposagua&outputFormat=application/json&cql_filter=DWITHIN(geom, ${wktstr}, 25, meters)`
-                            ).subscribe(agua => {
-                                if (agua.numberMatched > 0) {
-                                    this.datosPredio.cuerpos_agua = agua;
-                                }
-                            });
-                            this.apivujService.getWFSFeature(
-                                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
-                            ).subscribe(res => {
-                                this.construccionCoords = [];
-                                if (res.numberMatched > 0) {
-                                    const bloques = [];
-                                    res.features.forEach(feat => {
-                                        const featpoly = [];
-                                        feat.geometry.coordinates[0].forEach(coord => {
-                                            featpoly.push(proj4('EPSG:32613', 'EPSG:4326', coord));
+                                const bbox = turf.bbox(turf.buffer(turf.polygon([poly]), 50, {units: 'meters'}));
+                                setTimeout(() => {
+                                    this.aolview.instance.fit(
+                                        turf.bbox(turf.buffer(turf.polygon([poly]), 10, {units: 'meters'})), {
+                                            duration: 500,
+                                            padding: [0, 0, 0, 300]
                                         });
-                                        this.datosPredio.area_construccion += feat.properties.superficie_m2;
-                                        bloques.push(featpoly);
+                                }, 100);
+                                //console.log("Imprimir mapa")
+                                this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+                                this.getDatosEscuelas(wktstr)
+                                this.getDatosCentrosSalud(wktstr)
+                                this.getDatosEdificiosGobierno(wktstr)
+                                this.getDatosLocalidad(w)
+                                this.getDatosColonia(w)
+                                this.getDatosDenue(wktstr)
+                                this.getDatosEspacioPublico(wktstr)
+                                this.getDatosCuerposAgua(wktstr)
+
+
+
+                                this.apivujService.getWFSFeature(
+                                    `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${wktstr})`
+                                ).subscribe(res => {
+                                    this.construccionCoords = [];
+                                    if (res.numberMatched > 0) {
+                                        const bloques = [];
+                                        res.features.forEach(feat => {
+                                            const featpoly = [];
+                                            feat.geometry.coordinates[0].forEach(coord => {
+                                                featpoly.push(proj4('EPSG:32613', 'EPSG:4326', coord));
+                                            });
+                                            this.datosPredio.area_construccion += feat.properties.superficie_m2;
+                                            bloques.push(featpoly);
+                                        });
+                                        console.log('this.datosPredio', this.datosPredio);
+                                        this.construccionCoords = bloques;
+                                    }
+                                    this.barraIOpen = true;
+                                    //this.tramiteList.nativeElement.style.cssText = 'display:inline';
+                                });
+                                this.cargandoMunicipio = true;
+                                this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+                                    //  console.log(response);
+                                    response.data.forEach(element => {
+                                        this.datosDinamicosActual[element.name] = element;
+                                        if (element.requerido == 3) {
+                                            this.datosDinamicosActual[element.name].visible = false;
+                                        }
                                     });
-                                    console.log('this.datosPredio', this.datosPredio);
-                                    this.construccionCoords = bloques;
-                                }
-                                this.barraIOpen = true;
-                                //this.tramiteList.nativeElement.style.cssText = 'display:inline';
-                                // alert(JSON.stringify(this.datosPredio));
-                            });
-                            this.cargandoMunicipio = true;
-                            this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
-                                //  console.log(response);
-                                response.data.forEach(element => {
-                                    this.datosDinamicosActual[element.name] = element;
-                                    if (element.requerido == 3) {
-                                        this.datosDinamicosActual[element.name].visible = false;
+                                    this.cargandoMunicipio = false;
+                                    this.camposDiamicosMunicipio = response.data;
+                                }, error => {
+                                    this.cargandoMunicipio = false;
+                                });
+                                this.apivujService.getGoogleMapsGeo(
+                                    `https://maps.googleapis.com/maps/api/geocode/json?latlng=${event.coordinate[1]},${event.coordinate[0]}&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+                                ).subscribe(domicilio => {
+                                    this.datosPredio.domicilio = {}
+                                    this.datosPredio.calle = ""
+                                    //console.log("google", domicilio)
+                                    if (domicilio.results.length > 0) {
+                                        // console.log('domicilio', domicilio.results[0]);
+                                        const addr = domicilio.results[0]
+                                        const formaddr = addr.formatted_address.split(",")[0];
+                                        this.datosPredio.domicilio = domicilio.results[0];
+                                        this.datosPredio.calle = formaddr;
                                     }
                                 });
-                                this.cargandoMunicipio = false;
-                                this.camposDiamicosMunicipio = response.data;
-                            }, error => {
-                                this.cargandoMunicipio = false;
-                            });
-                            this.apivujService.getGoogleMapsGeo(
-                                `https://maps.googleapis.com/maps/api/geocode/json?latlng=${event.coordinate[1]},${event.coordinate[0]}&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
-                            ).subscribe(domicilio => {
-                                this.datosPredio.domicilio = {}
-                                this.datosPredio.calle = ""
-                                //console.log("google", domicilio)
-                                if (domicilio.results.length > 0) {
-                                    // console.log('domicilio', domicilio.results[0]);
-                                    const addr = domicilio.results[0]
-                                    const formaddr = addr.formatted_address.split(",")[0];
-                                    this.datosPredio.domicilio = domicilio.results[0];
-                                    this.datosPredio.calle = formaddr;
-                                }
-                            });
+                            } else {
+                                this.predioCoords = []
+                            }
                         } else {
-                            this.predioCoords = []
+                            console.log("else")
+                            console.log("this.aolInteraction", this.aolInteraction)
+                            console.log("this.predioCoords", this.predioCoords)
+                            console.log("this.dibujoPredio", this.dibujoPredio)
+                            console.log("this.datosPredio", this.datosPredio)
+                            console.log("this.dibujoPredio.instance", this.dibujoPredio.instance)
+                            console.log("response.numberMatched", response.numberMatched)
+                            if (response.numberMatched === 0) {
+                                this.openBottomSheet()
+                            }
                         }
-                    } else {
-                        console.log("else")
-                        console.log("this.aolInteraction", this.aolInteraction)
-                        console.log("this.predioCoords", this.predioCoords)
-                        console.log("this.dibujoPredio", this.dibujoPredio)
-                        console.log("this.datosPredio", this.datosPredio)
-                        console.log("this.dibujoPredio.instance", this.dibujoPredio.instance)
-                        console.log("response.numberMatched", response.numberMatched)
-                        if (response.numberMatched === 0) {
-                            this.openBottomSheet()
-                        }
+                    },
+                    error => {
+                        //  console.log(error)
                     }
-                },
-                error => {
-                    //  console.log(error)
-                }
-            );
-        }
+                );
+            }
         } else {
-            console.log("aqui zoom")
             this.apivujService.getWFSFeature(
-                    `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
-                ).subscribe(response => {
-                    if (response.numberReturned === 1) {
-                        const mun = response.features[0]
-                        this.municipio.id = mun.properties.id
-                        this.municipio.nombre = mun.properties.nombre
-                        this.municipioId = mun.properties.id
-                        this.municipioSelected()
-                    }
-                });
+                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
+            ).subscribe(response => {
+                if (response.numberReturned === 1) {
+                    const mun = response.features[0]
+                    this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
+                    this.municipioId = mun.properties.id
+                    this.municipioSelected()
+                }
+            });
         }
     }
-
 
     addActive() {
         this.barraOpen = true;
@@ -625,46 +586,51 @@ export class MapaViewComponent implements OnInit {
     getDatosEspacioPublico(coord): void {
         this.apivujService.getWFSFeature(
             `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:espaciopublico&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
-        ).subscribe(response => response.numberMatched > 0 ? this.datosPredio.espacio_publico = response.features : this.datosPredio.espacio_publico = []);
+        ).subscribe(response => {
+            response.numberMatched > 0 ? this.datosPredio.espacio_publico = response.features : this.datosPredio.espacio_publico = []
+        }, error => {
+            this.datosPredio.espacio_publico = []
+        });
     }
 
+    getDatosCuerposAgua(coord): void {
+        this.apivujService.getWFSFeature(
+            `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:cuerposagua&outputFormat=application/json&cql_filter=DWITHIN(geom, ${coord}, 25, meters)`
+        ).subscribe(response => {
+            response.numberMatched > 0 ? this.datosPredio.cuerpos_agua = response : this.datosPredio.cuerpos_agua = {}
+        }, error => {
+            this.datosPredio.cuerpos_agua = {}
+        });
+    }
+
+    getDomicilioGoogleMaps(centroide): void {
+        this.apivujService.getGoogleMapsGeo(
+            `https://maps.googleapis.com/maps/api/geocode/json?latlng=${centroide.geometry.coordinates[1]},${centroide.geometry.coordinates[0]}&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+        ).subscribe(domicilio => {
+            this.datosPredio.domicilio = {}
+            this.datosPredio.calle = ""
+            if (domicilio.results.length > 0) {
+                const addr = domicilio.results[0]
+                const formaddr = addr.formatted_address.split(",")[0];
+                this.datosPredio.domicilio = domicilio.results[0];
+                this.datosPredio.calle = formaddr;
+            }
+        });
+    }
 
     dibujoTerminado(event): void {
         this.barraIOpen = false
         console.log("event", event.feature.getGeometry().getCoordinates())
         const polygon = turf.polygon(event.feature.getGeometry().getCoordinates())
         const centroid = turf.centroid(polygon);
-        const area = turf.area(polygon);
-        console.log("polygon", polygon)
-        console.log("centroid", centroid)
-        console.log("area", area)
-
         this.datosPredio.area_predio = turf.area(polygon);
         this.datosPredio.area_construccion = 0;
         this.predioCoords = event.feature.getGeometry().getCoordinates()[0]
-
+        const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroid.geometry.coordinates);
         const poly32613 = []
-
         event.feature.getGeometry().getCoordinates()[0].forEach(val => {
             poly32613.push(proj4('EPSG:4326', 'EPSG:32613', val))
         })
-
-        console.log("poly32613", poly32613)
-
-        const wktstr = 'POLYGON (' +
-            event.feature.getGeometry().getCoordinates().map((ring) => {
-                return '(' + ring.map((p) => {
-                    return p[0] + ' ' + p[1];
-                }).join(', ') + ')';
-            }).join(', ') + ')';
-
-        console.log("wktstr", wktstr)
-
-        const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroid.geometry.coordinates);
-        const bbox = turf.bbox(turf.buffer(polygon, 50, {units: 'meters'}));
-
-        console.log("w", centroide32613)
-
         const polyPredioWKT32613 = 'POLYGON (' +
             [poly32613].map((ring) => {
                 return '(' + ring.map((p) => {
@@ -682,15 +648,8 @@ export class MapaViewComponent implements OnInit {
         this.getDatosColonia(centroide32613)
         this.getDatosDenue(polyPredioWKT32613)
         this.getDatosEspacioPublico(polyPredioWKT32613)
-
-
-        this.apivujService.getWFSFeature(
-            `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:cuerposagua&outputFormat=application/json&cql_filter=DWITHIN(geom, ${polyPredioWKT32613}, 25, meters)`
-        ).subscribe(agua => {
-            if (agua.numberMatched > 0) {
-                this.datosPredio.cuerpos_agua = agua;
-            }
-        });
+        this.getDatosCuerposAgua(polyPredioWKT32613)
+        this.getDomicilioGoogleMaps(centroide32613)
 
         this.cargandoMunicipio = true;
         this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
@@ -705,29 +664,14 @@ export class MapaViewComponent implements OnInit {
         }, error => {
             this.cargandoMunicipio = false;
         });
-        this.apivujService.getGoogleMapsGeo(
-            `https://maps.googleapis.com/maps/api/geocode/json?latlng=${centroid.geometry.coordinates[1]},${centroid.geometry.coordinates[0]}&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
-        ).subscribe(domicilio => {
-            this.datosPredio.domicilio = {}
-            this.datosPredio.calle = ""
-            //console.log("google", domicilio)
-            if (domicilio.results.length > 0) {
-                // console.log('domicilio', domicilio.results[0]);
-                const addr = domicilio.results[0]
-                const formaddr = addr.formatted_address.split(",")[0];
-                this.datosPredio.domicilio = domicilio.results[0];
-                this.datosPredio.calle = formaddr;
-            }
-        });
         this.barraIOpen = true
-
         setTimeout(() => {
-            this.aolview.instance.fit(
-                turf.bbox(turf.buffer(polygon, 10, {units: 'meters'})), {
-                    duration: 500,
-                    padding: [0, 0, 0, 300]
-                });
+            this.aolview.instance.fit(turf.bbox(turf.buffer(polygon, 10, {units: 'meters'})), {
+                duration: 500,
+                padding: [0, 0, 0, 300]
+            });
             this.aolInteraction = ''; // para terminar de dibujar, dejar de hacer interactivo
+            this.dibujoPredio.instance.clear()
             console.log("this.datosPredio", this.datosPredio)
         }, 500);
     }
