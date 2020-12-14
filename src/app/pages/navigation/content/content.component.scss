@@ -61,6 +61,9 @@ article {
         margin: 50px 0 12px;
         font-size: 25px;
         line-height: 47px;
+        @include media-breakpoint('xs') {
+            margin-right: 20px;
+        }
     }
     .container {
         justify-content: center;
@@ -87,8 +90,14 @@ article {
         padding-top: 100px;
         margin-top: 80px;
         color: #70CE68;
+        @include media-breakpoint('xs') {
+            padding-bottom: 20px;
+           
+        }
     }
     .footer {
+        overflow-y: hidden;
+
         .over-imagef {
             width: 150px;
         }
@@ -180,10 +189,25 @@ article {
        
         background-color: #F6FAFA;
     }
+    .licencia-requisitos h1{
+        @include media-breakpoint('xs') {
+            font-size: 35px;
+        }
+       
+        @media only screen and  (min-device-width : 320px) and (max-device-width : 480px) {
+            margin-bottom: 40px;
+
+        }
+     
+       
+    }
+
+    
     .licencia-items {
         margin-left: 15%;
         margin-right: 15%;
         margin-top: 80px;
+      
     }
     img.over-image1 {
         margin-bottom: 20px;
