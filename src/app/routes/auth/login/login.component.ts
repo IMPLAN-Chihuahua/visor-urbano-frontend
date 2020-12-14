@@ -75,11 +75,11 @@ export class LoginComponent implements OnInit {
         const user = this.loginForm.value;
         this._splash.show();
         this._auth.login(user.email, user.password).subscribe((respuesta: any) => {
-            console.log(respuesta);
-            const e = respuesta.data;
-            const token = e.access_token,
-                uid = e.user.id,
-                username = e.user.email;
+            const e      = respuesta.data;
+            const token  = e.access_token,
+                uid      = e.user.id,
+                username = e.user.email,
+                role     = e.user.role_id;
             this._settings.setUser({
                 id: uid,
                 name: e.user.name,
@@ -89,7 +89,7 @@ export class LoginComponent implements OnInit {
                 rol_name: e.user.role_name
             });
             this.cargando = false;
-            this.token.set({ token, uid, username });
+            this.token.set({ token, uid, username, role });
             let url = '/';
             this.router.navigateByUrl(url);
             this._splash.hide();

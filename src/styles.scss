@@ -10,3 +10,31 @@ body {
 body {
     margin: 0;
 }
+
+.ol-attribution.ol-unselectable.ol-control > ul > li:first-child {
+    display: none;
+}
+
+.ol-control.ol-zoom {
+    position: fixed !important;
+    bottom: 2.8em !important;
+    right: .5em !important;
+    left: auto !important;
+    top: auto !important;
+}
+
+.ol-zoom {
+    top: .5em;
+    left: .5em;
+}
+
+.ol-control {
+    position: absolute;
+    background-color: rgba(255,255,255,.4);
+    border-radius: 4px;
+    padding: 20px;
+}
+
+.ol-attribution li {
+    font-size: 12px;
+}

@@ -31,13 +31,14 @@ export class MunicipioFormComponent implements OnInit {
 
   ngOnInit(): void {
 
-    console.log(this.list);
     this.user = this._store.get('usr');
-    this.getMunicipio();
- 
+    this.user 
+    this.getMunicipio(); 
     this.municipioForm = this._formBuilder.group({
-      nombre     :['',Validators.required],
-      director :['',Validators.required]
+      nombre         :['',Validators.required],
+      director       :['',Validators.required],
+      dias_solventar :['',Validators.required],
+      ficha_tramite  :['',Validators.required],
     })
 
   }  
@@ -63,12 +64,16 @@ export class MunicipioFormComponent implements OnInit {
 
   getMunicipio(): void {
     let request = this.municipioService.getMunicipio();
+ 
     request.subscribe((res: any) => {
-      this.list          = res;
+      console.log(res.data);
+      this.list          = res.data;
       this.municipioForm = this._formBuilder.group({
-        nombre   :[ this.list['nombre'],Validators.required],
-        director :[ this.list['director'],Validators.required],
-        id       :[ this.list['id'],Validators.required],
+        nombre          :[ this.list['nombre'],Validators.required],
+        director        :[ this.list['director'],Validators.required],
+        id              :[ this.list['id'],Validators.required],
+        dias_solventar  :[ this.list['dias_solventar'],Validators.required],
+        ficha_tramite   :[ this.list['ficha_tramite'],Validators.required],
       })
     },
     error => {

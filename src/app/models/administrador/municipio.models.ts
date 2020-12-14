@@ -2,6 +2,7 @@ export class MunicipioModel {
     public id: number;
     public nombre: string;
     public director: string;
-    
+    public ficha_tramite: number;
+    public dias_solventar: number;
 
 }

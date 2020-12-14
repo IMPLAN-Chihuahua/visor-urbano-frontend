@@ -23,7 +23,6 @@ export class DialogMunicipioComponent implements OnInit {
       this.action       = _data.action;
       this.dialogTitle  = 'Editar Municipio';
       this.municipio    = _data.user;  
-     
   }
   municipio :MunicipioModel;
   action: string;
@@ -32,9 +31,11 @@ export class DialogMunicipioComponent implements OnInit {
   dialogTitle: string;
   ngOnInit(): void {
      this.municipioForm = this._formBuilder.group({  
-      nombre   :[this.municipio.nombre,Validators.required],
-      director :[this.municipio.director,Validators.required],
-      id      :[this.municipio.id,Validators.required],
+      nombre         :[this.municipio.nombre,Validators.required],
+      director       :[this.municipio.director,Validators.required],
+      id             :[this.municipio.id,Validators.required],
+      dias_solventar :[this.municipio.dias_solventar,Validators.required],
+      ficha_tramite  :[this.municipio.ficha_tramite,Validators.required],
    })
   }
   actualizarMunicipio(){
