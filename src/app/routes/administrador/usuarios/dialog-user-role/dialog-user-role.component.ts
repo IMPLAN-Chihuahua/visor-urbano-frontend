@@ -40,8 +40,9 @@ export class DialogUserRoleComponent implements OnInit {
   }
 
   selectedItem(evento,id,idr,i) {
+ 
     if(evento.checked){
-      this._role.setRole(id,this._data.user.id)
+      this._role.setRole(id,this._data.user)
       .subscribe(resp=>{   
         Swal.fire({
             title: 'Exito!',
