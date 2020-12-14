@@ -58,7 +58,7 @@ openDialogVU(){
         
         document.querySelector(`#${section}`).scrollIntoView();
       } catch (e) {
-        console.log(e);
+       // console.log(e);
       }
   }
 

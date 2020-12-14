@@ -27,7 +27,6 @@ export class UserroleService {
     );
   }
 
-
   getSubroles(page: number) {
     const httpOptions = {
       headers: new HttpHeaders({
@@ -40,8 +39,6 @@ export class UserroleService {
       })
     );
   }
-
-
     
  delRole(id){         
        const httpOptions = {

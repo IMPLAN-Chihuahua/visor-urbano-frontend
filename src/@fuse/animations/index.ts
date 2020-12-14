@@ -141,6 +141,17 @@ export const fuseAnimations = [
         transition('void => *', animate('300ms')),
         transition('* => void', animate('300ms'))
     ]),
+    
+    trigger('slideInRightTwo', [
+        state('1', style({
+            transform: 'translateX(0)',
+        })),
+        state('0', style({
+            transform: 'translateX(80%)',
+        })),
+        transition('1 => 0', animate('300ms')),
+        transition('0 => 1', animate('300ms'))
+    ]),
 
     trigger('slideInTop', [
         state('void', style({

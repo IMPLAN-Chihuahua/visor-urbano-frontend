@@ -15,6 +15,10 @@ import { MapaViewComponent } from './mapa-view/mapa-view.component';
 import { AngularOpenlayersModule } from 'ngx-openlayers';
 import { MaterialModule } from '../../material.module';
 import { DialogSuccessComponent } from './dialog-success/dialog-success.component';
+import { InfoComponent } from './shared/info/info.component';
+import { HeaderComponent } from './shared/header/header.component';
+import { SidebarComponent } from './shared/sidebar/sidebar.component';
+import { SheetDibujarComponent } from './shared/sheet-dibujar/sheet-dibujar.component';
 
 const routes = [
     {
@@ -35,7 +39,11 @@ const routes = [
     declarations: [
       MapaComponent,
       MapaViewComponent,
-      DialogSuccessComponent
+      DialogSuccessComponent,
+      InfoComponent,
+      HeaderComponent,
+      SidebarComponent,
+      SheetDibujarComponent
     ],
     imports     : [
         RouterModule.forChild(routes),

@@ -26,7 +26,7 @@ export class DefaultInterceptor implements HttpInterceptor {
     private settings: SettingsService,
     private _splash: FuseSplashScreenService
   ) {
-console.log(123);
+//console.log(123);
 
   }
 
@@ -49,7 +49,7 @@ console.log(123);
     //this._splash.show();
 
     const newReq = req.clone({ url});
-    console.log(newReq);
+    //console.log(newReq);
     return next.handle(newReq).pipe(
       mergeMap((event: HttpEvent<any>) => this.handleOkReq(event)),
       catchError((error: HttpErrorResponse) => this.handleErrorReq(error))
@@ -63,7 +63,7 @@ console.log(123);
   private handleOkReq(event: HttpEvent<any>): Observable<any> {
     if (event instanceof HttpResponse) {
       const body: any = event.body;
-      console.log(body);
+     // console.log(body);
       //this._splash.hide();
       // failure: { code: **, msg: 'failure' }
       // success: { code: 0,  msg: 'success', data: {} }
@@ -80,7 +80,7 @@ console.log(123);
 
   private handleErrorReq(error: HttpErrorResponse): Observable<never> {
     //this._splash.hide();
-    console.log(error);
+    //console.log(error);
     switch (error.status) {
       case 401:
         this.goto(`auth/login`);

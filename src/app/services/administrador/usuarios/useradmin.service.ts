@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { TokenService } from '@core/authentication/token.service';
 import { environment } from '@env/environment';
 import { tap } from 'rxjs/operators';
+import { UserMunicipio } from '../../../models/administrador/usermunicipio';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ export class UseradminService {
 
   constructor(private http: HttpClient, private _token: TokenService) { }
 
-
+  data ={};
   getUsers(page: number) {
     const httpOptions = {
       headers: new HttpHeaders({
@@ -24,5 +25,31 @@ export class UseradminService {
       })
     );
   }
+
+  getMunicipios() {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN + `municipios`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+  }
+
+
+  setMunicipio(id_municipio,id){         
+    this.data = {
+       id_municipio:id_municipio
+    };
+    const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+    };
+    return this.http.put<UserMunicipio[]>(environment.SERVER_ORIGIN +`usuarios/${id}/municipio`,this.data,httpOptions);
+}
 
 }

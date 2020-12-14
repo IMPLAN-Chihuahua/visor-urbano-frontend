@@ -46,7 +46,7 @@ export class ToolbarComponent implements OnInit, OnDestroy
     )
     {
         this.user = this._store.get('usr');
-        console.log(this.user);
+        //console.log(this.user);
         // Set the defaults
         this.userStatusOptions = [
             {
@@ -154,7 +154,7 @@ export class ToolbarComponent implements OnInit, OnDestroy
     search(value): void
     {
         // Do your search here...
-        console.log(value);
+        //console.log(value);
     }
 
     /**

@@ -20,17 +20,17 @@ export class MapaService {
 
   // tslint:disable-next-line:typedef
   getMapasBase() {
-    return this.httpClient.get<MapaBase[]>('https://api.vuj.maptitude.xyz/api/v1/mapas-base/');
+    return this.httpClient.get<MapaBase[]>(`${environment.SERVER_ORIGIN_DJANGO}rest/v1/mapas-base/`);
   }
   // tslint:disable-next-line:typedef
   getMunicipios() {
-    return this.httpClient.get<Municipio[]>('https://api.vuj.maptitude.xyz/api/v1/municipios/');
+    return this.httpClient.get<Municipio[]>(`${environment.SERVER_ORIGIN_DJANGO}rest/v1/municipios/`);
   }
   getGeomMunicipio(value: number): any {
-    return this.httpClient.get(`https://api.vuj.maptitude.xyz/api/v1/municipios-geom/${value}/`);
+    return this.httpClient.get(`${environment.SERVER_ORIGIN_DJANGO}rest/v1/municipios-geom/${value}/`);
   }
   getCapasMunicipio(value: number): any {
-    return this.httpClient.get<CapaMapa[]>(`https://api.vuj.maptitude.xyz/api/v1/capas-mapa/?municipality=${value}`);
+    return this.httpClient.get<CapaMapa[]>(`${environment.SERVER_ORIGIN_DJANGO}rest/v1/capas-mapa/?municipality=${value}`);
   }
   getWFSFeature(url: string): any {
     const headers = new HttpHeaders();
@@ -40,7 +40,6 @@ export class MapaService {
   getGoogleMapsGeo(url: string): any {
     return this.httpClient.get(url);
   }
-
   getRequisitosMunicipio(municipio){
     return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}campos_public/campo_requisito_tramite/${municipio}`);
   }

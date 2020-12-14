@@ -35,7 +35,7 @@ const routes = [
     },
     {
         path     : 'roles',
-        component: RolesComponent
+        component: RolesListComponent
     },
     {
         path     : 'giros',

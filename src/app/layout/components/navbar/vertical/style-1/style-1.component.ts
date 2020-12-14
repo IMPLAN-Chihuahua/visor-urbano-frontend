@@ -106,7 +106,7 @@ export class NavbarVerticalStyle1Component implements OnInit, OnDestroy
             );
 
         this.user = this._store.get('usr');
-        console.log(this.user);
+        //console.log(this.user);
 
         // Subscribe to the config changes
         this._fuseConfigService.config
