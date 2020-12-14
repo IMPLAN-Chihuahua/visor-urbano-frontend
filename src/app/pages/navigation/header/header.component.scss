@@ -1,5 +1,21 @@
 @import "src/@fuse/scss/fuse";
 
+
+.mat-toolbar-row, .mat-toolbar-single-row {
+    @media (max-width: 599px)
+    {
+        height: 100px;
+
+    }
+
+    @media only screen and (device-width: 768px) 
+    {
+        height: 30px;
+        width: 20px;
+
+    }
+}
+
 .mat-toolbar {
 
     @include media-breakpoint('lt-md') {
@@ -46,7 +62,18 @@
          @include media-breakpoint('lt-md') {
             margin-right: 7px;
             margin-left: 7%;
+            height: 65px;
+
          } 
+
+         @media only screen and (device-width: 768px) {
+            margin-right: 25px;
+            margin-left: 7%;
+            height: 65px;
+
+         } 
+
+         
         
     }
 
