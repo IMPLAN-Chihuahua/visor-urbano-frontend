@@ -58,7 +58,8 @@ export class MapaViewComponent implements OnInit {
     @ViewChild(InfoComponent) infoComponent: InfoComponent;
     errorFormulario = false;
     errorFormularioMessage = [];
-    zoom: Observable<number>;
+    //zoom: number = 7.8;
+    mapZoom: number = 7;
     pasoT: number = 1;
     errorActividadSelected = false;
     activeMedia;
@@ -103,7 +104,7 @@ export class MapaViewComponent implements OnInit {
         url_minimapa: "",
         cuerpos_agua: {},
     };
-    municipioId = undefined;
+    municipioId = 0;
     municipio = {
         id: 0,
         nombre: ''
@@ -139,6 +140,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('aolview') aolview: any;
     @ViewChild('aolmap') aolmap: any;
     @ViewChild('aolfeature') aolfeature: any;
+    @ViewChild('limiteEstatal') limiteEstatal: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
     @ViewChild('dibujoPredio') dibujoPredio: any;
     @ViewChild('municipios') searchElement: ElementRef;
@@ -149,10 +151,28 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
+
+
+		setTimeout(() => {
+          this.aolmap.instance.on('moveend', (e) => {
+            this.mapZoom = e.map.getView().getZoom()
+            const getView = e.map.getView()
+            const getCenter = e.map.getView().getCenter()
+            console.log('map-move-end: ' + this.mapZoom)
+            console.log('map-move-end: ', getView)
+            console.log('map-move-end: ', getCenter)
+            if (this.mapZoom >= 10) {
+                // comprobar si el centro está en el poligono del municipio de la ruta
+                // si no, cambiar la ruta a la del municipio donde cae
+                // si está fuera del estado no hacer nada
+                console.log("zoom mayor que 11")
+            } else {
+                this.municipioUnselected();
+            }
+          });
+        }, 10)
+
         //console.log(this.idActualIngresado, 'Municipio acutal');
-        this.zoom.subscribe(next => {
-            console.log("next", next)
-        })
         this.capasWMS = [
             {
                 value: 'catastro',
@@ -200,6 +220,14 @@ export class MapaViewComponent implements OnInit {
             estado.features[0].geometry.coordinates[0].forEach(val => {
                 this.estadoCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
             });
+
+            setTimeout(() => {
+                if (this.municipio.id > 0) {
+                    const extent = this.limiteEstatal.instance.O.geometry.getExtent();
+                    console.log("extent", extent)
+                    this.aolview.instance.fit(extent, {duration: 0})
+                }
+            }, 100)
         })
 
         this.filteredOptions = this.municipioControl.valueChanges.pipe(
@@ -244,6 +272,18 @@ export class MapaViewComponent implements OnInit {
                     this.barraIOpen = true
             }
         })
+    }
+
+    municipioUnselected(): void {
+        this.direccionInput = false;
+        this.buscar_domicilio = "";
+        this.busquedaDomicilioCoords = [];
+        this.router.navigate([`/mapa/`]);
+        this.municipioId = 0;
+        this.municipio = {id: 0, nombre: ''};
+        this.buscar_domicilio = "";
+        this.municipioCoords = [];
+        this.capasMunicipio = undefined;
     }
 
     municipioSelected(): void {
@@ -329,36 +369,20 @@ export class MapaViewComponent implements OnInit {
     }
 
     getCoord(event: any): void {
+        const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
+        if (this.mapZoom >= 11) {
         if (this.municipio.id > 0 && this.aolInteraction === '') {
             this.actividaddSeleccionada = '';
             this.datosDinamicosActual = {};
             this.infoComponent.cancelarTramite();
-            //console.log("event.coordinate", event.coordinate)
-
-            /* this.datosPredio = {
-                localidad: {},
-                colonia: {},
-                domicilio: {},
-                calle: "",
-                area_predio: 0,
-                area_construccion: 0,
-                denue: [],
-                escuelas: [],
-                centros_salud: [],
-                edificios_gobierno: [],
-                espacio_publico: [],
-                url_minimapa: "",
-                cuerpos_agua: {},
-            }; */
 
             this.barraIOpen = false;
 
-            //this.tramiteList.nativeElement.style.cssText = 'display:none';
             this.pasoT = 1;
             const w = proj4('EPSG:4326', 'EPSG:32613', event.coordinate);
             console.log("event.coordinate", event.coordinate)
             this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${w[0]} ${w[1]}))`
+                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
             ).subscribe(
                 response => {
                     if (response.numberMatched > 0 && this.aolInteraction === '' && !this.predioCoords.includes(event.coordinate)) {
@@ -518,6 +542,20 @@ export class MapaViewComponent implements OnInit {
                     //  console.log(error)
                 }
             );
+        }
+        } else {
+            console.log("aqui zoom")
+            this.apivujService.getWFSFeature(
+                    `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
+                ).subscribe(response => {
+                    if (response.numberReturned === 1) {
+                        const mun = response.features[0]
+                        this.municipio.id = mun.properties.id
+                        this.municipio.nombre = mun.properties.nombre
+                        this.municipioId = mun.properties.id
+                        this.municipioSelected()
+                    }
+                });
         }
     }
 
@@ -708,3 +746,6 @@ export class MapaViewComponent implements OnInit {
 
 
 }
+
+
+

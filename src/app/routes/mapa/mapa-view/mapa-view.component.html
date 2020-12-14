@@ -52,8 +52,8 @@
 <div class="map-container" style="height: 100%; width: 100%">
     <aol-map #aolmap (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true"
              [loadTilesWhileInteracting]="true">
-        <aol-view #aolview [zoom]="zoom" [maxZoom]="22" [minZoom]="7.8" [projection]="'EPSG:4326'">
-            <aol-coordinate [x]="-103.5" [y]="20.7" [srid]="'EPSG:4326'"></aol-coordinate>
+        <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="'EPSG:4326'">
+            <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
         <aol-control-defaults></aol-control-defaults>
 
@@ -66,8 +66,8 @@
         </aol-control>
 
         <aol-interaction-default></aol-interaction-default>
-        <aol-interaction-draw *ngIf="aolInteraction==='draw'" type="Polygon" [source]="dibujoPredio.instance"
-                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='draw' && mapZoom>=10" type="Polygon" [source]="dibujoPredio.instance"
+                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw> 
 
 
         <!-- <aol-layer-tile>
@@ -100,7 +100,7 @@
                                 TILED: true
                                 }">
             </aol-source-tilewms>
-            <aol-source-xyz *ngIf="capa.type === 'xyz' && zoom > 16" [url]="capa.url" opaque="false" [opacity]="capa.opacity"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url" opaque="false" [opacity]="capa.opacity"></aol-source-xyz>
         </aol-layer-tile>
 
         <aol-layer-tile zIndex="4" *ngFor="let capa of capasWMS; let indice = index">
