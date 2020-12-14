@@ -48,7 +48,7 @@ export class UsuariosListComponent implements OnInit {
       },
       { header: 'Email', field: 'email',  width:'250px'},
       { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
-      { header: 'Status', field: 'status', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
+      { header: 'Municipios', field: 'municipios', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
       {
         header: 'Acciones',
         field: 'acciones',
@@ -65,9 +65,9 @@ export class UsuariosListComponent implements OnInit {
     this.getMunicipio();
   
     if(this.token.get().role == 5){
-      this.tipoRole=true;
-    }else{
       this.tipoRole=false;
+    }else{
+      this.tipoRole=true;
     }
   
   }
@@ -77,9 +77,8 @@ export class UsuariosListComponent implements OnInit {
     this.page = e.pageIndex + 1;
     this.query.page = e.pageIndex;
     this.getData();
-    
+   
   }
-
   getMunicipio(){
     this._user.getMunicipios().subscribe(
       (res: any) => {

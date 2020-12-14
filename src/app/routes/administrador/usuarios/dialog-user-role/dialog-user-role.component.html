@@ -15,15 +15,13 @@
       <mat-expansion-panel >
         <mat-expansion-panel-header>
           <mat-panel-title>
-            
-          <mat-checkbox [checked]="selected === i" (change)="selected = i; selectedItem( $event,option.id,option.idr,i)"> {{option.name}}</mat-checkbox>
+          <mat-checkbox [checked]="selected === i+1" (change)="selected = i; selectedItem( $event,option.id,option.idr,i)"> {{option.name}}</mat-checkbox>
           </mat-panel-title>    
         </mat-expansion-panel-header>
-         <ul *ngFor="let optionrole of list_subrole; let j = index">
-          
-              <li *ngIf="i == 2" ><mat-checkbox [checked]="subSelected === optionrole.id" (change)="subSelected = optionrole.id; selectedSubrole($event,optionrole.id,j)" > {{optionrole.nombre}}</mat-checkbox>
+        <!-- <ul *ngFor="let optionrole of list_subrole; let j = index">
+        <li *ngIf="i == 2" ><mat-checkbox [checked]="subSelected === optionrole.id" (change)="subSelected = optionrole.id; selectedSubrole($event,optionrole.id,j)" > {{optionrole.nombre}}--{{subSelected}}</mat-checkbox>
         </li>   
-       </ul>
+        </ul>-->
       </mat-expansion-panel>
    
     </mat-accordion>
