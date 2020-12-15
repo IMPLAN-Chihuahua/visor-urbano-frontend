@@ -89,7 +89,7 @@ mat-divider {
         display: flex;
     }
     input:focus {
-        border-width: 3px;
+        border-width: 2px;
         border-style: solid;
         border-color: #7EDD76;
     }
@@ -130,7 +130,7 @@ mat-divider {
                 outline: none;
             }
             input:focus {
-                border-width: 3px;
+                border-width: 2px;
                 border-style: solid;
                 border-color: #7EDD76;
             }
@@ -199,7 +199,7 @@ mat-divider {
             outline: none;
         }
         input:focus {
-            border-width: 3px;
+            border-width: 2px;
             border-style: solid;
             border-color: #7EDD76;
         }
@@ -235,34 +235,10 @@ mat-divider {
             border: none;
             outline: none;
         }
-    }
-}
-
-::ng-deep {
-    .example-radio-group {
-        display: flex;
-        flex-direction: column;
-        white-space: normal !important;
-        margin: 15px 0;
-    }
-    .example-radio-button {
-        margin: 5px;
-        white-space: normal !important;
-    }
-    .mat-radio-label {
-        white-space: normal !important;
-        word-break: break-word !important;
-        font-size: 15px !important;
-    }
-    .mat-radio-outer-circle {
-        .mat-radio-checked & {
-            border-color: #54a14d !important;
+        input:focus {
+            border-width: 2px;
+            border-style: solid;
+            border-color: #7EDD76;
         }
-    }
-    .mat-radio-inner-circle {
-        background-color: #54a14d !important;
-    }
-    .mat-radio-ripple .mat-ripple-element {
-        background-color: rgba(#54a14d, 0.26) !important;
     }
 }

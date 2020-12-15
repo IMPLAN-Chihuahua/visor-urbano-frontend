@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { TokenService } from '@core/authentication/token.service';
-import { environment } from '@env/environment.prod';
+import { environment } from '@env/environment';
 import { Role } from '../../../models/administrador/role';
 import { tap } from 'rxjs/operators';
 

@@ -35,7 +35,7 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard],
     },
-
+/*
     {
         path      : 'sample',
         loadChildren: () => import('./main/sample/sample.module').then(m => m.SampleModule),
@@ -51,7 +51,7 @@ const appRoutes: Routes = [
         path      : 'auth',
         loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
     },
-   /* {
+    {
         path      : 'mapa',
         loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
     },*/
