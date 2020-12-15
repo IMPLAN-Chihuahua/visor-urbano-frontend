@@ -50,7 +50,7 @@
     </div>
 </div>
 <div class="map-container" style="height: 100%; width: 100%">
-    <aol-map #aolmap (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true"
+    <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
              [loadTilesWhileInteracting]="true">
         <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="'EPSG:4326'">
             <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
