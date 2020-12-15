@@ -61,7 +61,6 @@ export class UserroleService {
       };
       return this.http.post<UserRole[]>(environment.SERVER_ORIGIN +`control_roles/asignar/${data.id}`,this.data,httpOptions);
   }
-
     setSubRole(role_id){          
        
       const httpOptions = {
