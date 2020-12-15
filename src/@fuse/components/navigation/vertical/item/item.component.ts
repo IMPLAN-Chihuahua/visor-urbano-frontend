@@ -13,7 +13,7 @@ import { FuseNavigationService } from '@fuse/components/navigation/navigation.se
 export class FuseNavVerticalItemComponent implements OnInit, OnDestroy
 {
     @HostBinding('class')
-    classes = 'nav-item';
+    classes = 'nav-item fuse-visor-100';
 
     @Input()
     item: FuseNavigationItem;

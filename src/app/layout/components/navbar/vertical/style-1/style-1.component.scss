@@ -24,6 +24,7 @@ fuse-sidebar {
                             .logo-icon {
                                 width: 32px;
                                 height: 32px;
+                                margin-left: 0px;
                             }
 
                             .logo-text {
@@ -36,7 +37,7 @@ fuse-sidebar {
 
                         .user {
                             padding: 12px 0;
-                            height: 64px;
+                            height: 70px;
                             min-height: 64px;
                             max-height: 64px;
 
@@ -114,9 +115,9 @@ navbar {
             flex: 1 0 auto;
             align-items: center;
             justify-content: space-between;
-            min-height: 64px;
-            max-height: 64px;
-            height: 64px;
+            min-height: 70px;
+            max-height: 70px;
+            height: 70px;
             padding: 12px 12px 12px 20px;
 
             @include media-breakpoint('xs') {
@@ -130,8 +131,9 @@ navbar {
                 align-items: center;
 
                 .logo-icon {
-                    width: 24px;
-                    height: 24px;
+                    width: 100px;
+                    height: 45px;
+                    margin-left: 40px;
                 }
 
                 .logo-text {
@@ -192,8 +194,21 @@ navbar {
 
             .navbar-content {
                 flex: 1 1 auto;
-                padding-top: 32px;
+                padding-top: 0px;
+                background: #FFFFFF 0% 0% no-repeat padding-box;
+                box-shadow: 0px 3px 6px #124C6229;
             }
+            .images {
+                position: fixed;
+                left: 0;
+                bottom: 0;
+                width: 100%;
+                text-align: center;
+                img{
+                    padding-bottom: 20px;
+                }
+              }
         }
     }
 }
+
