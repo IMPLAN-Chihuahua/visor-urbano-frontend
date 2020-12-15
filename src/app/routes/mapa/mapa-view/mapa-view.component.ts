@@ -164,7 +164,7 @@ export class MapaViewComponent implements OnInit {
                     this.apivujService.getWFSFeature(
                         `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
                     ).subscribe(response => {
-                        if (response.numberReturned === 1) {
+                        if (response.numberMatched === 1) {
                             const mun = response.features[0]
                             if (mun.properties.id !== this.municipio.id) {
                                 this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
@@ -393,34 +393,33 @@ export class MapaViewComponent implements OnInit {
                     `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
                 ).subscribe(
                     response => {
-                        if (response.numberReturned > 0) {
+                        if (response.numberMatched > 0) {
                             this.predioCoords = []
                             this.dibujoPredio.instance.clear()
                             if (response.features[0].properties.municipio_id === this.municipio.id) {
                                 this.datosPredio.area_construccion = 0;
-                                this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
-                                const poly = [];
-                                response.features[0].geometry.coordinates[0].forEach(val => {
-                                    poly.push(proj4('EPSG:32613', 'EPSG:4326', val));
+                                //this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
+                                const predio = [];
+                                response.features[0].geometry.coordinates[0].forEach(vert => {
+                                    console.log("vert", vert)
+                                    predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
                                 });
-                                // const extent = this.aolfeaturePredio.instance.O.geometry.getExtent();
-                                this.predioCoords = poly;
+                                this.datosPredio.area_predio = turf.area(turf.polygon([predio]));
+                                this.predioCoords = predio;
                                 const wktstr = 'POLYGON (' +
                                     response.features[0].geometry.coordinates.map((ring) => {
                                         return '(' + ring.map((p) => {
                                             return p[0] + ' ' + p[1];
                                         }).join(', ') + ')';
                                     }).join(', ') + ')';
-                                const bboxMinimap = turf.bbox(turf.buffer(turf.polygon([poly]), 50, {units: 'meters'}));
+                                const bboxMinimap = turf.bbox(turf.buffer(turf.polygon([predio]), 50, {units: 'meters'}));
                                 setTimeout(() => {
                                     this.aolview.instance.fit(
-                                        turf.bbox(turf.buffer(turf.polygon([poly]), 10, {units: 'meters'})), {
+                                        turf.bbox(turf.buffer(turf.polygon([predio]), 10, {units: 'meters'})), {
                                             duration: 500,
                                             padding: [0, 0, 0, 300]
                                         });
                                 }, 100);
-                                //console.log("Imprimir mapa")
-
                                 this.getDatosEscuelas(wktstr)
                                 this.getDatosCentrosSalud(wktstr)
                                 this.getDatosEdificiosGobierno(wktstr)
@@ -432,11 +431,8 @@ export class MapaViewComponent implements OnInit {
                                 this.getDomicilioGoogleMaps(clickCoord4326)
                                 this.getDatosConstruccion(wktstr)
                                 this.datosPredio.url_minimapa = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
-
-
                                 this.cargandoMunicipio = true;
                                 this.barraIOpen = true
-
 
                                 this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
                                     //  console.log(response);
@@ -451,9 +447,6 @@ export class MapaViewComponent implements OnInit {
                                 }, error => {
                                     this.cargandoMunicipio = false;
                                 });
-
-
-
                             } else {
                                 this.predioCoords = []
                                 this.dibujoPredio.instance.clear()
@@ -475,7 +468,7 @@ export class MapaViewComponent implements OnInit {
             this.apivujService.getWFSFeature(
                 `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
             ).subscribe(response => {
-                if (response.numberReturned === 1) {
+                if (response.numberMatched === 1) {
                     const mun = response.features[0]
                     this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
                     this.municipioId = mun.properties.id
@@ -572,25 +565,21 @@ export class MapaViewComponent implements OnInit {
             `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
         ).subscribe(response => {
             this.construccionCoords = [];
-            if (response.numberReturned > 0) {
+            if (response.numberMatched > 0) {
+                const turffeatpolydissolve = turf.dissolve(turf.dissolve(response))
+                turffeatpolydissolve['numberMatched'] = turffeatpolydissolve.features.length
+                turffeatpolydissolve['numberReturned'] = turffeatpolydissolve.features.length
+                turffeatpolydissolve['totalFeatures'] = turffeatpolydissolve.features.length
                 const bloques = [];
-                response.features.forEach(feat => {
+                turffeatpolydissolve.features.forEach(feat => {
                     const featpoly = [];
-                    const turffeatpoly = [];
                     feat.geometry.coordinates[0].forEach(coord => {
                         featpoly.push(proj4('EPSG:32613', 'EPSG:4326', coord));
-                        turffeatpoly.push(turf.polygon(proj4('EPSG:32613', 'EPSG:4326', coord)));
                     });
-                    this.datosPredio.area_construccion += feat.properties.superficie_m2;
+                    this.datosPredio.area_construccion += turf.area(turf.polygon([featpoly]));
                     bloques.push(featpoly);
-                    console.log()
-                    //const turfBloques = turf.union(turffeatpoly);
-                    //console.log("turfBloques", turfBloques)
-                    //console.log("turfBloques.area", turf.area(turfBloques))
-
                 });
                 this.construccionCoords = bloques;
-                console.log("this.construccionCoords ", this.construccionCoords)
             }
             //this.tramiteList.nativeElement.style.cssText = 'display:inline';
         }, error => {
@@ -614,13 +603,14 @@ export class MapaViewComponent implements OnInit {
     }
 
     dibujoTerminado(event): void {
+        this.datosPredio.area_construccion = 0;
         this.barraIOpen = false;
         this.pasoT = 1;
         console.log("event", event.feature.getGeometry().getCoordinates())
         const polygon = turf.polygon(event.feature.getGeometry().getCoordinates())
         const centroid = turf.centroid(polygon);
         this.datosPredio.area_predio = turf.area(polygon);
-        this.datosPredio.area_construccion = 0;
+
         this.predioCoords = event.feature.getGeometry().getCoordinates()[0]
         const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroid.geometry.coordinates);
         const poly32613 = []
