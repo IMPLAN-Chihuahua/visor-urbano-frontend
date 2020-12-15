@@ -5,8 +5,11 @@
     box-sizing: border-box;
     overflow: auto;
     outline: 0;
-    width: 5500px !important;
+    width: 100% !important;
+    max-width: 100% !important;
     height: 100%;
     min-height: inherit;
     max-height: inherit;
+   
 }
+

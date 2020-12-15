@@ -5,10 +5,13 @@ import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from 'app/services/administrador/requisitos/requisitos.service';
 import { Requisitos } from '../../../../models/administrador/requisito.models';
 import Swal from 'sweetalert2';
+import { fuseAnimations } from '@fuse/animations';
+import { RolesDialogComponent } from '../../roles/roles-dialog/roles-dialog.component';
 
 @Component({
   templateUrl: './requisitos-dialog.component.html',
-  styleUrls: ['./requisitos-dialog.component.scss']
+  styleUrls: ['./requisitos-dialog.component.scss'],
+  animations   : fuseAnimations
 })
 export class RequisitosDialogComponent implements OnInit {
   
@@ -21,9 +24,11 @@ export class RequisitosDialogComponent implements OnInit {
   constructor(public matDialogRef: MatDialogRef<RequisitosDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private fb               : FormBuilder,
-    private requisitoService :RequisitosService){
+    private requisitoService :RequisitosService,
+    private _matDialog:MatDialog){
       this.action = _data.action;
   }
+  dialogRef;
 
   ngOnInit ():void{
           
@@ -50,6 +55,7 @@ export class RequisitosDialogComponent implements OnInit {
        tipo_tramite : [  this.modelRequsito.tipo_tramite],
        step : [  this.modelRequsito.step,Validators.required],
        description_rec : [  this.modelRequsito.description_rec,Validators.required],
+       check_dependencia : [ false ],
      });
   }
 
@@ -78,6 +84,28 @@ export class RequisitosDialogComponent implements OnInit {
       })
     }
   }
+
+  newRole(): void
+  {
+ 
+    /*
+    this.giroService.apagarGiro(id_giro,id_municipio).subscribe((res) => {
+    });
+     */
+
+      this.dialogRef = this._matDialog.open(RolesDialogComponent, {
+          panelClass: 'role-form-dialog',
+          data      : {
+            action: 'new',
+            dialogTitle:"Agregar Rol"
+          }
+      });
+      this.dialogRef.afterClosed()
+          .subscribe((response: FormGroup) => {
+
+          });
+  }
+
 }
 
   /*

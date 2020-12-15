@@ -22,7 +22,8 @@ export class RolesDialogComponent implements OnInit {
       this.action = _data.action;
   }
   
-  ngOnInit ():void{       
+  ngOnInit ():void{     
+    this.dialogTitle = this._data.dialogTitle || '';  
     if(this._data.action == 'new'){
 
     }else{

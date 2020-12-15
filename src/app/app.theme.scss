@@ -39,7 +39,7 @@ $typography: mat-typography-config( $font-family: 'Red Hat Display', $title: mat
 // @ Define the default theme
 // -----------------------------------------------------------------------------------------------------
 // Define the primary, accent and warn palettes
-$default-primary-palette: mat-palette($fuse-navy);
+$default-primary-palette: mat-palette($fuse-visor);
 $default-accent-palette: mat-palette($mat-light-blue, 600, 400, 700);
 $default-warn-palette: mat-palette($mat-red);
 // Create the Material theme object
@@ -62,7 +62,7 @@ body.theme-default {
 // @ Define a yellow light theme
 // -----------------------------------------------------------------------------------------------------
 // Define the primary, accent and warn palettes
-$yellow-light-theme-primary-palette: mat-palette($fuse-navy, 600, 400, 700);
+$yellow-light-theme-primary-palette: mat-palette($fuse-visor, 600, 400, 700);
 $yellow-light-theme-accent-palette: mat-palette($mat-yellow, 600, 400, 700);
 $yellow-light-theme-warn-palette: mat-palette($mat-red);
 // Create the Material theme object
