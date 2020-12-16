@@ -1,7 +1,8 @@
 <div id="requisitos" class="page-layout simple fullwidth">
 
     <!-- HEADER -->
-    <div class="header fuse-visor-50 p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+    <div class="header fuse-visor-50 p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
+        fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
                 <mat-icon class="secondary-text s-18">home</mat-icon>
@@ -10,13 +11,14 @@
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
                 <span class="secondary-text">Requisitos</span>
             </div>
-            <div class="h2 mat-display-1 text-bold">
-                <mat-icon class="secondary-text s-18 ">assignment_turned_in</mat-icon> Requsitos</div>
+            <div class="h2 mt-16">
+                <mat-icon class="secondary-text s-18 ">assignment_turned_in</mat-icon> Requsitos
+            </div>
         </div>
-
-        <button mat-fab class="warn"   (click)="newRequisito()"id="add-contact-button" aria-label="Agregar requisito" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
-        <mat-icon>add</mat-icon>
-    </button>
+        <button mat-fab class="warn" (click)="newRequisito()" id="add-contact-button" aria-label="Agregar requisito"
+            [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
+            <mat-icon>add</mat-icon>
+        </button>
 
 
     </div>

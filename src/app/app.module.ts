@@ -32,9 +32,8 @@ const appRoutes: Routes = [
     {
         path      : 'administrador',
         loadChildren: () => import('./routes/administrador/administrador.module').then(m => m.AdministradorModule),
-        canActivate: [AuthGuard],
-        canActivateChild: [AuthGuard],
     },
+    { path: 'tramite', loadChildren: () => import('./routes/ingresar-tramite/tramite/tramite.module').then(m => m.TramiteModule) },
 /*
     {
         path      : 'sample',
