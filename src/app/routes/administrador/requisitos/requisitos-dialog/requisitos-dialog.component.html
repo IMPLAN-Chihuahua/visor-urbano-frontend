@@ -27,13 +27,13 @@
                     <input autocomplete="off" name="description_rec" formControlName="description_rec" matInput required>
                 </mat-form-field>
             </div>
-            <div fxLayout="row" fxLayoutAlign="start start">
+            <!--<div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Identificador corto</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <input autocomplete="off" name="name" formControlName="name" placeholder="Ejemplo: (fotografias_inmueble)" matInput required>
                 </mat-form-field>
-            </div>
+            </div>-->
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Tipo de requisito</mat-label>
@@ -44,14 +44,36 @@
                         <mat-option value="input">Campo de texto</mat-option>
                         <mat-option value="boolean">Verdadero o falso</mat-option>
                         <mat-option value="select">Selector</mat-option>
+                        <mat-option value="opciones">Opciones</mat-option>
                       </mat-select>
                 </mat-form-field>
             </div>
-            <blockquote fxLayout="row" fxLayoutAlign="start start" *ngIf="roleForm.value.type=='select'">
+            <blockquote fxLayout="row" *ngIf="roleForm.value.type=='select' || roleForm.value.type=='opciones'">
+                <div formArrayName="opciones" >
+                    <h3>Opciones</h3> 
+                    <button class="pb-8" type="button" mat-raised-button class="button-visor-confirm" (click)="addOpcion()">Agregar</button>
+                    <br>
+                    <div *ngFor="let opcion of opciones.controls; let i=index" fxLayout="row" >
+                     <div fxFlex>
+                        <mat-form-field appearance="outline" >
+                            <mat-label>Opción</mat-label>
+                            <input autocomplete="off"  [formControlName]="i" matInput required>
+                        </mat-form-field>
+                     </div>
+                      <div  fxFlex class="text-center pt-12 pl-8">
+                        <button mat-icon-button type="button" color="warn" (click)="removeOpcion(i)">
+                            <mat-icon>delete</mat-icon>
+                          </button>
+                      </div>
+                    </div>
+                  </div>
+
+            </blockquote>
+            <blockquote fxLayout="row" fxLayoutAlign="start start" *ngIf="roleForm.value.type=='opciones' || roleForm.value.type=='boolean'">
                 <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>Opciones</mat-label>
+                    <mat-label>Campo Afectado</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                    <input autocomplete="off" name="opciones" formControlName="opciones" matInput required>
+                    <input name="campo_afectado" formControlName="campo_afectado" matInput required>
                 </mat-form-field>
             </blockquote>
             <div fxLayout="row" fxLayoutAlign="start start">
@@ -151,7 +173,7 @@
                 <!-- Fin de div parametros configurables-->
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>En que paso se encuentra el requisito</mat-label>
+                    <mat-label>En bloque de información se encuentra el requisito</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <mat-select name="step" formControlName="step" required>
                         <mat-option value="file">Información del solicitante</mat-option>
@@ -162,11 +184,21 @@
             </div>
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
+                    <mat-label>Este campo saldra en consulta de requisitos o dentro del tramite</mat-label>
+                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                    <mat-select name="step" formControlName="tipo_tramite" required>
+                        <mat-option value="consulta_requisitos">Consulta requisitos</mat-option>
+                        <mat-option value="oficial">Tramite oficial</mat-option>
+                      </mat-select>
+                </mat-form-field>
+            </div>
+            <!--<div fxLayout="row" fxLayoutAlign="start start">
+                <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Secuencia</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <input name="secuencia" type="number" formControlName="secuencia" matInput required>
                 </mat-form-field>
-            </div>
+            </div>-->
             <mat-checkbox name="check_dependencia" formControlName="check_dependencia" >Este requisito necesita revisión por alguna de las siguientes dependencias ?</mat-checkbox><br>
             <label>Dependencias registradas para el municipio, no esta registrada ? <a (click)="newRole()">clic para registrar</a> </label>
             <blockquote *ngIf="roleForm.value.check_dependencia">
@@ -181,34 +213,22 @@
                 </div>
             </blockquote>
             
-            <div fxLayout="row" fxLayoutAlign="start start">
+            <!--<div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>condicion visible</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <input name="condicion_visible" formControlName="condicion_visible" matInput required>
                 </mat-form-field>
-            </div>
-            <div fxLayout="row" fxLayoutAlign="start start">
-                <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>Tipo de tramite</mat-label>
-                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                    <input name="tipo_tramite" formControlName="tipo_tramite" matInput required>
-                </mat-form-field>
-            </div>
-            <div fxLayout="row" fxLayoutAlign="start start">
-                <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>Campo Afectado</mat-label>
-                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                    <input name="campo_afectado" formControlName="campo_afectado" matInput required>
-                </mat-form-field>
-            </div>
-            <div fxLayout="row" fxLayoutAlign="start start">
+            </div>-->
+            
+            
+            <!--<div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>opciones descripcion</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <input name="opciones_desc" formControlName="opciones_desc" matInput required>
                 </mat-form-field>
-            </div>
+            </div> -->
 
             
             

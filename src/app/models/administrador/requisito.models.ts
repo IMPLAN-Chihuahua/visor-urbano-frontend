@@ -6,7 +6,7 @@ export class Requisitos {
     public type: string;
     public description_rec: string;
     public fundamento: string;
-    public opciones: string;
+    public opciones: [];
     public opciones_desc: string;
     public step: number;
     public secuencia: number;

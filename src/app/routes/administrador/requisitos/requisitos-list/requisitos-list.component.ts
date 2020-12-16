@@ -90,11 +90,11 @@ export class RequisitosListComponent implements OnInit {
      
     }
 
-  editRequisito(role): void{  
+  editRequisito(requisito): void{  
       this.dialogRef = this._matDialog.open(RequisitosDialogComponent, {
           panelClass: 'role-form-dialog',
           data      : {
-            role,
+            requisito,
             action: 'edit'
           }
       });

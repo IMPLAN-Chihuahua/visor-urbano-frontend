@@ -1,5 +1,5 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from 'app/services/administrador/requisitos/requisitos.service';
@@ -36,7 +36,7 @@ export class RequisitosDialogComponent implements OnInit {
 
     }else{
   
-      this.modelRequsito = this._data.role;
+      this.modelRequsito = this._data.requisito;
   
     }
   
@@ -46,7 +46,8 @@ export class RequisitosDialogComponent implements OnInit {
        opciones_desc : [  this.modelRequsito.opciones_desc,Validators.required],
        type :   [  this.modelRequsito.type,Validators.required],
        fundamento : [  this.modelRequsito.fundamento,Validators.required],
-       opciones : [  this.modelRequsito.opciones,Validators.required],
+       opciones : this.fb.array([
+       ]),
        description : [  this.modelRequsito.description,Validators.required],
        secuencia : [  this.modelRequsito.secuencia,Validators.required],
        requerido : [  this.modelRequsito.requerido,Validators.required],
@@ -59,6 +60,16 @@ export class RequisitosDialogComponent implements OnInit {
      });
   }
 
+  get opciones() {
+    return this.roleForm.get('opciones') as FormArray;
+  }
+
+  addOpcion() {
+    this.opciones.push(this.fb.control(''));
+  }
+  removeOpcion(i) {
+    this.opciones.removeAt(i);
+  }
 
   
   saveRequisito(){
