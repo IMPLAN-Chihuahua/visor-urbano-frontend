@@ -19,7 +19,7 @@
         </button>
     </div>
     <div class="capas-content" fxFlex="80%">
-        asdasdasd 3312295031
+        3312295031
     </div>
 </div>
 
@@ -59,15 +59,31 @@
 
         <aol-control>
             <aol-content>
-                <div id="controlnameforcssstyling" class="ol-unselectable ol-control">
-                    <span>X</span>
-                </div>
+                <div class="ol-zoom ol-unselectable ol-dibujar"><button class="ol-zoom-in" type="button" title="Zoom in">+</button><button class="ol-zoom-out" type="button" title="Zoom out">−</button></div>
+            </aol-content>
+        </aol-control>
+
+        <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 15 && tramite === 'giro'">
+            <aol-content>
+                <button type="button" title="Seleccionar predio" (click)="aolInteraction=''"><mat-icon>star_border</mat-icon></button>
+                <button type="button" title="Dibujar predio" (click)="dibujarPredio()"><mat-icon>crop_3_2</mat-icon></button>
+                <button type="button" title="Información de objetos espaciales" (click)="aolInteraction='info'"><mat-icon>radio_button_unchecked</mat-icon></button>
+            </aol-content>
+        </aol-control>
+
+
+        <aol-control class="ol-unselectable ol-control ol-predio" *ngIf="mapZoom >= 18 && tramite === 'giro'">
+            <aol-content>
+                <button type="button" title="Seleccionar predio" (click)="aolInteraction=''"><mat-icon>location_on</mat-icon></button>
+                <button type="button" title="Dibujar predio" (click)="dibujarPredio()"><mat-icon>edit_location</mat-icon></button>
+                <button type="button" title="Información de objetos espaciales" (click)="aolInteraction='info'"><mat-icon>info</mat-icon></button>
             </aol-content>
         </aol-control>
 
         <aol-interaction-default></aol-interaction-default>
-        <aol-interaction-draw *ngIf="aolInteraction==='draw' && mapZoom>=10" type="Polygon" [source]="dibujoPredio.instance"
-                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw> 
+        <aol-interaction-draw *ngIf="aolInteraction==='draw' && mapZoom>=10" type="Polygon"
+                              [source]="dibujoPredio.instance"
+                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
 
 
         <!-- <aol-layer-tile>
@@ -100,7 +116,8 @@
                                 TILED: true
                                 }">
             </aol-source-tilewms>
-            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url" opaque="false" [opacity]="capa.opacity"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url" opaque="false"
+                            [opacity]="capa.opacity"></aol-source-xyz>
         </aol-layer-tile>
 
         <aol-layer-tile zIndex="4" *ngFor="let capa of capasWMS; let indice = index">

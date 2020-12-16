@@ -59,7 +59,8 @@ export class MapaViewComponent implements OnInit {
     errorFormulario = false;
     errorFormularioMessage = [];
     //zoom: number = 7.8;
-    mapZoom: number = 7;
+    mapZoom: number = 18;
+    tramite: string = 'giro';
     pasoT: number = 1;
     errorActividadSelected = false;
     activeMedia;
@@ -160,6 +161,9 @@ export class MapaViewComponent implements OnInit {
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
                 console.log('map-move-end: ' + this.mapZoom)
                 console.log('getCenter: ', center)
+                if (this.mapZoom < 18) {
+                    this.predioCoords = [];
+                }
                 if (this.mapZoom >= 11) {
                     this.apivujService.getWFSFeature(
                         `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
@@ -173,11 +177,8 @@ export class MapaViewComponent implements OnInit {
                             }
                         }
                     });
-
-
                     console.log("zoom mayor que 11")
                 } else {
-
                     this.municipioUnselected();
                 }
             });
@@ -283,6 +284,12 @@ export class MapaViewComponent implements OnInit {
                     this.barraIOpen = true
             }
         })
+    }
+
+    dibujarPredio() {
+        this.predioCoords = []
+        this.dibujoPredio.instance.clear()
+        this.aolInteraction = 'draw';
     }
 
     municipioUnselected(): void {
@@ -608,11 +615,12 @@ export class MapaViewComponent implements OnInit {
         this.pasoT = 1;
         console.log("event", event.feature.getGeometry().getCoordinates())
         const polygon = turf.polygon(event.feature.getGeometry().getCoordinates())
-        const centroid = turf.centroid(polygon);
+        const centroide = turf.centroid(polygon);
+        console.log("centroide", centroide)
         this.datosPredio.area_predio = turf.area(polygon);
 
         this.predioCoords = event.feature.getGeometry().getCoordinates()[0]
-        const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroid.geometry.coordinates);
+        const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
         const poly32613 = []
         event.feature.getGeometry().getCoordinates()[0].forEach(val => {
             poly32613.push(proj4('EPSG:4326', 'EPSG:32613', val))
@@ -635,7 +643,7 @@ export class MapaViewComponent implements OnInit {
         this.getDatosDenue(polyPredioWKT32613)
         this.getDatosEspacioPublico(polyPredioWKT32613)
         this.getDatosCuerposAgua(polyPredioWKT32613)
-        this.getDomicilioGoogleMaps(centroide32613)
+        this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
         this.getDatosConstruccion(polyPredioWKT32613)
 
         this.cargandoMunicipio = true;

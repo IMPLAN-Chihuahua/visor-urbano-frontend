@@ -17,15 +17,19 @@ body {
 
 .ol-control.ol-zoom {
     position: fixed !important;
-    bottom: 2.8em !important;
-    right: .5em !important;
+    bottom: 6px !important;
+    right: 6px !important;
     left: auto !important;
     top: auto !important;
 }
 
-.ol-zoom {
-    top: 24px;
-    left: 24px;
+
+.ol-control.ol-attribution {
+    position: fixed !important;
+    bottom: 7px !important;
+    right: 38px !important;
+    left: auto !important;
+    top: auto !important;
 }
 
 .ol-control {
