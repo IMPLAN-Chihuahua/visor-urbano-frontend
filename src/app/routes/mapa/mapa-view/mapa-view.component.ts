@@ -179,6 +179,7 @@ export class MapaViewComponent implements OnInit {
                     });
                     console.log("zoom mayor que 11")
                 } else {
+                    this.barraIOpen = false;
                     this.municipioUnselected();
                 }
             });
