@@ -45,9 +45,8 @@
         (sortChange)="sort($event)"
         pageSize="20">
         </mtx-grid>
-        <ng-template #statusTpl let-row let-index="index" let-col="colDef">
-          
-            <mat-slide-toggle [checked]="!row.encendido" color="primary"  (click)="onStatus(row.id,row.id_municipio,row.encendido)">Estado</mat-slide-toggle>
-          </ng-template>
+        <ng-template #statusTpl let-row let-index="index" let-col="colDef"> 
+            <mat-slide-toggle [disabled]="spinner" [checked]="!row.encendido" color="primary"  (click)="onStatus(row.id,row.id_municipio,row.encendido,$event)">Estado</mat-slide-toggle>
+        </ng-template>
     </div>
 </div>

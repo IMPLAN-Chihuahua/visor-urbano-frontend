@@ -3,6 +3,7 @@ import { GiroService } from '../../../../services/administrador/giros/giro.servi
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { PageEvent } from '@angular/material/paginator';
 
+
 @Component({
   templateUrl: './giro-list.component.html',
   styleUrls: ['./giro-list.component.scss']
@@ -17,12 +18,13 @@ export class GiroListComponent implements OnInit {
   isLoading = true;
   page = 0;
   editId=0;
+  spinner = false;
   query = {
     order: 'desc',
     page: 0,
     filter:''
   };
-
+ 
 
   date: Date;
   settings: any;
@@ -53,27 +55,35 @@ export class GiroListComponent implements OnInit {
       this.query.filter = e;
       this.getAll();
   }
-
-
   sort(e: any) {
     this.query.order = e;
     this.getAll();
   }
   onStatus(id_giro: number,id_municipio: number,encendido: number) {
-    
+     console.log(encendido);
+     this.spinner = true;
        if(encendido==null){
-          this.giroService.apagarGiro(id_giro,id_municipio).subscribe((res) => {
-          });  
+      
+        this.giroService.apagarGiro(id_giro,id_municipio).subscribe((res) => { });  
+       
        }else{
-          this.giroService.encenderGiro(encendido).subscribe((res) => {
-          });
+         this.giroService.encenderGiro(encendido).subscribe((res) => { });
        }
+
+       setTimeout(()=>{                           //<<<---using ()=> syntax
+        this.getAll();
+        this.spinner = false;
+   }, 1000);
+       
+          
+       
+        
+      
   }
   
   
   getAll(): void {
     this.isLoading = true;
-  
     let request = this.giroService.getAll(this.page,this.query);
     request.subscribe((res: any) => {
       this.total =res.total;
