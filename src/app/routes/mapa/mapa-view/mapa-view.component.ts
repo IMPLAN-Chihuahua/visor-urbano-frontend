@@ -21,9 +21,12 @@ import {MatBottomSheet} from '@angular/material/bottom-sheet';
 import {Vector} from "ol/source";
 import {Feature} from "ol";
 import {Polygon} from "ol/geom";
-import {Projection} from "ol/proj"
+import {Draw, Snap} from 'ol/interaction';
 import {SheetDibujarComponent} from '../shared/sheet-dibujar/sheet-dibujar.component';
 
+import {Vector as VectorLayer} from 'ol/layer';
+import {Circle as CircleStyle, Fill, Stroke, Style} from 'ol/style';
+import {Vector as VectorSource} from 'ol/source';
 
 @Component({
     selector: 'app-mapa-view',
@@ -58,9 +61,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild(InfoComponent) infoComponent: InfoComponent;
     errorFormulario = false;
     errorFormularioMessage = [];
-    //zoom: number = 7.8;
-    mapZoom: number = 18;
-    tramite: string = 'giro';
+    mapZoom: number = 7;
     pasoT: number = 1;
     errorActividadSelected = false;
     activeMedia;
@@ -74,8 +75,7 @@ export class MapaViewComponent implements OnInit {
     busquedaDomicilioCoords = [];
     estadoCoords = [];
     predioCoords = [];
-    aolInteraction = '';
-    predioCentroide = [];
+    aolInteraction = 'seleccionar_predio';
     predioArea = '';
     coord: any;
     prediocoord: any;
@@ -137,6 +137,25 @@ export class MapaViewComponent implements OnInit {
     cargandoMunicipio = false;
     dataEnvioPredio: any = {};
 
+    vector: any = new VectorLayer({
+        source: new VectorSource(),
+        style: new Style({
+            fill: new Fill({
+                color: 'rgba(255, 255, 255, 0.2)',
+            }),
+            stroke: new Stroke({
+                color: '#ffcc33',
+                width: 2,
+            }),
+            image: new CircleStyle({
+                radius: 7,
+                fill: new Fill({
+                    color: '#ffcc33',
+                }),
+            }),
+        }),
+    });
+
     // @ViewChild('aolview') aolview: ElementRef;
     @ViewChild('aolview') aolview: any;
     @ViewChild('aolmap') aolmap: any;
@@ -153,16 +172,21 @@ export class MapaViewComponent implements OnInit {
 
     ngOnInit(): void {
 
+        this.vector.getSource().on('addfeature', function(event){
+            console.log("event", event)
+        });
+
         setTimeout(() => {
             this.aolmap.instance.on('moveend', (e) => {
                 this.mapZoom = e.map.getView().getZoom()
-                const getView = e.map.getView()
                 const center = e.map.getView().getCenter()
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
                 console.log('map-move-end: ' + this.mapZoom)
                 console.log('getCenter: ', center)
                 if (this.mapZoom < 18) {
                     this.predioCoords = [];
+                    this.aolInteraction = 'seleccionar_predio'
+                    this.barraIOpen = false
                 }
                 if (this.mapZoom >= 11) {
                     this.apivujService.getWFSFeature(
@@ -270,27 +294,46 @@ export class MapaViewComponent implements OnInit {
         sheet.afterDismissed().subscribe(res => {
             // console.log("res", res);
             if (!res) {
-                this.aolInteraction = ''
+                this.aolInteraction = 'seleccionar_predio'
                 this.dibujoPredio.instance.clear()
                 if (this.predioCoords.length > 0)
                     this.barraIOpen = true
             }
             this.aolInteraction = res;
-            if (res === 'draw') {
+            if (res === 'dibujar_predio') {
                 this.predioCoords = []
                 this.dibujoPredio.instance.clear()
             } else {
-                this.aolInteraction = ''
+                this.aolInteraction = 'seleccionar_predio'
                 if (this.predioCoords.length > 0)
                     this.barraIOpen = true
             }
         })
     }
 
-    dibujarPredio() {
+    seleccionarPredio() {
+        console.log("seleccionar predio")
         this.predioCoords = []
         this.dibujoPredio.instance.clear()
-        this.aolInteraction = 'draw';
+        this.aolInteraction = 'seleccionar_predio';
+    }
+
+
+
+    dibujarPredio() {
+        console.log("dibujar predio")
+        this.predioCoords = []
+        this.dibujoPredio.instance.clear()
+        this.barraIOpen = false
+        this.aolInteraction = 'dibujar_predio';
+    }
+
+    obtenerInfo() {
+        console.log("obtener info")
+        this.predioCoords = []
+        this.dibujoPredio.instance.clear()
+        this.barraIOpen = false
+        this.aolInteraction = 'obtener_info';
     }
 
     municipioUnselected(): void {
@@ -391,7 +434,10 @@ export class MapaViewComponent implements OnInit {
         const clickCoord4326 = event.coordinate;
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
         if (this.mapZoom >= 12) {
-            if (this.municipio.id > 0 && this.aolInteraction === '' && this.mapZoom >= 18) {
+            if (this.municipio.id > 0 && this.aolInteraction === 'seleccionar_predio' && this.mapZoom >= 18) {
+
+
+
                 this.actividaddSeleccionada = '';
                 this.datosDinamicosActual = {};
                 this.barraIOpen = false;
@@ -458,9 +504,10 @@ export class MapaViewComponent implements OnInit {
                             } else {
                                 this.predioCoords = []
                                 this.dibujoPredio.instance.clear()
+                                this.aolInteraction = 'seleccionar_predio'
                             }
                             console.log("Datos predio", this.datosPredio)
-
+                            this.aolInteraction = 'seleccionar_predio'
                         } else {
                             // abrir bottomsheet para preguntar si dibujar
                             this.openBottomSheet()
@@ -473,13 +520,13 @@ export class MapaViewComponent implements OnInit {
                 console.log("aqui");
             }
         } else {
+            this.aolInteraction === ''
             this.apivujService.getWFSFeature(
                 `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
             ).subscribe(response => {
                 if (response.numberMatched === 1) {
-                    const mun = response.features[0]
-                    this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
-                    this.municipioId = mun.properties.id
+                    this.municipio = {id: response.features[0].properties.id, nombre: response.features[0].properties.nombre}
+                    this.municipioId = response.features[0].properties.id
                     this.municipioSelected()
                 }
             });
@@ -666,7 +713,7 @@ export class MapaViewComponent implements OnInit {
                 duration: 500,
                 padding: [0, 0, 0, 300]
             });
-            this.aolInteraction = ''; // para terminar de dibujar, dejar de hacer interactivo
+            this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
             console.log("this.datosPredio", this.datosPredio)
