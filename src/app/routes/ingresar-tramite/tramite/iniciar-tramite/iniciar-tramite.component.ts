@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogAvisosPrivacidadComponent } from 'app/pages/dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component';
+
 
 @Component({
   selector: 'app-iniciar-tramite',
@@ -7,9 +10,14 @@ import { Component, OnInit } from '@angular/core';
 })
 export class IniciarTramiteComponent implements OnInit {
 
-  constructor() { }
+  constructor( public dialog: MatDialog) { }
 
   ngOnInit(): void {
+  }
+
+
+  openDialogAvisos(){
+    this.dialog.open(DialogAvisosPrivacidadComponent);
   }
 
 }
