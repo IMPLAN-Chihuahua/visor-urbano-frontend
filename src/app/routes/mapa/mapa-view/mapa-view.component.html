@@ -19,7 +19,7 @@
         </button>
     </div>
     <div class="capas-content" fxFlex="80%">
-        asdasdasd 3312295031
+        3312295031
     </div>
 </div>
 
@@ -59,15 +59,48 @@
 
         <aol-control>
             <aol-content>
-                <div id="controlnameforcssstyling" class="ol-unselectable ol-control">
-                    <span>X</span>
-                </div>
+                <div class="ol-zoom ol-unselectable ol-dibujar"><button class="ol-zoom-in" type="button" title="Zoom in">+</button><button class="ol-zoom-out" type="button" title="Zoom out">−</button></div>
+            </aol-content>
+        </aol-control>
+
+        <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 14">
+            <aol-content>
+                <button type="button" title="Análisis comercial por poligono" (click)="dibujarAnalisisPoligono()"><mat-icon>star_border</mat-icon></button>
+                <button type="button" title="Análisis comercial por rectangulo" (click)="dibujarAnalisisRectangulo()"><mat-icon>crop_3_2</mat-icon></button>
+                <button type="button" title="Análisis comercial por círculo" (click)="dibujarAnalisisCirculo()"><mat-icon>radio_button_unchecked</mat-icon></button>
+            </aol-content>
+        </aol-control>
+
+
+        <aol-control class="ol-unselectable ol-control ol-predio" *ngIf="mapZoom >= 18">
+            <aol-content>
+                <button type="button" title="Seleccionar predio" (click)="seleccionarPredio()"><mat-icon>location_on</mat-icon></button>
+                <button type="button" title="Dibujar predio" (click)="dibujarPredio()"><mat-icon>edit_location</mat-icon></button>
+                <button type="button" title="Información de objetos espaciales" (click)="obtenerInfo()"><mat-icon>info</mat-icon></button>
             </aol-content>
         </aol-control>
 
         <aol-interaction-default></aol-interaction-default>
-        <aol-interaction-draw *ngIf="aolInteraction==='draw' && mapZoom>=10" type="Polygon" [source]="dibujoPredio.instance"
-                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw> 
+
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
+                              [source]="dibujoPredio.instance"
+                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
+
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
+                              [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_rectangulo' && mapZoom>=14" type="Circle" [geometryFunction]="cuadrado"
+                              [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
+                              [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+
+
+
 
 
         <!-- <aol-layer-tile>
@@ -100,7 +133,7 @@
                                 TILED: true
                                 }">
             </aol-source-tilewms>
-            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url" opaque="false" [opacity]="capa.opacity"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url" opaque="false"></aol-source-xyz>
         </aol-layer-tile>
 
         <aol-layer-tile zIndex="4" *ngFor="let capa of capasWMS; let indice = index">
@@ -140,8 +173,20 @@
             </aol-source-vector>
         </aol-layer-vector>
 
+
         <aol-layer-vector zIndex="11">
             <aol-source-vector #dibujoPredio>
+                <aol-style>
+                    <aol-style-text [font]="'18px Calibri, sans-serif'"
+                                    [textAlign]="'center'" [textBaseLine]="'middle'"></aol-style-text>
+                    <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
+                    <aol-style-fill [color]="'#7edd7622'"></aol-style-fill>
+                </aol-style>
+            </aol-source-vector>
+        </aol-layer-vector>
+
+        <aol-layer-vector zIndex="11">
+            <aol-source-vector #dibujoComercial>
                 <aol-style>
                     <aol-style-text [font]="'18px Calibri, sans-serif'"
                                     [textAlign]="'center'" [textBaseLine]="'middle'"></aol-style-text>
