@@ -27,7 +27,6 @@ export class UserroleService {
     );
   }
 
-
   getSubroles(page: number) {
     const httpOptions = {
       headers: new HttpHeaders({
@@ -40,8 +39,6 @@ export class UserroleService {
       })
     );
   }
-
-
     
  delRole(id){         
        const httpOptions = {
@@ -52,7 +49,8 @@ export class UserroleService {
        return this.http.delete<UserRole[]>(environment.SERVER_ORIGIN +`control_roles/quitar/${id}`,httpOptions);
  }
 
- setRole(role_id,id){         
+ setRole(role_id,data){  
+   console.log(data);       
       this.data = {
          role_id:role_id
       };
@@ -61,9 +59,8 @@ export class UserroleService {
             'Authorization': this._token.get().token,
           }),
       };
-      return this.http.post<UserRole[]>(environment.SERVER_ORIGIN +`control_roles/asignar/${id}`,this.data,httpOptions);
+      return this.http.post<UserRole[]>(environment.SERVER_ORIGIN +`control_roles/asignar/${data.id}`,this.data,httpOptions);
   }
-
     setSubRole(role_id){          
        
       const httpOptions = {

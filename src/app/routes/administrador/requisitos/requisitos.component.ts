@@ -30,10 +30,11 @@ export class RequisitosComponent implements OnInit {
     /*this.giroService.apagarGiro(id_giro,id_municipio).subscribe((res) => {
     });  */
       this.dialogRef = this._matDialog.open(RequisitosDialogComponent, {
+        width:'100%',
           panelClass: 'role-form-dialog',
           data      : {
             action: 'new'
-          }
+          },
       });
       this.dialogRef.afterClosed()
           .subscribe((response: FormGroup) => {

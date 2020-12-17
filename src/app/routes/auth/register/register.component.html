@@ -124,9 +124,9 @@
 
                 <div class="terms" fxLayout="row" fxLayoutAlign="center center">
                     <mat-checkbox name="terms" aria-label="I read and accept" required>
-                        <span>He leído los </span>
+                        <span>He leído </span>
                     </mat-checkbox>
-                    <a href="#"> terminos y condiciones</a>
+                    <a (click)="openDialogAvisos()"> aviso de privacidad</a>
                 </div>
 
                 <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="registro()" [disabled]="registerForm.invalid">

@@ -1,15 +1,10 @@
 <div class="dialog-content-wrapper">
-    <mat-toolbar matDialogTitle class="mat-accent m-0">
+    <mat-toolbar matDialogTitle class="fuse-visor-50 m-0">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
             <span class="title dialog-title">{{dialogTitle}}</span>
             <button mat-icon-button (click)="matDialogRef.close()" aria-label="Close dialog">
                 <mat-icon>close</mat-icon>
             </button>
-        </mat-toolbar-row>
-
-        <mat-toolbar-row class="toolbar-bottom py-16" fxLayout="column" fxLayoutAlign="center center">
-            <img src="assets/images/avatars/profile.jpg" class="avatar user-avatar huge m-0"/>
-            <div class="user-name mt-8"></div>
         </mat-toolbar-row>
     </mat-toolbar>
 
@@ -53,6 +48,6 @@
 
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
 
-      
+        
     </div>
 </div>

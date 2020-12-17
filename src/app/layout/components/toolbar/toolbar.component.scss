@@ -14,6 +14,7 @@ toolbar {
         position: relative;
         background: inherit !important;
         color: inherit !important;
+        height: 70px;
     }
 
     .logo {
@@ -30,8 +31,8 @@ toolbar {
     .language-button,
     .chat-panel-toggle-button,
     .quick-panel-toggle-button {
-        min-width: 64px;
-        height: 64px;
+        min-width: 70px;
+        height: 70px;
 
         @include media-breakpoint('xs') {
             height: 56px;
@@ -44,7 +45,7 @@ toolbar {
     }
 
     .toolbar-separator {
-        height: 64px;
+        height: 70px;
         width: 1px;
 
         @include media-breakpoint('xs') {

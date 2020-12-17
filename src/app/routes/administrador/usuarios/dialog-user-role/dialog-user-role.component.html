@@ -1,4 +1,4 @@
- <div class="dialog-content-wrapper">
+<div class="dialog-content-wrapper">
     <mat-toolbar matDialogTitle class="mat-accent m-0">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
             <span class="title dialog-title">{{dialogTitle}}</span>
@@ -10,23 +10,13 @@
 
   
     
-  <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
-   <mat-accordion *ngFor="let option of list; let i = index">
-      <mat-expansion-panel >
-        <mat-expansion-panel-header>
-          <mat-panel-title>
-            
-          <mat-checkbox [checked]="selected === i" (change)="selected = i; selectedItem( $event,option.id,option.idr,i)"> {{option.name}}</mat-checkbox>
-          </mat-panel-title>    
-        </mat-expansion-panel-header>
-         <ul *ngFor="let optionrole of list_subrole; let j = index">
+  <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar *ngFor="let option of list; let i = index">
           
-              <li *ngIf="i == 2" ><mat-checkbox [checked]="subSelected === optionrole.id" (change)="subSelected = optionrole.id; selectedSubrole($event,optionrole.id,j)" > {{optionrole.nombre}}</mat-checkbox>
+       <mat-checkbox [checked]="selected === i" (change)="selected = i; selectedItem( $event,option.id,option.idr,i)"> {{option.name}}</mat-checkbox>       
+        <!-- <ul *ngFor="let optionrole of list_subrole; let j = index">
+        <li *ngIf="i == 2" ><mat-checkbox [checked]="subSelected === optionrole.id" (change)="subSelected = optionrole.id; selectedSubrole($event,optionrole.id,j)" > {{optionrole.nombre}}--{{subSelected}}</mat-checkbox>
         </li>   
-       </ul>
-      </mat-expansion-panel>
-   
-    </mat-accordion>
+        </ul>-->
   </div>
   <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center"> 
   </div>

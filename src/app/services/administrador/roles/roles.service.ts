@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { TokenService } from '@core/authentication/token.service';
-import { environment } from '@env/environment.prod';
+import { environment } from '@env/environment';
 import { Role } from '../../../models/administrador/role';
 import { tap } from 'rxjs/operators';
 
@@ -10,8 +10,7 @@ import { tap } from 'rxjs/operators';
 })
 export class RolesService {
 
-  constructor(private http: HttpClient, private _token: TokenService) {
-  }
+  constructor(private http: HttpClient, private _token: TokenService) {}
   
   getRole(id: number) {
     const httpOptions = {

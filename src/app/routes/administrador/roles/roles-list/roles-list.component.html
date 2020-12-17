@@ -1,5 +1,5 @@
-<mat-tab-group>
-    <mat-tab label="Role"> 
+
+  
         <mtx-grid [data]="listRole" 
         noResultText="Sin datos"
         [columns]="columnsRole" 
@@ -11,18 +11,5 @@
         [pageSizeOptions]="[20]"
          pageSize="20">
 </mtx-grid>
- </mat-tab>
-    <mat-tab label="Sub Roles"> 
-        <mtx-grid [data]="list" 
-                  noResultText="Sin datos"
-                  [columns]="columns" 
-                  [length]="total" 
-                  [loading]="isLoading" 
-                  [pageOnFront]="false"
-                  (page)="getNextPage($event)" 
-                  [pageIndex]="query.page" 
-                  [pageSizeOptions]="[20]"
-                   pageSize="20">
-     </mtx-grid>
-   </mat-tab>
-  </mat-tab-group>
+
+   

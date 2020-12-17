@@ -4,14 +4,15 @@
 $fuse-white: ( 500: white, contrast: ( 500: $dark-primary-text));
 $fuse-black: ( 500: black, contrast: ( 500: $light-primary-text, ));
 $fuse-navy: ( 50: #ECECEE, 100: #C5C6CB, 200: #9EA1A9, 300: #7D818C, 400: #5C616F, 500: #3C4252, 600: #353A48, 700: #2D323E, 800: #262933, 900: #1E2129, A100: #C5C6CB, A200: #9EA1A9, A400: #5C616F, A700: #2D323E, contrast: ( 50: $dark-primary-text, 100: $dark-primary-text, 200: $dark-primary-text, 300: $light-primary-text, 400: $light-primary-text, 500: $light-primary-text, 600: $light-primary-text, 700: $light-primary-text, 800: $light-primary-text, 900: $light-primary-text, A100: $dark-primary-text, A200: $light-primary-text, A400: $light-primary-text, A700: $light-primary-text, ));
+$fuse-visor: ( 50: #70CE68, 100: #4C515D, 200: #9EA1A9, 300: #7D818C, 400: #5C616F, 500: #3C4252, 600: #353A48, 700: #2D323E, 800: #262933, 900: #1E2129, A100: #C5C6CB, A200: #9EA1A9, A400: #5C616F, A700: #2D323E, contrast: ( 50: $light-primary-text, 100: $light-primary-text, 200: $dark-primary-text, 300: $light-primary-text, 400: $light-primary-text, 500: $light-primary-text, 600: $light-primary-text, 700: $light-primary-text, 800: $light-primary-text, 900: $light-primary-text, A100: $dark-primary-text, A200: $light-primary-text, A400: $light-primary-text, A700: $light-primary-text, ));
 // Generate Fuse color classes for custom palettes
-$custom_palettes: ( fuse-white: $fuse-white, fuse-black: $fuse-black, fuse-navy: $fuse-navy);
+$custom_palettes: ( fuse-white: $fuse-white, fuse-black: $fuse-black, fuse-navy: $fuse-navy,fuse-visor: $fuse-visor);
 @include fuse-color-classes($custom_palettes);
 // -----------------------------------------------------------------------------------------------------
 // @ Typography
 // -----------------------------------------------------------------------------------------------------
 // Angular Material typographyfont-family: 'Red Hat Text', sans-serif;
-$typography: mat-typography-config( $font-family: 'Red Hat Display, Bold', $title: mat-typography-level(20px, 32px, 600), $body-2: mat-typography-level(14px, 24px, 600), $button: mat-typography-level(14px, 14px, 600), $input: mat-typography-level(16px, 1.125, 400) // line-height must be unitless !!!
+$typography: mat-typography-config( $font-family: 'Red Hat Display', $title: mat-typography-level(20px, 32px, 600), $body-2: mat-typography-level(14px, 24px, 600), $button: mat-typography-level(14px, 14px, 600), $input: mat-typography-level(16px, 1.125, 400) // line-height must be unitless !!!
 );
 // Setup the typography
 @include angular-material-typography($typography);
@@ -40,7 +41,7 @@ $typography: mat-typography-config( $font-family: 'Red Hat Display, Bold', $titl
 // @ Define the default theme
 // -----------------------------------------------------------------------------------------------------
 // Define the primary, accent and warn palettes
-$default-primary-palette: mat-palette($fuse-navy);
+$default-primary-palette: mat-palette($fuse-visor);
 $default-accent-palette: mat-palette($mat-light-blue, 600, 400, 700);
 $default-warn-palette: mat-palette($mat-red);
 // Create the Material theme object
@@ -63,7 +64,7 @@ body.theme-default {
 // @ Define a yellow light theme
 // -----------------------------------------------------------------------------------------------------
 // Define the primary, accent and warn palettes
-$yellow-light-theme-primary-palette: mat-palette($fuse-navy, 600, 400, 700);
+$yellow-light-theme-primary-palette: mat-palette($fuse-visor, 600, 400, 700);
 $yellow-light-theme-accent-palette: mat-palette($mat-yellow, 600, 400, 700);
 $yellow-light-theme-warn-palette: mat-palette($mat-red);
 // Create the Material theme object

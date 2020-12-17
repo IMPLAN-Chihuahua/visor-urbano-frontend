@@ -18,6 +18,7 @@ import { DialogSuccessComponent } from './dialog-success/dialog-success.componen
 import { InfoComponent } from './shared/info/info.component';
 import { HeaderComponent } from './shared/header/header.component';
 import { SidebarComponent } from './shared/sidebar/sidebar.component';
+import { SheetDibujarComponent } from './shared/sheet-dibujar/sheet-dibujar.component';
 
 const routes = [
     {
@@ -41,7 +42,8 @@ const routes = [
       DialogSuccessComponent,
       InfoComponent,
       HeaderComponent,
-      SidebarComponent
+      SidebarComponent,
+      SheetDibujarComponent
     ],
     imports     : [
         RouterModule.forChild(routes),

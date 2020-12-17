@@ -1,17 +1,22 @@
+<link rel="stylesheet" href="https://openlayers.org/en/v6.4.3/css/ol.css" type="text/css">
+
 <app-map-header [activeMedia]="activeMedia" (barra)="barraProcesar($event)">
 
 </app-map-header>
 
-<app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen" (barra)="barraProcesar($event)" [activeMedia]="activeMedia"></app-map-sidebar>
+<app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen"
+                 (barra)="barraProcesar($event)" [activeMedia]="activeMedia"></app-map-sidebar>
 
-<app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
-<div class="capas" @animate [@slideInRightTwo]="capasDiv" fxLayout="row">
+<app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT"
+              [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio"
+              [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
+<div class="capas" @animate [@slideInRightTwo]="capasDiv" fxLayout="row" *ngIf="false">
 
     <div class="left" fxFlex="20%" fxLayoutAlign="center center">
         <button mat-icon-button (click)="capasDiv=!capasDiv">
             <mat-icon *ngIf="!capasDiv">keyboard_arrow_left</mat-icon>
-            <mat-icon *ngIf="capasDiv" >keyboard_arrow_right</mat-icon>
-          </button>
+            <mat-icon *ngIf="capasDiv">keyboard_arrow_right</mat-icon>
+        </button>
     </div>
     <div class="capas-content" fxFlex="80%">
         asdasdasd 3312295031
@@ -20,37 +25,51 @@
 
 <div class="search-wrapper">
     <div class="search" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio" />
-        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()" [displayWith]="displayFn">
+        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios
+               [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio"/>
+        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()"
+                          [displayWith]="displayFn">
             <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
                 {{ option.nombre }}
             </mat-option>
         </mat-autocomplete>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
-            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg" />
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio"
+                  #toolTipT="matTooltip">
+            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg"/>
         </mat-icon>
 
     </div>
 </div>
 <div class="search-wrapper2" *ngIf="!direccionInput" @animate [@slideInLeft]="direccionInput">
     <div class="search2" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'" [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)" />
+        <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'"
+               [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)"/>
         <mat-icon style="margin-left: 10px; margin-right: 10px; color: white">
-            <img class="" src="./assets/icons/visor/Ico_busqueda.svg" />
+            <img class="" src="./assets/icons/visor/Ico_busqueda.svg"/>
         </mat-icon>
     </div>
 </div>
 <div class="map-container" style="height: 100%; width: 100%">
-    <aol-map style="background-color: #b6e6f6" #aolmap [width]="'100%'" [height]="'100%'" (onSingleClick)="getCoord($event)" [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
-        <aol-view #aolview [zoom]="7.8" [minZoom]="7.8" [maxZoom]="22" [projection]="'EPSG:4326'">
-            <aol-coordinate [x]="-103.5" [y]="20.7" [srid]="'EPSG:4326'"></aol-coordinate>
+    <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
+             [loadTilesWhileInteracting]="true">
+        <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="'EPSG:4326'">
+            <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
-        <aol-interaction-default></aol-interaction-default>
+        <aol-control-defaults></aol-control-defaults>
 
-        <aol-control-zoom>
-            <aol-content style="position:absolute; top: 24px; left: 24px;" fxLayout="column" fxLayoutGap="48px">
+        <aol-control>
+            <aol-content>
+                <div id="controlnameforcssstyling" class="ol-unselectable ol-control">
+                    <span>X</span>
+                </div>
             </aol-content>
-        </aol-control-zoom>
+        </aol-control>
+
+        <aol-interaction-default></aol-interaction-default>
+        <aol-interaction-draw *ngIf="aolInteraction==='draw' && mapZoom>=10" type="Polygon" [source]="dibujoPredio.instance"
+                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw> 
+
+
         <!-- <aol-layer-tile>
             <aol-source-xyz [url]="
                     'https://api.mapbox.com/styles/v1/mapbox/light-v10/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA'
@@ -62,39 +81,26 @@
                 "></aol-source-xyz>
         </aol-layer-tile> -->
         <aol-layer-tile>
-            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'" [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'"
+                                [attributions]="'Gobierno de Jalisco'"
+                                [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
             </aol-source-tilewms>
         </aol-layer-tile>
 
+
         <aol-layer-tile zIndex="3" *ngFor="let capa of capasMunicipio; let indice = index">
-            <aol-source-tilewms *ngIf="
-                    capa.type === 'wms' &&
-                    capa.version === '1.3.0' &&
-                    indice === 0" [url]="capa.url" [params]="{
-                    LAYERS: capa.layers,
-                    FORMAT: capa.format,
-                    SRS: capa.projection,
-                    CRS: capa.projection,
-                    VERSION: capa.version,
-                    TILED: true,
-                    WIDTH:256,
-                    HEIGHT:256
-                    }">
+            <aol-source-tilewms *ngIf="capa.type === 'wms'"
+                                [url]="capa.url"
+                                [params]="{
+                                LAYERS: capa.layers,
+                                FORMAT: capa.format,
+                                SRS: capa.projection,
+                                CRS: capa.projection,
+                                VERSION: capa.version,
+                                TILED: true
+                                }">
             </aol-source-tilewms>
-            <aol-source-tilewms *ngIf="
-                    capa.type === 'wms' &&
-                    capa.version === '1.1.1' &&
-                    indice === 0" [url]="capa.url" [params]="{
-                    LAYERS: capa.layers,
-                    FORMAT: capa.format,
-                    SRS: capa.projection,
-                    CRS: capa.projection,
-                    VERSION: capa.version,
-                    TILED: true,
-                    WIDTH:256,
-                    HEIGHT:256
-                }">
-            </aol-source-tilewms>
+            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url" opaque="false" [opacity]="capa.opacity"></aol-source-xyz>
         </aol-layer-tile>
 
         <aol-layer-tile zIndex="4" *ngFor="let capa of capasWMS; let indice = index">
@@ -115,11 +121,12 @@
         </aol-layer-tile> -->
 
         <aol-layer-tile zIndex="10">
-            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'" [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:RedVialOSM'}">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows'"
+                                [projection]="'EPSG:4326'" [params]="{LAYERS: 'VUJ:RedVialOSM'}">
             </aol-source-tilewms>
         </aol-layer-tile>
 
-        <aol-layer-vector zIndex="11">
+        <aol-layer-vector zIndex="13">
             <aol-source-vector>
                 <aol-feature #aolfeature>
                     <aol-geometry-polygon>
@@ -133,6 +140,31 @@
             </aol-source-vector>
         </aol-layer-vector>
 
+        <aol-layer-vector zIndex="11">
+            <aol-source-vector #dibujoPredio>
+                <aol-style>
+                    <aol-style-text [font]="'18px Calibri, sans-serif'"
+                                    [textAlign]="'center'" [textBaseLine]="'middle'"></aol-style-text>
+                    <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
+                    <aol-style-fill [color]="'#7edd7622'"></aol-style-fill>
+                </aol-style>
+            </aol-source-vector>
+        </aol-layer-vector>
+
+
+        <aol-layer-vector zIndex="11">
+            <aol-source-vector>
+                <aol-feature>
+                    <aol-geometry-polygon>
+                        <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
+                        </aol-collection-coordinates>
+                        <aol-style>
+                            <aol-style-stroke [color]="'#434343'" [width]="5"></aol-style-stroke>
+                        </aol-style>
+                    </aol-geometry-polygon>
+                </aol-feature>
+            </aol-source-vector>
+        </aol-layer-vector>
         <aol-layer-vector zIndex="12">
             <aol-source-vector>
                 <aol-feature #limiteEstatal>
@@ -140,7 +172,7 @@
                         <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
                         </aol-collection-coordinates>
                         <aol-style>
-                            <aol-style-stroke [color]="'#7edd76'" [width]="4"></aol-style-stroke>
+                            <aol-style-stroke [color]="'#55d447'" [width]="3"></aol-style-stroke>
                         </aol-style>
                     </aol-geometry-polygon>
                 </aol-feature>
@@ -151,7 +183,8 @@
             <aol-source-vector>
                 <aol-feature #aolfeaturePredio>
                     <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'" [id]="prediocoord">
+                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'"
+                                                    [id]="prediocoord">
                         </aol-collection-coordinates>
                         <aol-style>
                             <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
@@ -167,10 +200,12 @@
             <aol-source-vector>
                 <aol-feature #puntoDomicilio>
                     <aol-geometry-point>
-                        <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]" [srid]="'EPSG:4326'"></aol-coordinate>
+                        <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]"
+                                        [srid]="'EPSG:4326'"></aol-coordinate>
                     </aol-geometry-point>
                     <aol-style>
-                        <aol-style-icon [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
+                        <aol-style-icon
+                            [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
                         </aol-style-icon>
                         <aol-style-circle [radius]="10">
                             <aol-style-stroke [color]="'white'" [width]="2"></aol-style-stroke>

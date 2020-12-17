@@ -1,14 +1,17 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from 'app/services/administrador/requisitos/requisitos.service';
 import { Requisitos } from '../../../../models/administrador/requisito.models';
 import Swal from 'sweetalert2';
+import { fuseAnimations } from '@fuse/animations';
+import { RolesDialogComponent } from '../../roles/roles-dialog/roles-dialog.component';
 
 @Component({
   templateUrl: './requisitos-dialog.component.html',
-  styleUrls: ['./requisitos-dialog.component.scss']
+  styleUrls: ['./requisitos-dialog.component.scss'],
+  animations   : fuseAnimations
 })
 export class RequisitosDialogComponent implements OnInit {
   
@@ -21,9 +24,11 @@ export class RequisitosDialogComponent implements OnInit {
   constructor(public matDialogRef: MatDialogRef<RequisitosDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private fb               : FormBuilder,
-    private requisitoService :RequisitosService){
+    private requisitoService :RequisitosService,
+    private _matDialog:MatDialog){
       this.action = _data.action;
   }
+  dialogRef;
 
   ngOnInit ():void{
           
@@ -31,7 +36,7 @@ export class RequisitosDialogComponent implements OnInit {
 
     }else{
   
-      this.modelRequsito = this._data.role;
+      this.modelRequsito = this._data.requisito;
   
     }
   
@@ -41,7 +46,8 @@ export class RequisitosDialogComponent implements OnInit {
        opciones_desc : [  this.modelRequsito.opciones_desc,Validators.required],
        type :   [  this.modelRequsito.type,Validators.required],
        fundamento : [  this.modelRequsito.fundamento,Validators.required],
-       opciones : [  this.modelRequsito.opciones,Validators.required],
+       opciones : this.fb.array([
+       ]),
        description : [  this.modelRequsito.description,Validators.required],
        secuencia : [  this.modelRequsito.secuencia,Validators.required],
        requerido : [  this.modelRequsito.requerido,Validators.required],
@@ -50,9 +56,20 @@ export class RequisitosDialogComponent implements OnInit {
        tipo_tramite : [  this.modelRequsito.tipo_tramite],
        step : [  this.modelRequsito.step,Validators.required],
        description_rec : [  this.modelRequsito.description_rec,Validators.required],
+       check_dependencia : [ false ],
      });
   }
 
+  get opciones() {
+    return this.roleForm.get('opciones') as FormArray;
+  }
+
+  addOpcion() {
+    this.opciones.push(this.fb.control(''));
+  }
+  removeOpcion(i) {
+    this.opciones.removeAt(i);
+  }
 
   
   saveRequisito(){
@@ -78,6 +95,28 @@ export class RequisitosDialogComponent implements OnInit {
       })
     }
   }
+
+  newRole(): void
+  {
+ 
+    /*
+    this.giroService.apagarGiro(id_giro,id_municipio).subscribe((res) => {
+    });
+     */
+
+      this.dialogRef = this._matDialog.open(RolesDialogComponent, {
+          panelClass: 'role-form-dialog',
+          data      : {
+            action: 'new',
+            dialogTitle:"Agregar Rol"
+          }
+      });
+      this.dialogRef.afterClosed()
+          .subscribe((response: FormGroup) => {
+
+          });
+  }
+
 }
 
   /*
