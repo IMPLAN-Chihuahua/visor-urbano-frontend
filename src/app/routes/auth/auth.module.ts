@@ -6,11 +6,14 @@ import { FuseSharedModule } from '@fuse/shared.module';
 
 import { LoginComponent } from './login/login.component';
 import { RegisterComponent } from './register/register.component';
+import { RecuperarComponent } from './recuperar/recuperar.component';
+
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { ChangePasswordComponent } from './change-password/change-password.component';
 
 const routes = [
     {
@@ -20,13 +23,23 @@ const routes = [
     {
         path     : 'register',
         component: RegisterComponent
+    },
+    {
+        path     : 'recuperar',
+        component: RecuperarComponent
+    },
+    {
+        path     : 'changePassword',
+        component: ChangePasswordComponent
     }
 ];
 
 @NgModule({
     declarations: [
         RegisterComponent,
-        LoginComponent
+        LoginComponent,
+        RecuperarComponent,
+        ChangePasswordComponent
     ],
     imports     : [
         RouterModule.forChild(routes),
@@ -40,7 +53,9 @@ const routes = [
     ],
     exports     : [
         RegisterComponent,  
-        LoginComponent
+        LoginComponent,
+        RecuperarComponent,
+        ChangePasswordComponent
     ]
 })
 

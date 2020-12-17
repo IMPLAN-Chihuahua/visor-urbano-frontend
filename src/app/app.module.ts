@@ -50,7 +50,7 @@ const appRoutes: Routes = [
         path      : 'auth',
         loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
     },
-    {
+  /*  {
         path      : 'mapa',
         loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
     },*/
