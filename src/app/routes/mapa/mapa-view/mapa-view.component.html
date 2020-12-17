@@ -65,9 +65,9 @@
 
         <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 15">
             <aol-content>
-                <button type="button" title="Seleccionar predio" (click)="aolInteraction=''"><mat-icon>star_border</mat-icon></button>
-                <button type="button" title="Dibujar predio" (click)="dibujarPredio()"><mat-icon>crop_3_2</mat-icon></button>
-                <button type="button" title="Información de objetos espaciales" (click)="aolInteraction='info'"><mat-icon>radio_button_unchecked</mat-icon></button>
+                <button type="button" title="Análisis comercial por poligono" (click)="dibujarAnalisisPoligono()"><mat-icon>star_border</mat-icon></button>
+                <button type="button" title="Análisis comercial por rectangulo" (click)="dibujarAnalisisRectangulo()"><mat-icon>crop_3_2</mat-icon></button>
+                <button type="button" title="Análisis comercial por círculo" (click)="dibujarAnalisisCirculo()"><mat-icon>radio_button_unchecked</mat-icon></button>
             </aol-content>
         </aol-control>
 
@@ -86,6 +86,22 @@
         <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=10" type="Polygon"
                               [source]="dibujoPredio.instance"
                               (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
+
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=15" type="Polygon"
+                              [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_rectangulo' && mapZoom>=15" type="Circle" [geometryFunction]="cuadrado"
+                              [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=15" type="Circle"
+                              [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+
+
+
 
 
         <!-- <aol-layer-tile>
@@ -161,6 +177,17 @@
 
         <aol-layer-vector zIndex="11">
             <aol-source-vector #dibujoPredio>
+                <aol-style>
+                    <aol-style-text [font]="'18px Calibri, sans-serif'"
+                                    [textAlign]="'center'" [textBaseLine]="'middle'"></aol-style-text>
+                    <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
+                    <aol-style-fill [color]="'#7edd7622'"></aol-style-fill>
+                </aol-style>
+            </aol-source-vector>
+        </aol-layer-vector>
+
+        <aol-layer-vector zIndex="11">
+            <aol-source-vector #dibujoComercial>
                 <aol-style>
                     <aol-style-text [font]="'18px Calibri, sans-serif'"
                                     [textAlign]="'center'" [textBaseLine]="'middle'"></aol-style-text>

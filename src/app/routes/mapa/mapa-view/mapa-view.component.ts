@@ -18,15 +18,21 @@ import * as turf from '@turf/turf';
 import {environment} from '@env/environment';
 import {InfoComponent} from '../shared/info/info.component';
 import {MatBottomSheet} from '@angular/material/bottom-sheet';
-import {Vector} from "ol/source";
-import {Feature} from "ol";
-import {Polygon} from "ol/geom";
-import {Draw, Snap} from 'ol/interaction';
+//import {Vector} from "ol/source";
+//import {Feature} from "ol";
+//import {Polygon} from "ol/geom";
+//import {createRegularPolygon as createRegularPolygonDraw} from "ol/interaction/Draw";
+import * as ol from "openlayers";
+
+//ol.interaction.Draw.createBox()
+// ol.source.Vector
+// ol.Feature
+// ol.geom.Polygon
+
+
+
 import {SheetDibujarComponent} from '../shared/sheet-dibujar/sheet-dibujar.component';
 
-import {Vector as VectorLayer} from 'ol/layer';
-import {Circle as CircleStyle, Fill, Stroke, Style} from 'ol/style';
-import {Vector as VectorSource} from 'ol/source';
 
 @Component({
     selector: 'app-mapa-view',
@@ -111,9 +117,9 @@ export class MapaViewComponent implements OnInit {
         nombre: ''
     };
     buscar_domicilio = "";
-    dibujoSource = new Vector({wrapX: false});
-    dibujoFeature = new Feature({
-        geometry: new Polygon([]),
+    dibujoSource = new ol.source.Vector({wrapX: false});
+    dibujoFeature = new ol.Feature({
+        geometry: new ol.geom.Polygon([]),
         name: 'Dibujo'
     })
 
@@ -137,24 +143,6 @@ export class MapaViewComponent implements OnInit {
     cargandoMunicipio = false;
     dataEnvioPredio: any = {};
 
-    vector: any = new VectorLayer({
-        source: new VectorSource(),
-        style: new Style({
-            fill: new Fill({
-                color: 'rgba(255, 255, 255, 0.2)',
-            }),
-            stroke: new Stroke({
-                color: '#ffcc33',
-                width: 2,
-            }),
-            image: new CircleStyle({
-                radius: 7,
-                fill: new Fill({
-                    color: '#ffcc33',
-                }),
-            }),
-        }),
-    });
 
     // @ViewChild('aolview') aolview: ElementRef;
     @ViewChild('aolview') aolview: any;
@@ -163,6 +151,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('limiteEstatal') limiteEstatal: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
     @ViewChild('dibujoPredio') dibujoPredio: any;
+    @ViewChild('dibujoComercial') dibujoComercial: any;
     @ViewChild('municipios') searchElement: ElementRef;
     @ViewChild('tramiteList') tramiteList: ElementRef;
     @ViewChild('toolTipT') toolTipT;
@@ -171,11 +160,6 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
-
-        this.vector.getSource().on('addfeature', function(event){
-            console.log("event", event)
-        });
-
         setTimeout(() => {
             this.aolmap.instance.on('moveend', (e) => {
                 this.mapZoom = e.map.getView().getZoom()
@@ -318,8 +302,6 @@ export class MapaViewComponent implements OnInit {
         this.aolInteraction = 'seleccionar_predio';
     }
 
-
-
     dibujarPredio() {
         console.log("dibujar predio")
         this.predioCoords = []
@@ -327,6 +309,32 @@ export class MapaViewComponent implements OnInit {
         this.barraIOpen = false
         this.aolInteraction = 'dibujar_predio';
     }
+
+    dibujarAnalisisPoligono() {
+        console.log("dibujar_analisis_poligono")
+        this.predioCoords = []
+        this.dibujoComercial.instance.clear()
+        this.barraIOpen = false
+        this.aolInteraction = 'dibujar_analisis_poligono';
+    }
+
+    dibujarAnalisisRectangulo() {
+        console.log("dibujar_analisis_rectangulo")
+        this.predioCoords = []
+        this.dibujoComercial.instance.clear()
+        this.barraIOpen = false
+        this.aolInteraction = 'dibujar_analisis_rectangulo';
+    }
+    dibujarAnalisisCirculo() {
+        console.log("dibujar_analisis_circulo")
+        this.predioCoords = []
+        this.dibujoComercial.instance.clear()
+        this.barraIOpen = false
+        this.aolInteraction = 'dibujar_analisis_circulo';
+    }
+
+
+    cuadrado = ol.interaction.Draw.createBox()
 
     obtenerInfo() {
         console.log("obtener info")
@@ -657,6 +665,11 @@ export class MapaViewComponent implements OnInit {
         });
     }
 
+    comercialPoligonoTerminado(event): void {
+        console.log(event)
+    }
+
+
     dibujoTerminado(event): void {
         this.datosPredio.area_construccion = 0;
         this.barraIOpen = false;
@@ -731,7 +744,6 @@ export class MapaViewComponent implements OnInit {
         const filterValue = nombre.toLowerCase();
         return this.mapasBase.filter(option => option.label.toLowerCase().indexOf(filterValue) === 0);
     }
-
 
 }
 
