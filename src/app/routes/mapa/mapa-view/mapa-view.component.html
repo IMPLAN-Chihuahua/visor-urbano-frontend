@@ -63,7 +63,7 @@
             </aol-content>
         </aol-control>
 
-        <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 15">
+        <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 14">
             <aol-content>
                 <button type="button" title="Análisis comercial por poligono" (click)="dibujarAnalisisPoligono()"><mat-icon>star_border</mat-icon></button>
                 <button type="button" title="Análisis comercial por rectangulo" (click)="dibujarAnalisisRectangulo()"><mat-icon>crop_3_2</mat-icon></button>
@@ -82,20 +82,19 @@
 
         <aol-interaction-default></aol-interaction-default>
 
-
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=10" type="Polygon"
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
                               [source]="dibujoPredio.instance"
                               (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=15" type="Polygon"
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
                               [source]="dibujoComercial.instance"
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_rectangulo' && mapZoom>=15" type="Circle" [geometryFunction]="cuadrado"
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_rectangulo' && mapZoom>=14" type="Circle" [geometryFunction]="cuadrado"
                               [source]="dibujoComercial.instance"
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=15" type="Circle"
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
                               [source]="dibujoComercial.instance"
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
