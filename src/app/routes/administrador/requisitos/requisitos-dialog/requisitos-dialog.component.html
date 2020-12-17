@@ -27,6 +27,7 @@
                     <input autocomplete="off" name="description_rec" formControlName="description_rec" matInput required>
                 </mat-form-field>
             </div>
+            
             <!--<div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Identificador corto</mat-label>
@@ -39,7 +40,7 @@
                     <mat-label>Tipo de requisito</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                    
-                    <mat-select name="type" formControlName="type" required>
+                    <mat-select name="type" formControlName="type" required (selectionChange)="tipoRequisitoClear()">
                         <mat-option value="file">Archivo</mat-option>
                         <mat-option value="input">Campo de texto</mat-option>
                         <mat-option value="boolean">Verdadero o falso</mat-option>
@@ -51,7 +52,7 @@
             <blockquote fxLayout="row" *ngIf="roleForm.value.type=='select' || roleForm.value.type=='opciones'">
                 <div formArrayName="opciones" >
                     <h3>Opciones</h3> 
-                    <button class="pb-8" type="button" mat-raised-button class="button-visor-confirm" (click)="addOpcion()">Agregar</button>
+                    <button type="button" mat-raised-button class="button-visor-confirm pb-8" (click)="addOpcion()">Agregar</button>
                     <br>
                     <div *ngFor="let opcion of opciones.controls; let i=index" fxLayout="row" >
                      <div fxFlex>
@@ -97,6 +98,40 @@
             </div>
                 <blockquote fxLayout="column" fxLayoutAlign="" *ngIf="roleForm.value.requerido==2">
                     <p>Nota: No es obligatorio llenar todos los campos</p>
+                    <div fxLayout="row" fxLayoutAlign="start start">
+                        <mat-form-field appearance="outline" fxFlex>
+                            <mat-label>Este documento se pide por algún giro en especifico</mat-label>
+                            <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                            
+                            <input autocomplete="off" name="giro" formControlName="giro" matInput required>
+                        </mat-form-field>
+                    </div>
+                    <mat-form-field class="example-chip-list">
+                        <mat-label>Favorite Fruits</mat-label>
+                        <mat-chip-list #chipList aria-label="Fruit selection">
+                          <mat-chip
+                            *ngFor="let fruit of fruits"
+                            [selectable]="selectable"
+                            [removable]="removable"
+                            (removed)="remove(fruit)">
+                            {{fruit}}
+                            <mat-icon matChipRemove *ngIf="removable">cancel</mat-icon>
+                          </mat-chip>
+                          <input
+                            placeholder="New fruit..."
+                            #fruitInput
+                            [formControl]="fruitCtrl"
+                            [matAutocomplete]="auto"
+                            [matChipInputFor]="chipList"
+                            [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                            (matChipInputTokenEnd)="add($event)">
+                        </mat-chip-list>
+                        <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+                          <mat-option *ngFor="let fruit of filteredFruits | async" [value]="fruit">
+                            {{fruit}}
+                          </mat-option>
+                        </mat-autocomplete>
+                      </mat-form-field>
                 <div class="sub-input">
                     <p fxLayout="row">Superficie de la propiedad</p>
                     <div fxLayout="row">

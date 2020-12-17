@@ -1,5 +1,5 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, ElementRef, Inject, OnInit, ViewChild } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from 'app/services/administrador/requisitos/requisitos.service';
@@ -7,6 +7,11 @@ import { Requisitos } from '../../../../models/administrador/requisito.models';
 import Swal from 'sweetalert2';
 import { fuseAnimations } from '@fuse/animations';
 import { RolesDialogComponent } from '../../roles/roles-dialog/roles-dialog.component';
+import { MatAutocomplete, MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
+import { startWith, map } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import {COMMA, ENTER} from '@angular/cdk/keycodes';
+import { MatChipInputEvent } from '@angular/material/chips';
 
 @Component({
   templateUrl: './requisitos-dialog.component.html',
@@ -27,9 +32,22 @@ export class RequisitosDialogComponent implements OnInit {
     private requisitoService :RequisitosService,
     private _matDialog:MatDialog){
       this.action = _data.action;
+      this.filteredFruits = this.fruitCtrl.valueChanges.pipe(
+        startWith(null),
+        map((fruit: string | null) => fruit ? this._filter(fruit) : this.allFruits.slice()));
   }
   dialogRef;
+  visible = true;
+  selectable = true;
+  removable = true;
+  separatorKeysCodes: number[] = [ENTER, COMMA];
+  fruitCtrl = new FormControl();
+  filteredFruits: Observable<string[]>;
+  fruits: string[] = ['Lemon'];
+  allFruits: string[] = ['Apple', 'Lemon', 'Lime', 'Orange', 'Strawberry'];
 
+  @ViewChild('fruitInput') fruitInput: ElementRef<HTMLInputElement>;
+  @ViewChild('auto') matAutocomplete: MatAutocomplete;
   ngOnInit ():void{
           
     if(this._data.action == 'new'){
@@ -46,8 +64,8 @@ export class RequisitosDialogComponent implements OnInit {
        opciones_desc : [  this.modelRequsito.opciones_desc,Validators.required],
        type :   [  this.modelRequsito.type,Validators.required],
        fundamento : [  this.modelRequsito.fundamento,Validators.required],
-       opciones : this.fb.array([
-       ]),
+       opciones : this.fb.array([]),
+       giros : this.fb.array([]),
        description : [  this.modelRequsito.description,Validators.required],
        secuencia : [  this.modelRequsito.secuencia,Validators.required],
        requerido : [  this.modelRequsito.requerido,Validators.required],
@@ -70,7 +88,46 @@ export class RequisitosDialogComponent implements OnInit {
   removeOpcion(i) {
     this.opciones.removeAt(i);
   }
+  tipoRequisitoClear(){
+    console.log("Change");
+    this.opciones.clear();
+  }
+  add(event: MatChipInputEvent): void {
+    const input = event.input;
+    const value = event.value;
 
+    // Add our fruit
+    if ((value || '').trim()) {
+      this.fruits.push(value.trim());
+    }
+
+    // Reset the input value
+    if (input) {
+      input.value = '';
+    }
+
+    this.fruitCtrl.setValue(null);
+  }
+
+  selected(event: MatAutocompleteSelectedEvent): void {
+    this.fruits.push(event.option.viewValue);
+    this.fruitInput.nativeElement.value = '';
+    this.fruitCtrl.setValue(null);
+  }
+
+  remove(fruit: string): void {
+    const index = this.fruits.indexOf(fruit);
+
+    if (index >= 0) {
+      this.fruits.splice(index, 1);
+    }
+  }
+
+  private _filter(value: string): string[] {
+    const filterValue = value.toLowerCase();
+
+    return this.allFruits.filter(fruit => fruit.toLowerCase().indexOf(filterValue) === 0);
+  }
   
   saveRequisito(){
     if(this.action=='edit'){
