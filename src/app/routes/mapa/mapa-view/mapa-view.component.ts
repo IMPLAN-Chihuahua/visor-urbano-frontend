@@ -18,16 +18,13 @@ import * as turf from '@turf/turf';
 import {environment} from '@env/environment';
 import {InfoComponent} from '../shared/info/info.component';
 import {MatBottomSheet} from '@angular/material/bottom-sheet';
-//import {Vector} from "ol/source";
-//import {Feature} from "ol";
-//import {Polygon} from "ol/geom";
-//import {createRegularPolygon as createRegularPolygonDraw} from "ol/interaction/Draw";
-import * as ol from "openlayers";
+import {Vector} from "ol/source";
+import {Feature} from "ol";
+import {Polygon} from "ol/geom";
+import {createRegularPolygon as createRegularPolygonDraw} from "ol/interaction/Draw";
+import {createBox as createBoxDraw} from "ol/interaction/Draw";
+//import * as ol from "openlayers";
 
-//ol.interaction.Draw.createBox()
-// ol.source.Vector
-// ol.Feature
-// ol.geom.Polygon
 
 
 
@@ -117,9 +114,9 @@ export class MapaViewComponent implements OnInit {
         nombre: ''
     };
     buscar_domicilio = "";
-    dibujoSource = new ol.source.Vector({wrapX: false});
-    dibujoFeature = new ol.Feature({
-        geometry: new ol.geom.Polygon([]),
+    dibujoSource = new Vector({wrapX: false});
+    dibujoFeature = new Feature({
+        geometry: new Polygon([]),
         name: 'Dibujo'
     })
 
@@ -334,7 +331,7 @@ export class MapaViewComponent implements OnInit {
     }
 
 
-    cuadrado = ol.interaction.Draw.createBox()
+    cuadrado = createBoxDraw()
 
     obtenerInfo() {
         console.log("obtener info")
