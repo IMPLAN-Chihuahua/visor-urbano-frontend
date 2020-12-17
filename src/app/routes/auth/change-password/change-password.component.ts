@@ -1,0 +1,118 @@
+import { Component, OnInit,ViewEncapsulation } from '@angular/core';
+import { fuseAnimations } from '@fuse/animations';
+import { FuseConfigService } from '@fuse/services/config.service';
+import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
+import { AuthService } from '../../../core/authentication/auth.service';
+import { throwError } from 'rxjs';
+import {ActivatedRoute} from '@angular/router';
+import { Router } from '@angular/router';
+
+
+
+
+@Component({
+  selector: 'app-change-password',
+  templateUrl: './change-password.component.html',
+  styleUrls: ['./change-password.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+    animations: fuseAnimations
+})
+export class ChangePasswordComponent implements OnInit {
+  changePasswordForm: FormGroup;
+  errors = null;
+  hover1:boolean = false;
+  hover2:boolean = false;
+  hover3:boolean = false;
+  successMsg = null;
+
+
+  constructor(
+    
+      /**
+     * Constructor
+     *
+     * @param {FuseConfigService} _fuseConfigService
+     * @param {FormBuilder} _formBuilder
+     */
+    private _fuseConfigService: FuseConfigService,
+    private _formBuilder: FormBuilder,
+    public authService: AuthService,
+    private router: Router,
+    route: ActivatedRoute,
+
+
+  ) { 
+    this.changePasswordForm = this._formBuilder.group({
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(6)]],
+      passwordConfirm: ['', [Validators.required, confirmPasswordValidator]],
+      passwordToken: ['']
+  });
+  route.queryParams.subscribe((params) => {
+    this.changePasswordForm.controls['passwordToken'].setValue(params['token']);
+  })
+    this._fuseConfigService.config = {
+      layout: {
+          navbar: {
+              hidden: true
+          },
+          toolbar: {
+              hidden: true
+          },
+          footer: {
+              hidden: true
+          },
+          sidepanel: {
+              hidden: true
+          }
+      }
+  };
+  }
+
+  ngOnInit(): void {
+  }
+
+  onSubmit(){
+    this.authService.resetPassword(this.changePasswordForm.value).subscribe(
+      result => {
+       // this.successMsg = result;
+
+        alert('Password has been updated');
+        this.router.navigateByUrl('/auth/login');
+
+      },
+      error => {
+       this.errors = error.error.message;
+
+      }
+    );
+  }
+
+ 
+
+
+
+}
+export const confirmPasswordValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
+
+  if (!control.parent || !control) {
+      return null;
+  }
+
+  const password = control.parent.get('password');
+  const passwordConfirm = control.parent.get('passwordConfirm');
+
+  if (!password || !passwordConfirm) {
+      return null;
+  }
+
+  if (passwordConfirm.value === '') {
+      return null;
+  }
+
+  if (password.value === passwordConfirm.value) {
+      return null;
+  }
+
+  return { passwordsNotMatching: true };
+};
