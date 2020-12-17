@@ -22,6 +22,7 @@ $typography: mat-typography-config( $font-family: 'Red Hat Display, Bold', $titl
 @import "src/app/layout/components/chat-panel/chat-panel.theme";
 @import "src/app/layout/components/toolbar/toolbar.theme";
 @import "src/app/routes/auth/login/login.theme";
+@import "src/app/routes/auth/recuperar/recuperar.theme";
 @import "src/app/routes/auth/register/register.theme";
 @import "src/app/routes/administrador/usuarios/usuarios.theme";
 // Define a mixin for easier access
@@ -31,6 +32,7 @@ $typography: mat-typography-config( $font-family: 'Red Hat Display, Bold', $titl
     @include toolbar-theme($theme);
     @include login-theme($theme);
     @include register-theme($theme);
+    @include recuperar-theme($theme);
     @include contacts-theme($theme);
 }
 

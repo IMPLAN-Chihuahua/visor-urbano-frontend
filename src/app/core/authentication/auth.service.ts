@@ -32,6 +32,39 @@ export class AuthService {
             }),
           );
   }
+
+  sendResetPasswordLink(email: string) {
+    const httpOptions = {
+        headers: new HttpHeaders({ 
+             //  'Access-Control-Allow-Origin':'*',
+         // 'Accept': 'application/json',
+        })
+      };
+      return this.http.post<any>(environment.SERVER_ORIGIN + 'password/reset-password-request', {email: email},httpOptions)
+          .pipe(
+            tap((token: any) => {
+              return token.data
+            }),
+          );
+  }
+
+ 
+  resetPassword(data) {
+    const httpOptions = {
+        headers: new HttpHeaders({ 
+            
+        })
+      };
+      console.log(data);
+
+      return this.http.post<any>(environment.SERVER_ORIGIN + 'password/change-password', data,httpOptions)
+      .pipe(
+        tap((token: any) => {
+          return token.data
+        }),
+      );  
+  }
+  
   registro(datos: User) {
     const httpOptions = {
         headers: new HttpHeaders({ 
