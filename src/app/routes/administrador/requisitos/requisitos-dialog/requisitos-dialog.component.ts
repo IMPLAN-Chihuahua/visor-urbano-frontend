@@ -12,6 +12,7 @@ import { startWith, map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
 import { MatChipInputEvent } from '@angular/material/chips';
+import { FuseUtils } from '@fuse/utils/index';
 
 @Component({
   templateUrl: './requisitos-dialog.component.html',
@@ -30,23 +31,25 @@ export class RequisitosDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private fb               : FormBuilder,
     private requisitoService :RequisitosService,
-    private _matDialog:MatDialog){
+    private _matDialog:MatDialog,
+    private _requisitos:RequisitosService,){
       this.action = _data.action;
-      this.filteredFruits = this.fruitCtrl.valueChanges.pipe(
-        startWith(null),
-        map((fruit: string | null) => fruit ? this._filter(fruit) : this.allFruits.slice()));
+     // this.filteredFruits = this.fruitCtrl.valueChanges.pipe(
+     //   startWith(null),
+   //     map((fruit: string | null) => fruit ? this._filter(fruit) : this.allFruits.slice()));
+      this.filteredGiros = this.girosCtrl.valueChanges
+      .pipe(startWith(null), map(value => this._filterGiro(value)));
   }
   dialogRef;
   visible = true;
   selectable = true;
   removable = true;
   separatorKeysCodes: number[] = [ENTER, COMMA];
-  fruitCtrl = new FormControl();
-  filteredFruits: Observable<string[]>;
-  fruits: string[] = ['Lemon'];
-  allFruits: string[] = ['Apple', 'Lemon', 'Lime', 'Orange', 'Strawberry'];
-
-  @ViewChild('fruitInput') fruitInput: ElementRef<HTMLInputElement>;
+  girosCtrl = new FormControl();
+  filteredGiros: Observable<any[]>;
+  girosDisponibles:any;
+  girosSeleccionados:string[]=[];
+  @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
   @ViewChild('auto') matAutocomplete: MatAutocomplete;
   ngOnInit ():void{
           
@@ -57,6 +60,10 @@ export class RequisitosDialogComponent implements OnInit {
       this.modelRequsito = this._data.requisito;
   
     }
+    this._requisitos.getGirosAdmin().subscribe(r=>{
+      console.log(r);
+      this.girosDisponibles= r.data;
+    });
   
     this.roleForm =  this.fb.group({
        id : [  this.modelRequsito.id,Validators.required],
@@ -65,7 +72,7 @@ export class RequisitosDialogComponent implements OnInit {
        type :   [  this.modelRequsito.type,Validators.required],
        fundamento : [  this.modelRequsito.fundamento,Validators.required],
        opciones : this.fb.array([]),
-       giros : this.fb.array([]),
+       //giros : this.fb.array([]),
        description : [  this.modelRequsito.description,Validators.required],
        secuencia : [  this.modelRequsito.secuencia,Validators.required],
        requerido : [  this.modelRequsito.requerido,Validators.required],
@@ -89,44 +96,41 @@ export class RequisitosDialogComponent implements OnInit {
     this.opciones.removeAt(i);
   }
   tipoRequisitoClear(){
-    console.log("Change");
+    //console.log("Change");
     this.opciones.clear();
   }
   add(event: MatChipInputEvent): void {
-    const input = event.input;
-    const value = event.value;
-
-    // Add our fruit
-    if ((value || '').trim()) {
-      this.fruits.push(value.trim());
-    }
-
-    // Reset the input value
-    if (input) {
-      input.value = '';
-    }
-
-    this.fruitCtrl.setValue(null);
+   // console.log(event);
+    return
   }
 
   selected(event: MatAutocompleteSelectedEvent): void {
-    this.fruits.push(event.option.viewValue);
-    this.fruitInput.nativeElement.value = '';
-    this.fruitCtrl.setValue(null);
+  //  console.log(this.girosSeleccionados.indexOf(event.option.value.codigo));
+    if(this.girosSeleccionados.indexOf(event.option.value.codigo)==-1){
+      this.girosSeleccionados.push(event.option.value.codigo);
+    this.giroInput.nativeElement.value = '';
+    this.girosCtrl.setValue(null);
+    }else{
+      return
+    }
+
+    
   }
 
   remove(fruit: string): void {
-    const index = this.fruits.indexOf(fruit);
+    const index = this.girosSeleccionados.indexOf(fruit);
 
     if (index >= 0) {
-      this.fruits.splice(index, 1);
+      this.girosSeleccionados.splice(index, 1);
     }
   }
 
-  private _filter(value: string): string[] {
-    const filterValue = value.toLowerCase();
-
-    return this.allFruits.filter(fruit => fruit.toLowerCase().indexOf(filterValue) === 0);
+  private _filterGiro(value: any) {
+    if(!value){return}
+      let filterValue = (value.SCIAN ? value.SCIAN.toLowerCase() : value.toLowerCase());
+    return this.girosDisponibles.filter(option => (FuseUtils.getCleanedString(option.SCIAN.toLowerCase()).includes(filterValue) || (option.SCIAN.toLowerCase()).includes(filterValue) ));
+    
+    
   }
   
   saveRequisito(){

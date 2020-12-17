@@ -25,6 +25,20 @@ export class RequisitosService {
     );
   }
 
+  getGirosAdmin(){
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN + `municipios/getGirosAdmin`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+
+  }
+
 
   storeRequisitos(model:Requisitos) {
 

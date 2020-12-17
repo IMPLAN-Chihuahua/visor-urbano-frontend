@@ -11,7 +11,7 @@ body {
     margin: 0;
 }
 
-.ol-attribution.ol-unselectable.ol-control > ul > li:first-child {
+.ol-attribution.ol-unselectable.ol-control>ul>li:first-child {
     display: none;
 }
 
@@ -23,7 +23,6 @@ body {
     top: auto !important;
 }
 
-
 .ol-control.ol-attribution {
     position: fixed !important;
     bottom: 7px !important;
@@ -34,7 +33,7 @@ body {
 
 .ol-control {
     position: absolute;
-    background-color: rgba(255,255,255,.4);
+    background-color: rgba(255, 255, 255, .4);
     border-radius: 4px;
     padding: 20px;
 }
@@ -43,9 +42,7 @@ body {
     font-size: 12px;
 }
 
-
 .button-visor-confirm {
-                                      
     max-width: 100% !important;
     height: 40px !important;
     background: #70CE68 0% 0% no-repeat padding-box !important;
@@ -53,8 +50,6 @@ body {
     border-radius: 20px !important;
     opacity: 1 !important;
     text-align: center !important;
-
-    
     font: normal normal bold 16px/21px Red Hat Display;
     letter-spacing: 0.4px !important;
     color: #FFFFFF !important;
@@ -62,4 +57,16 @@ body {
     @include media-breakpoint('xs') {
         max-width: 90% !important;
     }
+}
+
+.mtx-grid-main {
+    border-radius: 25px 25px 0px 0px;
+    -webkit-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+    -moz-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+    box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+}
+
+.mtx-grid-main .mat-header-cell {
+    font-weight: bold !important;
+    color: black !important;
 }
