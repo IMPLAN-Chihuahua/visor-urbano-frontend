@@ -99,6 +99,7 @@ export class RequisitosDialogComponent implements OnInit {
     //console.log("Change");
     this.opciones.clear();
   }
+
   add(event: MatChipInputEvent): void {
    // console.log(event);
     return
@@ -113,8 +114,6 @@ export class RequisitosDialogComponent implements OnInit {
     }else{
       return
     }
-
-    
   }
 
   remove(fruit: string): void {

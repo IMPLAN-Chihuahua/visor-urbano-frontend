@@ -49,6 +49,35 @@
         </mat-icon>
     </div>
 </div>
+
+<ng-template #dialogActividades>
+        <h1 mat-dialog-title>Dialog with elements</h1>
+        <div mat-dialog-content>
+            <mat-form-field class="example-chip-list">
+                <mat-label>Seleccione los giros que desea buscar</mat-label>
+                <mat-chip-list #chipList>
+                    <mat-chip *ngFor="let giro of girosSeleccionados" [selectable]="true" [removable]="true" (removed)="quitarGiro(giro)">
+                        {{giro}}
+                        <mat-icon matChipRemove>cancel</mat-icon>
+                    </mat-chip>
+                    <input placeholder="Giros" #giroInput [formControl]="girosCtrl" [matAutocomplete]="auto" [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes" (matChipInputTokenEnd)="agregarGiro($event)">
+                </mat-chip-list>
+                <mat-autocomplete #auto="matAutocomplete" (optionSelected)="giroSeleccionado($event)">
+                    <mat-option *ngFor="let giro of filteredGiros | async" [value]="giro">
+                        {{giro.SCIAN}}
+                    </mat-option>
+                </mat-autocomplete>
+            </mat-form-field>
+
+        </div>
+        <div mat-dialog-actions>
+            <button mat-button mat-dialog-close (click)="limpiarMapa()">Cancelar</button>
+            <button mat-button mat-dialog-close>Generar</button>
+        </div>
+
+
+</ng-template>
+
 <div class="map-container" style="height: 100%; width: 100%">
     <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
              [loadTilesWhileInteracting]="true">
@@ -59,24 +88,41 @@
 
         <aol-control>
             <aol-content>
-                <div class="ol-zoom ol-unselectable ol-dibujar"><button class="ol-zoom-in" type="button" title="Zoom in">+</button><button class="ol-zoom-out" type="button" title="Zoom out">−</button></div>
+                <div class="ol-zoom ol-unselectable ol-dibujar">
+                    <button class="ol-zoom-in" type="button" title="Zoom in">+</button>
+                    <button class="ol-zoom-out" type="button" title="Zoom out">−</button>
+                </div>
             </aol-content>
         </aol-control>
 
         <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 14">
             <aol-content>
-                <button type="button" title="Análisis comercial por poligono" (click)="dibujarAnalisisPoligono()"><mat-icon>star_border</mat-icon></button>
-                <button type="button" title="Análisis comercial por rectangulo" (click)="dibujarAnalisisRectangulo()"><mat-icon>crop_3_2</mat-icon></button>
-                <button type="button" title="Análisis comercial por círculo" (click)="dibujarAnalisisCirculo()"><mat-icon>radio_button_unchecked</mat-icon></button>
+                <button type="button" title="Análisis comercial por poligono"
+                        (click)="dibujarAnalisis('dibujar_analisis_poligono')">
+                    <mat-icon>star_border</mat-icon>
+                </button>
+                <button type="button" title="Análisis comercial por rectangulo"
+                        (click)="dibujarAnalisis('dibujar_analisis_rectangulo')">
+                    <mat-icon>crop_3_2</mat-icon>
+                </button>
+                <button type="button" title="Análisis comercial por círculo"
+                        (click)="dibujarAnalisis('dibujar_analisis_circulo')">
+                    <mat-icon>radio_button_unchecked</mat-icon>
+                </button>
             </aol-content>
         </aol-control>
 
-
         <aol-control class="ol-unselectable ol-control ol-predio" *ngIf="mapZoom >= 18">
             <aol-content>
-                <button type="button" title="Seleccionar predio" (click)="seleccionarPredio()"><mat-icon>location_on</mat-icon></button>
-                <button type="button" title="Dibujar predio" (click)="dibujarPredio()"><mat-icon>edit_location</mat-icon></button>
-                <button type="button" title="Información de objetos espaciales" (click)="obtenerInfo()"><mat-icon>info</mat-icon></button>
+                <button type="button" title="Seleccionar predio" (click)="seleccionarPredio()">
+                    <mat-icon>location_on</mat-icon>
+                </button>
+                <button type="button" title="Dibujar predio" (click)="dibujarPredio()">
+                    <mat-icon>edit_location</mat-icon>
+                </button>
+                <button type="button" title="Información de objetos espaciales" (click)="obtenerInfo()">
+                    <mat-icon>info</mat-icon>
+                </button>
             </aol-content>
         </aol-control>
 
@@ -90,17 +136,14 @@
                               [source]="dibujoComercial.instance"
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_rectangulo' && mapZoom>=14" type="Circle" [geometryFunction]="cuadrado"
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_rectangulo' && mapZoom>=14" type="Circle"
+                              [geometryFunction]="dibujoCaja"
                               [source]="dibujoComercial.instance"
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
         <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
                               [source]="dibujoComercial.instance"
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
-
-
-
-
 
 
         <!-- <aol-layer-tile>
@@ -133,7 +176,8 @@
                                 TILED: true
                                 }">
             </aol-source-tilewms>
-            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url" opaque="false"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url"
+                            opaque="false"></aol-source-xyz>
         </aol-layer-tile>
 
         <aol-layer-tile zIndex="4" *ngFor="let capa of capasWMS; let indice = index">

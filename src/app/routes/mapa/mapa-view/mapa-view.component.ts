@@ -20,7 +20,10 @@ import {InfoComponent} from '../shared/info/info.component';
 import {MatBottomSheet} from '@angular/material/bottom-sheet';
 import * as ol from "openlayers";
 import {SheetDibujarComponent} from '../shared/sheet-dibujar/sheet-dibujar.component';
-
+import {MatDialog} from '@angular/material/dialog';
+import {COMMA, ENTER} from "@angular/cdk/keycodes";
+import {MatChipInputEvent} from "@angular/material/chips";
+import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 
 @Component({
     selector: 'app-mapa-view',
@@ -37,6 +40,7 @@ export class MapaViewComponent implements OnInit {
         private apivujService: MapaService,
         private router: Router,
         private _mediaObserver: MediaObserver,
+        private dialog: MatDialog,
         private _bottomSheet: MatBottomSheet) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
@@ -70,6 +74,7 @@ export class MapaViewComponent implements OnInit {
     estadoCoords = [];
     predioCoords = [];
     aolInteraction = 'seleccionar_predio';
+    girosSeleccionados: string[] = [];
     predioArea = '';
     coord: any;
     prediocoord: any;
@@ -120,9 +125,15 @@ export class MapaViewComponent implements OnInit {
 
     controlActividades = new FormControl();
 
+    filteredGiros: Observable<any[]>;
+    separatorKeysCodes: number[] = [ENTER, COMMA];
+    girosCtrl = new FormControl();
 
+
+    @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
     @ViewChild('aolview') aolview: any;
     @ViewChild('aolmap') aolmap: any;
+    @ViewChild('dialogActividades') dialogActividades: any;
     @ViewChild('aolfeature') aolfeature: any;
     @ViewChild('limiteEstatal') limiteEstatal: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
@@ -178,7 +189,6 @@ export class MapaViewComponent implements OnInit {
                 visible: true,
                 attribution: 'Gobierno de Jalisco',
                 opacity: 1.0,
-                serverType: 'geoserver',
                 format: 'image/png8',
                 cqlFilter: 'municipio_id>0'
             },
@@ -274,43 +284,65 @@ export class MapaViewComponent implements OnInit {
         this.dibujoComercial.instance.clear()
         this.capaAnalisisComercialURL = ''
         this.barraIOpen = false
+        this.aolInteraction = 'seleccionar_predio'
     }
 
+
+
     seleccionarPredio() {
-        console.log("seleccionar predio")
         this.limpiarMapa()
         this.aolInteraction = 'seleccionar_predio';
     }
 
     dibujarPredio() {
-        console.log("dibujar predio")
         this.limpiarMapa()
         this.aolInteraction = 'dibujar_predio';
     }
 
-    dibujarAnalisisPoligono() {
-        console.log("dibujar_analisis_poligono")
-        this.limpiarMapa()
-        this.aolInteraction = 'dibujar_analisis_poligono';
-    }
+    mostrarDialogActividadesEconomicas() {
+        const dialog = this.dialog.open(this.dialogActividades);
 
-    dibujarAnalisisRectangulo() {
-        console.log("dibujar_analisis_rectangulo")
-        this.limpiarMapa()
-        this.aolInteraction = 'dibujar_analisis_rectangulo';
-    }
-
-    dibujarAnalisisCirculo() {
-        console.log("dibujar_analisis_circulo")
-        this.limpiarMapa()
-        this.aolInteraction = 'dibujar_analisis_circulo';
+        dialog.afterClosed().subscribe(res => {
+            console.log("res", res);
+        })
     }
 
 
-    cuadrado = ol.interaction.Draw.createBox()
+
+
+    giroSeleccionado(event: MatAutocompleteSelectedEvent): void {
+        //  console.log(this.girosSeleccionados.indexOf(event.option.value.codigo));
+        if(this.girosSeleccionados.indexOf(event.option.value.codigo)==-1){
+            this.girosSeleccionados.push(event.option.value.codigo);
+            this.giroInput.nativeElement.value = '';
+            this.girosCtrl.setValue(null);
+        }else{
+            return
+        }
+    }
+
+    agregarGiro(event: MatChipInputEvent): void {
+        // console.log(event);
+        return
+    }
+
+    quitarGiro(giro: string): void {
+        const index = this.girosSeleccionados.indexOf(giro);
+
+        if (index >= 0) {
+            this.girosSeleccionados.splice(index, 1);
+        }
+    }
+
+    dibujarAnalisis(tipo) {
+        this.limpiarMapa()
+        this.mostrarDialogActividadesEconomicas()
+        this.aolInteraction = tipo;
+    }
+
+    dibujoCaja = ol.interaction.Draw.createBox()
 
     obtenerInfo() {
-        console.log("obtener info")
         this.limpiarMapa()
         this.aolInteraction = 'obtener_info';
     }
