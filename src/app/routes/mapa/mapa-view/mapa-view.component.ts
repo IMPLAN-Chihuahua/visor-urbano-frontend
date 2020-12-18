@@ -725,12 +725,12 @@ export class MapaViewComponent implements OnInit {
 
             // pedir por wfs los datos de denue que intersecten el polygono
             this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono}) ${filtroActividades}AND municipio_id=${this.municipio.id}`
+                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono}) ${filtroActividades}`
             ).subscribe(response => {
                 // respuesta wfs denue
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
-                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono}) ${filtroActividades}AND municipio_id=${this.municipio.id}`
+                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono}) ${filtroActividades}`
                 console.log("response dibujo denue", response)
             }, error => {
                 // nada
@@ -749,12 +749,12 @@ export class MapaViewComponent implements OnInit {
             // pedir por wfs los datos de denue que esten dentro del radio y centro del circulo
             const centrowkt32613 = `POINT (${centro4326[0]} ${centro4326[1]})`
             this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}AND municipio_id=${this.municipio.id}`
+                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
             ).subscribe(response => {
                 // respuesta wfs denue
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
-                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}AND municipio_id=${this.municipio.id}`
+                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
                 console.log("response dibujo denue", response)
             }, error => {
                 // nada
