@@ -11,14 +11,16 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { IniciarTramiteComponent } from './iniciar-tramite/iniciar-tramite.component';
 
 
 const routes: Routes = [
-  { path: '', component: TramiteComponent }
+  { path: '', component: TramiteComponent },
+  { path: 'iniciar-tramite', component: IniciarTramiteComponent }
 ];
 
 @NgModule({
-  declarations: [TramiteComponent],
+  declarations: [TramiteComponent, IniciarTramiteComponent],
   imports: [
     CommonModule,
     TranslateModule,
