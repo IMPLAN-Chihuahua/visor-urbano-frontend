@@ -128,8 +128,6 @@ export class RequisitosDialogComponent implements OnInit {
     if(!value){return}
       let filterValue = (value.SCIAN ? value.SCIAN.toLowerCase() : value.toLowerCase());
     return this.girosDisponibles.filter(option => (FuseUtils.getCleanedString(option.SCIAN.toLowerCase()).includes(filterValue) || (option.SCIAN.toLowerCase()).includes(filterValue) ));
-    
-    
   }
   
   saveRequisito(){

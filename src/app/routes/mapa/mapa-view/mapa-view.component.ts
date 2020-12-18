@@ -42,6 +42,8 @@ export class MapaViewComponent implements OnInit {
         private _mediaObserver: MediaObserver,
         private dialog: MatDialog,
         private _bottomSheet: MatBottomSheet) {
+        this.filteredGiros = this.girosCtrl.valueChanges
+            .pipe(startWith(null), map(value => this._filterGiro(value)));
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
             this.activeMedia = res.mqAlias;
@@ -128,6 +130,7 @@ export class MapaViewComponent implements OnInit {
     filteredGiros: Observable<any[]>;
     separatorKeysCodes: number[] = [ENTER, COMMA];
     girosCtrl = new FormControl();
+    girosDisponibles:any;
 
 
     @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
@@ -257,6 +260,12 @@ export class MapaViewComponent implements OnInit {
         }
     }
 
+    private _filterGiro(value: any) {
+        if(!value){return}
+        let filterValue = (value.SCIAN ? value.SCIAN.toLowerCase() : value.toLowerCase());
+        return this.girosDisponibles.filter(option => (FuseUtils.getCleanedString(option.SCIAN.toLowerCase()).includes(filterValue) || (option.SCIAN.toLowerCase()).includes(filterValue) ));
+    }
+
     openBottomSheet(): void {
         let sheet = this._bottomSheet.open(SheetDibujarComponent);
         sheet.afterDismissed().subscribe(res => {
@@ -288,7 +297,6 @@ export class MapaViewComponent implements OnInit {
     }
 
 
-
     seleccionarPredio() {
         this.limpiarMapa()
         this.aolInteraction = 'seleccionar_predio';
@@ -308,15 +316,13 @@ export class MapaViewComponent implements OnInit {
     }
 
 
-
-
     giroSeleccionado(event: MatAutocompleteSelectedEvent): void {
         //  console.log(this.girosSeleccionados.indexOf(event.option.value.codigo));
-        if(this.girosSeleccionados.indexOf(event.option.value.codigo)==-1){
+        if (this.girosSeleccionados.indexOf(event.option.value.codigo) == -1) {
             this.girosSeleccionados.push(event.option.value.codigo);
             this.giroInput.nativeElement.value = '';
             this.girosCtrl.setValue(null);
-        }else{
+        } else {
             return
         }
     }
@@ -720,12 +726,12 @@ export class MapaViewComponent implements OnInit {
             // pedir por wfs los datos de denue que esten dentro del radio y centro del circulo
             const centrowkt32613 = `POINT (${centro4326[0]} ${centro4326[1]})`
             this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio-20}, meters)`
+                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters)`
             ).subscribe(response => {
                 // respuesta wfs denue
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
-                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio-20}, meters)`
+                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters)`
                 console.log("response dibujo denue", response)
             }, error => {
                 // nada
