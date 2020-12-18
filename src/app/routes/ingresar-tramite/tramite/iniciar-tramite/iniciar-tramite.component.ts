@@ -13,9 +13,11 @@ export class IniciarTramiteComponent implements OnInit {
   constructor( public dialog: MatDialog,private tramiteService: IniciarTramiteService) { }
 
   folio : "1231";
+  id = null;
   existeFolio = false;
   ngOnInit(): void {
     this.validarFolio();
+   
     
   }
 
@@ -23,14 +25,16 @@ export class IniciarTramiteComponent implements OnInit {
     this.dialog.open(DialogAvisosPrivacidadComponent);
   }
 
-  folioValidado(){
-
-
-
+  folioValidado(id){
+    this.tramiteService.actualizarUsuario(id)
+    .subscribe(resp=>{   
+   
+    })
   }
   validarFolio(){
     let request = this.tramiteService.existeFolio(this.folio);
     request.subscribe((res: any) => {
+
         if (res.data.length>0) {
           Swal.fire({
             title: 'Exito!',
@@ -38,6 +42,9 @@ export class IniciarTramiteComponent implements OnInit {
             icon: 'success',
             confirmButtonText: 'Ok'
         });
+        this.id = res.data[0].id;
+        this.folioValidado(this.id);
+        console.log(res.data[0].id);
         }else{
          
           Swal.fire({

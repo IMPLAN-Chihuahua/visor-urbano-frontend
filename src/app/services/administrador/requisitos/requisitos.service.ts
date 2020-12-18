@@ -27,7 +27,6 @@ export class RequisitosService {
 
 
   storeRequisitos(model:Requisitos) {
-
     if (model.id) {
         delete model.name;  
         const httpOptions = {
