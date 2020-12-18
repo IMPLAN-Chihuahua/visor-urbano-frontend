@@ -51,16 +51,21 @@
 </div>
 
 <ng-template #dialogActividades>
-        <h1 mat-dialog-title>Dialog with elements</h1>
+
+
+        <h1 mat-dialog-title>Análisis comercial por giros en área</h1>
         <div mat-dialog-content>
-            <mat-form-field class="example-chip-list">
+            <mat-form-field style="width: 100%;">
                 <mat-label>Seleccione los giros que desea buscar</mat-label>
                 <mat-chip-list #chipList>
-                    <mat-chip *ngFor="let giro of girosSeleccionados" [selectable]="true" [removable]="true" (removed)="quitarGiro(giro)">
+                    <mat-chip *ngFor="let giro of girosSeleccionados" [selectable]="true" [removable]="true"
+                              (removed)="quitarGiro(giro)">
                         {{giro}}
                         <mat-icon matChipRemove>cancel</mat-icon>
                     </mat-chip>
-                    <input placeholder="Giros" #giroInput [formControl]="girosCtrl" [matAutocomplete]="auto" [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes" (matChipInputTokenEnd)="agregarGiro($event)">
+                    <input placeholder="Giros" #giroInput [formControl]="girosCtrl" [matAutocomplete]="auto"
+                           [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+                           (matChipInputTokenEnd)="agregarGiro($event)">
                 </mat-chip-list>
                 <mat-autocomplete #auto="matAutocomplete" (optionSelected)="giroSeleccionado($event)">
                     <mat-option *ngFor="let giro of filteredGiros | async" [value]="giro">

@@ -24,6 +24,7 @@ import {MatDialog} from '@angular/material/dialog';
 import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {MatChipInputEvent} from "@angular/material/chips";
 import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
+import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
 
 @Component({
     selector: 'app-mapa-view',
@@ -41,9 +42,11 @@ export class MapaViewComponent implements OnInit {
         private router: Router,
         private _mediaObserver: MediaObserver,
         private dialog: MatDialog,
-        private _bottomSheet: MatBottomSheet) {
-        this.filteredGiros = this.girosCtrl.valueChanges
-            .pipe(startWith(null), map(value => this._filterGiro(value)));
+        private _bottomSheet: MatBottomSheet,
+        private _requisitos: RequisitosService,
+        private mapaService: MapaService,
+
+    ) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
             this.activeMedia = res.mqAlias;
@@ -130,7 +133,7 @@ export class MapaViewComponent implements OnInit {
     filteredGiros: Observable<any[]>;
     separatorKeysCodes: number[] = [ENTER, COMMA];
     girosCtrl = new FormControl();
-    girosDisponibles:any;
+    girosDisponibles: Object[];
 
 
     @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
@@ -176,10 +179,11 @@ export class MapaViewComponent implements OnInit {
                     console.log("zoom mayor que 10")
                 } else {
                     this.barraIOpen = false;
+                    if (this.router.url.split("/")[2] === "")
                     this.municipioUnselected();
                 }
             });
-        }, 10)
+        }, 100)
 
         //console.log(this.idActualIngresado, 'Municipio acutal');
         this.capasWMS = [
@@ -261,9 +265,11 @@ export class MapaViewComponent implements OnInit {
     }
 
     private _filterGiro(value: any) {
-        if(!value){return}
+        if (!value) {
+            return
+        }
         let filterValue = (value.SCIAN ? value.SCIAN.toLowerCase() : value.toLowerCase());
-        return this.girosDisponibles.filter(option => (FuseUtils.getCleanedString(option.SCIAN.toLowerCase()).includes(filterValue) || (option.SCIAN.toLowerCase()).includes(filterValue) ));
+        return this.girosDisponibles.filter(option => (FuseUtils.getCleanedString(option['SCIAN'].toLowerCase()).includes(filterValue) || (option['SCIAN'].toLowerCase()).includes(filterValue)));
     }
 
     openBottomSheet(): void {
@@ -288,6 +294,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     limpiarMapa() {
+        this.girosSeleccionados = []
         this.predioCoords = []
         this.dibujoPredio.instance.clear()
         this.dibujoComercial.instance.clear()
@@ -308,10 +315,14 @@ export class MapaViewComponent implements OnInit {
     }
 
     mostrarDialogActividadesEconomicas() {
-        const dialog = this.dialog.open(this.dialogActividades);
+        let dialog = this.dialog.open(this.dialogActividades, {
+            width: '800px',
+        });
 
         dialog.afterClosed().subscribe(res => {
             console.log("res", res);
+            console.log("#giroInput", this.giroInput)
+            console.log("this.girosSeleccionados", this.girosSeleccionados)
         })
     }
 
@@ -334,7 +345,6 @@ export class MapaViewComponent implements OnInit {
 
     quitarGiro(giro: string): void {
         const index = this.girosSeleccionados.indexOf(giro);
-
         if (index >= 0) {
             this.girosSeleccionados.splice(index, 1);
         }
@@ -368,6 +378,14 @@ export class MapaViewComponent implements OnInit {
     }
 
     municipioSelected(): void {
+
+        this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
+            console.log(r,'Giros');
+            this.girosDisponibles = r;
+        });
+
+        this.filteredGiros = this.girosCtrl.valueChanges.pipe(startWith(null), map(value => this._filterGiro(value)));
+
         this.limpiarMapa()
         this.direccionInput = false;
         this.buscar_domicilio = "";
@@ -682,6 +700,11 @@ export class MapaViewComponent implements OnInit {
         console.log(event)
         console.log(this.aolInteraction)
         let geojsonDenue = []
+
+        let filtroActividades;
+        this.girosSeleccionados.length > 0 ? filtroActividades = `AND actividad_economica_id IN (${this.girosSeleccionados})` : filtroActividades = ""
+
+
         if (this.aolInteraction === 'dibujar_analisis_rectangulo' || this.aolInteraction === 'dibujar_analisis_poligono') {
             const dibujoCoordenadas = event.feature.getGeometry().getCoordinates()
             console.log("getCoordinates", dibujoCoordenadas)
@@ -702,12 +725,12 @@ export class MapaViewComponent implements OnInit {
 
             // pedir por wfs los datos de denue que intersecten el polygono
             this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono})`
+                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono}) ${filtroActividades}AND municipio_id=${this.municipio.id}`
             ).subscribe(response => {
                 // respuesta wfs denue
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
-                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono})`
+                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono}) ${filtroActividades}AND municipio_id=${this.municipio.id}`
                 console.log("response dibujo denue", response)
             }, error => {
                 // nada
@@ -726,34 +749,22 @@ export class MapaViewComponent implements OnInit {
             // pedir por wfs los datos de denue que esten dentro del radio y centro del circulo
             const centrowkt32613 = `POINT (${centro4326[0]} ${centro4326[1]})`
             this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters)`
+                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}AND municipio_id=${this.municipio.id}`
             ).subscribe(response => {
                 // respuesta wfs denue
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
-                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters)`
+                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}AND municipio_id=${this.municipio.id}`
                 console.log("response dibujo denue", response)
             }, error => {
                 // nada
             });
-
         }
 
         setTimeout(() => {
             this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             console.log("terminar")
-
-            const vectorSource = new ol.source.Vector({
-                features: new ol.format.GeoJSON().readFeatures(geojsonDenue),
-            });
-
-            const vectorLayer = new ol.layer.Vector({
-                source: vectorSource,
-                // style: styleFunction,
-            });
-
-
-        }, 500);
+        }, 300);
     }
 
 
