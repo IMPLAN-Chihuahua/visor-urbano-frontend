@@ -44,7 +44,7 @@
                     <mat-option value="input">Campo de texto</mat-option>
                     <mat-option value="boolean">Verdadero o falso</mat-option>
                     <mat-option value="select">Selector</mat-option>
-                    <mat-option value="opciones">Opciones</mat-option>
+                    <mat-option value="opciones">Opciones (Radios)</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
@@ -69,7 +69,7 @@
             </div>
 
         </blockquote>
-        <blockquote fxLayout="row" fxLayoutAlign="start start" *ngIf="roleForm.value.type=='opciones' || roleForm.value.type=='boolean'">
+        <blockquote fxLayout="row" fxLayoutAlign="start start" *ngIf="roleForm.value.type=='boolean'">
             <mat-form-field appearance="outline" fxFlex>
                 <mat-label>Campo Afectado</mat-label>
                 <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
@@ -183,6 +183,15 @@
                 </div>
             </div>
             <mat-divider></mat-divider>
+
+            <div class="sub-input">
+                <label>¿Se deben cumplir con todas las condiciones o con cualquiera entra el campo ?: </label>
+                <mat-radio-group class="example-radio-group" >
+                  <mat-radio-button class="example-radio-button" value="true">Si</mat-radio-button>
+                  <mat-radio-button class="example-radio-button" value="false">No</mat-radio-button>
+                </mat-radio-group>
+              </div>
+          
 
         </blockquote>
         <!-- Fin de div parametros configurables-->
