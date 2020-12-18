@@ -163,7 +163,7 @@ export class MapaViewComponent implements OnInit {
                 if (this.mapZoom < 18) {
                     this.barraIOpen = false
                 }
-                if (this.mapZoom >= 10) {
+                if (this.mapZoom >= 11) {
                     this.apivujService.getWFSFeature(
                         `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
                     ).subscribe(response => {
