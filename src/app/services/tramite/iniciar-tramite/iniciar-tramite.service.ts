@@ -35,7 +35,7 @@ export class IniciarTramiteService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get<ConsultaRequisitos[]>(environment.SERVER_ORIGIN +`requisitos_validar/folio/30-12020`,httpOptions);
+    return this.http.get<ConsultaRequisitos[]>(environment.SERVER_ORIGIN +`requisitos_validar/folio/${folio}`,httpOptions);
   }
 
 

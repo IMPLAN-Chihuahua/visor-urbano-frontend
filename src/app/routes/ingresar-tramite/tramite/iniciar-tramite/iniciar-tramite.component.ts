@@ -12,18 +12,18 @@ export class IniciarTramiteComponent implements OnInit {
 
   constructor( public dialog: MatDialog,private tramiteService: IniciarTramiteService) { }
 
-  folio : "1231";
+  folio = "30-12020";
   id = null;
   existeFolio = false;
+  disabled = false;
   ngOnInit(): void {
-    this.validarFolio();
-   
-    
+   // this.validarFolio(); 
   }
 
   openDialogAvisos(){
     this.dialog.open(DialogAvisosPrivacidadComponent);
   }
+  
 
   folioValidado(id){
     this.tramiteService.actualizarUsuario(id)
@@ -32,6 +32,8 @@ export class IniciarTramiteComponent implements OnInit {
     })
   }
   validarFolio(){
+
+    console.log(this.folio);
     let request = this.tramiteService.existeFolio(this.folio);
     request.subscribe((res: any) => {
 

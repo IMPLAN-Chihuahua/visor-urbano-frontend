@@ -15,12 +15,46 @@
    <!-- / HEADER -->
    <!-- CONTENT -->
 <div class="content p-24" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
-    <div class="terms" fxLayout="row" fxLayoutAlign="center center">
-        <mat-checkbox name="terms" aria-label="I read and accept" required>
-            <span>He leído </span>
-        </mat-checkbox>
-        <a (click)="openDialogAvisos()"> aviso de privacidad</a>
-    </div>
+
+
+
+    <mat-expansion-panel expanded>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+           Validar Folio
+          </mat-panel-title>
+          <mat-panel-description>
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+        <div class="pt-20">
+                <div class="terms" fxLayout="row" fxLayoutAlign="center center">
+                    <mat-form-field class="example-full-width">
+                    <mat-label>Folio</mat-label>
+                    
+                    <input type="text" [(ngModel)]="folio" matInput placeholder="Folio">
+                    <mat-icon matSuffix>mode_edit</mat-icon>
+                    </mat-form-field>
+                </div>
+     
+                <div class="terms" fxLayout="row" fxLayoutAlign="center center">
+                        <mat-checkbox name="terms" [(ngModel)]="disabled"  aria-label="I read and accept" required>
+                            <span>He leído </span>
+                        </mat-checkbox>
+                        <a (click)="openDialogAvisos()" > aviso de privacidad</a>
+                </div> 
+                <div class="terms" fxLayout="row" fxLayoutAlign="center center">             
+                    <button mat-stroked-button    (click)="validarFolio()"    [disabled]="!disabled" style="background-color: #65C65D !important;">Accent</button>
+                </div> 
+            
+        </div>
+    </mat-expansion-panel>
+
+
+
+ 
+
+
+   
 
 
     
