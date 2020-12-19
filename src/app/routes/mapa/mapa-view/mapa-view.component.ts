@@ -114,6 +114,7 @@ export class MapaViewComponent implements OnInit {
         id: 0,
         nombre: ''
     };
+    denueFilter = '';
     buscar_domicilio = "";
     filteredOptions: Observable<Municipio[]>;
     filteredActividades: Observable<any[]>;
@@ -704,18 +705,21 @@ export class MapaViewComponent implements OnInit {
         let filtroActividades;
         this.girosSeleccionados.length > 0 ? filtroActividades = `AND actividad_economica_id IN (${this.girosSeleccionados})` : filtroActividades = ""
 
+        let cqlFilter = "";
+        const wfsbaseurl = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=`
+        const minimapbaseurl = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=`
+
 
         if (this.aolInteraction === 'dibujar_analisis_rectangulo' || this.aolInteraction === 'dibujar_analisis_poligono') {
             const dibujoCoordenadas = event.feature.getGeometry().getCoordinates()
+            const extent = event.feature.getGeometry().getExtent()
+            console.log('extent: ', extent);
             console.log("getCoordinates", dibujoCoordenadas)
             const dibujoCoordenadas32613 = [];
             dibujoCoordenadas[0].forEach(vert => {
                 console.log("vert", vert)
                 dibujoCoordenadas32613.push(proj4('EPSG:4326', 'EPSG:32613', vert));
             });
-
-            console.log(dibujoCoordenadas32613)
-
             const poligono = 'POLYGON (' +
                 [dibujoCoordenadas32613].map((ring) => {
                     return '(' + ring.map((p) => {
@@ -724,47 +728,73 @@ export class MapaViewComponent implements OnInit {
                 }).join(', ') + ')';
 
             // pedir por wfs los datos de denue que intersecten el polygono
-            this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono}) ${filtroActividades}`
-            ).subscribe(response => {
+            cqlFilter = `INTERSECTS(geom, ${poligono}) ${filtroActividades}`
+            this.denueFilter = cqlFilter
+            let wfsurl = `${wfsbaseurl}${cqlFilter}`
+            this.apivujService.getWFSFeature(wfsurl).subscribe(response => {
+
                 // respuesta wfs denue
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
-                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=INTERSECTS(geom, ${poligono}) ${filtroActividades}`
+                this.capaAnalisisComercialURL = wfsurl
                 console.log("response dibujo denue", response)
+                console.log("this.denueFilter", this.denueFilter)
+
+                setTimeout(() => {
+                    this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
+                    console.log("terminar")
+
+                    // chisme del pdf
+
+                    console.log(`${wfsurl}`)
+                }, 300);
+
+
             }, error => {
                 // nada
             });
-
         } else {
             console.log("circulo")
             const circulo = event.feature.getGeometry()
+            const extent = circulo.getExtent()
+            console.log('extent: ', extent);
             const centro4326 = proj4('EPSG:4326', 'EPSG:32613', circulo.getCenter())
             circulo.transform('EPSG:4326', 'EPSG:3857');
             console.log('radius: ', circulo.getRadius());
             const radio = circulo.getRadius()
-            console.log('center: ', circulo.getCenter());
+
             circulo.transform('EPSG:3857', 'EPSG:4326');
 
             // pedir por wfs los datos de denue que esten dentro del radio y centro del circulo
             const centrowkt32613 = `POINT (${centro4326[0]} ${centro4326[1]})`
-            this.apivujService.getWFSFeature(
-                `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
-            ).subscribe(response => {
-                // respuesta wfs denue
+            cqlFilter = `DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
+            this.denueFilter = cqlFilter
+            let wfsurl = `${wfsbaseurl}${cqlFilter}`
+            this.apivujService.getWFSFeature(wfsurl).subscribe(response => {
+                // cqlFilter = `DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
-                this.capaAnalisisComercialURL = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
+                this.capaAnalisisComercialURL = wfsurl
                 console.log("response dibujo denue", response)
+                console.log("this.denueFilter", this.denueFilter)
+
+                setTimeout(() => {
+                    this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
+                    console.log("terminar")
+
+                    // chisme del pdf
+
+                    console.log(`${wfsurl}`)
+                }, 300);
+
             }, error => {
                 // nada
             });
         }
 
-        setTimeout(() => {
-            this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
-            console.log("terminar")
-        }, 300);
+
+
+
     }
 
 
