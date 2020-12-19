@@ -99,6 +99,7 @@ export class RequisitosDialogComponent implements OnInit {
     //console.log("Change");
     this.opciones.clear();
   }
+
   add(event: MatChipInputEvent): void {
    // console.log(event);
     return
@@ -113,8 +114,6 @@ export class RequisitosDialogComponent implements OnInit {
     }else{
       return
     }
-
-    
   }
 
   remove(fruit: string): void {
@@ -129,8 +128,6 @@ export class RequisitosDialogComponent implements OnInit {
     if(!value){return}
       let filterValue = (value.SCIAN ? value.SCIAN.toLowerCase() : value.toLowerCase());
     return this.girosDisponibles.filter(option => (FuseUtils.getCleanedString(option.SCIAN.toLowerCase()).includes(filterValue) || (option.SCIAN.toLowerCase()).includes(filterValue) ));
-    
-    
   }
   
   saveRequisito(){

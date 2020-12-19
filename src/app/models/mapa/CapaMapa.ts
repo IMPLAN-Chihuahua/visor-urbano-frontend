@@ -8,10 +8,10 @@ export interface CapaMapa {
     visible: boolean;
     attribution: string;
     opacity: number;
-    server_type: string;
     format: string;
     owner: number;
     municipality: any;
     editable: boolean;
     type_geom: string;
+    projection: string;
   }
