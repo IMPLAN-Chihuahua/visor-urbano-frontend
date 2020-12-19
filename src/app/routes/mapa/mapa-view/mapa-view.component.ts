@@ -301,6 +301,7 @@ export class MapaViewComponent implements OnInit {
         this.dibujoComercial.instance.clear()
         this.capaAnalisisComercialURL = ''
         this.barraIOpen = false
+        this.denueFilter = '';
         this.aolInteraction = 'seleccionar_predio'
     }
 

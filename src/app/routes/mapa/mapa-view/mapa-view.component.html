@@ -243,17 +243,18 @@
             </aol-source-vector>
         </aol-layer-vector>
 
-        <aol-layer-image zIndex="11" *ngIf="denueFilter !== ''">
-            <aol-source-imagewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/ows?'" [params]="{
+        <aol-layer-tile zIndex="16" *ngIf="denueFilter !== ''">
+            <aol-source-tilewms [url]="'https://api.vuj.maptitude.xyz/geoserver/wms'" [params]="{
                     LAYERS: 'VUJ:denue',
                     VERSION: '1.1.1',
                     FORMAT: 'image/png8',
-                    SRS: 'EPSG:32613',
-                    CRS: 'EPSG:32613',
+                    SRS: 'EPSG:4326',
+                    CRS: 'EPSG:4326',
+                    TILED: true,
                     CQL_FILTER: denueFilter
                 }">
-            </aol-source-imagewms>
-        </aol-layer-image>
+            </aol-source-tilewms>
+        </aol-layer-tile>
 
 
         <aol-layer-vector zIndex="11">
