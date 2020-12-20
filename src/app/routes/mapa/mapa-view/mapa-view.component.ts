@@ -746,7 +746,7 @@ export class MapaViewComponent implements OnInit {
                     console.log("terminar")
 
                     // chisme del pdf
-
+                    this.openComercialPDF(wfsurl);
                     console.log(`${wfsurl}`)
                 }, 300);
 
@@ -784,7 +784,8 @@ export class MapaViewComponent implements OnInit {
                     console.log("terminar")
 
                     // chisme del pdf
-
+                    window.open(wfsurl);
+                    this.openComercialPDF(wfsurl);
                     console.log(`${wfsurl}`)
                 }, 300);
 
@@ -798,6 +799,9 @@ export class MapaViewComponent implements OnInit {
 
     }
 
+    openComercialPDF(wfsurl:string,area=100,comercios="Prueba 1"){
+        window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/asd/${btoa(this.municipio.nombre)}/${area}/${comercios}`);
+    }
 
     dibujoTerminado(event): void {
         this.datosPredio.area_construccion = 0;
