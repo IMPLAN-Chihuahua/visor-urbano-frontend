@@ -18,7 +18,7 @@
 
 
 
-    <mat-expansion-panel expanded>
+    <mat-expansion-panel expanded  [disabled]="true">
         <mat-expansion-panel-header>
           <mat-panel-title>
            Validar Folio
@@ -43,7 +43,7 @@
                         <a (click)="openDialogAvisos()" > aviso de privacidad</a>
                 </div> 
                 <div class="terms" fxLayout="row" fxLayoutAlign="center center">             
-                     <button type="button" mat-raised-button class="button-visor-confirm"   (click)="validarFolio()"    [disabled]="!disabled" >Validar</button>
+                     <button type="button" mat-raised-button class="button-visor-confirm"   (click)="validarFolio()"    [disabled]="!disabled" >Continua con el trámite</button>
                 </div> 
             
         </div>

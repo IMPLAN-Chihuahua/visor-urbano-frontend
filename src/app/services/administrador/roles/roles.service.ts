@@ -58,7 +58,7 @@ export class RolesService {
             'Authorization': this._token.get().token,
           }),
       };
-      return this.http.put<Role[]>(environment.SERVER_ORIGIN +`sub_roles/${model.id}`,model,httpOptions);
+      return this.http.put<Role[]>(environment.SERVER_ORIGIN +`roles/${model.id}`,model,httpOptions);
     }else{ 
       delete model.id;  
       const httpOptions = {
@@ -66,7 +66,7 @@ export class RolesService {
           'Authorization': this._token.get().token,
         }),
       };
-      return this.http.post<Role[]>(environment.SERVER_ORIGIN +`sub_roles`,model,httpOptions);
+      return this.http.post<Role[]>(environment.SERVER_ORIGIN +`roles`,model,httpOptions);
     }
   }
   
