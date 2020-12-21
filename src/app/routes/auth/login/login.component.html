@@ -1,14 +1,14 @@
 <div id="login" fxLayout="column">
 
-     <img src="assets/images/backgrounds/Grupo2237.svg" class="over-img" >
+    <img src="assets/images/backgrounds/Grupo2237.svg" class="over-img">
 
-     <div id="login-form-wrapper" fxLayout="column" fxLayoutAlign="center center" >
-       
+    <div id="login-form-wrapper" fxLayout="column" fxLayoutAlign="center center">
+
         <img src="assets/images/backgrounds/banner.png" class="over-image">
-        
+
         <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image1">
-        
-        <div id="login-form" class="" [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}" >
+
+        <div id="login-form" class="" [@animate]="{value:'*',params:{duration:'300ms',y:'100px'}}">
             <div class="logo">
                 <img src="assets/images/logo.svg">
             </div>
@@ -18,9 +18,9 @@
                 <mat-form-field appearance="outline" (focusin)="hover1=true" (focusout)="hover1=false">
                     <mat-label>Email</mat-label>
                     <input matInput formControlName="email">
-                    <mat-icon class="secondary-text" matSuffix  >
+                    <mat-icon class="secondary-text" matSuffix>
                         <img *ngIf="hover1==true" src="assets/images/icons/ico_mail_active.svg" />
-                        <img *ngIf="hover1==false" src="assets/images/icons/ico_mail.svg"/>
+                        <img *ngIf="hover1==false" src="assets/images/icons/ico_mail.svg" />
                     </mat-icon>
                     <mat-error *ngIf="loginForm.get('email').hasError('required')">
                         El correo es requerido
@@ -31,39 +31,39 @@
                     </mat-error>
                 </mat-form-field>
 
-                <mat-form-field appearance="outline"  (focusin)="hover2=true" (focusout)="hover2=false">
+                <mat-form-field appearance="outline" (focusin)="hover2=true" (focusout)="hover2=false">
                     <mat-label>Contraseña</mat-label>
                     <input matInput type="password" formControlName="password">
-                    <mat-icon class="secondary-text" matSuffix >
+                    <mat-icon class="secondary-text" matSuffix>
                         <img *ngIf="hover2==true" src="assets/images/icons/ico_password_active.svg" />
-                        <img *ngIf="hover2==false" src="assets/images/icons/ico_password.svg"/>
+                        <img *ngIf="hover2==false" src="assets/images/icons/ico_password.svg" />
                     </mat-icon>
                     <mat-error>
                         Contraseña es requerida
                     </mat-error>
                 </mat-form-field>
 
-                <div class="remember-forgot-password" fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center" >
+                <div class="remember-forgot-password" fxLayout="row" fxLayout.xs="column" fxLayoutAlign="space-between center">
                     <!--
                     <mat-checkbox class="remember-me" aria-label="Remember Me">
                         Recuerdame
                     </mat-checkbox>-->
 
-                    <a class="forgot-password" [routerLink]="'/auth/recuperar'" style="text-align: center;">
+                    <a class="forgot-password" [routerLink]="'/recuperar'" style="text-align: center;">
                         Olvidaste tu contraseña ?
                     </a>
                 </div>
                 <div style="text-align: center;">
-                <button mat-raised-button color="accent" class="submit-button" (click)="login()" aria-label="LOG IN" [disabled]="loginForm.invalid">
+                    <button mat-raised-button color="accent" class="submit-button" (click)="login()" aria-label="LOG IN" [disabled]="loginForm.invalid">
                     Ingresar
                 </button>
-            </div>
+                </div>
             </form>
 
 
             <div class="register" fxLayout="column" fxLayoutAlign="center center">
                 <span class="text">¿Aún no tienes cuenta?</span>
-                <a class="link" [routerLink]="'/auth/register'">Crear una cuenta</a>
+                <a class="link" [routerLink]="'/register'">Crear una cuenta</a>
             </div>
 
         </div>
@@ -71,6 +71,5 @@
     </div>
 
 
-    
-</div>
 
+</div>

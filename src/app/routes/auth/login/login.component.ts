@@ -90,7 +90,7 @@ export class LoginComponent implements OnInit {
             });
             this.cargando = false;
             this.token.set({ token, uid, username, role });
-            let url = '/';
+            let url = '/administrador';
             this.router.navigateByUrl(url);
             this._splash.hide();
         }, e => {
