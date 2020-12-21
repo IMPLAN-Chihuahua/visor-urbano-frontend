@@ -45,7 +45,6 @@ export class MapaViewComponent implements OnInit {
         private _bottomSheet: MatBottomSheet,
         private _requisitos: RequisitosService,
         private mapaService: MapaService,
-
     ) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
@@ -80,6 +79,7 @@ export class MapaViewComponent implements OnInit {
     predioCoords = [];
     aolInteraction = 'seleccionar_predio';
     girosSeleccionados: string[] = [];
+    nombresGirosSeleccionados: string[] = [];
     predioArea = '';
     coord: any;
     prediocoord: any;
@@ -145,7 +145,6 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('limiteEstatal') limiteEstatal: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
     @ViewChild('dibujoPredio') dibujoPredio: any;
-    @ViewChild('dibujoComercial') dibujoComercial: any;
     @ViewChild('municipios') searchElement: ElementRef;
     @ViewChild('tramiteList') tramiteList: ElementRef;
     @ViewChild('toolTipT') toolTipT;
@@ -181,7 +180,7 @@ export class MapaViewComponent implements OnInit {
                 } else {
                     this.barraIOpen = false;
                     if (this.router.url.split("/")[2] === "")
-                    this.municipioUnselected();
+                        this.municipioUnselected();
                 }
             });
         }, 100)
@@ -296,9 +295,9 @@ export class MapaViewComponent implements OnInit {
 
     limpiarMapa() {
         this.girosSeleccionados = []
+        this.nombresGirosSeleccionados = []
         this.predioCoords = []
         this.dibujoPredio.instance.clear()
-        this.dibujoComercial.instance.clear()
         this.capaAnalisisComercialURL = ''
         this.barraIOpen = false
         this.denueFilter = '';
@@ -333,6 +332,7 @@ export class MapaViewComponent implements OnInit {
         //  console.log(this.girosSeleccionados.indexOf(event.option.value.codigo));
         if (this.girosSeleccionados.indexOf(event.option.value.codigo) == -1) {
             this.girosSeleccionados.push(event.option.value.codigo);
+            this.nombresGirosSeleccionados.push(event.option.value.SCIAN);
             this.giroInput.nativeElement.value = '';
             this.girosCtrl.setValue(null);
         } else {
@@ -349,6 +349,7 @@ export class MapaViewComponent implements OnInit {
         const index = this.girosSeleccionados.indexOf(giro);
         if (index >= 0) {
             this.girosSeleccionados.splice(index, 1);
+            this.nombresGirosSeleccionados.splice(index, 1);
         }
     }
 
@@ -382,7 +383,7 @@ export class MapaViewComponent implements OnInit {
     municipioSelected(): void {
 
         this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
-            console.log(r,'Giros');
+            console.log(r, 'Giros');
             this.girosDisponibles = r;
         });
 
@@ -707,9 +708,10 @@ export class MapaViewComponent implements OnInit {
         this.girosSeleccionados.length > 0 ? filtroActividades = `AND actividad_economica_id IN (${this.girosSeleccionados})` : filtroActividades = ""
 
         let cqlFilter = "";
-        const wfsbaseurl = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=`
-        const minimapbaseurl = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=`
+        const denuebaseurl = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=`
+        const municipiosbaseurl = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&outputFormat=application/json&cql_filter=`
 
+        let girosNombres64 = btoa(this.nombresGirosSeleccionados.join("|"))
 
         if (this.aolInteraction === 'dibujar_analisis_rectangulo' || this.aolInteraction === 'dibujar_analisis_poligono') {
             const dibujoCoordenadas = event.feature.getGeometry().getCoordinates()
@@ -718,7 +720,6 @@ export class MapaViewComponent implements OnInit {
             console.log("getCoordinates", dibujoCoordenadas)
             const dibujoCoordenadas32613 = [];
             dibujoCoordenadas[0].forEach(vert => {
-                console.log("vert", vert)
                 dibujoCoordenadas32613.push(proj4('EPSG:4326', 'EPSG:32613', vert));
             });
             const poligono = 'POLYGON (' +
@@ -731,7 +732,7 @@ export class MapaViewComponent implements OnInit {
             // pedir por wfs los datos de denue que intersecten el polygono
             cqlFilter = `INTERSECTS(geom, ${poligono}) ${filtroActividades}`
             this.denueFilter = cqlFilter
-            let wfsurl = `${wfsbaseurl}${cqlFilter}`
+            let wfsurl = `${denuebaseurl}${cqlFilter}`
             this.apivujService.getWFSFeature(wfsurl).subscribe(response => {
 
                 // respuesta wfs denue
@@ -744,11 +745,13 @@ export class MapaViewComponent implements OnInit {
                 setTimeout(() => {
                     this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
                     console.log("terminar")
-
                     // chisme del pdf
-
+                    const url_minimapa = `https://api.vuj.maptitude.xyz/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
+                    console.log(`${cqlFilter}`)
                     console.log(`${wfsurl}`)
-                }, 300);
+                    console.log(`${url_minimapa}`)
+                    window.open(`//${wfsurl}/${url_minimapa}//`)
+                }, 400);
 
 
             }, error => {
@@ -759,10 +762,27 @@ export class MapaViewComponent implements OnInit {
             const circulo = event.feature.getGeometry()
             const extent = circulo.getExtent()
             console.log('extent: ', extent);
+            console.log('circulo: ', circulo);
+            let poligonocirculo = ol.geom.Polygon.fromCircle(circulo, 20)
+            console.log("poligonocirculo", poligonocirculo.getCoordinates())
             const centro4326 = proj4('EPSG:4326', 'EPSG:32613', circulo.getCenter())
             circulo.transform('EPSG:4326', 'EPSG:3857');
-            console.log('radius: ', circulo.getRadius());
+
             const radio = circulo.getRadius()
+            const area = (3.1416 * (radio) * (radio)).toFixed(2);
+
+            let poligonocirculo4326 = []
+
+            poligonocirculo.getCoordinates()[0].forEach(val => {
+                poligonocirculo4326.push(proj4('EPSG:4326', 'EPSG:32613', val))
+            })
+
+            const wktpoligonocirculo4326 = 'POLYGON (' +
+                [poligonocirculo4326].map((ring) => {
+                    return '(' + ring.map((p) => {
+                        return p[0] + ' ' + p[1];
+                    }).join(', ') + ')';
+                }).join(', ') + ')';
 
             circulo.transform('EPSG:3857', 'EPSG:4326');
 
@@ -770,34 +790,37 @@ export class MapaViewComponent implements OnInit {
             const centrowkt32613 = `POINT (${centro4326[0]} ${centro4326[1]})`
             cqlFilter = `DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
             this.denueFilter = cqlFilter
-            let wfsurl = `${wfsbaseurl}${cqlFilter}`
+            let wfsurl = `${denuebaseurl}${cqlFilter}`
             this.apivujService.getWFSFeature(wfsurl).subscribe(response => {
-                // cqlFilter = `DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
                 this.capaAnalisisComercialURL = wfsurl
                 console.log("response dibujo denue", response)
                 console.log("this.denueFilter", this.denueFilter)
-
-                setTimeout(() => {
-                    this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
-                    console.log("terminar")
-
-                    // chisme del pdf
-
-                    console.log(`${wfsurl}`)
-                }, 300);
-
+                this.apivujService.getWFSFeature(municipiosbaseurl + `INTERSECTS(geom, ${wktpoligonocirculo4326})`).subscribe(munres => {
+                    let municipios = []
+                    munres.features.forEach(mun => {
+                        municipios.push(mun.properties.nombre)
+                    })
+                    let municipios64 = btoa(municipios.join("|"))
+                    setTimeout(() => {
+                        this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
+                        console.log("terminar")
+                        // chisme del pdf
+                        const minimapaurl = `https://api.vuj.maptitude.xyz/geoserver/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
+                        console.log('wfsurl', btoa(wfsurl))
+                        console.log('minimapaurl', btoa(minimapaurl))
+                        console.log('Municipios64:', municipios64)
+                        console.log('area:', area)
+                        console.log('girosNombres64:', girosNombres64)
+                        window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
+                    }, 300);
+                })
             }, error => {
                 // nada
             });
         }
-
-
-
-
     }
-
 
     dibujoTerminado(event): void {
         this.datosPredio.area_construccion = 0;
