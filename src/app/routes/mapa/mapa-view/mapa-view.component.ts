@@ -698,10 +698,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     comercialPoligonoTerminado(event): void {
-        console.log(event)
-        console.log(this.aolInteraction)
         let geojsonDenue = []
-
         let filtroActividades;
         this.girosSeleccionados.length > 0 ? filtroActividades = `AND actividad_economica_id IN (${this.girosSeleccionados})` : filtroActividades = ""
         let cqlFilter = "";
@@ -712,8 +709,6 @@ export class MapaViewComponent implements OnInit {
             const dibujoCoordenadas = event.feature.getGeometry().getCoordinates()
             const extent = event.feature.getGeometry().getExtent()
             const area = event.feature.getGeometry().getArea()
-            console.log('extent: ', extent);
-            console.log("getCoordinates", dibujoCoordenadas)
             const dibujoCoordenadas32613 = [];
             dibujoCoordenadas[0].forEach(val => {
                 dibujoCoordenadas32613.push(proj4('EPSG:4326', 'EPSG:32613', val));
@@ -741,16 +736,19 @@ export class MapaViewComponent implements OnInit {
                         window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
                     }, 300);
                 })
-                setTimeout(() => {
-                    this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
-                    console.log("terminar")
-                    // chisme del pdf
-                    const url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
-                    console.log(`${cqlFilter}`)
-                    console.log(`${wfsurl}`)
-                    console.log(`${url_minimapa}`)
-                    window.open(`/${wfsurl}/${url_minimapa}/`)
-                }, 400);
+
+                this.apivujService.getWFSFeature(municipiosbaseurl + `INTERSECTS(geom, ${poligono32613})`).subscribe(munres => {
+                    let municipios = []
+                    munres.features.forEach(mun => municipios.push(mun.properties.nombre))
+                    let municipios64 = btoa(municipios.join("|"))
+                    setTimeout(() => {
+                        this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
+                        const minimapaurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
+                        window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
+                    }, 300);
+                })
+
+
             }, error => {
                 // nada
             });
