@@ -744,11 +744,10 @@ export class MapaViewComponent implements OnInit {
                     setTimeout(() => {
                         this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
                         const minimapaurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
+                        console.log(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
                         window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
                     }, 300);
                 })
-
-
             }, error => {
                 // nada
             });
@@ -787,6 +786,7 @@ export class MapaViewComponent implements OnInit {
                     setTimeout(() => {
                         this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
                         const minimapaurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
+                        console.log(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
                         window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
                     }, 300);
                 })
