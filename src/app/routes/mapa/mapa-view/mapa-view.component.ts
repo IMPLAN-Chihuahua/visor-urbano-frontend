@@ -145,6 +145,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('limiteEstatal') limiteEstatal: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
     @ViewChild('dibujoPredio') dibujoPredio: any;
+    @ViewChild('dibujoComercial') dibujoComercial: any;
     @ViewChild('municipios') searchElement: ElementRef;
     @ViewChild('tramiteList') tramiteList: ElementRef;
     @ViewChild('toolTipT') toolTipT;
@@ -298,6 +299,7 @@ export class MapaViewComponent implements OnInit {
         this.nombresGirosSeleccionados = []
         this.predioCoords = []
         this.dibujoPredio.instance.clear()
+        this.dibujoComercial.instance.clear()
         this.capaAnalisisComercialURL = ''
         this.barraIOpen = false
         this.denueFilter = '';
@@ -327,14 +329,15 @@ export class MapaViewComponent implements OnInit {
         })
     }
 
-
     giroSeleccionado(event: MatAutocompleteSelectedEvent): void {
         //  console.log(this.girosSeleccionados.indexOf(event.option.value.codigo));
         if (this.girosSeleccionados.indexOf(event.option.value.codigo) == -1) {
-            this.girosSeleccionados.push(event.option.value.codigo);
-            this.nombresGirosSeleccionados.push(event.option.value.SCIAN);
-            this.giroInput.nativeElement.value = '';
-            this.girosCtrl.setValue(null);
+            if (this.girosSeleccionados.length < 5) {
+                this.girosSeleccionados.push(event.option.value.codigo);
+                this.nombresGirosSeleccionados.push(event.option.value.SCIAN);
+                this.giroInput.nativeElement.value = '';
+                this.girosCtrl.setValue(null);
+            }
         } else {
             return
         }
@@ -706,12 +709,9 @@ export class MapaViewComponent implements OnInit {
 
         let filtroActividades;
         this.girosSeleccionados.length > 0 ? filtroActividades = `AND actividad_economica_id IN (${this.girosSeleccionados})` : filtroActividades = ""
-
         let cqlFilter = "";
         const denuebaseurl = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=`
         const municipiosbaseurl = `https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&outputFormat=application/json&cql_filter=`
-
-        let girosNombres64 = btoa(this.nombresGirosSeleccionados.join("|"))
 
         if (this.aolInteraction === 'dibujar_analisis_rectangulo' || this.aolInteraction === 'dibujar_analisis_poligono') {
             const dibujoCoordenadas = event.feature.getGeometry().getCoordinates()

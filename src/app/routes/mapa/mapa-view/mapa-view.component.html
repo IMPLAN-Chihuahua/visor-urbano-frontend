@@ -47,7 +47,7 @@
     <h1 mat-dialog-title>Análisis comercial por giros en área</h1>
     <div mat-dialog-content>
         <mat-form-field style="width: 100%;">
-            <mat-label>Seleccione los giros que desea buscar</mat-label>
+            <mat-label>Seleccione los giros que desea buscar (máximo 5)</mat-label>
             <mat-chip-list #chipList>
                 <mat-chip *ngFor="let giro of girosSeleccionados" [selectable]="true" [removable]="true" (removed)="quitarGiro(giro)">
                     {{giro}}
@@ -65,7 +65,7 @@
     </div>
     <div mat-dialog-actions>
         <button mat-button mat-dialog-close (click)="limpiarMapa()">Cancelar</button>
-        <button mat-button mat-dialog-close>Generar</button>
+        <button mat-button mat-dialog-close [disabled]="girosSeleccionados.length === 0">Seleccionar</button>
     </div>
 
 
