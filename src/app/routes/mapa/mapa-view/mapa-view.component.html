@@ -202,7 +202,7 @@
             </aol-source-vector>
         </aol-layer-vector>
 
-        <aol-layer-vector zIndex="11">
+        <aol-layer-vector zIndex="15">
             <aol-source-vector #dibujoComercial>
                 <aol-style>
                     <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'" [textBaseLine]="'middle'"></aol-style-text>
@@ -287,7 +287,7 @@
             </aol-source-vector>
         </aol-layer-vector>
 
-        <aol-layer-vector zIndex="15" *ngIf="capaAnalisisComercialURL !== ''">
+        <aol-layer-vector zIndex="0" *ngIf="capaAnalisisComercialURL !== ''">
             <aol-source-geojson [url]="capaAnalisisComercialURL">
             </aol-source-geojson>
         </aol-layer-vector>
