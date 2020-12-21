@@ -896,7 +896,6 @@ export class MapaViewComponent implements OnInit {
         const filterValue = nombre.toLowerCase();
         return this.mapasBase.filter(option => option.label.toLowerCase().indexOf(filterValue) === 0);
     }
-
 }
 
 
