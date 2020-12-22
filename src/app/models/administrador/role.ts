@@ -1,5 +1,6 @@
 export class Role {
     public id?: number;
-    public nombre: string;
+    public name: string;
     public descripcion: string;  
+    public id_municipio: number;
 }

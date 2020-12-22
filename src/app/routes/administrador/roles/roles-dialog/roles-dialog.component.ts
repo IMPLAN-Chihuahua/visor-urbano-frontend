@@ -15,24 +15,25 @@ export class RolesDialogComponent implements OnInit {
   public roleForm   :FormGroup;
   public action     :string;
   public dialogTitle:string;
+  
   constructor(public matDialogRef: MatDialogRef<RolesDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private fb         : FormBuilder,
     private roleService:RolesService){
       this.action = _data.action;
   }
-  
+
   ngOnInit ():void{     
     this.dialogTitle = this._data.dialogTitle || '';  
     if(this._data.action == 'new'){
-
     }else{
       this.modelRole = this._data.role;
     }
     this.roleForm =   this.fb.group({
       id          : [ this.modelRole.id],
-      nombre      : [ this.modelRole.nombre ,Validators.required],
-      descripcion : [ this.modelRole.descripcion,Validators.required]
+      name      : [ this.modelRole.name ,Validators.required],
+      descripcion      : [ this.modelRole.descripcion ,Validators.required],
+     
     });
   }
 
