@@ -34,7 +34,9 @@ botones-acciones .mat-icon2 {
     top: auto !important;
 }
 
-
+::ng-deep .mat-dialog-container {
+    padding:0px !important;
+}
 .ol-control.ol-rotate {
     position: fixed !important;
     bottom: auto !important;
@@ -43,6 +45,9 @@ botones-acciones .mat-icon2 {
     top: 6.4em !important;
 }
 
+input {
+    padding: 0 16px!important;
+}
 
 
 

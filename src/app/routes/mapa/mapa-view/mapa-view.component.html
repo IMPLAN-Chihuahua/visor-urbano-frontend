@@ -10,7 +10,7 @@
 <app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT"
               [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio"
               [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
-<div class="capas" @animate [@slideInRightTwo]="capasDiv" fxLayout="row" *ngIf="false">
+<div class="capas" @animate [@slideInRightTwo]="capasDiv" fxLayout="row" *ngIf="true">
 
     <div class="left" fxFlex="20%" fxLayoutAlign="center center">
         <button mat-icon-button (click)="capasDiv=!capasDiv">
@@ -51,8 +51,16 @@
 </div>
 
 <ng-template #dialogActividades>
-    <h1 mat-dialog-title>Análisis comercial por giros en área</h1>
-    <div mat-dialog-content>
+    <mat-toolbar matDialogTitle class="fuse-visor-50 m-0">
+        <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
+            <span class="title dialog-title">Análisis comercial por giros en área</span>
+            <button mat-icon-button (click)="limpiarMapa()" aria-label="Close dialog">
+                    <mat-icon>close</mat-icon>
+                </button>
+        </mat-toolbar-row>
+    </mat-toolbar>
+    
+    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
         <mat-form-field style="width: 100%;">
             <mat-label>Seleccione los giros que desea buscar (máximo 5)</mat-label>
             <mat-chip-list #chipList>
@@ -71,14 +79,16 @@
                 </mat-option>
             </mat-autocomplete>
         </mat-form-field>
-
+    
     </div>
-    <div mat-dialog-actions>
-        <button mat-button mat-dialog-close (click)="limpiarMapa()">Cancelar</button>
-        <button mat-button mat-dialog-close [disabled]="girosSeleccionados.length === 0">Seleccionar</button>
+    <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
+    
+        <div fxLayout="row" fxLayoutAlign="start start">
+            <button mat-button mat-dialog-close (click)="limpiarMapa()">Cancelar</button>
+            <button mat-button mat-dialog-close [disabled]="girosSeleccionados.length === 0">Seleccionar</button>
+       
+        </div>
     </div>
-
-
 </ng-template>
 
 <div class="map-container" style="height: 100%; width: 100%">
