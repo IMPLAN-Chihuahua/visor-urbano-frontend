@@ -17,6 +17,7 @@ export class SheetDibujarComponent implements OnInit {
     dibujar(event: Event): void {
         this._bottomSheetRef.dismiss('dibujar_predio');
         console.log("dibujar", event);
+        console.log("dibujar", 'dibujar_predio');
         event.preventDefault();
     }
 
