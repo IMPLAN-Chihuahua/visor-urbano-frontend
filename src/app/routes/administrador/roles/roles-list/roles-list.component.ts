@@ -146,6 +146,7 @@ export class RolesListComponent implements OnInit {
           icon: 'warning',
           confirmButtonText: 'Ok'
       });
+      this.getRole();
       },
       error => {
         this.isLoading = false;
