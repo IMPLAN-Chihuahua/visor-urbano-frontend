@@ -69,5 +69,17 @@ export class RolesService {
       return this.http.post<Role[]>(environment.SERVER_ORIGIN +`roles`,model,httpOptions);
     }
   }
+
+
+  deleteRoles(model:Role) {
+ 
+      const httpOptions = {
+          headers: new HttpHeaders({
+            'Authorization': this._token.get().token,
+          }),
+      };
+      return this.http.delete<Role[]>(environment.SERVER_ORIGIN +`roles/${model.id}`,httpOptions);
+    }
+
   
 }

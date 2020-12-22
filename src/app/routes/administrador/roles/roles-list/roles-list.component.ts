@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
@@ -6,6 +6,7 @@ import { MtxGridColumn } from '@ng-matero/extensions';
 import { RolesService } from '../../../../services/administrador/roles/roles.service';
 import { RolesDialogComponent } from '../roles-dialog/roles-dialog.component';
 import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
+import Swal from 'sweetalert2';
 @Component({
   selector: 'app-roles-list',
   templateUrl: './roles-list.component.html',
@@ -15,6 +16,7 @@ export class RolesListComponent implements OnInit {
   columns: MtxGridColumn[] = [];
   columnsRole: MtxGridColumn[] = [];
 
+  @ViewChild('statusTpl', { static: true }) statusTpl: TemplateRef<any>;
   updateUser = false;
   list       = [];
   total      = 0;
@@ -69,12 +71,17 @@ export class RolesListComponent implements OnInit {
         header: 'Role',
         field: 'name',
       },
+       { header :'Descripción',
+            field  : 'descripcion'
+        },
+        { header: 'Status', field: 'status', cellTemplate: this.statusTpl },
    
     ];
    // this.getData();
     this.getRole();
   }
 
+  
   getNextPage(e: PageEvent) {
     this.page = e.pageIndex + 1;
     this.query.page = e.pageIndex;
@@ -87,6 +94,7 @@ export class RolesListComponent implements OnInit {
     this._userRole.getRoles(this.pageRole).subscribe(
       (res: any) => {
         console.log(res.data);
+
         this.totalRole     = res.total;
         this.listRole      = res.data;
         this.isLoadingRole = false;
@@ -124,5 +132,25 @@ export class RolesListComponent implements OnInit {
       this.dialogRef.afterClosed()
           .subscribe((response: FormGroup) => {
       });
+  }
+
+
+  deleteRole(role):void{
+
+    console.log(role);
+    this._roles.deleteRoles(role).subscribe(
+      (res: any) => {
+        Swal.fire({
+          title: 'Exito!',
+          text: 'Eliminado Correctamente!',
+          icon: 'warning',
+          confirmButtonText: 'Ok'
+      });
+      },
+      error => {
+        this.isLoading = false;
+        console.log(error);
+      }
+    );
   }
 }

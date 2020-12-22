@@ -32,6 +32,7 @@ export class RolesDialogComponent implements OnInit {
     this.roleForm =   this.fb.group({
       id          : [ this.modelRole.id],
       name      : [ this.modelRole.name ,Validators.required],
+      descripcion      : [ this.modelRole.descripcion ,Validators.required],
      
     });
   }
