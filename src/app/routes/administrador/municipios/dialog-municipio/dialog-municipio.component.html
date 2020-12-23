@@ -38,6 +38,20 @@
                     <input name="dias_solventar"  type="number"  formControlName="dias_solventar" matInput required>
                 </mat-form-field>
             </div>
+            <div fxLayout="row" fxLayoutAlign="start start">
+                <mat-form-field appearance="outline" fxFlex>
+                    <mat-label>Dirección</mat-label>
+                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                    <input name="direccion"  type="text"  formControlName="direccion" matInput required>
+                </mat-form-field>
+            </div>
+            <div fxLayout="row" fxLayoutAlign="start start">
+                <mat-form-field appearance="outline" fxFlex>
+                    <mat-label>Telefono</mat-label>
+                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                    <input name="telefono"  type="text"  formControlName="telefono" matInput required>
+                </mat-form-field>
+            </div>
         
             <div fxLayout="row" fxLayoutAlign="start start">
                 <input type="file" #UploadFileInput id="fileUpload"  (change)="uploadFile($event.target.files[0])"  name="fileUpload" multiple="multiple" accept="image/*" />
