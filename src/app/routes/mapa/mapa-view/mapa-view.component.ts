@@ -181,7 +181,7 @@ export class MapaViewComponent implements OnInit {
         }, 100)
 
         //console.log(this.idActualIngresado, 'Municipio acutal');
-      /*  this.capasWMS = [
+        this.capasWMS = [
             {
                 value: 'catastro',
                 label: 'Catastro',
@@ -194,7 +194,7 @@ export class MapaViewComponent implements OnInit {
                 format: 'image/png8',
                 cqlFilter: 'municipio_id>0'
             },
-        ]; */
+        ]; 
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
         proj4('EPSG:32613');
         this.apivujService.getMunicipios().subscribe(
