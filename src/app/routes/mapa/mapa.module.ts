@@ -38,14 +38,14 @@ const routes = [
 
 @NgModule({
     declarations: [
-      MapaComponent,
-      MapaViewComponent,
-      DialogSuccessComponent,
-      InfoComponent,
-      HeaderComponent,
-      SidebarComponent,
-      SheetDibujarComponent,
-      DialogComercialComponent
+        MapaComponent,
+        MapaViewComponent,
+        DialogSuccessComponent,
+        InfoComponent,
+        HeaderComponent,
+        SidebarComponent,
+        SheetDibujarComponent,
+        DialogComercialComponent,
     ],
     imports     : [
         RouterModule.forChild(routes),

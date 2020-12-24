@@ -25,6 +25,8 @@ import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {MatChipInputEvent} from "@angular/material/chips";
 import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
+import { Location } from '@angular/common'
+
 
 @Component({
     selector: 'app-mapa-view',
@@ -45,6 +47,7 @@ export class MapaViewComponent implements OnInit {
         private _bottomSheet: MatBottomSheet,
         private _requisitos: RequisitosService,
         private mapaService: MapaService,
+        private location: Location,
     ) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
@@ -64,6 +67,7 @@ export class MapaViewComponent implements OnInit {
     errorFormulario = false;
     geoserver_url = environment.SERVER_ORIGIN_GEO_SERVER
     errorFormularioMessage = [];
+    vistaInicial: boolean = true;
     mapZoom: number = 7;
     pasoT: number = 1;
     errorActividadSelected = false;
@@ -113,7 +117,7 @@ export class MapaViewComponent implements OnInit {
     filteredOptions: Observable<Municipio[]>;
     filteredActividades: Observable<any[]>;
     mapasBasefilteredOptions: Observable<MapaBase[]>;
-    capasDiv = true;
+    capasDiv = false;
     actividadesEconomicas: any;
     actividaddSeleccionada: any;
     camposDiamicosMunicipio: any;
@@ -171,30 +175,16 @@ export class MapaViewComponent implements OnInit {
                             }
                         }
                     });
-                    console.log("zoom mayor que 10")
                 } else {
                     this.barraIOpen = false;
-                    if (this.router.url.split("/")[2] === "")
+                    console.log(this.router.url)
+                    console.log(center)
+                    if (center[0] !== -104 && center[1] !== 21.6)
                         this.municipioUnselected();
                 }
             });
-        }, 100)
+        }, 300)
 
-        //console.log(this.idActualIngresado, 'Municipio acutal');
-        this.capasWMS = [
-            {
-                value: 'catastro',
-                label: 'Catastro',
-                url: `${environment.SERVER_ORIGIN_GEO_SERVER}/gwc/service/wms?`,
-                layers: 'VUJ:catastro',
-                tiled: true,
-                visible: true,
-                attribution: 'Gobierno de Jalisco',
-                opacity: 1.0,
-                format: 'image/png8',
-                cqlFilter: 'municipio_id>0'
-            },
-        ]; 
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
         proj4('EPSG:32613');
         this.apivujService.getMunicipios().subscribe(
@@ -381,11 +371,11 @@ export class MapaViewComponent implements OnInit {
     municipioSelected(): void {
 
         this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
-            console.log(r, 'Giros');
             this.girosDisponibles = r;
         });
 
         this.filteredGiros = this.girosCtrl.valueChanges.pipe(startWith(null), map(value => this._filterGiro(value)));
+
 
         this.limpiarMapa()
         this.direccionInput = false;
@@ -402,16 +392,16 @@ export class MapaViewComponent implements OnInit {
 
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
-                const capaswms = this.capasWMS;
-                capaswms[0].cqlFilter = `municipio_id=${this.municipio.id}`;
-                this.capasWMS = [];
+                //const capaswms = this.capasWMS;
+                //capaswms[0].cqlFilter = `municipio_id=${this.municipio.id}`;
+                //this.capasWMS = [];
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
                 const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
                 setTimeout(() => {
-                    this.capasWMS = capaswms;
+                    //this.capasWMS = capaswms;
                     this.aolview.instance.fit(
                         extent, {duration: 500});
                 }, 300);
@@ -432,6 +422,11 @@ export class MapaViewComponent implements OnInit {
 
     barraProcesar(event) {
         this.barraOpen = event;
+    }
+
+    barraCapasToggle() {
+        this.capasDiv = !this.capasDiv
+        console.log("barraCapas")
     }
 
     iniciarTramiteButton(event): void {
@@ -465,15 +460,12 @@ export class MapaViewComponent implements OnInit {
     onClickOverMap(event: any): void {
         const clickCoord4326 = event.coordinate;
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
-        if (this.mapZoom >= 12) {
+        if (this.mapZoom >= 11) {
             if (this.municipio.id > 0 && this.aolInteraction === 'seleccionar_predio' && this.mapZoom >= 18) {
-
-
                 this.actividaddSeleccionada = '';
                 this.datosDinamicosActual = {};
                 this.barraIOpen = false;
                 this.pasoT = 1;
-
                 this.apivujService.getWFSFeature(
                     `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
                 ).subscribe(
@@ -546,7 +538,6 @@ export class MapaViewComponent implements OnInit {
                         //  console.log(error)
                     }
                 );
-                console.log("aqui");
             }
         } else {
             this.aolInteraction === ''
@@ -559,6 +550,7 @@ export class MapaViewComponent implements OnInit {
                         nombre: response.features[0].properties.nombre
                     }
                     this.municipioId = response.features[0].properties.id
+
                     this.municipioSelected()
                 }
             });

@@ -5,13 +5,16 @@
 </app-map-header>
 
 <app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen"
-                 (barra)="barraProcesar($event)" [activeMedia]="activeMedia"></app-map-sidebar>
+                 (barra)="barraProcesar($event)" [activeMedia]="activeMedia" [panelCapasIsOpen]="capasDiv"
+                 (panelCapasStatus)="capasDiv=!capasDiv" [municipioId]="municipio.id">
+</app-map-sidebar>
 
 <app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT"
               [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio"
               [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
-<div class="capas" @animate [@slideInRightTwo]="capasDiv" fxLayout="row" *ngIf="true">
 
+
+<div class="capas" @animate [@slideInRightTwo]="capasDiv" fxLayout="row" *ngIf="municipio.id > 0">
     <div class="left" fxFlex="20%" fxLayoutAlign="center center">
         <button mat-icon-button (click)="capasDiv=!capasDiv">
             <mat-icon *ngIf="!capasDiv">keyboard_arrow_left</mat-icon>
@@ -19,7 +22,15 @@
         </button>
     </div>
     <div class="capas-content" fxFlex="80%">
-        3312295031
+        <div *ngFor="let capa of capasMunicipio">
+            <div>
+                <mat-label>{{ capa.label }}</mat-label>
+                <button mat-icon-button color="primary">
+                    <mat-icon>keyboard_arrow_left</mat-icon>
+                </button>
+            </div>
+        </div>
+
     </div>
 </div>
 
@@ -55,11 +66,11 @@
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
             <span class="title dialog-title">Análisis comercial por giros en área</span>
             <button mat-icon-button (click)="limpiarMapa()" aria-label="Close dialog">
-                    <mat-icon>close</mat-icon>
-                </button>
+                <mat-icon>close</mat-icon>
+            </button>
         </mat-toolbar-row>
     </mat-toolbar>
-    
+
     <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
         <mat-form-field style="width: 100%;">
             <mat-label>Seleccione los giros que desea buscar (máximo 5)</mat-label>
@@ -79,14 +90,14 @@
                 </mat-option>
             </mat-autocomplete>
         </mat-form-field>
-    
+
     </div>
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
-    
+
         <div fxLayout="row" fxLayoutAlign="start start">
             <button mat-button mat-dialog-close (click)="limpiarMapa()">Cancelar</button>
             <button mat-button mat-dialog-close [disabled]="girosSeleccionados.length === 0">Seleccionar</button>
-       
+
         </div>
     </div>
 </ng-template>
@@ -297,7 +308,7 @@
                     </aol-geometry-point>
                     <aol-style>
                         <aol-style-icon
-                            [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
+                                [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
                         </aol-style-icon>
                         <aol-style-circle [radius]="10">
                             <aol-style-stroke [color]="'white'" [width]="2"></aol-style-stroke>
