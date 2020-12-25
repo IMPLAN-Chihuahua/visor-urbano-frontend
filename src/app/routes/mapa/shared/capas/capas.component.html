@@ -1,24 +1,54 @@
-<div class="capas-content" fxFlex="100%">
+<div class="capas-content1" fxFlex="100%">
     <mat-tab-group>
         <mat-tab label="Capas">
 
             <mat-list>
                 <mat-list-item *ngFor="let capa of capasMunicipio; let indice = index">
 
-
-                    <button mat-icon-button color="primary">
-                        <mat-icon>zoom_out_map</mat-icon>
-                    </button>
-                    <button mat-icon-button color="primary" (click)="cambiarOpacidad(indice)">
-                        <mat-icon>brightness_6</mat-icon>
-                    </button>
-
-                    <h3 matLine>{{ capa.label }}</h3>
-                    <mat-checkbox style="margin-left: 12px;" [(ngModel)]="capasMunicipio[indice]['visible']" (change)="updateCapasMunicipio()"></mat-checkbox>
+                    <h3 matLine style="padding: 0 0 0 4px;">
+                        <mat-checkbox style="margin-right: 12px;" [(ngModel)]="capasMunicipio[indice]['visible']" (change)="updateCapasMunicipio()"></mat-checkbox>
+                        <button mat-icon-button color="primary">
+                            <mat-icon>zoom_out_map</mat-icon>
+                        </button>
+                        <button mat-icon-button color="secondary" (click)="cambiarOpacidad(indice)">
+                            <mat-icon>brightness_6</mat-icon>
+                        </button>
+                        {{ capa.label }}
+                    </h3>
+                    <h3 matLine style="margin-top: -10px; padding: 0 4px 0 4px;"><mat-slider style="width: 100%;"></mat-slider></h3>
                 </mat-list-item>
             </mat-list>
         </mat-tab>
-        <mat-tab label="Simbología"> Content 2 </mat-tab>
+        <mat-tab label="Simbología">
+
+            <mat-accordion>
+                <mat-expansion-panel hideToggle>
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            This is the expansion title
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            This is a summary of the content
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <p>This is the primary content of the panel.</p>
+                </mat-expansion-panel>
+                <mat-expansion-panel (opened)="true"
+                                     (closed)="false">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            Self aware panel
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            Currently I am {{true ? 'open' : 'closed'}}
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <p>I'm visible because I am open</p>
+                </mat-expansion-panel>
+            </mat-accordion>
+
+
+        </mat-tab>
 
     </mat-tab-group>
 
