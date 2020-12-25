@@ -50,10 +50,16 @@ input {
 }
 
 
+mat-label.truncate-text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
 
 .capas {
-    width: 300px;
-    height: 300px;
+    // width: 300px;
+    // height: 300px;
     position: fixed;
     z-index: 5;
     background-color: #7EDD76;
@@ -67,15 +73,15 @@ input {
     .left {
         width: 25%;
         height: 100%;
-        padding: 15px;
+        padding: 0;
+        margin-right: 4px;
         display: block;
-        margin: auto;
         text-align: center;
     }
     .capas-content {
         width: 75%;
         height: 100%;
-        padding: 15px;
+        //padding: 15px;
     }
 }
 

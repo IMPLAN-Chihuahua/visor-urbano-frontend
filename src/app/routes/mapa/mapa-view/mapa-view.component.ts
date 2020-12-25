@@ -25,7 +25,7 @@ import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {MatChipInputEvent} from "@angular/material/chips";
 import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
-import { Location } from '@angular/common'
+import {Location} from '@angular/common'
 
 
 @Component({
@@ -179,7 +179,7 @@ export class MapaViewComponent implements OnInit {
                     this.barraIOpen = false;
                     console.log(this.router.url)
                     console.log(center)
-                    if (center[0] !== -104 && center[1] !== 21.6)
+                    if ((center[0] !== -104 && center[1] !== 21.6) || (center[0] !== -103.57951273450524 && center[1] !== 20.852074375277063))
                         this.municipioUnselected();
                 }
             });
@@ -238,6 +238,13 @@ export class MapaViewComponent implements OnInit {
             map(value => typeof value === 'string' ? value : value.label),
             map(label => label ? this._mapaBaseFilter(label) : this.mapasBase.slice())
         );
+    }
+
+
+    refreshMap(): void {
+        console.log("REFRESH")
+        console.log(this.aolmap.instance)
+        console.log("this.capasMunicipio", this.capasMunicipio)
     }
 
 
@@ -725,7 +732,9 @@ export class MapaViewComponent implements OnInit {
                     setTimeout(() => {
                         this.aolInteraction = 'seleccionar_predio';
                         const minimapaurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
-                        this.router.navigate([]).then(result => {  window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`, '_blank'); });
+                        this.router.navigate([]).then(result => {
+                            window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`, '_blank');
+                        });
                     }, 300);
                 })
 
@@ -737,7 +746,9 @@ export class MapaViewComponent implements OnInit {
                         this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
                         const minimapaurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
                         console.log(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
-                        this.router.navigate([]).then(result => {  window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`, '_blank'); });
+                        this.router.navigate([]).then(result => {
+                            window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`, '_blank');
+                        });
                         //window.open();
                     }, 300);
                 })

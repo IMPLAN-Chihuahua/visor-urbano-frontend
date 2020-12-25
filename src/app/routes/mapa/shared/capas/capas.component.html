@@ -1,0 +1,26 @@
+<div class="capas-content" fxFlex="100%">
+    <mat-tab-group>
+        <mat-tab label="Capas">
+
+            <mat-list>
+                <mat-list-item *ngFor="let capa of capasMunicipio; let indice = index">
+
+
+                    <button mat-icon-button color="primary">
+                        <mat-icon>zoom_out_map</mat-icon>
+                    </button>
+                    <button mat-icon-button color="primary" (click)="cambiarOpacidad(indice)">
+                        <mat-icon>brightness_6</mat-icon>
+                    </button>
+
+                    <h3 matLine>{{ capa.label }}</h3>
+                    <mat-checkbox style="margin-left: 12px;" [(ngModel)]="capasMunicipio[indice]['visible']" (change)="updateCapasMunicipio()"></mat-checkbox>
+                </mat-list-item>
+            </mat-list>
+        </mat-tab>
+        <mat-tab label="Simbología"> Content 2 </mat-tab>
+
+    </mat-tab-group>
+
+
+</div>

@@ -21,17 +21,7 @@
             <mat-icon *ngIf="capasDiv">keyboard_arrow_right</mat-icon>
         </button>
     </div>
-    <div class="capas-content" fxFlex="80%">
-        <div *ngFor="let capa of capasMunicipio">
-            <div>
-                <mat-label>{{ capa.label }}</mat-label>
-                <button mat-icon-button color="primary">
-                    <mat-icon>keyboard_arrow_left</mat-icon>
-                </button>
-            </div>
-        </div>
-
-    </div>
+    <app-capas [capasMunicipio]="capasMunicipio"></app-capas>
 </div>
 
 <div class="search-wrapper">
@@ -187,19 +177,18 @@
         </aol-layer-tile>
 
 
-        <aol-layer-tile zIndex="3" *ngFor="let capa of capasMunicipio; let indice = index">
-            <aol-source-tilewms *ngIf="capa.type === 'wms'" [url]="capa.url" [params]="{
+        <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index" [opacity]="capa.opacity">
+            <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url" [params]="{
                                 LAYERS: capa.layers,
                                 FORMAT: capa.format,
                                 SRS: capa.projection,
                                 CRS: capa.projection,
                                 VERSION: capa.version,
-                                OPACITY: capa.opacity,
                                 TILED: true
                                 }">
             </aol-source-tilewms>
-            <aol-source-xyz *ngIf="capa.type === 'xyz' && this.mapZoom > 16" [url]="capa.url"
-                            opaque="false"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16" [url]="capa.url"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url"></aol-source-xyz> -->
         </aol-layer-tile>
 
 

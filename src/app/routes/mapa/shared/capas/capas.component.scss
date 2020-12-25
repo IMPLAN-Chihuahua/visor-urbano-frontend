@@ -1,0 +1,11 @@
+::ng-deep .mat-checkbox .mat-checkbox-frame {
+    transform: scale(1.4);
+}
+
+::ng-deep .mat-checkbox-checked .mat-checkbox-background {
+    transform: scale(1.4);
+}
+
+::ng-deep .theme-default .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+    background-color: #3c4252 !important;
+}
