@@ -240,14 +240,6 @@ export class MapaViewComponent implements OnInit {
         );
     }
 
-
-    refreshMap(): void {
-        console.log("REFRESH")
-        console.log(this.aolmap.instance)
-        console.log("this.capasMunicipio", this.capasMunicipio)
-    }
-
-
     displayFn(municipio: Municipio): string {
         if (municipio) {
             this.municipioId = municipio.id;
