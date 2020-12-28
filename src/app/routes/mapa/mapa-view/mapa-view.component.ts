@@ -476,7 +476,6 @@ export class MapaViewComponent implements OnInit {
                                 //this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
                                 const predio = [];
                                 response.features[0].geometry.coordinates[0].forEach(vert => {
-                                    console.log("vert", vert)
                                     predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
                                 });
                                 this.datosPredio.area_predio = turf.area(turf.polygon([predio]));
@@ -737,7 +736,7 @@ export class MapaViewComponent implements OnInit {
                     setTimeout(() => {
                         this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
                         const minimapaurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
-                        console.log(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
+                        // console.log(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
                         this.router.navigate([]).then(result => {
                             window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`, '_blank');
                         });

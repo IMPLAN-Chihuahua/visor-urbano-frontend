@@ -14,9 +14,11 @@ export class CapasComponent implements OnInit, OnChanges {
     }
 
     updateCapasMunicipio(): void {
-        console.log("this.capasMunicipio updateCapasMunicipio", this.capasMunicipio)
-        this.capaOpacidad = undefined;
-        this.capasMunicipioChange.emit(this.capasMunicipio)
+        if (this.capasMunicipio) {
+            console.log("this.capasMunicipio updateCapasMunicipio", this.capasMunicipio)
+            this.capaOpacidad = undefined;
+            this.capasMunicipioChange.emit(this.capasMunicipio)
+        }
     }
 
     valueChange(): void {

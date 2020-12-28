@@ -44,6 +44,11 @@ export class MapaService {
     return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}campos_public/campo_requisito_tramite/${municipio}`);
   }
 
+  guardarRegistroTramite(data){
+      return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/`,
+          data,
+          {headers:{'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+  }
 
   consultaRequisitos(data){
     return this.httpClient.post<any>(`${environment.SERVER_ORIGIN}consulta_requisitos/requisitos`,data,{headers:{'Content-Type': 'application/json'}});

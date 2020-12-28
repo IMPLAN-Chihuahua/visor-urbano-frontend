@@ -20,6 +20,7 @@ export class InfoComponent implements OnInit {
   @Input('barraIOpen') barraIOpen: any;
   @Input('municipio') municipio: any;
   @Input('DatosPredio') datosPredio: DatosPredio;
+  @Input('predioCoords') predioCoords: any;
   @Input('datosDinamicosActual') datosDinamicosActual: any= {};
   @Input('pasoT') pasoT: number = 1;
   @Input('camposDiamicosMunicipio') camposDiamicosMunicipio: any;
@@ -66,6 +67,12 @@ predioForm2: FormGroup;
 iniciarTramite(): void {
   this.pasoT = 2;
   this.createFromPredio();
+}
+guardarPoligono(): void {
+    const data = {folio: 666, geom: {"type": "Polygon", "coordinates": [this.predioCoords]}}
+    this.apivujService.guardarRegistroTramite(data).subscribe(response => {
+        console.log(response)
+    })
 }
 createFromPredio() {
   this.predioForm = this._formBuilder.group({
