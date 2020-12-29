@@ -14,6 +14,7 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { IniciarTramiteComponent } from './iniciar-tramite/iniciar-tramite.component';
 
 
+
 const routes: Routes = [
   { path: '', component: TramiteComponent },
   { path: 'iniciar-tramite', component: IniciarTramiteComponent }

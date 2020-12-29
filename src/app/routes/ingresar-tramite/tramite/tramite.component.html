@@ -32,7 +32,38 @@
               </mat-expansion-panel-header>
               <div class="pt-20">
 
-                  <p>This is the primary content of the panel.</p>
+                <form  class="formulario"   [formGroup]="roleForm"> 
+                
+                
+                  <div fxLayout="row" fxLayoutAlign="start start" *ngFor="let control of dynamicFormArray">
+            
+                    <div [ngSwitch]="control.type">
+
+                          <div *ngSwitchCase="'input'">
+                           
+                         
+                          </div>
+                          <div *ngSwitchCase="'file'">
+                            <mat-form-field class="example-full-width">
+                              <mat-label>{{control.name}}</mat-label>
+                              <input matInput  formControlName="{{control.name}}" placeholder="Ex. Pizza" value="Sushi">
+                            </mat-form-field>
+
+                          </div>
+                          <div *ngSwitchCase="'radio'">
+
+                          </div>
+                          <div *ngSwitchCase="'select'">
+                           
+
+                          </div>
+                      </div>
+                   
+                  </div>
+                
+                 
+              </form>
+                 
               </div>
             </mat-expansion-panel>
             <mat-expansion-panel >
@@ -44,7 +75,6 @@
                 </mat-panel-description>
               </mat-expansion-panel-header>
               <div class="pt-20">
-
                   <p>This is the primary content of the panel.</p>
               </div>
             </mat-expansion-panel>

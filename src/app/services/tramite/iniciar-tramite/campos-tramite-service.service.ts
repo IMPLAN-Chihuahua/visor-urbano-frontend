@@ -1,0 +1,23 @@
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { TokenService } from '@core/authentication/token.service';
+import { Observable } from 'rxjs';
+import { environment } from '@env/environment';
+@Injectable({
+  providedIn: 'root'
+})
+export class CamposTramiteServiceService {
+
+  constructor(private http: HttpClient, private _token: TokenService) { }
+  
+
+  getCamposDinamicos(): Observable<any[]> { 
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get<any[]>(environment.SERVER_ORIGIN +`campos`,httpOptions);
+  }
+
+}

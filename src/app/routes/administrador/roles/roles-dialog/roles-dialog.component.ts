@@ -24,7 +24,7 @@ export class RolesDialogComponent implements OnInit {
   }
 
   ngOnInit ():void{     
-    this.dialogTitle = this._data.dialogTitle || '';  
+    this.dialogTitle = this._data.dialogTitle ||  '';  
     if(this._data.action == 'new'){
     }else{
       this.modelRole = this._data.role;
@@ -59,7 +59,6 @@ export class RolesDialogComponent implements OnInit {
             confirmButtonText: 'Ok'
         });
       })
-    }
-    
+    } 
   }
 }
