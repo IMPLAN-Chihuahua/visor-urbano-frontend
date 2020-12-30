@@ -13,30 +13,61 @@ export class TramiteComponent implements OnInit {
   dynamicFormArray : any;
   public roleForm   :FormGroup;
   questions: any[];
+  questions2: any[];
+  questions3:any[];
+  contador:number = 0;
 
   constructor(private HttpClient     :HttpClient, 
              private fb              : FormBuilder,
-             private _campoDinamico   : CamposTramiteServiceService) { }
-  ngOnInit(): void {
-    this.getCamposDinamicos();
-    let group: any = {};
+             private _campoDinamico   : CamposTramiteServiceService) {
 
+              this.getCamposDinamicos();
+              console.log('constructor'); 
+      }
+
+
+
+  async ngAfterViewInit() {  
+    console.log('ngAfterViewInit'); 
+    let group: any = {}; 
+    this.questions2 = await this.GetCurrentUserInformation(); //  
+    this.questions2['data'];
+  
+  /*  setTimeout(() => this.questions2['data'].forEach(input_template => { 
+      group[input_template.name] = [];  
+    }), 3000);*/
+
+    var my_object = this.questions2['data'].reduce(function(prev, curr) {
+      prev[curr.name] = [];
+      return prev;
+    }, {});
+
+    this.questions3 = my_object;
+   // console.log(my_object);
+
+
+   
+  
+  }
+
+  ngAfterViewChecked(){
+    console.log('ngAfterViewChecked'); 
+   
+    if (this.questions3 !== undefined) {
+   
+      if(this.contador++ == 0){
+        console.log('_______contador');
+        console.log(this.questions3);
+        this.roleForm =   this.fb.group(this.questions3);
     
-    setTimeout(function(){ 
+      }else{
+      }
 
-    console.log(this.questions);
-     /* this.questions.forEach(input_template => { 
-          group[input_template.name] = new FormControl('');  
-       })*/   
-    },3000);
-    //  setTimeout(() => this.initForm(), 2000);
-    //  console.log(group);
-    //  this.roleForm = new FormGroup(group);
-    //  this.roleForm =   this.fb.group(group);
-    //  
-
-    /*this.roleForm =   this.fb.group({ 
-
+   
+      console.log('undeninido');
+      
+    }
+    var myCar = {
       acta_constitutiva_moral: [],
       acta_constitutiva_moral_arrendatario:[],
       acta_contitutiva_persona_moral:[],
@@ -57,40 +88,40 @@ export class TramiteComponent implements OnInit {
       foto_fuera:[],
       foto_inmueble:[],
       foto_inmueble_2:[]
-     
-    });*/
+  }; 
+  
+  }
+  async ngAfterContentInit() {  
+  
+    
 
+}
+
+  ngOnInit(): void {
+
+   
   }
 
-  private initForm(): void {
-    let group: any = {};
-    this.questions.forEach(input_template => {
-   //   group[input_template.name] = new FormControl('');  
-    })
 
-   //  console.log(group);
-   //this.roleForm = new FormGroup(group);
- //   this.roleForm =   this.fb.group(group);
-  
-      
-  
+
+  public GetCurrentUserInformation(): Promise<any>{
+    return this._campoDinamico.getCamposDinamicos().toPromise()
   }
 
   getCamposDinamicos(){
 
-
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        console.log(res.data);
-        this.questions = res.data;;
+      
+        this.questions = res.data;
         this.dynamicFormArray = res.data;
+      //  console.log(this.questions);
       },
       error => {
     
         console.log(error);
       }
     );
-
   }
 
 }

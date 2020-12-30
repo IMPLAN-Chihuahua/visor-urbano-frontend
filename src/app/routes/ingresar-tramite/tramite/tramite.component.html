@@ -40,7 +40,10 @@
                     <div [ngSwitch]="control.type">
 
                           <div *ngSwitchCase="'input'">
-                           
+                            <mat-form-field class="example-full-width">
+                              <mat-label>{{control.name}}</mat-label>
+                              <input matInput  formControlName="{{control.name}}" placeholder="Ex. Pizza" value="Sushi">
+                            </mat-form-field>
                          
                           </div>
                           <div *ngSwitchCase="'file'">
@@ -51,11 +54,11 @@
 
                           </div>
                           <div *ngSwitchCase="'radio'">
+                          
 
                           </div>
                           <div *ngSwitchCase="'select'">
-                           
-
+                          
                           </div>
                       </div>
                    

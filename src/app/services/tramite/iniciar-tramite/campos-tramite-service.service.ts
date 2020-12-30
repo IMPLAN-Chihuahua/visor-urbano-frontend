@@ -10,6 +10,7 @@ export class CamposTramiteServiceService {
 
   constructor(private http: HttpClient, private _token: TokenService) { }
   
+  
 
   getCamposDinamicos(): Observable<any[]> { 
     const httpOptions = {
@@ -17,7 +18,7 @@ export class CamposTramiteServiceService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get<any[]>(environment.SERVER_ORIGIN +`campos`,httpOptions);
+    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos`,httpOptions);
   }
 
 }
