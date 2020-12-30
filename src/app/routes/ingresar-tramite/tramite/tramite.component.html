@@ -32,7 +32,7 @@
               </mat-expansion-panel-header>
               <div class="pt-20">
 
-                <form  class="formulario"   [formGroup]="roleForm"> 
+                <form  class="formulario"   [formGroup]="roleForm"  (submit)="saveRequisito()"> 
                 
                 
                   <div fxLayout="row" fxLayoutAlign="start start" *ngFor="let control of dynamicFormArray">
@@ -55,7 +55,7 @@
                           </div>
                           <div *ngSwitchCase="'radio'">
                           
-
+                            <input class="ng-hide" id="input-file-id" multiple type="file" />
                           </div>
                           <div *ngSwitchCase="'select'">
                           
@@ -63,7 +63,9 @@
                       </div>
                    
                   </div>
-                
+                  <button  mat-button class="save-button"  aria-label="SAVE">
+                    Agregar
+                </button>
                  
               </form>
                  

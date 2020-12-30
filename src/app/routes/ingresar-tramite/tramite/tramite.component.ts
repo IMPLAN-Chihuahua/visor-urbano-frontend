@@ -22,52 +22,23 @@ export class TramiteComponent implements OnInit {
              private _campoDinamico   : CamposTramiteServiceService) {
 
               this.getCamposDinamicos();
-              console.log('constructor'); 
+           
+              
       }
 
 
 
-  async ngAfterViewInit() {  
-    console.log('ngAfterViewInit'); 
-    let group: any = {}; 
-    this.questions2 = await this.GetCurrentUserInformation(); //  
-    this.questions2['data'];
   
-  /*  setTimeout(() => this.questions2['data'].forEach(input_template => { 
-      group[input_template.name] = [];  
-    }), 3000);*/
+      saveRequisito(){
+        console.log(this.roleForm.value);
+      }
 
-    var my_object = this.questions2['data'].reduce(function(prev, curr) {
-      prev[curr.name] = [];
-      return prev;
-    }, {});
+async ngOnInit() {
+  this.questions2 = await this.GetCurrentUserInformation(); //  
+ 
 
-    this.questions3 = my_object;
-   // console.log(my_object);
-
-
-   
-  
-  }
-
-  ngAfterViewChecked(){
-    console.log('ngAfterViewChecked'); 
-   
-    if (this.questions3 !== undefined) {
-   
-      if(this.contador++ == 0){
-        console.log('_______contador');
-        console.log(this.questions3);
-        this.roleForm =   this.fb.group(this.questions3);
     
-      }else{
-      }
-
-   
-      console.log('undeninido');
-      
-    }
-    var myCar = {
+  /*  var myCar = {
       acta_constitutiva_moral: [],
       acta_constitutiva_moral_arrendatario:[],
       acta_contitutiva_persona_moral:[],
@@ -88,18 +59,16 @@ export class TramiteComponent implements OnInit {
       foto_fuera:[],
       foto_inmueble:[],
       foto_inmueble_2:[]
-  }; 
+  }; */
+ 
+  var my_object = this.questions2['data'].reduce(function(prev, curr) {
+    prev[curr.name] = [];
+    return prev;
+  }, {});
+
+  this.questions3 = my_object;
+  this.roleForm =   this.fb.group(my_object);
   
-  }
-  async ngAfterContentInit() {  
-  
-    
-
-}
-
-  ngOnInit(): void {
-
-   
   }
 
 
