@@ -158,7 +158,7 @@ export class FuseUtils
     }
 
     public static getCleanedString(cadena): string{
-        var specialChars = "!@#$^&%*()+=-[]\/{}|:<>?,.";
+        var specialChars = "!@#$^&%*()+=-[]\/{}|:<>?,.´";
      
         for (var i = 0; i < specialChars.length; i++) {
             cadena= cadena.replace(new RegExp("\\" + specialChars[i], 'gi'), '');
@@ -170,6 +170,7 @@ export class FuseUtils
         cadena = cadena.replace(/ó/gi,"o");
         cadena = cadena.replace(/ú/gi,"u");
         cadena = cadena.replace(/ñ/gi,"n");
+        //cadena = cadena.replace(/ /gi,"");
         return cadena;
      }
 }

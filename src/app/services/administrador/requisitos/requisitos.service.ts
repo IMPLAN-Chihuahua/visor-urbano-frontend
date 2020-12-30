@@ -40,23 +40,17 @@ export class RequisitosService {
   }
 
 
-  storeRequisitos(model:Requisitos) {
-    if (model.id) {
-        delete model.name;  
-        const httpOptions = {
-          headers: new HttpHeaders({
-            'Authorization': this._token.get().token,
-          }),
-        };
-        return this.http.put<Requisitos[]>(environment.SERVER_ORIGIN +`campos/${model.id}`,model,httpOptions);
-    }else{ 
-     
+  storeRequisitos(model) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<Requisitos[]>(environment.SERVER_ORIGIN +`campos`,model,httpOptions);
+    if (model.id) {
+        delete model.name;    
+        return this.http.put<any[]>(environment.SERVER_ORIGIN +`campos/${model.id}`,model,httpOptions);
+    }else{ 
+    return this.http.post<any[]>(environment.SERVER_ORIGIN +`campos`,model,httpOptions);
   }
    
   }

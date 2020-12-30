@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
@@ -12,37 +12,16 @@ import { RequisitosDialogComponent } from '../requisitos-dialog/requisitos-dialo
   styleUrls: ['./requisitos-list.component.scss']
 })
 export class RequisitosListComponent implements OnInit {
-
-  columns: MtxGridColumn[] = [
-    {
-      header: 'Descripción',
-      field: 'description',
-    },
-    { header: 'Fundamento', field: 'fundamento', },
-    { header: 'Tipo campo',  field: 'type',formatter:(data)=>this.getType(data.type)},
-    { header: 'Opciones',  field: 'opciones',formatter:(data)=>this.getOpciones(data.opciones), width:'250px'},
-    { header: 'Condición',  field: 'condicion_visible'},
-    { header: 'Requerido',   field: 'requerido'},
-    { header: 'Paso',   field: 'step'},
-    {
-      header: 'Acciones',
-      field: 'acciones',
-      type: 'button',
-      buttons: [
-      { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create', click:(data)=>this.editRequisito(data) },
-      //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
-      ],
-    }
-    
-  ];
+  @ViewChild('statusRow', { static: true }) statusRow: TemplateRef<any>;
+  columns: MtxGridColumn[] = [];
 
 
-  updateUser=false;
+  updateUser = false;
   list = [];
   total = 0;
   isLoading = true;
   page = 0;
-  editId=0;
+  editId = 0;
   query = {
     order: 'desc',
     page: 0,
@@ -51,78 +30,139 @@ export class RequisitosListComponent implements OnInit {
   constructor(
     private _matDialog: MatDialog,
     private _requisitos: RequisitosService
-    ) { }
+  ) { }
 
- 
-    ngOnInit(): void {
-      this.getData();
-    }
 
-    getDisabled(data):boolean{
-      if(data==0){
-        return true;
-      }return false;
+  ngOnInit(): void {
+    this.columns = [{
+      header: 'Descripción',
+      field: 'description',
+    },
+    { header: 'Fundamento', field: 'fundamento', },
+    { header: 'Tipo campo', field: 'type', formatter: (data) => this.getType(data.type) },
+    { header: 'Opciones', field: 'opciones', formatter: (data) => this.getOpciones(data.opciones), width: '200px' },
+    { header: 'Requerido', field: 'requerido', formatter: (data) => this.getRequeridoF(data.requerido) },
+    { header: 'Condición', field: 'condicion_visible' },
+    { header: 'Paso', field: 'step', formatter: (data) => this.getStepF(data.step) },
+    { header: 'Estatus', field: 'existe', cellTemplate: this.statusRow },
+    {
+      header: 'Acciones',
+      field: 'acciones',
+      type: 'button',
+      buttons: [
+        { type: 'icon', tooltip: 'Editar', color: 'primary', text: 'Editar', icon: 'create', click: (data) => this.editRequisito(data) },
+        //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
+      ],
     }
-    getType(data){
-      switch (data) {
-        case 'file':
-            return 'Archivo'
-          break;
-        case 'radio':
+    ];
+    this.getData();
+  }
+  onStatus(d, event) {
+    console.log(d, event);
+  }
+  getRequeridoF(data) {
+    switch (data) {
+      case 1:
+        return 'Siempre';
+        break;
+      case 2:
+        return 'Parametros personalizados';
+        break;
+      case 3:
+        return 'Otro';
+        break;
+
+      default:
+        break;
+    }
+  }
+  getStepF(data) {
+    switch (data) {
+      case 1:
+        return 'Solicitante';
+        break;
+      case 2:
+        return 'Predio';
+        break;
+      case 3:
+        return 'Establecimiento';
+        break;
+
+      default:
+        break;
+    }
+  }
+  getDisabled(data): boolean {
+    if (data == 0) {
+      return true;
+    } return false;
+  }
+  getType(data) {
+    switch (data) {
+      case 'file':
+        return 'Archivo'
+        break;
+      case 'radio':
         return 'Opciones';
-        break;  
-      
-        default:
-          break;
-      }
+        break;
+      case 'select':
+        return 'Selector';
+        break;
+      case 'input':
+        return 'Campo de texto';
+        break;
+
+      default:
+        break;
     }
-    getOpciones(data){
-      const arrayDeCadenas = data.split(',');
-      if(arrayDeCadenas.length>1){
-        let li='';
-        for (var i=0; i < arrayDeCadenas.length; i++) {
-           li+=`<li>${arrayDeCadenas[i]}</li>`;
-        }
-        return li;
-      }else{
-        return '';
+  }
+  getOpciones(data) {
+    const arrayDeCadenas = data.split(',');
+    if (arrayDeCadenas.length > 1) {
+      let li = '';
+      for (var i = 0; i < arrayDeCadenas.length; i++) {
+        li += `<li>${arrayDeCadenas[i]}</li>`;
       }
-     
+      return li;
+    } else {
+      return '';
     }
 
-  editRequisito(requisito): void{  
-      this.dialogRef = this._matDialog.open(RequisitosDialogComponent, {
-          panelClass: 'role-form-dialog',
-          data      : {
-            requisito,
-            action: 'edit'
-          }
-      });
-      this.dialogRef.afterClosed()
-          .subscribe((response: FormGroup) => {
-          });
   }
 
-    getNextPage(e: PageEvent) {
-      console.log(e);
-      this.page = e.pageIndex + 1;
-      this.query.page = e.pageIndex;
-      this.getData();
-    }
-  
-    getData() {
-      this.isLoading = true;
-      this._requisitos.getRequisitos(this.page).subscribe(
-        (res: any) => {
-          console.log(res);
-          this.total =res.total;
-          this.list = res.data;
-          this.isLoading = false;
-        },
-        error => {
-          this.isLoading = false;
-          console.log(error);
-        }
-      );
-    }
+  editRequisito(requisito): void {
+    this.dialogRef = this._matDialog.open(RequisitosDialogComponent, {
+      panelClass: 'role-form-dialog',
+      data: {
+        requisito,
+        action: 'edit'
+      }
+    });
+    this.dialogRef.afterClosed()
+      .subscribe((response: FormGroup) => {
+      });
+  }
+
+  getNextPage(e: PageEvent) {
+    console.log(e);
+    this.page = e.pageIndex + 1;
+    this.query.page = e.pageIndex;
+    this.getData();
+  }
+
+  getData() {
+    this.isLoading = true;
+    this._requisitos.getRequisitos(this.page).subscribe(
+      (res: any) => {
+        console.log(res);
+        this.total = res.total;
+        this.list = res.data;
+        this.isLoading = false;
+      },
+      error => {
+        this.isLoading = false;
+        console.log(error);
+      }
+    );
+  }
 }
