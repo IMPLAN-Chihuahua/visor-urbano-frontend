@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
@@ -14,7 +14,6 @@ import { RequisitosDialogComponent } from '../requisitos-dialog/requisitos-dialo
 export class RequisitosListComponent implements OnInit {
   @ViewChild('statusRow', { static: true }) statusRow: TemplateRef<any>;
   columns: MtxGridColumn[] = [];
-
 
   updateUser = false;
   list = [];

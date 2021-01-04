@@ -81,5 +81,14 @@ export class RolesService {
       return this.http.delete<Role[]>(environment.SERVER_ORIGIN +`roles/${model.id}`,httpOptions);
     }
 
+    getRoleMunicipaly(){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN +`roles/roleMunicipio`,httpOptions);
+    }
+
   
 }
