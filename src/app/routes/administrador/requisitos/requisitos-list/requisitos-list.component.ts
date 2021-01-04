@@ -20,6 +20,7 @@ export class RequisitosListComponent implements OnInit {
   list = [];
   total = 0;
   isLoading = true;
+  disabledCheck=false;
   page = 0;
   editId = 0;
   query = {
@@ -50,16 +51,25 @@ export class RequisitosListComponent implements OnInit {
       field: 'acciones',
       type: 'button',
       buttons: [
-        { type: 'icon', tooltip: 'Editar', color: 'primary', text: 'Editar', icon: 'create', click: (data) => this.editRequisito(data) },
+        { type: 'icon', tooltip: 'Editar', color: 'primary', text: 'Editar',iif:(data)=> data.id_municipio, icon: 'create', click: (data) => this.editRequisito(data) },
         //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
       ],
     }
     ];
     this.getData();
   }
-  onStatus(d, event) {
-    console.log(d, event);
+
+  onStatus(id_campo,id_requisito,$event) {
+    //console.log($event);
+    //return;
+    this.disabledCheck=true;
+    this._requisitos.postRequisitoChange(id_campo,id_requisito || 0).subscribe(rest=>{
+      console.log(rest);
+      this.disabledCheck=false;
+      this.getData();
+    });
   }
+
   getRequeridoF(data) {
     switch (data) {
       case 1:
@@ -76,6 +86,7 @@ export class RequisitosListComponent implements OnInit {
         break;
     }
   }
+
   getStepF(data) {
     switch (data) {
       case 1:
@@ -92,11 +103,13 @@ export class RequisitosListComponent implements OnInit {
         break;
     }
   }
+
   getDisabled(data): boolean {
     if (data == 0) {
       return true;
     } return false;
   }
+
   getType(data) {
     switch (data) {
       case 'file':
@@ -116,8 +129,9 @@ export class RequisitosListComponent implements OnInit {
         break;
     }
   }
+
   getOpciones(data) {
-    const arrayDeCadenas = data.split(',');
+    const arrayDeCadenas = data.split('|');
     if (arrayDeCadenas.length > 1) {
       let li = '';
       for (var i = 0; i < arrayDeCadenas.length; i++) {
@@ -140,6 +154,7 @@ export class RequisitosListComponent implements OnInit {
     });
     this.dialogRef.afterClosed()
       .subscribe((response: FormGroup) => {
+        this.getData();
       });
   }
 
@@ -151,7 +166,9 @@ export class RequisitosListComponent implements OnInit {
   }
 
   getData() {
+    window.scroll(0, 0);
     this.isLoading = true;
+    document.querySelector(`.header`).scrollIntoView();
     this._requisitos.getRequisitos(this.page).subscribe(
       (res: any) => {
         console.log(res);

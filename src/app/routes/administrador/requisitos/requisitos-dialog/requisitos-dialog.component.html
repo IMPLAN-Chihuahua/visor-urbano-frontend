@@ -44,7 +44,7 @@
                     <mat-option value="input">Campo de texto</mat-option>
                     <mat-option value="boolean">Verdadero o falso</mat-option>
                     <mat-option value="select">Selector</mat-option>
-                    <mat-option value="opciones">Opciones (Radios)</mat-option>
+                    <mat-option value="radio">Opciones (Radios)</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
@@ -120,7 +120,7 @@
                         <mat-label>Condición</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                         <mat-select formControlName="propiedad_condicion" name="requerido">
-                            <mat-option value="0">Sin condicion</mat-option>
+                            <mat-option value="0" selected>Sin condición</mat-option>
                             <mat-option value="mayor">Mayor o Igual a</mat-option>
                             <mat-option value="menor">Menor o Igual a</mat-option>
                         </mat-select>
@@ -128,7 +128,7 @@
                     <mat-form-field appearance="outline" fxFlex="50">
                         <mat-label>Metros cuadrados</mat-label>
                         <mat-icon matSuffix class="secondary-text">number</mat-icon>
-                        <input name="propiedad_metros" formControlName="propiedad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.propiedad_condicion!='0'">
+                        <input name="propiedad_metros" formControlName="propiedad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.propiedad_condicion!='0'" [disabled]="roleForm.value.propiedad_condicion=='0'">
                     </mat-form-field>
                 </div>
             </div>
@@ -142,7 +142,7 @@
                         <mat-label>Condición</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                         <mat-select formControlName="actividad_condicion" name="">
-                            <mat-option value="0">Sin condicion</mat-option>
+                            <mat-option value="0" selected>Sin condición</mat-option>
                             <mat-option value="mayor">Mayor o Igual a</mat-option>
                             <mat-option value="menor">Menor o Igual a</mat-option>
                         </mat-select>
@@ -150,7 +150,7 @@
                     <mat-form-field appearance="outline" fxFlex="50">
                         <mat-label>Metros cuadrados</mat-label>
                         <mat-icon matSuffix class="secondary-text">number</mat-icon>
-                        <input name="actividad_metros" formControlName="actividad_metros" autocomplete="off" type="number" matInput>
+                        <input name="actividad_metros" formControlName="actividad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.actividad_condicion!='0'" [disabled]="roleForm.value.actividad_condicion=='0'">
                     </mat-form-field>
                 </div>
             </div>
@@ -161,8 +161,8 @@
                     <mat-form-field appearance="outline" fxFlex="100">
                         <mat-label>Condición</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                        <mat-select name="caracter_solicitante_condicion" formControlName="caracter_solicitante_condicion">
-                            <mat-option value="0">Sin condicion</mat-option>
+                        <mat-select name="caracter_solicitante_condicion" multiple formControlName="caracter_solicitante_condicion">
+                            <!--<mat-option value="0" selected>Sin condición</mat-option>-->
                             <mat-option value="propietario">Propietario</mat-option>
                             <mat-option value="arrendatario">Arrendatario</mat-option>
                             <mat-option value="carta poder">Carta poder</mat-option>
@@ -178,8 +178,8 @@
                     <mat-form-field appearance="outline" fxFlex="100">
                         <mat-label>Condición</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                        <mat-select name="tipo_persona_condicion" formControlName="tipo_persona_condicion">
-                            <mat-option value="0">Sin condicion</mat-option>
+                        <mat-select name="tipo_persona_condicion" multiple formControlName="tipo_persona_condicion">
+                            <!--  <mat-option value="0" selected>Sin condición</mat-option>-->
                             <mat-option value="Fisica">Fisica</mat-option>
                             <mat-option value="Moral">Moral</mat-option>
                         </mat-select>

@@ -60,11 +60,12 @@ export class DefaultInterceptor implements HttpInterceptor {
     setTimeout(() => this.router.navigateByUrl(url));
   }
 
+
   private handleOkReq(event: HttpEvent<any>): Observable<any> {
     if (event instanceof HttpResponse) {
       const body: any = event.body;
      // console.log(body);
-      //this._splash.hide();
+     // this._splash.hide();
       // failure: { code: **, msg: 'failure' }
       // success: { code: 0,  msg: 'success', data: {} }
       if (body && event.status !== 0) {
@@ -83,7 +84,7 @@ export class DefaultInterceptor implements HttpInterceptor {
     //console.log(error);
     switch (error.status) {
       case 401:
-        this.goto(`auth/login`);
+       //this.goto(`/login`);
         if(this.token.get()){
           Swal.fire({
             title:'Sesión expirada',
@@ -93,6 +94,7 @@ export class DefaultInterceptor implements HttpInterceptor {
           });
         }
         this.token.clear();
+        setTimeout(() => window.location.href = '/login');
         break;
       case 403:
       case 404:

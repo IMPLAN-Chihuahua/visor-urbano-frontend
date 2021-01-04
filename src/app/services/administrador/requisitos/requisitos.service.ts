@@ -52,7 +52,22 @@ export class RequisitosService {
     }else{ 
     return this.http.post<any[]>(environment.SERVER_ORIGIN +`campos`,model,httpOptions);
   }
+
+  
    
+  }
+  postRequisitoChange(id_campo,id_requisito=0){
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    let data = {
+      id_campo,
+      id_requisito
+    };
+    return this.http.post<any[]>(environment.SERVER_ORIGIN +`campos/requisitoChange`,data,httpOptions);
+  
   }
 
 }
