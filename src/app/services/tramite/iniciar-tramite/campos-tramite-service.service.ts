@@ -10,7 +10,15 @@ export class CamposTramiteServiceService {
 
   constructor(private http: HttpClient, private _token: TokenService) { }
   
-  
+  public upload(formData,nombre_campo) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/1-1-2021/${nombre_campo}`, formData, httpOptions);  
+  }
+    
 
   getCamposDinamicos(): Observable<any[]> { 
     const httpOptions = {

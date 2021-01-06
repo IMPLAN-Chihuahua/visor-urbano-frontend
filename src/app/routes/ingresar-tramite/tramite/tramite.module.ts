@@ -15,6 +15,7 @@ import { IniciarTramiteComponent } from './iniciar-tramite/iniciar-tramite.compo
 
 
 
+
 const routes: Routes = [
   { path: '', component: TramiteComponent },
   { path: 'iniciar-tramite', component: IniciarTramiteComponent }
