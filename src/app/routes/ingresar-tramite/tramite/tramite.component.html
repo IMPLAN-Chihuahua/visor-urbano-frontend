@@ -37,9 +37,7 @@
                             </mat-form-field>
                           </div>
                           <div *ngSwitchCase="'file'">
-                            <!--<button type="button" mat-raised-button (click)="fileInput.click()">Seleccionar {{control.description}}   <mat-icon>attach_file</mat-icon></button>
-                            <input hidden (change)="onFileSelected()" formControlName="{{control.name}}" #fileInput type="file"  multiple="multiple" id="file">-->
-                            <div>                    
+                          <div>                    
                              <ul>  
                                  <li *ngFor="let file of files">  
                                  <div  *ngIf="file.nombre_campo ==  control.name">
@@ -117,29 +115,7 @@
               <div class="pt-30">
                 <div fxLayout="row" fxLayoutAlign="start start" *ngFor="let control of dynamicFormArray">
                
-                  <div [ngSwitch]="control.type" *ngIf="control.step==2">
-
-                        <div *ngSwitchCase="'input'">
-                          <mat-form-field class="example-full-width">
-                            <mat-label>{{control.description}}</mat-label>
-                            <input matInput  formControlName="{{control.name}}" placeholder="" value="">
-                          </mat-form-field>
-                       
-                        </div>
-                        <div *ngSwitchCase="'file'">
-                          <mat-form-field class="example-full-width">
-                            <mat-label>{{control.description}}</mat-label>
-                            <input matInput   placeholder="" value="">
-                          </mat-form-field>
-
-                        </div>
-                        <div *ngSwitchCase="'radio'">
-                            <input type="file" #fileInput id="fileUpload" name="fileUpload" multiple="multiple" accept="image/*" style="display:none;" />
-                        </div>
-                        <div *ngSwitchCase="'select'">
-                        
-                        </div>
-                  </div>
+               
                 </div>
               </div>
             </mat-expansion-panel>
@@ -154,35 +130,7 @@
               <div class="pt-20">
                 <div fxLayout="row" fxLayoutAlign="start start" *ngFor="let control of dynamicFormArray">
                
-                  <div [ngSwitch]="control.type" *ngIf="control.step==3">
-
-                        <div *ngSwitchCase="'input'">
-                          <mat-form-field class="example-full-width">
-                            <mat-label>{{control.description}}</mat-label>
-                            <input matInput  formControlName="{{control.name}}" placeholder="" value="">
-                          </mat-form-field>
-                       
-                        </div>
-                        <div *ngSwitchCase="'file'">
-                          <mat-form-field class="example-full-width">
-                            <mat-label>{{control.description}}</mat-label>
-                            <input matInput   placeholder="" value="">
-                            
-                          </mat-form-field>
-
-                        </div>
-                        <div *ngSwitchCase="'radio'">
-                        
-                          <button type="button" mat-raised-button (click)="fileInput.click()">Choose File</button>
-                          <input hidden (change)="onFileSelected()" #fileInput type="file" id="file">
-
-
-                        </div>
-                        <div *ngSwitchCase="'select'">
-                        
-                        </div>
-                  </div>
-                 
+           
                 </div>
               </div>
             </mat-expansion-panel>
@@ -197,42 +145,7 @@
               <div class="pt-20">
                 <div fxLayout="row" fxLayoutAlign="start start" *ngFor="let control of dynamicFormArray">
                   
-                  <div [ngSwitch]="control.type" *ngIf="control.step ==4">
-
-                        <div *ngSwitchCase="'input'">
-                          <mat-form-field class="example-full-width">
-                            <mat-label>{{control.name}}</mat-label>
-                            <input matInput  formControlName="{{control.name}}" placeholder="" value="Sushi">
-                          </mat-form-field>
-                       
-                        </div>
-                        <div *ngSwitchCase="'file'">
-                          <mat-form-field class="example-full-width">
-                            <mat-label>{{control.name}}</mat-label>
-                            <input matInput   placeholder="" value="Sushi">
-                          </mat-form-field>
-
-                        </div>
-                        <div *ngSwitchCase="'radio'">
-                        
-                          <div><mat-card>  
-                            <mat-card-content>  
-                                
-                            </mat-card-content>  
-                            <mat-card-actions>  
-                                <button mat-button color="warn">  
-                                    <mat-icon>file_upload</mat-icon>  
-                                    Upload  
-                                </button>  
-                            </mat-card-actions>  
-                        </mat-card>
-                        <input type="file"  id="fileUpload" name="fileUpload" multiple="multiple" accept="image/*" style="display:none;" /></div>
-                       
-                        </div>
-                        <div *ngSwitchCase="'select'">
-                        
-                        </div>
-                  </div>
+                  
                 </div>
               </div>
             </mat-expansion-panel>
