@@ -1,41 +1,52 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { fuseAnimations } from '@fuse/animations';
-import { Observable } from 'rxjs';
+import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
+import {fuseAnimations} from '@fuse/animations';
+import {Observable} from 'rxjs';
 
 @Component({
-  selector: 'app-map-sidebar',
-  templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss'],
-  animations: fuseAnimations
+    selector: 'app-map-sidebar',
+    templateUrl: './sidebar.component.html',
+    styleUrls: ['./sidebar.component.scss'],
+    animations: fuseAnimations
 })
 export class SidebarComponent implements OnInit {
-  @Input('activeMedia') activeMedia: any;
-  @Input('barraIOpen') barraIOpen: any;
-  @Input('barraInfoOpen') barraInfoOpen: any=false;
+    @Input('activeMedia') activeMedia: any;
+    @Input('barraIOpen') barraIOpen: any;
+    @Input('barraInfoOpen') barraInfoOpen: any = false;
+    @Input() panelCapasIsOpen: boolean;
+    @Input() municipioId: number = 0;
 
-  @Output() barra = new EventEmitter<boolean>();
-  @Output() newTramite = new EventEmitter<boolean>();
-  barraI = false;
-  constructor() { }
+    @Output() barra = new EventEmitter<boolean>();
+    @Output() newTramite = new EventEmitter<boolean>();
+    @Output() panelCapasStatus = new EventEmitter<boolean>();
+    barraI = false;
 
-  ngOnInit(): void {
-    console.log(this.activeMedia);
-  //  this.activeMedia.pipe(r=> r).subscribe(respuesta => console.log(respuesta));
-  if (this.activeMedia == 'xs') {
-    // this.removeActive();
- } else {
-  //   this.addActive();
-     this.barraI = true;
- }
-  }
+    constructor() {
+    }
 
-  removeActive(){
-    this.barraI=false;
-    this.barra.emit(false);
-  }
+    ngOnInit(): void {
+        console.log(this.activeMedia);
+        //  this.activeMedia.pipe(r=> r).subscribe(respuesta => console.log(respuesta));
+        if (this.activeMedia == 'xs') {
+            // this.removeActive();
+        } else {
+            //   this.addActive();
+            this.barraI = true;
+        }
+    }
 
-  iniciarTramiteButton(): void {
-    this.newTramite.emit(true);
-}
+    removeActive() {
+        this.barraI = false;
+        this.barra.emit(false);
+    }
+
+    iniciarTramiteButton(): void {
+        this.newTramite.emit(true);
+    }
+
+    panelCapasButton(): void {
+        this.panelCapasIsOpen = !this.panelCapasIsOpen
+        console.log("this.panelCapasIsOpen", this.panelCapasIsOpen)
+        this.panelCapasStatus.emit(this.panelCapasIsOpen);
+    }
 
 }
