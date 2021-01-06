@@ -84,9 +84,12 @@ export class TramiteComponent implements OnInit {
         console.log(this.roleForm.value);
       }
 
-      onClick(e) {
-        console.log(e);  
-        const fileUpload = this.fileUpload.nativeElement;fileUpload.onchange = () => {  
+      onClick(e,e2) {
+        console.log(e,e2);
+          
+        console.log(this.fileUpload.nativeElement);
+        const fileUpload = this.fileUpload.nativeElement;
+        fileUpload.onchange = () => {  
         for (let index = 0; index < fileUpload.files.length; index++)  
         {  
          const file = fileUpload.files[index];

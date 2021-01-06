@@ -28,22 +28,48 @@
               </mat-expansion-panel-header>
               <div class="pt-40">
                   <div fxLayout="row" fxLayoutAlign="start start" *ngFor="let control of dynamicFormArray">
+               
                     <div [ngSwitch]="control.type" *ngIf="control.step==1">
                           <div *ngSwitchCase="'input'">
                             <mat-form-field class="example-full-width">
                               <mat-label>{{control.description}}</mat-label>
                               <input matInput formControlName="{{control.name}}" placeholder="" value="Sushi">
                             </mat-form-field>
-                         
                           </div>
                           <div *ngSwitchCase="'file'">
-                          <!--  <button type="button" mat-raised-button (click)="fileInput.click()">Seleccionar {{control.description}}   <mat-icon>attach_file</mat-icon></button>
+                            <!--<button type="button" mat-raised-button (click)="fileInput.click()">Seleccionar {{control.description}}   <mat-icon>attach_file</mat-icon></button>
                             <input hidden (change)="onFileSelected()" formControlName="{{control.name}}" #fileInput type="file"  multiple="multiple" id="file">-->
+                            <div>                    
+                             <ul>  
+                                 <li *ngFor="let file of files">  
+                                 <div  *ngIf="file.nombre_campo ==  control.name">
+                                   <mat-progress-bar [value]="file.progress"></mat-progress-bar>  
+                                   <span id="file-label">  
+                                         {{file.nombre_campo}} --  {{control.name}}
+                                   </span>
+                                 </div>  
+                                 </li>  
+                               </ul>
+                               <button type="button" 
+                                       mat-raised-button  
+                                       (click)="onClick(control.name)">
+                                       Seleccionar {{control.description}}  normal ----
+                                  <mat-icon>attach_file</mat-icon>
+                               </button>     
+                               <input type="file"
+                                      #fileUpload 
+                                      id="fileUpload"
+                                      name="fileUpload"
+                                      multiple="multiple"
+                                      accept="image/*"
+                                      style="display:none;" /> 
+                             </div>
                             <br>
                           </div>
                          <div *ngSwitchCase="'multifile'">
+                          {{control.type}}
                           <div style="text-align:center; margin-top: 100px; ">                    
-                            <ul>  
+                           <!-- <ul>  
                               <li *ngFor="let file of files">  
                               <div  *ngIf="file.nombre_campo ==  control.name">
                                 <mat-progress-bar [value]="file.progress"></mat-progress-bar>  
@@ -52,13 +78,14 @@
                                 </span>
                               </div>  
                               </li>  
-                            </ul> 
+                            </ul> -->
+                            {{control.nombre}}
                             <button type="button" 
                                     mat-raised-button  
                                     (click)="onClick(control.name)">
                                     Seleccionar {{control.description}}  Multiple ----
                                <mat-icon>attach_file</mat-icon>
-                              </button>     
+                            </button>     
                             <input type="file"
                                    #fileUpload 
                                    id="fileUpload"
@@ -67,7 +94,7 @@
                                    accept="image/*"
                                    style="display:none;" />
                           </div>
-                        </div>
+                          </div>
                           <div *ngSwitchCase="'select'">
                           
                           </div>
