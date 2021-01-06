@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
 
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { PageEvent } from '@angular/material/paginator';
@@ -7,6 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { RequisitosDialogComponent } from './requisitos-dialog/requisitos-dialog.component';
 import { FormGroup } from '@angular/forms';
 import { fuseAnimations } from '@fuse/animations';
+import { RequisitosListComponent } from './requisitos-list/requisitos-list.component';
 
 @Component({
   templateUrl: './requisitos.component.html',
@@ -15,10 +16,11 @@ import { fuseAnimations } from '@fuse/animations';
   animations   : fuseAnimations
 })
 export class RequisitosComponent implements OnInit {
-
+  @ViewChild(RequisitosListComponent) list: RequisitosListComponent;
  
   constructor(
-    private _matDialog: MatDialog
+    private _matDialog: MatDialog,
+    
     ) { }
     dialogRef;
   ngOnInit(): void {
@@ -38,7 +40,7 @@ export class RequisitosComponent implements OnInit {
       });
       this.dialogRef.afterClosed()
           .subscribe((response: FormGroup) => {
-
+            this.list.getData();
           });
   }
 }

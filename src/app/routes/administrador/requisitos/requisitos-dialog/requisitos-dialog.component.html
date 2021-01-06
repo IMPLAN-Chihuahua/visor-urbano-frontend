@@ -120,15 +120,15 @@
                         <mat-label>Condición</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                         <mat-select formControlName="propiedad_condicion" name="requerido">
-                            <mat-option value="0" selected>Sin condición</mat-option>
-                            <mat-option value="mayor">Mayor o Igual a</mat-option>
-                            <mat-option value="menor">Menor o Igual a</mat-option>
+                            <mat-option value="0" selected>No aplica</mat-option>
+                            <mat-option value=">=">Mayor o Igual a</mat-option>
+                            <mat-option value="<=">Menor o Igual a</mat-option>
                         </mat-select>
                     </mat-form-field>
-                    <mat-form-field appearance="outline" fxFlex="50">
+                    <mat-form-field appearance="outline" fxFlex="50" *ngIf="roleForm.value.propiedad_condicion!='0'">
                         <mat-label>Metros cuadrados</mat-label>
                         <mat-icon matSuffix class="secondary-text">number</mat-icon>
-                        <input name="propiedad_metros" formControlName="propiedad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.propiedad_condicion!='0'" [disabled]="roleForm.value.propiedad_condicion=='0'">
+                        <input name="propiedad_metros" formControlName="propiedad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.propiedad_condicion!='0'">
                     </mat-form-field>
                 </div>
             </div>
@@ -142,15 +142,15 @@
                         <mat-label>Condición</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                         <mat-select formControlName="actividad_condicion" name="">
-                            <mat-option value="0" selected>Sin condición</mat-option>
-                            <mat-option value="mayor">Mayor o Igual a</mat-option>
-                            <mat-option value="menor">Menor o Igual a</mat-option>
+                            <mat-option value="0" selected>No aplica</mat-option>
+                            <mat-option value=">=">Mayor o Igual a</mat-option>
+                            <mat-option value="<=">Menor o Igual a</mat-option>
                         </mat-select>
                     </mat-form-field>
-                    <mat-form-field appearance="outline" fxFlex="50">
+                    <mat-form-field appearance="outline" fxFlex="50" *ngIf="roleForm.value.actividad_condicion!='0'">
                         <mat-label>Metros cuadrados</mat-label>
                         <mat-icon matSuffix class="secondary-text">number</mat-icon>
-                        <input name="actividad_metros" formControlName="actividad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.actividad_condicion!='0'" [disabled]="roleForm.value.actividad_condicion=='0'">
+                        <input name="actividad_metros" formControlName="actividad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.actividad_condicion!='0'">
                     </mat-form-field>
                 </div>
             </div>
@@ -163,9 +163,9 @@
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                         <mat-select name="caracter_solicitante_condicion" multiple formControlName="caracter_solicitante_condicion">
                             <!--<mat-option value="0" selected>Sin condición</mat-option>-->
-                            <mat-option value="propietario">Propietario</mat-option>
-                            <mat-option value="arrendatario">Arrendatario</mat-option>
-                            <mat-option value="carta poder">Carta poder</mat-option>
+                            <mat-option value="Propietario">Propietario</mat-option>
+                            <mat-option value="Arrendatario">Arrendatario</mat-option>
+                            <mat-option value="Carta poder">Carta poder</mat-option>
                         </mat-select>
                     </mat-form-field>
                 </div>
@@ -236,7 +236,10 @@
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Dependencias involucradas</mat-label>
                     <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                    <input name="dependencias" formControlName="dependencias" matInput required>
+                    <mat-select name="dependencias" multiple formControlName="dependencias">
+                        <!--<mat-option value="0" selected>Sin condición</mat-option>-->
+                        <mat-option *ngFor="let dependencia of dependenciaList" [value]="dependencia.id">{{dependencia.name}}</mat-option>
+                    </mat-select>
                 </mat-form-field>
             </div>
         </blockquote>

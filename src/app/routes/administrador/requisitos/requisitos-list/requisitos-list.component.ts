@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
@@ -14,7 +14,6 @@ import { RequisitosDialogComponent } from '../requisitos-dialog/requisitos-dialo
 export class RequisitosListComponent implements OnInit {
   @ViewChild('statusRow', { static: true }) statusRow: TemplateRef<any>;
   columns: MtxGridColumn[] = [];
-
 
   updateUser = false;
   list = [];
@@ -41,9 +40,9 @@ export class RequisitosListComponent implements OnInit {
     },
     { header: 'Fundamento', field: 'fundamento', },
     { header: 'Tipo campo', field: 'type', formatter: (data) => this.getType(data.type) },
-    { header: 'Opciones', field: 'opciones', formatter: (data) => this.getOpciones(data.opciones), width: '200px' },
+    { header: 'Opciones', field: 'opciones', formatter: (data) => this.getOpciones(data.opciones), width: '250px' },
     { header: 'Requerido', field: 'requerido', formatter: (data) => this.getRequeridoF(data.requerido) },
-    { header: 'Condición', field: 'condicion_visible' },
+    { header: 'Condición', field: 'condicion_visible',formatter:(data)=> this.getCondicion(data), width: '320px' },
     { header: 'Paso', field: 'step', formatter: (data) => this.getStepF(data.step) },
     { header: 'Estatus', field: 'existe', cellTemplate: this.statusRow },
     {
@@ -142,6 +141,69 @@ export class RequisitosListComponent implements OnInit {
       return '';
     }
 
+  }
+  getCondicion(data){
+    const {condicion_visible,id_municipio} = data;
+    if(condicion_visible && id_municipio!=0){
+      const arrayCondicion = condicion_visible.match(/\(([^)]+)\)/g);
+      const condicionOY = condicion_visible.includes(') || (');
+      let textCondicion=`${condicionOY ? 'Cuando se aplice cualquiera de los siguientes parametros' : 'Cuando se apliquen todos los parametros'}`;
+      if(arrayCondicion.length==0){
+        return "Algo a ocurrido";
+      }else{
+        console.log(arrayCondicion);
+        
+        for (let i = 0; i < arrayCondicion.length; i++) {
+          
+          const element = arrayCondicion[i];
+        //  console.log("Element: ", element);
+          if(element.includes('>=') || element.includes('<=')){
+            let condicion = element.split('=');
+           // console.log(condicion);
+              let condicionNombre = condicion[0].match(/\/(\w*)/g)[0].replace('/','');
+              let valorCondicion = condicion[1].replace(')','').replace(' ','');
+              textCondicion +=`<li>
+                                    ${condicionNombre.includes('superficie_propiedad') ?'Superficie de la propiedad' :'Superficie de la actividad'}
+                                    ${element.includes('>=') ? 'Mayor a ' :' Menor a '} ${valorCondicion}
+                              </li> `;
+          }else if(element.includes('==')){
+            if(element.includes('caracter') || element.includes('tipo_persona')){
+              if(element.includes('||')){
+                let arrayCaracter = element.split('||');
+                //console.log(arrayCaracter);
+                let condicionTextCaracter="(";
+                  for (let i = 0; i < arrayCaracter.length; i++) {
+                    const elementCaracter = arrayCaracter[i].split('==');
+                    let condicionNombre = elementCaracter[0].match(/\/(\w*)/g)[0].replace('/','');
+                    let valorCondicion = elementCaracter[1].replace(')','').replace(' ','').replace(/'/gi,"");
+                    condicionTextCaracter += `'${valorCondicion}' `;
+                  }
+                  condicionTextCaracter +=")"
+                  textCondicion +=`<li>
+                                    Cuando el ${element.includes('tipo_persona') ? 'Tipo de persona' : 'caracter del solicitante '} sea  ${condicionTextCaracter}
+                              </li>`;
+              }else{
+
+              }
+            }/*else if(element.includes('tipo_persona')){
+              if(element.includes('||')){
+
+              }else{
+                
+              }
+            }*/
+
+          }
+        }
+      } 
+      return textCondicion;
+      return `${textCondicion} // ${condicion_visible}`
+      return condicion_visible;
+    }else if(condicion_visible){
+      return "Condicion pre establecida";
+    }else{
+      return "-";
+    }
   }
 
   editRequisito(requisito): void {

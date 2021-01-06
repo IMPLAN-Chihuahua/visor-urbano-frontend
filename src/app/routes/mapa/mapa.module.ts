@@ -20,6 +20,7 @@ import { HeaderComponent } from './shared/header/header.component';
 import { SidebarComponent } from './shared/sidebar/sidebar.component';
 import { SheetDibujarComponent } from './shared/sheet-dibujar/sheet-dibujar.component';
 import { DialogComercialComponent } from './shared/dialog-comercial/dialog-comercial.component';
+import { CapasComponent } from './shared/capas/capas.component';
 
 const routes = [
     {
@@ -38,14 +39,15 @@ const routes = [
 
 @NgModule({
     declarations: [
-      MapaComponent,
-      MapaViewComponent,
-      DialogSuccessComponent,
-      InfoComponent,
-      HeaderComponent,
-      SidebarComponent,
-      SheetDibujarComponent,
-      DialogComercialComponent
+        MapaComponent,
+        MapaViewComponent,
+        DialogSuccessComponent,
+        InfoComponent,
+        HeaderComponent,
+        SidebarComponent,
+        SheetDibujarComponent,
+        DialogComercialComponent,
+        CapasComponent,
     ],
     imports     : [
         RouterModule.forChild(routes),

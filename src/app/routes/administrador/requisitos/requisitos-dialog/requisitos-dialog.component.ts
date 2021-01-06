@@ -32,6 +32,7 @@ import { Observable } from "rxjs";
 import { COMMA, ENTER } from "@angular/cdk/keycodes";
 import { MatChipInputEvent } from "@angular/material/chips";
 import { FuseUtils } from "@fuse/utils/index";
+import { RolesService } from '../../../../services/administrador/roles/roles.service';
 
 @Component({
     templateUrl: "./requisitos-dialog.component.html",
@@ -52,9 +53,11 @@ export class RequisitosDialogComponent implements OnInit {
         private fb: FormBuilder,
         private requisitoService: RequisitosService,
         private _matDialog: MatDialog,
-        private _requisitos: RequisitosService
+        private _requisitos: RequisitosService,
+        private _role: RolesService
     ) {
         this.action = _data.action;
+        console.log(_data);
         // this.filteredFruits = this.fruitCtrl.valueChanges.pipe(
         //   startWith(null),
         //     map((fruit: string | null) => fruit ? this._filter(fruit) : this.allFruits.slice()));
@@ -72,6 +75,7 @@ export class RequisitosDialogComponent implements OnInit {
     filteredGiros: Observable<any[]>;
     girosDisponibles: any;
     girosSeleccionados: string[] = [];
+    dependenciaList:[]=[];
     @ViewChild("giroInput") giroInput: ElementRef<HTMLInputElement>;
     @ViewChild("auto") matAutocomplete: MatAutocomplete;
 
@@ -79,7 +83,9 @@ export class RequisitosDialogComponent implements OnInit {
         if (this._data.action == "new") {
         } else {
             this.modelRequsito = this._data.requisito;
+            console.log(this.modelRequsito);
         }
+        this.getRoleMunicipio();
         this._requisitos.getGirosAdmin().subscribe((r) => {
             console.log(r);
             this.girosDisponibles = r.data;
@@ -98,19 +104,19 @@ export class RequisitosDialogComponent implements OnInit {
             //giros : this.fb.array([]),
             description: [this.modelRequsito.description, Validators.required],
             secuencia: [this.modelRequsito.secuencia, Validators.required],
-            requerido: [this.modelRequsito.requerido, Validators.required],
+            requerido: [this.modelRequsito.requerido.toString(), Validators.required],
             condicion_visible: [this.modelRequsito.condicion_visible],
             campo_afectado: [this.modelRequsito.campo_afectado],
             tipo_tramite: [this.modelRequsito.tipo_tramite],
-            step: [this.modelRequsito.step, Validators.required],
+            step: [this.modelRequsito.step.toString(), Validators.required],
             description_rec: [
                 this.modelRequsito.description_rec,
                 Validators.required,
             ],
             check_dependencia: [false],
-            propiedad_condicion: [],
+            propiedad_condicion: ['0'],
             propiedad_metros: [],
-            actividad_condicion: [],
+            actividad_condicion: ['0'],
             actividad_metros: [],
             caracter_solicitante_condicion: [],
             tipo_persona_condicion: [],
@@ -123,6 +129,7 @@ export class RequisitosDialogComponent implements OnInit {
         console.log(this.roleForm);
         let form = this.roleForm.value;
         let data = {
+            id:this._data.requisito.id || 0,
             name: "",
             type: "",
             description: "",
@@ -136,6 +143,9 @@ export class RequisitosDialogComponent implements OnInit {
             condicion_visible: "",
             campo_afectado: "",
             tipo_tramite: "",
+            condicion_dependencia:"",
+            condicion_giro:"",
+
         };
         this.errors = [];
         if (form.type == "select" || form.type == "opciones") {
@@ -189,7 +199,7 @@ export class RequisitosDialogComponent implements OnInit {
                       "Agregar metros a la condición de la propiedad"
                   );
                   }else{
-                    condicionText = `(/superficie_propiedad ${form.propiedad_condicion} ${form.propiedad_metros}) ${condicionPersonalizados} `;
+                    condicionText += `(/superficie_propiedad ${form.propiedad_condicion} ${form.propiedad_metros}) ${condicionPersonalizados} `;
                   }
                 }
                 if(form.actividad_condicion!='0'){
@@ -198,14 +208,39 @@ export class RequisitosDialogComponent implements OnInit {
                       "Agregar metros a la condición de la actividad"
                   );
                   }else{
-                    condicionText = `(/superficie ${form.actividad_condicion} ${form.actividad_metros}) ${condicionPersonalizados} `;
+                    condicionText += `(/superficie ${form.actividad_condicion} ${form.actividad_metros}) ${condicionPersonalizados} `;
                   }
                 }
                 if(form.caracter_solicitante_condicion !='0'){
-                  condicionText = `(/caracter == ${form.actividad_condicion} ) ${condicionPersonalizados} `;
+                  let caracterText="( ",leng=form.caracter_solicitante_condicion.length;
+                  if(leng==1){
+                    condicionText += `(/caracter == '${form.caracter_solicitante_condicion}' ) ${condicionPersonalizados} `;
+                  }else if(leng>1){
+                    for (let i = 0; i < leng; i++) {
+                      caracterText += (leng == i+1) ? `/caracter == '${form.caracter_solicitante_condicion[i]}' ) ${condicionPersonalizados} ` :  ` /caracter == '${form.caracter_solicitante_condicion[i]}' ||`;
+                    }
+                    condicionText += caracterText;
+                  }
                 }
                 if(form.tipo_persona_condicion !='0'){
-                  condicionText = `(/tipo_persona_condicion == ${form.actividad_condicion} ) ${condicionPersonalizados} `;
+                  let tipoPersonaText="( ",leng=form.tipo_persona_condicion.length;
+                  if(leng==1){
+                    condicionText = `(/tipo_persona_condicion == '${form.tipo_persona_condicion}' ) `;
+                  }else if(leng>1){
+                    for (let i = 0; i < leng; i++) {
+                      tipoPersonaText += (leng == i+1) ? ` /tipo_persona == '${form.tipo_persona_condicion[i]}' ) ` :  ` /tipo_persona == '${form.caracter_solicitante_condicion[i]}' ||`;
+                    }
+                    condicionText += tipoPersonaText;
+                  }
+                  
+                }
+                data.condicion_visible = btoa(condicionText);
+                if(this.girosSeleccionados.length){
+                  data.condicion_giro = this.girosSeleccionados.toString();
+                }
+
+                if(form.dependencias.length){
+                  data.condicion_dependencia = form.dependencias.toString();
                 }
                 console.log(data);
                 console.groupEnd();
@@ -303,6 +338,13 @@ export class RequisitosDialogComponent implements OnInit {
         }
         this.matDialogRef.close();
     }
+    getRoleMunicipio(){
+      this._role.getRoleMunicipaly().subscribe((r:any)=>{
+        if(r.data.length){
+          this.dependenciaList = r.data;
+        }
+      },e=>console.error(e))
+    }
 
     newRole(): void {
         /*
@@ -317,6 +359,8 @@ export class RequisitosDialogComponent implements OnInit {
                 dialogTitle: "Agregar Rol",
             },
         });
-        this.dialogRef.afterClosed().subscribe((response: FormGroup) => {});
+        this.dialogRef.afterClosed().subscribe((response: FormGroup) => {
+          this.getRoleMunicipio();
+        });
     }
 }

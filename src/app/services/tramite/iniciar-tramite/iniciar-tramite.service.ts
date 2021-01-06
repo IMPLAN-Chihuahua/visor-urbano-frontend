@@ -37,9 +37,5 @@ export class IniciarTramiteService {
     };
     return this.http.get<ConsultaRequisitos[]>(environment.SERVER_ORIGIN +`requisitos_validar/folio/${folio}`,httpOptions);
   }
-
-
-
   
-
 }
