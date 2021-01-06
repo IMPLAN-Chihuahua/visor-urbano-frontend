@@ -8,7 +8,7 @@ export class Requisitos {
     public fundamento: string;
     public opciones: [];
     public opciones_desc: string;
-    public step: number;
+    public step: string;
     public secuencia: number;
     public requerido: number;
     public condicion_visible: string;

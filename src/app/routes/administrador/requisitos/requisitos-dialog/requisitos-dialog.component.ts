@@ -57,6 +57,7 @@ export class RequisitosDialogComponent implements OnInit {
         private _role: RolesService
     ) {
         this.action = _data.action;
+        console.log(_data);
         // this.filteredFruits = this.fruitCtrl.valueChanges.pipe(
         //   startWith(null),
         //     map((fruit: string | null) => fruit ? this._filter(fruit) : this.allFruits.slice()));
@@ -82,6 +83,7 @@ export class RequisitosDialogComponent implements OnInit {
         if (this._data.action == "new") {
         } else {
             this.modelRequsito = this._data.requisito;
+            console.log(this.modelRequsito);
         }
         this.getRoleMunicipio();
         this._requisitos.getGirosAdmin().subscribe((r) => {
@@ -102,11 +104,11 @@ export class RequisitosDialogComponent implements OnInit {
             //giros : this.fb.array([]),
             description: [this.modelRequsito.description, Validators.required],
             secuencia: [this.modelRequsito.secuencia, Validators.required],
-            requerido: [this.modelRequsito.requerido, Validators.required],
+            requerido: [this.modelRequsito.requerido.toString(), Validators.required],
             condicion_visible: [this.modelRequsito.condicion_visible],
             campo_afectado: [this.modelRequsito.campo_afectado],
             tipo_tramite: [this.modelRequsito.tipo_tramite],
-            step: [this.modelRequsito.step, Validators.required],
+            step: [this.modelRequsito.step.toString(), Validators.required],
             description_rec: [
                 this.modelRequsito.description_rec,
                 Validators.required,
