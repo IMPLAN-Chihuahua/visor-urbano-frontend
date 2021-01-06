@@ -12,17 +12,21 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { IniciarTramiteComponent } from './iniciar-tramite/iniciar-tramite.component';
+import { ResumenComponent } from './resumen/resumen.component';
 
 
 
 
 const routes: Routes = [
   { path: '', component: TramiteComponent },
-  { path: 'iniciar-tramite', component: IniciarTramiteComponent }
+  { path: 'iniciar-tramite', component: IniciarTramiteComponent },
+  { path: 'resumen', component: ResumenComponent }
+
+
 ];
 
 @NgModule({
-  declarations: [TramiteComponent, IniciarTramiteComponent],
+  declarations: [TramiteComponent, IniciarTramiteComponent, ResumenComponent],
   imports: [
     CommonModule,
     TranslateModule,
