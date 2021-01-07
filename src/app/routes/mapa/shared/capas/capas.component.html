@@ -1,48 +1,38 @@
-<div class="capas-content1" fxFlex="100%">
-    <mat-tab-group>
-        <mat-tab label="Capas">
+<mat-tab-group>
+    <mat-tab label="Capas">
 
-            <mat-list>
-                <mat-list-item *ngFor="let capa of capasMunicipio; let indice = index">
-                    <h3 matLine style="padding: 0 0 0 4px;">
-                        <mat-checkbox style="margin-right: 12px;" [(ngModel)]="capasMunicipio[indice]['visible']"
-                                      (change)="updateCapasMunicipio()"></mat-checkbox>
-                        <button mat-icon-button color="primary">
+        <mat-list>
+            <mat-list-item *ngFor="let capa of capasMunicipio; let indice = index">
+                <h3 matLine style="padding: 0 0 0 4px;">
+                    <mat-checkbox style="margin-right: 12px;" [(ngModel)]="capasMunicipio[indice]['visible']" (change)="updateCapasMunicipio()"></mat-checkbox>
+                    <button mat-icon-button color="primary">
                             <mat-icon>zoom_out_map</mat-icon>
                         </button>
-                        <button mat-icon-button color="secondary" (click)="capaOpacidad = indice">
+                    <button mat-icon-button color="secondary" (click)="capaOpacidad = indice">
                             <mat-icon>brightness_6</mat-icon>
-                        </button>
+                        </button> {{ capa.label }}
+                </h3>
+                <h3 matLine *ngIf="capaOpacidad === indice;" style="margin-top: -10px; padding: 0 4px 0 4px;">
+                    <mat-slider (input)="valueChange()" style="width: 100%;" [(ngModel)]="capasMunicipio[indice]['opacity']" min="0" max="1" step="0.05" (change)="updateCapasMunicipio()"></mat-slider>
+                </h3>
+            </mat-list-item>
+        </mat-list>
+    </mat-tab>
+    <mat-tab label="Simbología">
+
+        <mat-accordion>
+            <mat-expansion-panel *ngFor="let capa of capasMunicipio|filter:'wms'; let indice = index">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
                         {{ capa.label }}
-                    </h3>
-                    <h3 matLine *ngIf="capaOpacidad === indice;" style="margin-top: -10px; padding: 0 4px 0 4px;">
-                        <mat-slider (input)="valueChange()" style="width: 100%;"
-                                    [(ngModel)]="capasMunicipio[indice]['opacity']" min="0" max="1" step="0.05"
-                                    (change)="updateCapasMunicipio()"></mat-slider>
-                    </h3>
-                </mat-list-item>
-            </mat-list>
-        </mat-tab>
-        <mat-tab label="Simbología">
-
-            <mat-accordion>
-                <mat-expansion-panel *ngFor="let capa of capasMunicipio|filter:'wms'; let indice = index">
-                    <mat-expansion-panel-header>
-                        <mat-panel-title>
-                            {{ capa.label }}
-                        </mat-panel-title>
-                    </mat-expansion-panel-header>
-                    <img *ngIf="capa.url.endsWith('?')"
-                         src="{{ capa.url }}service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
-                    <img *ngIf="!capa.url.endsWith('?')"
-                         src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
-                </mat-expansion-panel>
-            </mat-accordion>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+                <img *ngIf="capa.url.endsWith('?')" src="{{ capa.url }}service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
+                <img *ngIf="!capa.url.endsWith('?')" src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
+            </mat-expansion-panel>
+        </mat-accordion>
 
 
-        </mat-tab>
+    </mat-tab>
 
-    </mat-tab-group>
-
-
-</div>
+</mat-tab-group>

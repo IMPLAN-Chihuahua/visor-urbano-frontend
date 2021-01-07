@@ -27,6 +27,7 @@ import { MunicipioListComponent } from './municipios/municipio-list/municipio-li
 import { DialogMunicipioComponent } from './municipios/dialog-municipio/dialog-municipio.component';
 import { MunicipioFormComponent } from './municipios/municipio-form/municipio-form.component';
 import { DialogUserRoleComponent } from './usuarios/dialog-user-role/dialog-user-role.component';
+import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 
 const routes = [
     {
@@ -86,7 +87,8 @@ const routes = [
         MatFormFieldModule,
         MatIconModule,
         MatInputModule,
-        CommonModule
+        CommonModule,
+        ScrollToModule.forRoot(),
     ],
     exports     : [
         UsuariosComponent
