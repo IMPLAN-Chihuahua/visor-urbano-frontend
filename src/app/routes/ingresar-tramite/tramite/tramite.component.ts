@@ -3,9 +3,10 @@ import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import {FormBuilder,Validator,FormGroup, FormArray, FormControl} from '@angular/forms';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { group } from 'console';
-import { of } from 'rxjs';  
+import { Observable, of } from 'rxjs';  
 import { HttpEventType, HttpErrorResponse } from '@angular/common/http';
 import { catchError, map } from 'rxjs/operators';  
+
 
 @Component({
   selector: 'app-tramite',
@@ -13,152 +14,179 @@ import { catchError, map } from 'rxjs/operators';
   styleUrls: ['./tramite.component.scss']
 })
 export class TramiteComponent implements OnInit {
-  dynamicFormArray : any;
-  public roleForm   :FormGroup;
-  questions: any[];
-  questions2: any[];
-  questions3:any[];
-  contador:number = 0;
-  @ViewChild("fileUpload", {static: false}) fileUpload: ElementRef;files  = [];  
-  
+ 
+  filterForm: FormGroup;
+  filterFields: any[];
+  questions2: [];
+  imageChangedEvent: any = {
+  };
+  croppedImage: any = {
+  };
   constructor(private HttpClient     :HttpClient, 
              private fb              : FormBuilder,
              private _campoDinamico   : CamposTramiteServiceService) {
+              this.filterForm = this.fb.group({
+                test:[null]
+              }); 
+              this._campoDinamico.getCamposDinamicos().subscribe(
+                (res: any) => {
+                this.questions2 = JSON.parse(JSON.stringify(res.data));
+            /*  
+                this.filterFields = [
+                 
+                  {
+                    name: "--",
+                    description: "",
+                    group: [
+                     
+                      {
+                        name: "firstname",
+                        description: "First Name",
+                        type: "text"
+                      },
+                      {
+                        name: "lastname",
+                        description: "Last Name",
+                        type: "text"
+                      },
+                      {
+                        name: "phone",
+                        description: "Phone Number",
+                        type: "text"
+                      },
+                      {
+                        name: "citizenshipCountry",
+                        description: "Country",
+                        type: "text"
+                      },
+                      {
+                        name: "citizenshipCountry",
+                        description: "Country",
+                        type: "radio"
+                      },
+                      {
+                        campo_afectado: "",
+                        condicion_visible: "",
+                        created_at: null,
+                        deleted_at: null,
+                        description: "CURP del solicitante",
+                        description_rec: "",
+                        existe: null,
+                        fundamento: "",
+                        id: 19,
+                        id_municipio: 0,
+                        name: "CURP",
+                        opciones: "",
+                        opciones_desc: "",
+                        requerido: 1,
+                        secuencia: 5,
+                        status: 1,
+                        step: 1,
+                        tipo_tramite: "",
+                        type: "input",
+                        updated_at: null
+                      }
+                      ,
+                      {
+                        campo_afectado2: "",
+                        condicion_visible: "",
+                        created_at: null,
+                        deleted_at: null,
+                        description: "CURP del solicitante",
+                        description_rec: "",
+                        existe: null,
+                        fundamento: "",
+                        id: 19,
+                        id_municipio: 0,
+                        name: "CURP2",
+                        opciones: "",
+                        opciones_desc: "",
+                        requerido: 12,
+                        secuencia: 52,
+                        status: 12,
+                        step: 12,
+                        tipo_tramite: "",
+                        type: "file",
+                        updated_at: null
+                      }
+                    ]
+                  }
+                 
+                ];
+        */ 
+                this.filterForm = this.generateFilterForm();      
+                },
+                error => {
+                 
+                }
+              );
 
-              this.getCamposDinamicos();
-           
-              
+             // this.getCamposDinamicos();
+                     
       }
-
-
-      onFileSelected() {
-        const inputNode: any = document.querySelector('#file');
-       
-        if (typeof (FileReader) !== 'undefined') {
-          const reader = new FileReader();
-          console.log(reader);
-          reader.onload = (e: any) => {
-             console.log(e.target.result);
-          };
-          console.log(inputNode.files[0]);
-      
-          reader.readAsArrayBuffer(inputNode.files[0]);
-        }
-      }
-
-
-      uploadFile(file,argument) {  
-        var nombre_campo= argument[0].nombre_campo;
-        const formData = new FormData();  
-        formData.append('file', file.data);  
-        file.inProgress = true;  
-        this._campoDinamico.upload(formData,nombre_campo).pipe(  
-          map(event => {  
-            switch (event.type) {  
-              case HttpEventType.UploadProgress:  
-                file.progress = Math.round(event.loaded * 100 / event.total);  
-                break;  
-              case HttpEventType.Response:  
-                return event;  
-            }  
-          }),  
-          catchError((error: HttpErrorResponse) => {  
-            file.inProgress = false;  
-            return of(`${file.data.name} upload failed.`);  
-          })).subscribe((event: any) => {  
-            if (typeof (event) === 'object') {  
-              console.log(event.body);  
-            }  
-          });  
-      }
-
-  
-      private uploadFiles(argument) {  
-        this.fileUpload.nativeElement.value = '';  
-        this.files.forEach(file => {  
-            this.uploadFile(file,argument);  
-        });  
-    }
-
-      saveRequisito(){
-        console.log(this.roleForm.value);
-      }
-
-      onClick(e,e2) {
-        console.log(e,e2);
-          
-        console.log(this.fileUpload.nativeElement);
-        const fileUpload = this.fileUpload.nativeElement;
-        fileUpload.onchange = () => {  
-        for (let index = 0; index < fileUpload.files.length; index++)  
-        {  
-         const file = fileUpload.files[index];
-         console.log(file.name);  
-         this.files.push({ data: file, inProgress: false, progress: 0, name: file.name,nombre_campo:e});  
-        }  
-          this.uploadFiles(this.files);  
-        };  
-        fileUpload.click();  
-    }
-
-async ngOnInit() {
-  this.questions2 = await this.GetCurrentUserInformation(); //  
- 
-
     
-  /*  var myCar = {
-      acta_constitutiva_moral: [],
-      acta_constitutiva_moral_arrendatario:[],
-      acta_contitutiva_persona_moral:[],
-      alineamiento_numero_oficial:[],
-      alta_hacienda_jalisco:[],
-      alta_hacienda_sat:[],
-      anuencia:[],
-      arrendatario_rad:[],
-      carta_poder_rad:[],
-      carta_poder_simple_testigos:[],
-      comprobante_negocio:[],
-      comprobante_titular:[],
-      contrato_agua:[],
-      contrato_arrendamiento:[],
-      CURP:[],
-      documento_propiedad:[],
-      formato_tesoreria:[],
-      foto_fuera:[],
-      foto_inmueble:[],
-      foto_inmueble_2:[]
-  }; */
- 
-  var my_object = this.questions2['data'].reduce(function(prev, curr) {
-    prev[curr.name] = [];
-    return prev;
-  }, {});
-
-  this.questions3 = my_object;
-  this.roleForm =   this.fb.group(my_object);
+      public GetCurrentUserInformation(): Promise<any>{
+        return this._campoDinamico.getCamposDinamicos().toPromise()
+      }
+    
+   async ngAfterViewInit() {    
+       // this.questions2 = await this.GetCurrentUserInformation(); //
   
-  }
+    }
+
+    fileChangeEvent(event: any, keyName): void {
+      this.imageChangedEvent[keyName] = event;
+    }
+  
+    imageCropped(image: any, keyName) {
+      this.croppedImage[keyName] = image.base64;
+    }
 
 
+      ngOnInit() {
+       
+      this.getCamposDinamicos();
 
-  public GetCurrentUserInformation(): Promise<any>{
-    return this._campoDinamico.getCamposDinamicos().toPromise()
-  }
+      console.log(this.questions2);
+
+      }
+    
+      Submit():void{
+          console.log( this.filterForm.controls );
+      }
+      generateFilterForm(): FormGroup {
+        const baseForm = this.fb.group({});
+        this.questions2.forEach((field:any) => {
+          baseForm.addControl(field.name, this.generateFormGroup(baseForm, field));
+        });
+        console.log(baseForm);
+        return baseForm;
+      }
+    
+      generateFormGroup(baseForm: FormGroup, field): FormGroup {
+        if (field.group) {
+          const formGroup = this.fb.group({});
+          field.group.forEach(item => {
+            formGroup.addControl(item.name, this.generateFormGroup(formGroup, item));
+          });
+          return formGroup;
+        } else {
+          baseForm.addControl(field.name, new FormControl(""));
+        }
+        return baseForm;
+      }
 
   getCamposDinamicos(){
-
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
+      this.questions2 = res.data;
+      console.log(this.questions2);
       
-        this.questions = res.data;
-        this.dynamicFormArray = res.data;
-      //  console.log(this.questions);
       },
       error => {
-    
-        console.log(error);
       }
     );
-  }
+
+}
 
 }
