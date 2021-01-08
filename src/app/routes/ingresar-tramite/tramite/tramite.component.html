@@ -44,20 +44,30 @@
                               <div>
                                 <span>{{item.description}}</span><br />
                                 <label>
-                                  <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,'sample')">
+                                  <input type="file" formControlName="{{item.name}}" class="custom-file-upload" (change)="fileChangeEvent($event,item.name)" required>
                                   Seleccionar Imagen
                                 </label>
                               </div>
+                              <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)" class="alert">
+                                <div *ngIf="filterForm.controls[item.name].errors.required">
+                               Seleccione Archivo {{item.description}}
+                              </div>
+                            </div>
                           </div>
 
                           <div *ngSwitchCase="'multifile'">
                             <div>
                               <span>{{item.description}}</span><br />
                               <label>
-                                <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,'sample')" multiple>
+                                <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,item.name)" multiple>
                                 Seleccionar Imagen--
                               </label>
                             </div>
+                            <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)" class="alert">
+                              <div *ngIf="filterForm.controls[item.name].errors.required">
+                             Seleccione Archivo {{item.description}}
+                            </div>
+                          </div>
                         </div>
 
                           <div *ngSwitchCase="'radio'">
@@ -68,6 +78,11 @@
                                     {{controlText}}
                                 </mat-radio-button>
                               </mat-radio-group>
+                              <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)" class="alert">
+                                <div *ngIf="filterForm.controls[item.name].errors.required">
+                               Seleccione Archivo {{item.description}}
+                              </div>
+                            </div>
                          </div>
 
 
@@ -82,6 +97,11 @@
                             </option>
                           </select>
                         </mat-form-field>
+                        <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)" class="alert">
+                          <div *ngIf="filterForm.controls[item.name].errors.required">
+                          Archivo {{item.description}} es requerido
+                        </div>
+                      </div>
                           
                        </div>
 

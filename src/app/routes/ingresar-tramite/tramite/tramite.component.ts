@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
-import {FormBuilder,Validator,FormGroup, FormArray, FormControl} from '@angular/forms';
+import {FormBuilder,Validator,FormGroup, FormArray, FormControl, Validators} from '@angular/forms';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { group } from 'console';
 import { Observable, of } from 'rxjs';  
@@ -14,10 +14,11 @@ import { catchError, map } from 'rxjs/operators';
   styleUrls: ['./tramite.component.scss']
 })
 export class TramiteComponent implements OnInit {
- 
+  files:string  []  =  [];
   filterForm: FormGroup;
   filterFields: any[];
   questions2: [];
+  submitted = false;
   imageChangedEvent: any = {
   };
   croppedImage: any = {
@@ -30,131 +31,65 @@ export class TramiteComponent implements OnInit {
               }); 
               this._campoDinamico.getCamposDinamicos().subscribe(
                 (res: any) => {
-                this.questions2 = JSON.parse(JSON.stringify(res.data));
-            /*  
-                this.filterFields = [
-                 
-                  {
-                    name: "--",
-                    description: "",
-                    group: [
-                     
-                      {
-                        name: "firstname",
-                        description: "First Name",
-                        type: "text"
-                      },
-                      {
-                        name: "lastname",
-                        description: "Last Name",
-                        type: "text"
-                      },
-                      {
-                        name: "phone",
-                        description: "Phone Number",
-                        type: "text"
-                      },
-                      {
-                        name: "citizenshipCountry",
-                        description: "Country",
-                        type: "text"
-                      },
-                      {
-                        name: "citizenshipCountry",
-                        description: "Country",
-                        type: "radio"
-                      },
-                      {
-                        campo_afectado: "",
-                        condicion_visible: "",
-                        created_at: null,
-                        deleted_at: null,
-                        description: "CURP del solicitante",
-                        description_rec: "",
-                        existe: null,
-                        fundamento: "",
-                        id: 19,
-                        id_municipio: 0,
-                        name: "CURP",
-                        opciones: "",
-                        opciones_desc: "",
-                        requerido: 1,
-                        secuencia: 5,
-                        status: 1,
-                        step: 1,
-                        tipo_tramite: "",
-                        type: "input",
-                        updated_at: null
-                      }
-                      ,
-                      {
-                        campo_afectado2: "",
-                        condicion_visible: "",
-                        created_at: null,
-                        deleted_at: null,
-                        description: "CURP del solicitante",
-                        description_rec: "",
-                        existe: null,
-                        fundamento: "",
-                        id: 19,
-                        id_municipio: 0,
-                        name: "CURP2",
-                        opciones: "",
-                        opciones_desc: "",
-                        requerido: 12,
-                        secuencia: 52,
-                        status: 12,
-                        step: 12,
-                        tipo_tramite: "",
-                        type: "file",
-                        updated_at: null
-                      }
-                    ]
-                  }
-                 
-                ];
-        */ 
-                this.filterForm = this.generateFilterForm();      
+                    this.questions2 = JSON.parse(JSON.stringify(res.data));
+                    this.filterForm = this.generateFilterForm();      
                 },
                 error => {
-                 
+   
                 }
               );
-
-             // this.getCamposDinamicos();
-                     
+             // this.getCamposDinamicos();                 
       }
     
-      public GetCurrentUserInformation(): Promise<any>{
+    public GetCurrentUserInformation(): Promise<any>{
         return this._campoDinamico.getCamposDinamicos().toPromise()
-      }
+    }
     
-   async ngAfterViewInit() {    
-       // this.questions2 = await this.GetCurrentUserInformation(); //
-  
-    }
+    fileChangeEvent($event , keyName): void {
+      console.log(keyName);
+      this.filterForm.patchValue({
+        keyName: $event.target.files[0]
+      })
+      //let file = $event.target.files[0];
+    //  this.filterForm.controls[keyName].setValue($event.target.files[0]);
+     // for  (var i =  0; i <  event.target.files.length; i++)  {  
+        //this.files.push(event.target.files[i]);
+   //     this.filterForm.get(keyName).setValue(event.target.files);
+      //}
+      }
 
-    fileChangeEvent(event: any, keyName): void {
-      this.imageChangedEvent[keyName] = event;
-    }
+    /*
+    fileChange(event) { 
+      let fileList: FileList = event.target.files; 
+      if(fileList.length > 0) { 
+       let file: File = fileList[0]; 
+       let formData:FormData = new FormData(); 
+       formData.append('uploadFile', file, file.name); 
+       let headers = new Headers(); 
+   } 
+  }*/
   
     imageCropped(image: any, keyName) {
       this.croppedImage[keyName] = image.base64;
     }
-
-
-      ngOnInit() {
-       
-      this.getCamposDinamicos();
-
-      console.log(this.questions2);
-
-      }
+    ngOnInit() {
+      this.getCamposDinamicos();   
+    }
     
-      Submit():void{
-          console.log( this.filterForm.controls );
-      }
-      generateFilterForm(): FormGroup {
+    Submit():void{
+         this.submitted = true;
+         console.log(this.filterForm.controls);
+        if(this.filterForm.invalid ){
+          const formData =  new  FormData();
+          
+          for  (var i =  0; i <  this.files.length; i++)  { 
+            console.log(this.files[i]); 
+              formData.append("file[]",  this.files[i]);
+          } 
+          console.log(formData);
+        }
+    }
+    generateFilterForm(): FormGroup {
         const baseForm = this.fb.group({});
         this.questions2.forEach((field:any) => {
           baseForm.addControl(field.name, this.generateFormGroup(baseForm, field));
@@ -171,12 +106,12 @@ export class TramiteComponent implements OnInit {
           });
           return formGroup;
         } else {
-          baseForm.addControl(field.name, new FormControl(""));
+          baseForm.addControl(field.name, new FormControl('' ,[ Validators.required ]));
         }
         return baseForm;
       }
 
-  getCamposDinamicos(){
+    getCamposDinamicos(){
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
       this.questions2 = res.data;
