@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import {FormBuilder,Validator,FormGroup, FormArray, FormControl, Validators} from '@angular/forms';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { group } from 'console';
@@ -7,25 +7,28 @@ import { Observable, of } from 'rxjs';
 import { HttpEventType, HttpErrorResponse } from '@angular/common/http';
 import { catchError, map } from 'rxjs/operators';  
 
-
 @Component({
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
   styleUrls: ['./tramite.component.scss']
 })
 export class TramiteComponent implements OnInit {
-  files:string  []  =  [];
+  campos:string  []  =  [];
+  camposFile:string  []  =  [];
   filterForm: FormGroup;
   filterFields: any[];
   questions2: [];
   submitted = false;
+ 
+   imageContainer = [];
   imageChangedEvent: any = {
   };
   croppedImage: any = {
   };
   constructor(private HttpClient     :HttpClient, 
              private fb              : FormBuilder,
-             private _campoDinamico   : CamposTramiteServiceService) {
+             private _campoDinamico   : CamposTramiteServiceService,
+             private cd: ChangeDetectorRef) {
               this.filterForm = this.fb.group({
                 test:[null]
               }); 
@@ -45,29 +48,18 @@ export class TramiteComponent implements OnInit {
         return this._campoDinamico.getCamposDinamicos().toPromise()
     }
     
-    fileChangeEvent($event , keyName): void {
-      console.log(keyName);
-      this.filterForm.patchValue({
-        keyName: $event.target.files[0]
-      })
-      //let file = $event.target.files[0];
-    //  this.filterForm.controls[keyName].setValue($event.target.files[0]);
-     // for  (var i =  0; i <  event.target.files.length; i++)  {  
-        //this.files.push(event.target.files[i]);
-   //     this.filterForm.get(keyName).setValue(event.target.files);
-      //}
+    fileChangeEvent(event , keyName): void {
+          
+      var numero_files= event.target.files.length;
+      for  (var i =  0; i < numero_files; i++)  { 
+           console.log(event.target.files[i]);
+           this.imageContainer[keyName] = event.target.files[i];
+           this.campos.push(keyName);
       }
+     
+    }
+  
 
-    /*
-    fileChange(event) { 
-      let fileList: FileList = event.target.files; 
-      if(fileList.length > 0) { 
-       let file: File = fileList[0]; 
-       let formData:FormData = new FormData(); 
-       formData.append('uploadFile', file, file.name); 
-       let headers = new Headers(); 
-   } 
-  }*/
   
     imageCropped(image: any, keyName) {
       this.croppedImage[keyName] = image.base64;
@@ -78,15 +70,18 @@ export class TramiteComponent implements OnInit {
     
     Submit():void{
          this.submitted = true;
-         console.log(this.filterForm.controls);
+         Object.keys(this.filterForm.controls).forEach(key => {
+           //console.log(key, '--',this.filterForm.controls[key].value);
+           this.camposFile[key] = this.filterForm.controls[key].value;
+          });
         if(this.filterForm.invalid ){
           const formData =  new  FormData();
-          
-          for  (var i =  0; i <  this.files.length; i++)  { 
-            console.log(this.files[i]); 
-              formData.append("file[]",  this.files[i]);
+          console.log(this.campos);
+          console.log(this.camposFile);
+          for  (var i =  0; i < this.campos.length; i++)  { 
+            console.log(this.camposFile[this.campos[i]]);
+            console.log(this.imageContainer[this.campos[i]],'---' ,this.camposFile[this.campos[i]]); 
           } 
-          console.log(formData);
         }
     }
     generateFilterForm(): FormGroup {
@@ -97,7 +92,6 @@ export class TramiteComponent implements OnInit {
         console.log(baseForm);
         return baseForm;
       }
-    
       generateFormGroup(baseForm: FormGroup, field): FormGroup {
         if (field.group) {
           const formGroup = this.fb.group({});
