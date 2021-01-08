@@ -20,3 +20,19 @@
     left: 0;
     padding-top: 100px;
 }
+
+.item-menu {
+    height: 75px;
+    margin-bottom: 15px;
+    b {
+        white-space: break-spaces;
+        font-size: 10px;
+        display: -webkit-box;
+    }
+}
+
+.item-menu:hover {
+    b {
+        color: #ffffff;
+    }
+}

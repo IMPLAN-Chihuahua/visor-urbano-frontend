@@ -10,6 +10,7 @@ botones-acciones .mat-icon2 {
 
 .herramientas {
     background-color: #ffffff;
+    border-radius: 0px 25px 25px 0px;
 }
 
 .margin {
@@ -166,7 +167,7 @@ mat-divider {
         z-index: 1;
         position: fixed!important;
         top: 100px!important;
-        left: 75px;
+        left: 85px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -192,7 +193,7 @@ mat-divider {
                 outline: none;
             }
             input:focus {
-                border-width: 2px;
+                border-width: 1px;
                 border-style: solid;
                 border-color: #7EDD76;
             }
@@ -202,7 +203,7 @@ mat-divider {
         z-index: 1;
         position: fixed!important;
         top: 149px!important;
-        left: 75px;
+        left: 85px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -235,7 +236,7 @@ mat-divider {
     z-index: 1;
     position: fixed!important;
     top: 100px!important;
-    left: 75px;
+    left: 85px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -261,7 +262,7 @@ mat-divider {
             outline: none;
         }
         input:focus {
-            border-width: 2px;
+            border-width: 1px;
             border-style: solid;
             border-color: #7EDD76;
         }
@@ -272,7 +273,7 @@ mat-divider {
     z-index: 1;
     position: fixed!important;
     top: 149px!important;
-    left: 75px;
+    left: 85px;
     display: flex;
     justify-content: center;
     align-items: center;
