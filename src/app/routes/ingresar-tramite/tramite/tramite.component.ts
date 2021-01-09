@@ -13,8 +13,9 @@ import { catchError, map } from 'rxjs/operators';
   templateUrl: './tramite.component.html',
   styleUrls: ['./tramite.component.scss']
 })
+
 export class TramiteComponent implements OnInit {
- 
+  @ViewChild('img') imagen;
   filterForm: FormGroup;
   filterFields: any[];
   questions2: [];
@@ -134,10 +135,25 @@ export class TramiteComponent implements OnInit {
   
     }
 
+
+   mySource="assets/images/icons/ico_upload.svg";
+ 
     fileChangeEvent(event: any, keyName): void {
       this.imageChangedEvent[keyName] = event;
-    }
+
+     if(event.target.files.length > 0) 
+      {
+        console.log(event.target.files[0].name);
+        this.mySource ="assets/images/icons/ico_cel.svg"
   
+      }else{
+        this.mySource ="assets/images/icons/ico_upload.svg"
+        
+      }
+    }
+
+  
+    
     imageCropped(image: any, keyName) {
       this.croppedImage[keyName] = image.base64;
     }
@@ -175,7 +191,7 @@ export class TramiteComponent implements OnInit {
         }
         return baseForm;
       }
-
+     
   getCamposDinamicos(){
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {

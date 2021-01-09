@@ -41,21 +41,24 @@
                               </mat-form-field>
                             </div>
                           <div *ngSwitchCase="'file'">
-                              <div>
-                                <span>{{item.description}}</span><br />
+                              <div class="file">
+                                
+                                <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                                <img [src]="mySource">
                                 <label>
                                   <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,'sample')">
-                                  Seleccionar Imagen
                                 </label>
                               </div>
                           </div>
 
                           <div *ngSwitchCase="'multifile'">
                             <div>
-                              <span>{{item.description}}</span><br />
-                              <label>
+                              
+                              <span  class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                              
+                              <img [src]="mySource">
+                              <label >
                                 <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,'sample')" multiple>
-                                Seleccionar Imagen--
                               </label>
                             </div>
                         </div>
