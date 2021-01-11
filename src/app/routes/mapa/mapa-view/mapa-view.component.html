@@ -4,21 +4,22 @@
 
 </app-map-header>
 
-<app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen" (barra)="barraProcesar($event)" [activeMedia]="activeMedia" [panelCapasIsOpen]="capasDiv" (panelCapasStatus)="capasDiv=!capasDiv" [municipioId]="municipio.id">
+<app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen" (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
+                 [panelHerramientasIsOpen]="panelHerramientas"
+                 (panelHerramientasStatus)="panelHerramientas=!panelHerramientas" [municipioId]="municipio.id">
 </app-map-sidebar>
 
 <app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [predioCoords]="predioCoords" [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
 
 
-<div class="capas" @animate [@slideInRightTwo]="capasDiv" fxLayout="row" *ngIf="municipio.id > 0">
-    <div class="left" fxFlex="20%" fxLayoutAlign="center" (click)="capasDiv=!capasDiv">
-
-        <mat-icon *ngIf="!capasDiv">keyboard_arrow_left</mat-icon>
-        <mat-icon *ngIf="capasDiv">keyboard_arrow_right</mat-icon>
-
+<div class="capas" @animate [@slideInRightTwo]="panelHerramientas" fxLayout="row" *ngIf="municipio.id > 0">
+    <div class="left" fxFlex="20%" fxLayoutAlign="center" (click)="panelHerramientas=!panelHerramientas">
+        <mat-icon *ngIf="!panelHerramientas">keyboard_arrow_left</mat-icon>
+        <mat-icon *ngIf="panelHerramientas">keyboard_arrow_right</mat-icon>
     </div>
     <div class="herramientas p-16" fxFlex="100%">
-        <app-capas ng [capasMunicipio]="capasMunicipio"></app-capas>
+        <app-capas  [capasMunicipio]="capasMunicipio"></app-capas>
+        <app-analisis-comercial></app-analisis-comercial>
     </div>
 </div>
 

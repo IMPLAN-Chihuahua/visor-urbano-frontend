@@ -21,6 +21,7 @@ import { SidebarComponent } from './shared/sidebar/sidebar.component';
 import { SheetDibujarComponent } from './shared/sheet-dibujar/sheet-dibujar.component';
 import { DialogComercialComponent } from './shared/dialog-comercial/dialog-comercial.component';
 import { CapasComponent } from './shared/capas/capas.component';
+import { AnalisisComercialComponent } from './shared/analisis-comercial/analisis-comercial.component';
 
 const routes = [
     {
@@ -48,6 +49,7 @@ const routes = [
         SheetDibujarComponent,
         DialogComercialComponent,
         CapasComponent,
+        AnalisisComercialComponent,
     ],
     imports     : [
         RouterModule.forChild(routes),

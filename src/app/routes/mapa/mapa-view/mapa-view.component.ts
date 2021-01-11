@@ -117,7 +117,7 @@ export class MapaViewComponent implements OnInit {
     filteredOptions: Observable<Municipio[]>;
     filteredActividades: Observable<any[]>;
     mapasBasefilteredOptions: Observable<MapaBase[]>;
-    capasDiv = false;
+    panelHerramientas = false;
     actividadesEconomicas: any;
     actividaddSeleccionada: any;
     camposDiamicosMunicipio: any;
@@ -424,7 +424,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     barraCapasToggle() {
-        this.capasDiv = !this.capasDiv
+        this.panelHerramientas = !this.panelHerramientas
         console.log("barraCapas")
     }
 
