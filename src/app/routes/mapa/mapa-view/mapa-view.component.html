@@ -5,7 +5,7 @@
 </app-map-header>
 
 <app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen" (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
-                 [panelHerramientasIsOpen]="panelHerramientas"
+                 [panelHerramientasIsOpen]="panelHerramientas" (panelHerramientasHerramientaActiva)="'capas'"
                  (panelHerramientasStatus)="panelHerramientas=!panelHerramientas" [municipioId]="municipio.id">
 </app-map-sidebar>
 
@@ -18,8 +18,8 @@
         <mat-icon *ngIf="panelHerramientas">keyboard_arrow_right</mat-icon>
     </div>
     <div class="herramientas p-16" fxFlex="100%">
-        <app-capas  [capasMunicipio]="capasMunicipio"></app-capas>
-        <app-analisis-comercial></app-analisis-comercial>
+        <app-capas *ngIf="panelHerramientasHerramientaActiva=='capas'" [capasMunicipio]="capasMunicipio"></app-capas>
+        <app-analisis-comercial *ngIf="panelHerramientasHerramientaActiva=='analisis-comercial'"></app-analisis-comercial>
     </div>
 </div>
 

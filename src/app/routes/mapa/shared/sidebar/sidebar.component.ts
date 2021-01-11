@@ -18,6 +18,7 @@ export class SidebarComponent implements OnInit {
     @Output() barra = new EventEmitter<boolean>();
     @Output() newTramite = new EventEmitter<boolean>();
     @Output() panelHerramientasStatus = new EventEmitter<boolean>();
+    @Output() panelHerramientasHerramientaActiva = new EventEmitter<boolean>();
     barraI = false;
 
     constructor() {
@@ -43,10 +44,12 @@ export class SidebarComponent implements OnInit {
         this.newTramite.emit(true);
     }
 
-    panelHerramientasButton(): void {
+    panelHerramientasButton(value): void {
         this.panelHerramientasIsOpen = !this.panelHerramientasIsOpen
         console.log("this.panelCapasIsOpen", this.panelHerramientasIsOpen)
         this.panelHerramientasStatus.emit(this.panelHerramientasIsOpen);
+        this.panelHerramientasHerramientaActiva.emit(value);
     }
+
 
 }

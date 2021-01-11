@@ -118,6 +118,7 @@ export class MapaViewComponent implements OnInit {
     filteredActividades: Observable<any[]>;
     mapasBasefilteredOptions: Observable<MapaBase[]>;
     panelHerramientas = false;
+    panelHerramientasHerramientaActiva = '';
     actividadesEconomicas: any;
     actividaddSeleccionada: any;
     camposDiamicosMunicipio: any;
