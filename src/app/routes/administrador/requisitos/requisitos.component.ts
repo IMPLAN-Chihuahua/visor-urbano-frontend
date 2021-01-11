@@ -33,7 +33,7 @@ export class RequisitosComponent implements OnInit {
     });  */
       this.dialogRef = this._matDialog.open(RequisitosDialogComponent, {
        // width:'30%',
-          panelClass: 'role-form-dialog',
+          panelClass: 'requisito-form-dialog',
           data      : {
             action: 'new'
           },

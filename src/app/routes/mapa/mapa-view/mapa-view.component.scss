@@ -8,6 +8,11 @@ botones-acciones .mat-icon2 {
     font-size: 30px;
 }
 
+.herramientas {
+    background-color: #ffffff;
+    border-radius: 0px 25px 25px 0px;
+}
+
 .margin {
     margin-bottom: 15px;
 }
@@ -35,8 +40,9 @@ botones-acciones .mat-icon2 {
 }
 
 ::ng-deep .mat-dialog-container {
-    padding:0px !important;
+    padding: 0px !important;
 }
+
 .ol-control.ol-rotate {
     position: fixed !important;
     bottom: auto !important;
@@ -49,13 +55,11 @@ input {
     padding: 0 16px!important;
 }
 
-
 mat-label.truncate-text {
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
 }
-
 
 .capas {
     // width: 300px;
@@ -71,12 +75,25 @@ mat-label.truncate-text {
     flex-direction: row;
     box-shadow: 0px -1px 26px #464E3A1A;
     .left {
-        width: 25%;
+        /*   width: 25%;
+        height: 100%;
+        padding: 0;
+        margin-right: 4px;
+        display: block;
+        text-align: center;*/
+        /* width: 25% !important; */
+        width: 40px;
         height: 100%;
         padding: 0;
         margin-right: 4px;
         display: block;
         text-align: center;
+        margin: auto;
+        cursor: pointer;
+        .mat-icon {
+            margin-top: 100%;
+            margin-bottom: 100%;
+        }
     }
     .capas-content {
         width: 75%;
@@ -150,7 +167,7 @@ mat-divider {
         z-index: 1;
         position: fixed!important;
         top: 100px!important;
-        left: 75px;
+        left: 85px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -176,7 +193,7 @@ mat-divider {
                 outline: none;
             }
             input:focus {
-                border-width: 2px;
+                border-width: 1px;
                 border-style: solid;
                 border-color: #7EDD76;
             }
@@ -186,7 +203,7 @@ mat-divider {
         z-index: 1;
         position: fixed!important;
         top: 149px!important;
-        left: 75px;
+        left: 85px;
         display: flex;
         justify-content: center;
         align-items: center;
@@ -219,7 +236,7 @@ mat-divider {
     z-index: 1;
     position: fixed!important;
     top: 100px!important;
-    left: 75px;
+    left: 85px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -245,7 +262,7 @@ mat-divider {
             outline: none;
         }
         input:focus {
-            border-width: 2px;
+            border-width: 1px;
             border-style: solid;
             border-color: #7EDD76;
         }
@@ -256,7 +273,7 @@ mat-divider {
     z-index: 1;
     position: fixed!important;
     top: 149px!important;
-    left: 75px;
+    left: 85px;
     display: flex;
     justify-content: center;
     align-items: center;

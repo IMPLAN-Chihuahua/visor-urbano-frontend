@@ -33,6 +33,8 @@ import { COMMA, ENTER } from "@angular/cdk/keycodes";
 import { MatChipInputEvent } from "@angular/material/chips";
 import { FuseUtils } from "@fuse/utils/index";
 import { RolesService } from '../../../../services/administrador/roles/roles.service';
+import { UtilsService } from '../../../../services/utils.service';
+
 
 @Component({
     templateUrl: "./requisitos-dialog.component.html",
@@ -41,7 +43,7 @@ import { RolesService } from '../../../../services/administrador/roles/roles.ser
 })
 export class RequisitosDialogComponent implements OnInit {
     public modelRequsito: Requisitos = new Requisitos();
-    public roleForm: FormGroup;
+    public requisitoForm: FormGroup;
     public action: string;
     public dialogTitle: string;
     errors = [];
@@ -54,7 +56,8 @@ export class RequisitosDialogComponent implements OnInit {
         private requisitoService: RequisitosService,
         private _matDialog: MatDialog,
         private _requisitos: RequisitosService,
-        private _role: RolesService
+        private _role: RolesService,
+        private _utilService: UtilsService
     ) {
         this.action = _data.action;
         console.log(_data);
@@ -76,6 +79,14 @@ export class RequisitosDialogComponent implements OnInit {
     girosDisponibles: any;
     girosSeleccionados: string[] = [];
     dependenciaList:[]=[];
+    propiedad_condicion
+    propiedad_metros;
+    actividad_condicion;
+    actividad_metros;
+    caracter_solicitante_condicion=[];
+    tipo_persona_condicion=[];
+    todasCondiciones;
+    opcionesDisp = this.fb.array([]);
     @ViewChild("giroInput") giroInput: ElementRef<HTMLInputElement>;
     @ViewChild("auto") matAutocomplete: MatAutocomplete;
 
@@ -84,14 +95,15 @@ export class RequisitosDialogComponent implements OnInit {
         } else {
             this.modelRequsito = this._data.requisito;
             console.log(this.modelRequsito);
+            this.getCondiciones();
         }
         this.getRoleMunicipio();
         this._requisitos.getGirosAdmin().subscribe((r) => {
-            console.log(r);
+          //  console.log(r);
             this.girosDisponibles = r.data;
         });
 
-        this.roleForm = this.fb.group({
+        this.requisitoForm = this.fb.group({
             id: [this.modelRequsito.id, Validators.required],
             name: [this.modelRequsito.name, Validators.required],
             opciones_desc: [
@@ -100,36 +112,156 @@ export class RequisitosDialogComponent implements OnInit {
             ],
             type: [this.modelRequsito.type, Validators.required],
             fundamento: [this.modelRequsito.fundamento],
-            opciones: this.fb.array([]),
+            opciones: this.opcionesDisp,
             //giros : this.fb.array([]),
             description: [this.modelRequsito.description, Validators.required],
             secuencia: [this.modelRequsito.secuencia, Validators.required],
-            requerido: [this.modelRequsito.requerido.toString(), Validators.required],
+            requerido: [this.modelRequsito.requerido ? this.modelRequsito.requerido.toString() : '', Validators.required],
             condicion_visible: [this.modelRequsito.condicion_visible],
             campo_afectado: [this.modelRequsito.campo_afectado],
             tipo_tramite: [this.modelRequsito.tipo_tramite],
-            step: [this.modelRequsito.step.toString(), Validators.required],
+            step: [this.modelRequsito.step, Validators.required],
             description_rec: [
                 this.modelRequsito.description_rec,
                 Validators.required,
             ],
             check_dependencia: [false],
-            propiedad_condicion: ['0'],
-            propiedad_metros: [],
-            actividad_condicion: ['0'],
-            actividad_metros: [],
-            caracter_solicitante_condicion: [],
-            tipo_persona_condicion: [],
-            todasCondiciones: ['false'],
-            dependencias: [],
+            propiedad_condicion: [this.propiedad_condicion || '0'],
+            propiedad_metros: [this.propiedad_metros],
+            actividad_condicion: [this.actividad_condicion || '0'],
+            actividad_metros: [this.actividad_metros],
+            caracter_solicitante_condicion: [this.caracter_solicitante_condicion],
+            tipo_persona_condicion: [this.tipo_persona_condicion],
+            todasCondiciones: [this.todasCondiciones?? 'false'],
+            dependencias: [[]],
         });
+    }
+    getCondiciones(){
+        const {condicion_visible,id_municipio,requerido,type, opciones} = this._data.requisito;
+        if(type=="select" || type=="radio"){
+            let arrayOpc = opciones.split('|');
+            for (let i = 0; i < arrayOpc.length; i++) {
+                const element = arrayOpc[i];
+                this.opcionesDisp.push(this.fb.control(element));
+                
+            }
+        }
+    if(condicion_visible && id_municipio!=0){
+      const arrayCondicion = condicion_visible.match(/\(([^)]+)\)/g);
+      const condicionOY = condicion_visible.includes(') || (');
+      this.todasCondiciones = condicionOY ? 'false': 'true';
+      let textCondicion=`${condicionOY ? 'Cuando se actualice <b>cualquiera</b> de los siguientes supuestos' : 'Cuando se actualicen <b>todos</b> los supuestos'}`;
+      if(arrayCondicion.length==0){
+        return "Algo a ocurrido";
+      }else{
+       // console.log(arrayCondicion);
+        
+        for (let i = 0; i < arrayCondicion.length; i++) {
+          
+          const element = arrayCondicion[i];
+        //  console.log("Element: ", element);
+          if(element.includes('>=') || element.includes('<=')){
+            let condicion = element.split('=');
+           // console.log(condicion);
+              let condicionNombre = condicion[0].match(/\/(\w*)/g)[0].replace('/','');
+              let valorCondicion = condicion[1].replace(')','').replace(' ','');
+              if(condicionNombre.includes('superficie_propiedad')){
+               this.propiedad_condicion = element.includes('>=') ? '>=' :'<=';
+               this.propiedad_metros = valorCondicion;
+              }else{
+                this.actividad_condicion = element.includes('>=') ? '>=' :'<=';
+               this.actividad_metros = valorCondicion;  
+              }
+          }else if(element.includes('==')){
+            if(element.includes('caracter') || element.includes('tipo_persona')){
+              if(element.includes('||')){
+                let arrayCaracter = element.split('||');
+                  for (let i = 0; i < arrayCaracter.length; i++) {
+                    const elementCaracter = arrayCaracter[i].split('==');
+                    let condicionNombre = elementCaracter[0].match(/\/(\w*)/g)[0].replace('/','');
+                    let valorCondicion = elementCaracter[1].replace(')','').replace(/ /gi,'').replace(/'/gi,"");
+                    if(element.includes('caracter')){
+                        this.caracter_solicitante_condicion.push(valorCondicion);
+
+                    }else if(element.includes('tipo_persona')){
+                        this.tipo_persona_condicion.push(valorCondicion);
+                    }
+                  }
+                  console.log(this.caracter_solicitante_condicion);
+                
+                
+                // falta codigo aquí  es para cuando solo existe una opc
+              }else{
+                const elementCaracter = element.split('==');
+                let condicionNombre = elementCaracter[0].match(/\/(\w*)/g)[0].replace('/','');
+                let valorCondicion = elementCaracter[1].replace(')','').replace(/ /gi,'').replace(/'/gi,"");
+                valorCondicion = valorCondicion =='CartaPoder' ? 'Carta Poder': valorCondicion;
+                if(element.includes('caracter')){
+                    this.caracter_solicitante_condicion.push(valorCondicion);
+
+                }else if(element.includes('tipo_persona')){
+                    this.tipo_persona_condicion.push(valorCondicion);
+                }
+              }
+            }/*else if(element.includes('tipo_persona')){
+              if(element.includes('||')){
+
+              }else{
+                
+              }
+            }*/
+
+          }
+        }
+      } 
+      return textCondicion;
+    }else if(condicion_visible){
+      if(requerido == 3){
+        return "Condicion pre establecida";
+      }
+      if(condicion_visible.includes('||')){
+        let arrayCondicion = condicion_visible.split('||');
+        let textCondicion = "Cuando ";
+        for (let i = 0; i < arrayCondicion.length; i++) {
+          const element = arrayCondicion[i];
+          let arrayElement = element.split('==');
+          if(arrayElement[0].includes('propietario_rad')){
+            textCondicion += `Pro pietario es ${arrayElement[1].includes('propietario_i') ? 'Fisica' : 'Moral'} ${i+1 == arrayCondicion.length ? '':'o '}`;
+          }
+          if(arrayElement[0].includes('arrendatario_rad')){
+            textCondicion += `${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fisica'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+          }
+          if(arrayElement[0].includes('carta_poder_rad')){
+            textCondicion += `${arrayElement[1].includes('persona_fisica') ? 'Fisica' : 'Moral'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+          }
+        }
+        return textCondicion;
+      }else{
+        let textCondicion = "Cuando ";
+        let arrayElement = condicion_visible.split('==');
+          if(arrayElement[0].includes('propietario_rad')){
+            textCondicion += `Propietario es ${arrayElement[1].includes('propietario_i') ? 'Fisica' : 'Moral'}`;
+          }
+          if(arrayElement[0].includes('arrendatario_rad')){
+            textCondicion += `Arrendatario es ${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fisica'} `;
+          }
+          if(arrayElement[0].includes('carta_poder_rad')){
+            textCondicion += `Carta poder es ${arrayElement[1].includes('persona_fisica') ? 'Fisica' : 'Moral'}`;
+          }
+          return textCondicion;
+      }
+    }else{
+      return "-";
+    }
     }
 
     guardar() {
-        console.log(this.roleForm);
-        let form = this.roleForm.value;
+    
+    //    console.log(this.requisitoForm);
+        let form = this.requisitoForm.value;
+        //let idn = typeof this._data.requisito.id == 'undefined'  ?  0:this._data.requisito.id;
         let data = {
-            id:this._data.requisito.id || 0,
+            
             name: "",
             type: "",
             description: "",
@@ -147,7 +279,13 @@ export class RequisitosDialogComponent implements OnInit {
             condicion_giro:"",
 
         };
+        if(this._data.actions == "edit"){
+            data['id'] = this._data.requisito.id;
+        }
         this.errors = [];
+        if(!form.description)this.errors.push( "Se debe agregar el nombre del requisito");
+        if(!form.type)this.errors.push( "Se debe agregar el tipo del requisito");
+        if(!form.description_rec)this.errors.push( "Se debe agregar la descripción del requisito");
         if (form.type == "select" || form.type == "opciones") {
             if (form.opciones.length > 2) {
                 let elementOpc = "",
@@ -170,6 +308,15 @@ export class RequisitosDialogComponent implements OnInit {
                 );
             }
         }
+        if (this.errors.length > 0) {
+            setTimeout(
+                () => document.querySelector(`.error`).scrollIntoView({behavior:'auto'}),
+              //  () => 
+                50
+            );
+            return;
+        }
+        
         data.name = FuseUtils.getCleanedString(form.description).replace(/ /gi,"")+"visor";
         data.type = form.type;
         data.description = form.description;
@@ -238,7 +385,7 @@ export class RequisitosDialogComponent implements OnInit {
                 if(this.girosSeleccionados.length){
                   data.condicion_giro = this.girosSeleccionados.toString();
                 }
-
+                console.log(form.dependencias);
                 if(form.dependencias.length){
                   data.condicion_dependencia = form.dependencias.toString();
                 }
@@ -263,7 +410,7 @@ export class RequisitosDialogComponent implements OnInit {
     }
 
     get opciones() {
-        return this.roleForm.get("opciones") as FormArray;
+        return this.requisitoForm.get("opciones") as FormArray;
     }
 
     addOpcion() {

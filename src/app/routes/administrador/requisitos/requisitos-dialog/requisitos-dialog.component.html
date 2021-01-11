@@ -9,18 +9,18 @@
 
 <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
 
-    <form class="formulario" [formGroup]="roleForm">
+    <form class="formulario" [formGroup]="requisitoForm">
 
         <div fxLayout="row" fxLayoutAlign="start start" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
             <mat-form-field appearance="outline" fxFlex>
-                <mat-label>Descripción corta que aparece en el título</mat-label>
+                <mat-label>Nombre del requisito</mat-label>
                 <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                 <input autocomplete="off" name="description" formControlName="description" matInput required>
             </mat-form-field>
         </div>
         <div fxLayout="row" fxLayoutAlign="start start">
             <mat-form-field appearance="outline" fxFlex>
-                <mat-label>Descripción larga</mat-label>
+                <mat-label>Descripción</mat-label>
                 <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
 
                 <input autocomplete="off" name="description_rec" formControlName="description_rec" matInput required>
@@ -40,15 +40,17 @@
                 <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
 
                 <mat-select name="type" formControlName="type" required (selectionChange)="tipoRequisitoClear()">
-                    <mat-option value="file">Archivo</mat-option>
+                    <mat-option value="file">Documento (PDF, Word, Imagen)</mat-option>
                     <mat-option value="input">Campo de texto</mat-option>
-                    <mat-option value="boolean">Verdadero o falso</mat-option>
-                    <mat-option value="select">Selector</mat-option>
-                    <mat-option value="radio">Opciones (Radios)</mat-option>
+                    <mat-option value="boolean">Si o No
+                        <mat-icon matSuffix class="secondary-text" matTooltipPosition="right" matTooltip="Ejemplo: ¿El establecimiento se encuentra dentro de una plaza comercial? Respuesta: Sí - No">help</mat-icon>
+                    </mat-option>
+                    <mat-option value="select">Lista desplegable</mat-option>
+                    <mat-option value="radio">Selección de opciones</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
-        <blockquote fxLayout="row" *ngIf="roleForm.value.type=='select' || roleForm.value.type=='opciones'">
+        <blockquote fxLayout="row" *ngIf="requisitoForm.value.type=='select' || requisitoForm.value.type=='radio'">
             <div formArrayName="opciones">
                 <h3>Opciones</h3>
                 <button type="button" mat-raised-button class="button-visor-confirm pb-8" (click)="addOpcion()">Agregar</button>
@@ -69,7 +71,7 @@
             </div>
 
         </blockquote>
-        <blockquote fxLayout="row" fxLayoutAlign="start start" *ngIf="roleForm.value.type=='boolean'">
+        <blockquote fxLayout="row" fxLayoutAlign="start start" *ngIf="requisitoForm.value.type=='boolean'">
             <mat-form-field appearance="outline" fxFlex>
                 <mat-label>Campo Afectado</mat-label>
                 <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
@@ -91,11 +93,11 @@
                 <mat-select name="requerido" formControlName="requerido" required>
                     <mat-option value="1">Siempre</mat-option>
                     <mat-option value="2">Personalizar parámetros</mat-option>
-                    <mat-option value="3">Requisto verdadero o falso</mat-option>
+                    <!--<mat-option value="3">Requisto verdadero o falso</mat-option>-->
                 </mat-select>
             </mat-form-field>
         </div>
-        <blockquote fxLayout="column" fxLayoutAlign="" *ngIf="roleForm.value.requerido==2">
+        <blockquote fxLayout="column" fxLayoutAlign="" *ngIf="requisitoForm.value.requerido==2">
             <p>Nota: No es obligatorio llenar todos los campos</p>
             <mat-form-field class="example-chip-list">
                 <mat-label>¿Este documento se pide por algún giro en especifico?</mat-label>
@@ -125,10 +127,10 @@
                             <mat-option value="<=">Menor o Igual a</mat-option>
                         </mat-select>
                     </mat-form-field>
-                    <mat-form-field appearance="outline" fxFlex="50" *ngIf="roleForm.value.propiedad_condicion!='0'">
+                    <mat-form-field appearance="outline" fxFlex="50" *ngIf="requisitoForm.value.propiedad_condicion!='0'">
                         <mat-label>Metros cuadrados</mat-label>
                         <mat-icon matSuffix class="secondary-text">number</mat-icon>
-                        <input name="propiedad_metros" formControlName="propiedad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.propiedad_condicion!='0'">
+                        <input name="propiedad_metros" formControlName="propiedad_metros" autocomplete="off" type="number" matInput [required]="requisitoForm.value.propiedad_condicion!='0'">
                     </mat-form-field>
                 </div>
             </div>
@@ -147,10 +149,10 @@
                             <mat-option value="<=">Menor o Igual a</mat-option>
                         </mat-select>
                     </mat-form-field>
-                    <mat-form-field appearance="outline" fxFlex="50" *ngIf="roleForm.value.actividad_condicion!='0'">
+                    <mat-form-field appearance="outline" fxFlex="50" *ngIf="requisitoForm.value.actividad_condicion!='0'">
                         <mat-label>Metros cuadrados</mat-label>
                         <mat-icon matSuffix class="secondary-text">number</mat-icon>
-                        <input name="actividad_metros" formControlName="actividad_metros" autocomplete="off" type="number" matInput [required]="roleForm.value.actividad_condicion!='0'">
+                        <input name="actividad_metros" formControlName="actividad_metros" autocomplete="off" type="number" matInput [required]="requisitoForm.value.actividad_condicion!='0'">
                     </mat-form-field>
                 </div>
             </div>
@@ -180,7 +182,7 @@
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                         <mat-select name="tipo_persona_condicion" multiple formControlName="tipo_persona_condicion">
                             <!--  <mat-option value="0" selected>Sin condición</mat-option>-->
-                            <mat-option value="Fisica">Fisica</mat-option>
+                            <mat-option value="Fisica">Física</mat-option>
                             <mat-option value="Moral">Moral</mat-option>
                         </mat-select>
                     </mat-form-field>
@@ -189,24 +191,43 @@
             <mat-divider></mat-divider>
 
             <div class="sub-input">
-                <label>¿Se deben cumplir con todas las condiciones o con cualquiera entra el campo ?: </label>
+                <label>Para aplicar este requisito, ¿Se deben de cumplir todas o con solo una de las condiciones? : </label>
                 <mat-radio-group class="example-radio-group" formControlName="todasCondiciones">
-                    <mat-radio-button class="example-radio-button" value="true">Si</mat-radio-button>
-                    <mat-radio-button class="example-radio-button" value="false">No</mat-radio-button>
+                    <mat-radio-button class="example-radio-button" value="true">Todas las condiciones</mat-radio-button>
+                    <mat-radio-button class="example-radio-button" value="false">Con solo una de las condiciones</mat-radio-button>
                 </mat-radio-group>
             </div>
+            <div>
+                <mat-checkbox name="check_dependencia" formControlName="check_dependencia">Este requisito necesita revisión por alguna de las siguientes dependencias ?</mat-checkbox><br>
+                <label>Dependencias registradas para el municipio, no esta registrada ? <a (click)="newRole()">clic para registrar</a> </label>
+                <div *ngIf="requisitoForm.value.check_dependencia">
+                    <div fxLayout="row" fxLayoutAlign="start start">
+                        <br>
+                        <mat-form-field appearance="outline" fxFlex>
+                            <mat-label>Dependencias involucradas</mat-label>
+                            <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                            <mat-select name="dependencias" multiple formControlName="dependencias">
+                                <!--<mat-option value="0" selected>Sin condición</mat-option>-->
+                                <mat-option *ngFor="let dependencia of dependenciaList" [value]="dependencia.id">{{dependencia.name}}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                    </div>
+                </div>
+            </div>
+
 
 
         </blockquote>
         <!-- Fin de div parametros configurables-->
         <div fxLayout="row" fxLayoutAlign="start start">
             <mat-form-field appearance="outline" fxFlex>
-                <mat-label>En bloque de información se encuentra el requisito</mat-label>
+                <mat-label>El requisito esta relacionado a...</mat-label>
                 <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                 <mat-select name="step" formControlName="step" required>
-                    <mat-option value="1">Información del solicitante</mat-option>
-                    <mat-option value="2">Información del predio</mat-option>
-                    <mat-option value="3">Información del establecimiento</mat-option>
+                    <mat-option value="1">Solicitante</mat-option>
+                    <mat-option value="2">Propietario</mat-option>
+                    <mat-option value="3">Predio</mat-option>
+                    <mat-option value="4">Establecimiento</mat-option>
                 </mat-select>
             </mat-form-field>
         </div>
@@ -215,7 +236,7 @@
                 <mat-label>Este campo saldra en consulta de requisitos o dentro del tramite</mat-label>
                 <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                 <mat-select name="tipo_tramite" formControlName="tipo_tramite" required>
-                    <mat-option *ngIf="roleForm.value.type!='file'" value="consulta_requisitos">Consulta requisitos</mat-option>
+                    <mat-option *ngIf="requisitoForm.value.type!='file'" value="consulta_requisitos">Consulta requisitos</mat-option>
                     <mat-option value="oficial">Tramite oficial</mat-option>
                 </mat-select>
             </mat-form-field>
@@ -227,22 +248,7 @@
                     <input name="secuencia" type="number" formControlName="secuencia" matInput required>
                 </mat-form-field>
             </div>-->
-        <mat-checkbox name="check_dependencia" formControlName="check_dependencia">Este requisito necesita revisión por alguna de las siguientes dependencias ?</mat-checkbox><br>
-        <label>Dependencias registradas para el municipio, no esta registrada ? <a (click)="newRole()">clic para registrar</a> </label>
-        <blockquote *ngIf="roleForm.value.check_dependencia">
-            <div fxLayout="row" fxLayoutAlign="start start">
 
-                <br>
-                <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>Dependencias involucradas</mat-label>
-                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                    <mat-select name="dependencias" multiple formControlName="dependencias">
-                        <!--<mat-option value="0" selected>Sin condición</mat-option>-->
-                        <mat-option *ngFor="let dependencia of dependenciaList" [value]="dependencia.id">{{dependencia.name}}</mat-option>
-                    </mat-select>
-                </mat-form-field>
-            </div>
-        </blockquote>
 
         <div class="message-box error mt-16" #errorsdiv @animate [@slideInLeft] *ngIf="errors.length>0">
             <ol @animate [@slideInLeft]>

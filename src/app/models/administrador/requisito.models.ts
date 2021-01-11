@@ -5,7 +5,7 @@ export class Requisitos {
     public description: string;
     public type: string;
     public description_rec: string;
-    public fundamento: string;
+    public fundamento: string="";
     public opciones: [];
     public opciones_desc: string;
     public step: string;
@@ -14,5 +14,5 @@ export class Requisitos {
     public condicion_visible: string;
     public campo_afectado: string;
     public tipo_tramite: string;
-  
+    public condicion_giro?: string;
 }

@@ -6,6 +6,7 @@ import { RouterModule, Routes,ExtraOptions } from '@angular/router';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { TranslateModule } from '@ngx-translate/core';
 import { MaterialExtensionsModule } from '@ng-matero/extensions';
+import {ScrollToModule} from '@nicky-lenaers/ngx-scroll-to';
 
 import { PagesModule } from 'app/pages/pages.module';
 import { FuseModule } from '@fuse/fuse.module';
@@ -24,6 +25,7 @@ import { DefaultInterceptor } from './core/interceptors/default.interceptor';
 import { AngularOpenlayersModule } from 'ngx-openlayers';
 import { MapaModule } from './routes/mapa/mapa.module';
 import { AuthModule } from './routes/auth/auth.module';
+
 const routerOptions: ExtraOptions = {
     anchorScrolling: "enabled",
     scrollPositionRestoration: 'enabled'
@@ -93,7 +95,8 @@ const appRoutes: Routes = [
         AuthModule,
 
         //extensions
-        MaterialExtensionsModule
+        MaterialExtensionsModule,
+        ScrollToModule.forRoot(),
     ],
     bootstrap   : [
         AppComponent
