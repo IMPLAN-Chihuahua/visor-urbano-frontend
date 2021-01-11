@@ -1,9 +1,9 @@
-<div id="giros" class="page-layout simple fullwidth docs">
-  
-    <div class="header fuse-visor-50 p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
-        
+<div id="giros" class="page-layout simple fullwidth">
+
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
-           
+
             <div fxLayout="row" fxLayoutAlign="start center">
                 <mat-icon class="secondary-text s-18">home</mat-icon>
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
@@ -15,38 +15,22 @@
                 <mat-icon class="secondary-text s-18">list</mat-icon> Giros</div>
         </div>
     </div>
-    
+
     <div class="content p-24">
         <div fxLayout fxLayoutAlign="center center">
-            
+
         </div>
         <div class="example-header">
             <mat-form-field>
-              <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filtro">
+                <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filtro">
             </mat-form-field>
-          </div>
-        
-        <mtx-grid [data]="list"  
-        noResultText="Sin datos" 
-        [columns]="columns"
-        [length]="total"
-        [loading]="isLoading" 
-        [pageOnFront]="false"  
-        (page)="getNextPage($event)" 
-        [pageIndex]="query.page"
-        [pageSizeOptions]="[20]"
-        [columns]="columns"
-        sortOnFront="true"
-        sortActive="name"
-        sortDirection="asc"
-        sortDisableClear="true"
-        sortDisabled="false"
-        sortStart="asc"
-        (sortChange)="sort($event)"
-        pageSize="20">
+        </div>
+
+        <mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]" [columns]="columns" sortOnFront="true" sortActive="name"
+            sortDirection="asc" sortDisableClear="true" sortDisabled="false" sortStart="asc" (sortChange)="sort($event)" pageSize="20">
         </mtx-grid>
-        <ng-template #statusTpl let-row let-index="index" let-col="colDef"> 
-            <mat-slide-toggle [disabled]="spinner" [checked]="!row.encendido" color="primary"  (click)="onStatus(row.id,row.id_municipio,row.encendido,$event)">Estado</mat-slide-toggle>
+        <ng-template #statusTpl let-row let-index="index" let-col="colDef">
+            <mat-slide-toggle [disabled]="spinner" [checked]="!row.encendido" color="primary" (click)="onStatus(row.id,row.id_municipio,row.encendido,$event)">Estado</mat-slide-toggle>
         </ng-template>
     </div>
 </div>

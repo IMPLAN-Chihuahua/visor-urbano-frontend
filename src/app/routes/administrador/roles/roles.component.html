@@ -1,8 +1,7 @@
 <div id="roles" class="page-layout simple fullwidth">
     <!-- HEADER -->
-    <div class="header fuse-visor-50 p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
-        fxLayoutAlign.gt-xs="space-between center">
-         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
                 <mat-icon class="secondary-text s-18">home</mat-icon>
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
@@ -13,9 +12,9 @@
             <div class="h2 mt-16">
                 <mat-icon class="secondary-text s-18">person</mat-icon> Roles</div>
         </div>
-        <button mat-fab class="warn" id="add-contact-button" (click)="newRole()" aria-label="Agregar Rol" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
-        <mat-icon>add</mat-icon>
-    </button>
+        <button mat-raised-button class="button-visor-new" (click)="newRole()" aria-label="Agregar Rol" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
+            <mat-icon>add</mat-icon> Agregar Rol
+        </button>
     </div>
     <!-- / HEADER -->
     <!-- CONTENT -->

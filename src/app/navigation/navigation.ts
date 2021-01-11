@@ -7,7 +7,7 @@ export const navigation: FuseNavigation[] = [
         translate: 'NAV.APPLICATIONS',
         type     : 'group',
         children : [
-            {
+           /* {
                 id       : 'sample',
                 title    : 'Sample',
                 translate: 'NAV.SAMPLE.TITLE',
@@ -20,7 +20,7 @@ export const navigation: FuseNavigation[] = [
                     bg       : '#F44336',
                     fg       : '#FFFFFF'
                 }
-            },
+            },*/
             {
                 id       : 'mapa',
                 title    : 'Mapa',
@@ -34,12 +34,12 @@ export const navigation: FuseNavigation[] = [
                 type     : 'collapsable',
                 icon     : 'build',
                 children : [
-                    {
+                 /*   {
                         id   : 'usuarios',
                         title: 'Usuarios',
                         type : 'item',
                         url  : '/administrador/usuarios'
-                    },
+                    },*/
                     {
                         id   : 'requisitos',
                         title: 'Requisitos',
@@ -58,12 +58,12 @@ export const navigation: FuseNavigation[] = [
                         type : 'item',
                         url  : '/administrador/giros'
                     },
-                    {
+                   /* {
                         id   : 'municipios',
                         title: 'Municipios',
                         type : 'item',
                         url  : '/administrador/municipios'
-                    }
+                    }*/
                 ]
             },
         ]

@@ -30,7 +30,7 @@ export class MunicipioService {
     return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/auth`,httpOptions);
   }
 
-  actualizarMunicipio(data:{name:string,director:string,id:number,ficha_tramite:number,dias_solventar:number}){
+  actualizarMunicipio(data:{name:string,director:string,id:number,ficha_tramite:number,dias_solventar:number,direccion :string,telefono:string}){
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,

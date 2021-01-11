@@ -47,7 +47,7 @@ const routes = [
         component: MunicipioListComponent
     },
     {
-        path     : 'municipios-edit',
+        path     : 'mi-municipio',
         component: MunicipioFormComponent
     },
     {
