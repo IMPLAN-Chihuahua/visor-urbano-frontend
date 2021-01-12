@@ -27,7 +27,7 @@
         </mat-tab>
         <mat-tab label="Simbología">
             <mat-accordion>
-                <mat-expansion-panel *ngFor="let capa of capasMunicipio|filter:'wms'">
+                <mat-expansion-panel *ngFor="let capa of capasMunicipioWMS()">
                     <mat-expansion-panel-header>
                         <mat-panel-title>
                             {{ capa.label }}
@@ -71,14 +71,12 @@
 </div>
 
 <div *ngIf="herramientaActiva === 'herramientas-seleccion'">
-    <mat-radio-group
-        aria-labelledby="example-radio-group-label"
-        class="example-radio-group"
-        [(ngModel)]="mapaInteraccion">
-        <mat-radio-button class="example-radio-button" [value]="'seleccionar_predio'">Seleccionar predio</mat-radio-button>
-        <mat-radio-button class="example-radio-button" [value]="'dibujar_predio'">Dibujar predio</mat-radio-button>
-        <mat-radio-button class="example-radio-button" [value]="'obtener_info'">Info de objeto espacial</mat-radio-button>
-        <mat-radio-button class="example-radio-button" [value]="'medir_distancia'">Medir distancia</mat-radio-button>
-        <mat-radio-button class="example-radio-button" [value]="'medir_area'">Medir área</mat-radio-button>
-    </mat-radio-group>
+    <mat-button-toggle-group vertical class="full-width" [(ngModel)]="mapaInteraccion" (change)="updateMapaInteraccion(mapaInteraccion)">
+        <mat-button-toggle [value]="'seleccionar_predio'"><mat-icon style="margin-right: 10px;">location_on</mat-icon>Seleccionar predio</mat-button-toggle>
+        <mat-button-toggle [value]="'dibujar_predio'"><mat-icon style="margin-right: 10px;">edit_location</mat-icon>Dibujar predio</mat-button-toggle>
+        <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;" svgIcon="ruler"></mat-icon>Medir distancia (lineal)</mat-button-toggle>
+        <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>Medir área (polígono)</mat-button-toggle>
+        <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;">info</mat-icon>Info de objeto espacial</mat-button-toggle>
+    </mat-button-toggle-group>
+
 </div>

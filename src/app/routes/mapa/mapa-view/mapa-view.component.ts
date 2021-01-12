@@ -358,6 +358,7 @@ export class MapaViewComponent implements OnInit {
 
     setMapaInteraccion(event) {
         this.aolInteraction = event;
+        console.log("interacción", this.aolInteraction)
     }
 
     dibujoCaja = ol.interaction.Draw.createBox()
@@ -487,7 +488,6 @@ export class MapaViewComponent implements OnInit {
                             this.limpiarMapa()
                             if (response.features[0].properties.municipio_id === this.municipio.id) {
                                 this.datosPredio.area_construccion = 0;
-                                //this.datosPredio.area_predio = response.features[0].properties.superficie_m2;
                                 const predio = [];
                                 response.features[0].geometry.coordinates[0].forEach(vert => {
                                     predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
