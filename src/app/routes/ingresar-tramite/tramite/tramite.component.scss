@@ -1,3 +1,5 @@
+@import "src/@fuse/scss/fuse";
+
 ::ng-deep .mat-expansion-panel-body {
     padding: 0 24px 16px;
     border-top: 3px;
@@ -19,89 +21,14 @@
 }
 
 
-.custom-file-upload {
- // border: 1px solid #ccc;
- display: inline-block;
-  margin-left: 10px;
-  //padding: 6px 12px;
-  padding-right: 0! important;
-  margin-bottom: 0!important;
-  cursor: pointer;
-  height: 100%;
-  border: 1px  solid#E3E3E3;
-  border-radius: 4px;
+
+h3{
+  color: #70CE68;
+  padding-top: 15px;
+  font-weight: bold;
+  padding-left: 10px;
   
 }
-
-
-input.custom-file-upload{
-    list-style:disc;
-    list-style:none;
-   
-     
-}
-
-
-
-  input[type="file"]{
-    -webkit-appearance: none;
-    text-align: left;
-    -webkit-rtl-ordering:  left;
-    color: #7C858C;
-    padding-left: 10px;
- }
-
- input[type="file"]::-webkit-file-upload-button{
-    -webkit-appearance: none;
-    float: right;
-    margin: 0 !important;
-    border:none !important;
-    height: 30px;
-    width: 80px;
-    color: #7C858C;
-    background-color:hsl(233, 24%, 93%);
-    font-weight: 13px;
-    
- }
-
- input[type="file"]::-webkit-file-upload-button:hover{
-  
-    width: 80px;
-    color: white;
-    background-color:#4A4B64;
-  
- }
- .ellipsis{
-    width : 300px;
-    overflow:hidden;
-    display:inline-block;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    position: relative;
-    
-  }
-
-  .ellipsis:hover{
-    cursor: pointer;
-  }
-
-  
-
-
- @media screen and (min-width: 800px) {
-  // this css will only be used when the screen size is min 800px
-  .pt-40 {
-    -webkit-column-count: 3; 
-    -moz-column-count: 3; 
-    column-count: 3;
-   
-
- 
-  
-  }
-
-}
-
 
   
     

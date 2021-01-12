@@ -21,7 +21,8 @@
             <mat-expansion-panel expanded>
               <mat-expansion-panel-header>
                 <mat-panel-title>
-                  1. Información del Solicitante
+                  <img class="ico" src="assets/images/icons/ico_predio.svg">
+                  <h3>Información del Solicitante</h3> 
                 </mat-panel-title>
                 <mat-panel-description>
                 </mat-panel-description>
@@ -31,39 +32,43 @@
                
 
                 <form [formGroup]="filterForm" class="filter-form" (ngSubmit)="Submit()">
-               
-                      <ng-container *ngFor="let item of questions2">
+                      <ng-container *ngFor="let item of questions2; let i = index">
+
                       <div [ngSwitch]="item.type" *ngIf="item.step==1">
-                            <div *ngSwitchCase="'input'">
-                              <mat-form-field class="example-full-width">
+                            <div *ngSwitchCase="'input'" class = "vu">
+                              <mat-form-field appearance="outline">
                                 <mat-label>{{item.description}}</mat-label>
-                                <input matInput formControlName="{{item.name}}" placeholder="" >
+                                <input matInput formControlName="{{item.name}}" >
                               </mat-form-field>
+
+                            
                             </div>
-                          <div *ngSwitchCase="'file'">
+                         
+                          <div *ngSwitchCase="'file'"  class = "vu">
                               <div class="file">
                                 
                                 <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
-                                <img [src]="mySource">
-                                <label>
-                                  <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,'sample')">
+                                <img  [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">                              
+                                 <label>
+                                  <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,'sample',i)">
                                 </label>
                               </div>
                           </div>
 
-                          <div *ngSwitchCase="'multifile'">
+                          <div *ngSwitchCase="'multifile'"  class = "vu">
                             <div>
                               
                               <span  class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
                               
-                              <img [src]="mySource">
+                              <img  [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+          
                               <label >
-                                <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,'sample')" multiple>
+                                <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,'sample',i)" multiple>
                               </label>
                             </div>
                         </div>
 
-                          <div *ngSwitchCase="'radio'">
+                          <!--div *ngSwitchCase="'radio'"  class = "vu">
                             
                             <mat-label>{{item.description}}</mat-label><br>
                               <mat-radio-group [formControlName]="item.name"  *ngIf="item && item.name" formControlName="{{item.name}}">
@@ -71,10 +76,12 @@
                                     {{controlText}}
                                 </mat-radio-button>
                               </mat-radio-group>
-                         </div>
+                             
+                         </div-->
+                        
 
 
-                         <div *ngSwitchCase="'select'">
+                         <div *ngSwitchCase="'select'"  class = "vu">
                             
                           <mat-form-field appearance="fill">
                           <mat-label>{{item.description}}</mat-label>
@@ -90,7 +97,14 @@
 
                       </div>           
                     </ng-container>
-
+                    <div  class = "vu">
+                      <mat-label class="radioLabel" style="font-weight: bold;">1. Tipo de Solicitante</mat-label><br>
+                      <mat-radio-group class="example-radio-group">
+                        <mat-radio-button value="1">Proprietario (directamente)</mat-radio-button>
+                        <mat-radio-button value="2">Arrendatario (directamente)</mat-radio-button>
+                        <mat-radio-button value="3">Me otorgaron carta de poder simple ante dos notarios para tramitar</mat-radio-button>
+                      </mat-radio-group>
+                  </div>  
                     <button mat-raised-button type="submit" color="primary">Validar Campo</button>
               </form>
 
@@ -101,8 +115,9 @@
             <mat-expansion-panel >
               <mat-expansion-panel-header>
                 <mat-panel-title>
-                  2. Información del predio
-                </mat-panel-title>
+                    <img class="ico" src="assets/images/icons/ico-predio.svg">
+                    <h3> Información del predio</h3>
+                    </mat-panel-title>
                 <mat-panel-description>
                 </mat-panel-description>
               </mat-expansion-panel-header>
@@ -116,7 +131,8 @@
             <mat-expansion-panel >
               <mat-expansion-panel-header>
                 <mat-panel-title>
-                  3. Información del negocio
+                  <img class="ico" src="assets/images/icons/ico-establecimiento.svg">
+                  <h3>Información del negocio</h3>
                 </mat-panel-title>
                 <mat-panel-description>
                 </mat-panel-description>
@@ -131,7 +147,7 @@
             <mat-expansion-panel >
               <mat-expansion-panel-header>
                 <mat-panel-title>
-                  4. Resumen
+                  <h3>Resumen</h3> 
                 </mat-panel-title>
                 <mat-panel-description>
                 </mat-panel-description>
