@@ -5,12 +5,11 @@
 </app-map-header>
 
 <app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen" (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
-                 [panelHerramientasIsOpen]="panelHerramientas" (panelHerramientasHerramientaActiva)="'capas'"
-                 (panelHerramientasStatus)="panelHerramientas=!panelHerramientas" [municipioId]="municipio.id">
+                 (herramientaActivaSeleccionada)="herramientaSeleccionada($event)" [mapZoom]="mapZoom"
+                 (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
 </app-map-sidebar>
 
 <app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [predioCoords]="predioCoords" [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
-
 
 <div class="capas" @animate [@slideInRightTwo]="panelHerramientas" fxLayout="row" *ngIf="municipio.id > 0">
     <div class="left" fxFlex="20%" fxLayoutAlign="center" (click)="panelHerramientas=!panelHerramientas">
@@ -18,8 +17,8 @@
         <mat-icon *ngIf="panelHerramientas">keyboard_arrow_right</mat-icon>
     </div>
     <div class="herramientas p-16" fxFlex="100%">
-        <app-capas *ngIf="panelHerramientasHerramientaActiva=='capas'" [capasMunicipio]="capasMunicipio"></app-capas>
-        <app-analisis-comercial *ngIf="panelHerramientasHerramientaActiva=='analisis-comercial'"></app-analisis-comercial>
+        <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva" (dibujoAnalisisComercial)="dibujarAnalisis($event)"
+        [mapaInteraccion]="aolInteraction" (mapaInteraccionSeleccionado)="setMapaInteraccion($event)"></app-capas>
     </div>
 </div>
 
@@ -102,14 +101,14 @@
 
         <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 14">
             <aol-content>
-                <button type="button" title="Análisis comercial por poligono" (click)="dibujarAnalisis('dibujar_analisis_poligono')">
-                    <mat-icon>star_border</mat-icon>
-                </button>
-                <button type="button" title="Análisis comercial por rectangulo" (click)="dibujarAnalisis('dibujar_analisis_rectangulo')">
-                    <mat-icon>crop_3_2</mat-icon>
-                </button>
                 <button type="button" title="Análisis comercial por círculo" (click)="dibujarAnalisis('dibujar_analisis_circulo')">
                     <mat-icon>radio_button_unchecked</mat-icon>
+                </button>
+                <button type="button" title="Análisis comercial por rectangulo" (click)="dibujarAnalisis('dibujar_analisis_caja')">
+                    <mat-icon>crop_3_2</mat-icon>
+                </button>
+                <button type="button" title="Análisis comercial por poligono" (click)="dibujarAnalisis('dibujar_analisis_poligono')">
+                    <mat-icon>star_border</mat-icon>
                 </button>
             </aol-content>
         </aol-control>
@@ -134,7 +133,7 @@
 
         <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_rectangulo' && mapZoom>=14" type="Circle" [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle" [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
         <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 

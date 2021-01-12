@@ -118,7 +118,7 @@ export class MapaViewComponent implements OnInit {
     filteredActividades: Observable<any[]>;
     mapasBasefilteredOptions: Observable<MapaBase[]>;
     panelHerramientas = false;
-    panelHerramientasHerramientaActiva = '';
+    herramientaActiva: string = 'capas'
     actividadesEconomicas: any;
     actividaddSeleccionada: any;
     camposDiamicosMunicipio: any;
@@ -162,6 +162,9 @@ export class MapaViewComponent implements OnInit {
                 console.log('getCenter: ', center)
                 if (this.mapZoom < 18) {
                     this.barraIOpen = false
+                }
+                if (this.mapZoom < 14) {
+                    this.herramientaActiva = 'capas'
                 }
                 if (this.mapZoom >= 11) {
                     this.apivujService.getWFSFeature(
@@ -247,6 +250,12 @@ export class MapaViewComponent implements OnInit {
             this.municipio = municipio;
             return municipio && municipio.nombre ? municipio.nombre : '';
         }
+    }
+
+    herramientaSeleccionada(event): void {
+        this.herramientaActiva = event
+        console.log(event)
+
     }
 
     private _filterGiro(value: any) {
@@ -345,6 +354,10 @@ export class MapaViewComponent implements OnInit {
         this.limpiarMapa()
         this.mostrarDialogActividadesEconomicas()
         this.aolInteraction = tipo;
+    }
+
+    setMapaInteraccion(event) {
+        this.aolInteraction = event;
     }
 
     dibujoCaja = ol.interaction.Draw.createBox()

@@ -19,10 +19,18 @@
                 <br><b>Capas</b>
             </button>
         </div>
-        <div class="item-menu" *ngIf="municipioId > 0">
-            <button mat-button color="primary" class="margin" (click)="panelHerramientasButton('analisis-comercial')">
-                <mat-icon class="mat-icon2 icon-b"><img src="./assets/icons/visor/capas.svg"/></mat-icon>
+        <div class="{{ mapZoom < 14 ? 'item-menu-disabled' : 'item-menu'}}" *ngIf="municipioId > 0"
+             matTooltip="{{ mapZoom < 14 ? 'Necesita zoom >= 14 (actual: ' + mapZoom + ')' : '' }}">
+            <button mat-button style="padding: 0" color="primary" [disabled]="mapZoom < 14" (click)="panelHerramientasButton('analisis-comercial')">
+                <mat-icon>info</mat-icon>
                 <br><b>Análisis comercial</b>
+            </button>
+        </div>
+        <div class="{{ mapZoom < 18 ? 'item-menu-disabled' : 'item-menu'}}" *ngIf="municipioId > 0"
+             matTooltip="{{ mapZoom < 18 ? 'Necesita zoom >= 18 (actual: ' + mapZoom + ')' : '' }}">
+            <button mat-button style="padding: 0" color="primary" [disabled]="mapZoom < 18" (click)="panelHerramientasButton('herramientas-seleccion')">
+                <mat-icon class="">mouse</mat-icon>
+                <br><b>Selección e información</b>
             </button>
         </div>
 

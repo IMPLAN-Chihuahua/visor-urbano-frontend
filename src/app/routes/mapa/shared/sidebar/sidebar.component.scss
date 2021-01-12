@@ -22,8 +22,8 @@
 }
 
 .item-menu {
-    height: 75px;
-    margin-bottom: 15px;
+    /* height: 75px;
+    margin-bottom: 15px; */
     b {
         white-space: break-spaces;
         font-size: 10px;
@@ -34,5 +34,19 @@
 .item-menu:hover {
     b {
         color: #ffffff;
+    }
+}
+
+.item-menu-disabled {
+    b {
+        white-space: break-spaces;
+        font-size: 10px;
+        display: -webkit-box;
+    }
+}
+
+.item-menu-disabled:hover {
+    b {
+        color: rgba(0, 0, 0, 0.26);
     }
 }

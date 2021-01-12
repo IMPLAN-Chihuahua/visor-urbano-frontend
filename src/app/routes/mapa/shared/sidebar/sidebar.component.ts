@@ -12,13 +12,15 @@ export class SidebarComponent implements OnInit {
     @Input('activeMedia') activeMedia: any;
     @Input('barraIOpen') barraIOpen: any;
     @Input('barraInfoOpen') barraInfoOpen: any = false;
-    @Input() panelHerramientasIsOpen: boolean;
+    //@Input() panelHerramientasIsOpen: boolean;
+    @Input() mapZoom: number;
     @Input() municipioId: number = 0;
+    @Input() herramientaActiva: string = 'capas';
 
     @Output() barra = new EventEmitter<boolean>();
     @Output() newTramite = new EventEmitter<boolean>();
     @Output() panelHerramientasStatus = new EventEmitter<boolean>();
-    @Output() panelHerramientasHerramientaActiva = new EventEmitter<boolean>();
+    @Output() herramientaActivaSeleccionada = new EventEmitter<string>();
     barraI = false;
 
     constructor() {
@@ -45,10 +47,12 @@ export class SidebarComponent implements OnInit {
     }
 
     panelHerramientasButton(value): void {
-        this.panelHerramientasIsOpen = !this.panelHerramientasIsOpen
-        console.log("this.panelCapasIsOpen", this.panelHerramientasIsOpen)
-        this.panelHerramientasStatus.emit(this.panelHerramientasIsOpen);
-        this.panelHerramientasHerramientaActiva.emit(value);
+        // this.panelHerramientasIsOpen = !this.panelHerramientasIsOpen
+        //this.panelHerramientasIsOpen = true
+        //console.log("this.panelCapasIsOpen", this.panelHerramientasIsOpen)
+        this.panelHerramientasStatus.emit(true);
+        this.herramientaActivaSeleccionada.emit(value);
+        console.log("value", value)
     }
 
 
