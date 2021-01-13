@@ -72,8 +72,10 @@
 
 <div *ngIf="herramientaActiva === 'herramientas-seleccion'">
     <mat-button-toggle-group vertical class="full-width" [(ngModel)]="mapaInteraccion" (change)="updateMapaInteraccion(mapaInteraccion)">
+        <!-- ocultar por ahora
         <mat-button-toggle [value]="'seleccionar_predio'"><mat-icon style="margin-right: 10px;">location_on</mat-icon>Seleccionar predio</mat-button-toggle>
         <mat-button-toggle [value]="'dibujar_predio'"><mat-icon style="margin-right: 10px;">edit_location</mat-icon>Dibujar predio</mat-button-toggle>
+        ocultar por ahora -->
         <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;" svgIcon="ruler"></mat-icon>Medir distancia (lineal)</mat-button-toggle>
         <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>Medir área (polígono)</mat-button-toggle>
         <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;">info</mat-icon>Info de objeto espacial</mat-button-toggle>

@@ -92,14 +92,14 @@
 
         <aol-control>
             <aol-content>
-                <div class="ol-zoom ol-unselectable ol-dibujar">
+                <div class="ol-zoom ol-unselectable">
                     <button class="ol-zoom-in" type="button" title="Zoom in">+</button>
                     <button class="ol-zoom-out" type="button" title="Zoom out">−</button>
                 </div>
             </aol-content>
         </aol-control>
 
-        <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 14">
+        <!-- <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 14">
             <aol-content>
                 <button type="button" title="Análisis comercial por círculo" (click)="dibujarAnalisis('dibujar_analisis_circulo')">
                     <mat-icon>radio_button_unchecked</mat-icon>
@@ -126,6 +126,7 @@
                 </button>
             </aol-content>
         </aol-control>
+        -->
 
         <aol-interaction-default></aol-interaction-default>
 
@@ -249,7 +250,7 @@
             <aol-source-vector>
                 <aol-feature #aolfeaturePredio>
                     <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'" [id]="prediocoord">
+                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'">
                         </aol-collection-coordinates>
                         <aol-style>
                             <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
