@@ -33,9 +33,9 @@
                             {{ capa.label }}
                         </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <img *ngIf="capa.url.endsWith('?')"
+                    <img *ngIf="capa.url.endsWith('?')" alt="Leyenda WMS"
                          src="{{ capa.url }}service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
-                    <img *ngIf="!capa.url.endsWith('?')"
+                    <img *ngIf="!capa.url.endsWith('?')" alt="Leyenda WMS"
                          src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
                 </mat-expansion-panel>
             </mat-accordion>
@@ -78,5 +78,4 @@
         <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>Medir área (polígono)</mat-button-toggle>
         <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;">info</mat-icon>Info de objeto espacial</mat-button-toggle>
     </mat-button-toggle-group>
-
 </div>
