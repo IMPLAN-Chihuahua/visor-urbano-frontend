@@ -10,13 +10,13 @@ export class CamposTramiteServiceService {
 
   constructor(private http: HttpClient, private _token: TokenService) { }
   
-  public upload(formData) {
+  public upload(formData,nombre_archivo) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/1-1-2021/`, formData, httpOptions);  
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/1-1-2021/${nombre_archivo}`, formData, httpOptions);  
   }
     
 

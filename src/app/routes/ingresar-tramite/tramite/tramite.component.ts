@@ -1,14 +1,16 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormBuilder,FormGroup, FormControl, Validators} from '@angular/forms';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
+import { of } from 'rxjs';
+import { catchError,map } from 'rxjs/operators';
 @Component({
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
   styleUrls: ['./tramite.component.scss']
 })
 export class TramiteComponent implements OnInit {
- 
+
   filterForm       : FormGroup;
   filterFields     : any[];
   questions2       :              [];
@@ -18,14 +20,13 @@ export class TramiteComponent implements OnInit {
   croppedImage     : any        = {};
   campos           : string  [] = [];
   camposFile       : string  [] = [];
-
   constructor(private HttpClient    :HttpClient, 
              private fb             : FormBuilder,
              private _campoDinamico : CamposTramiteServiceService,
              private cd             : ChangeDetectorRef) {
-              this.filterForm = this.fb.group({
+             this.filterForm = this.fb.group({
                 test:[null]
-              }); 
+             }); 
               this._campoDinamico.getCamposDinamicos().subscribe(
                 (res: any) => {
                     this.questions2 = JSON.parse(JSON.stringify(res.data));
@@ -41,21 +42,53 @@ export class TramiteComponent implements OnInit {
     }
 
     fileChangeEvent(event , keyName): void {
+    
+
+     
       var numero_files = event.target.files.length;
-      for  (var i =  0; i < numero_files; i++)  { 
+      for  (var i =  0; i < numero_files; i++){ 
+       
            this.imageContainer[keyName] = event.target.files[i];
+           this.uploadFile( event.target.files[i],keyName);
            this.campos.push(keyName);
       }      
     }
+
+
+    uploadFile(file,argument) {  
+      console.log(file,argument);
+   
+      const formData = new FormData();  
+    
+      formData.append('uploadFile', file, file.name);
+      file.inProgress = true;  
+      this._campoDinamico.upload(formData,argument).pipe(  
+        map(event => {  
+          switch (event.type) {  
+            case HttpEventType.UploadProgress:  
+              file.progress = Math.round(event.loaded * 100 / event.total);  
+              break;  
+            case HttpEventType.Response:  
+              return event;  
+          }  
+        }),  
+        catchError((error: HttpErrorResponse) => {  
+          file.inProgress = false;  
+          return of(`${argument} upload failed.`);  
+        })).subscribe((event: any) => {  
+          if (typeof (event) === 'object') {  
+            console.log(event.body);  
+          }  
+        });  
+      }  
+ 
     imageCropped(image: any, keyName) {
       this.croppedImage[keyName] = image.base64;
     }
     ngOnInit() {
       this.getCamposDinamicos();   
     }
-
-
-     buildFormData(formData, data, parentKey) {
+    buildFormData(formData, data, parentKey) {
        console.log(data);
       if (data && typeof data === 'object' && !(data instanceof Date) && !(data instanceof File)) {
         Object.keys(data).forEach(key => {
@@ -73,9 +106,7 @@ export class TramiteComponent implements OnInit {
       this.buildFormData(formData, data,null);
       return formData;
     }
-    
     getFormData2 = object => Object.keys(object).reduce((formData, key) => {
-      
       formData.append(key, object[key]);
       formData.append('file', 'dos');
       console.log(key)
@@ -91,9 +122,7 @@ export class TramiteComponent implements OnInit {
       return formData;
   }
 
-  
-    
-    Submit():void{
+  Submit():void{
         this.submitted = true;
           if(this.filterForm.invalid){
           this.validateAll().then((arrayValidated)=>{
@@ -101,9 +130,9 @@ export class TramiteComponent implements OnInit {
             var json_arr = JSON.stringify(arrayValidated);
             const formData = new FormData();    
             console.log(this.getFormData2(arrayValidated))
-            this._campoDinamico.upload(this.getFormData2(arrayValidated)).pipe().subscribe((event: any) => {  
+           /* this._campoDinamico.upload(this.getFormData2(arrayValidated)).pipe().subscribe((event: any) => {  
             
-            }); 
+            }); */
           })
         }
     }
