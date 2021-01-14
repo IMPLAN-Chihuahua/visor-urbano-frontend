@@ -1,3 +1,5 @@
+@import "src/@fuse/scss/fuse";
+
 ::ng-deep .mat-expansion-panel-body {
     padding: 0 24px 16px;
     border-top: 3px;
@@ -22,11 +24,13 @@
   color: red;
 }
 
-.custom-file-upload {
-  border: 1px solid #ccc;
-  display: inline-block;
-  padding: 6px 12px;
-  cursor: pointer;
+
+h3{
+  color: #70CE68;
+  padding-top: 15px;
+  font-weight: bold;
+  padding-left: 10px;
+  
 }
 
   

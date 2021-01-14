@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse, HttpEventType } from '@angular/common/http';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder,FormGroup, FormControl, Validators} from '@angular/forms';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { of } from 'rxjs';
@@ -7,9 +7,11 @@ import { catchError,map } from 'rxjs/operators';
 @Component({
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
-  styleUrls: ['./tramite.component.scss']
+  styleUrls: ['./tramite.component.scss', '../formulario-vu.scss']
 })
+
 export class TramiteComponent implements OnInit {
+  @ViewChild('img') imagen;
 
   filterForm       : FormGroup;
   filterForm_step2 : FormGroup;
@@ -45,7 +47,21 @@ export class TramiteComponent implements OnInit {
     public GetCurrentUserInformation(): Promise<any>{
         return this._campoDinamico.getCamposDinamicos().toPromise()
     }
+/*
 
+    fileChangeEvent(event: any, keyName, index:any): void {
+      this.imageChangedEvent[keyName] = event;
+      
+     if(event.target.files.length > 0) 
+      {
+        console.log(event.target.files[0].name);
+        this.questions2[index].imgUrl = "assets/images/icons/ico_cel.svg";
+          
+      }else{
+        this.questions2[index].imgUrl = "assets/images/icons/ico_upload.svg";       
+      }
+    }
+*/
     fileChangeEvent(event , keyName): void {     
       var numero_files = event.target.files.length;
       for  (var i =  0; i < numero_files; i++){ 

@@ -147,7 +147,7 @@ export const fuseAnimations = [
             transform: 'translateX(0)',
         })),
         state('0', style({
-            transform: 'translateX(80%)',
+            transform: 'translateX(90%)',
         })),
         transition('1 => 0', animate('300ms')),
         transition('0 => 1', animate('300ms'))

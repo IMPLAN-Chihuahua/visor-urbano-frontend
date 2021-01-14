@@ -5,16 +5,23 @@
         </button>
     </div>
     <div class="items-barra">
-        <button mat-button color="primary" class="margin" matTooltip="Nuevo tramite" (click)="iniciarTramiteButton()"
-                [disabled]="barraInfoOpen">
-            <mat-icon class="mat-icon2 icon-b">
-                <img class="" src="./assets/icons/visor/ico_nuevo_tramite.svg"/>
-            </mat-icon>
-        </button>
+        <div class="item-menu">
+            <button mat-button color="primary" class="margin" (click)="iniciarTramiteButton()" [disabled]="barraInfoOpen">
+                <mat-icon class="mat-icon2 icon-b">
+                    <img class="" src="./assets/icons/visor/ico_nuevo_tramite.svg"/>
+                </mat-icon>
+                <br><b>Nuevo tramite</b>
+            </button>
+        </div>
+        <div class="item-menu" *ngIf="municipioId > 0">
+            <button mat-button color="primary" class="margin" (click)="panelCapasButton()">
+                <mat-icon class="mat-icon2 icon-b"><img src="./assets/icons/visor/capas.svg"/></mat-icon>
+                <br><b>Capas</b>
+            </button>
 
-        <button mat-button color="primary" class="margin" (click)="panelCapasButton()" *ngIf="municipioId > 0">
-            <mat-icon class="mat-icon2"><img class="icon-b" src="./assets/icons/visor/capas.svg"/></mat-icon>
-        </button>
+        </div>
+
+
         <!--
         <button mat-button color="primary" class="margin">
             <mat-icon class="mat-icon2"><img class="icon-b" src="./assets/icons/visor/medir.svg"/></mat-icon>

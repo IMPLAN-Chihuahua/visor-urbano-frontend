@@ -35,15 +35,15 @@ export class RequisitosListComponent implements OnInit {
 
   ngOnInit(): void {
     this.columns = [{
-      header: 'Descripción',
+      header: 'Nombre',
       field: 'description',
     },
-    { header: 'Fundamento', field: 'fundamento', },
+    ///{ header: 'Fundamento', field: 'fundamento', },
     { header: 'Tipo campo', field: 'type', formatter: (data) => this.getType(data.type) },
     { header: 'Opciones', field: 'opciones', formatter: (data) => this.getOpciones(data.opciones), width: '250px' },
-    { header: 'Requerido', field: 'requerido', formatter: (data) => this.getRequeridoF(data.requerido) },
-    { header: 'Condición', field: 'condicion_visible',formatter:(data)=> this.getCondicion(data), width: '320px' },
-    { header: 'Paso', field: 'step', formatter: (data) => this.getStepF(data.step) },
+    { header: 'Cuándo se requiere', field: 'requerido', formatter: (data) => this.getRequeridoF(data.requerido) },
+    { header: 'Condición(es) para requerir', field: 'condicion_visible',formatter:(data)=> this.getCondicion(data), width: '320px' },
+    { header: 'Relacionado a', field: 'step', formatter: (data) => this.getStepF(data.step) },
     { header: 'Estatus', field: 'existe', cellTemplate: this.statusRow },
     {
       header: 'Acciones',
@@ -63,7 +63,7 @@ export class RequisitosListComponent implements OnInit {
     //return;
     this.disabledCheck=true;
     this._requisitos.postRequisitoChange(id_campo,id_requisito || 0).subscribe(rest=>{
-      console.log(rest);
+      //console.log(rest);
       this.disabledCheck=false;
       this.getData();
     });
@@ -75,7 +75,7 @@ export class RequisitosListComponent implements OnInit {
         return 'Siempre';
         break;
       case 2:
-        return 'Parametros personalizados';
+        return 'Personalizado';
         break;
       case 3:
         return 'Otro';
@@ -91,11 +91,14 @@ export class RequisitosListComponent implements OnInit {
       case 1:
         return 'Solicitante';
         break;
-      case 2:
+      case 3:
         return 'Predio';
         break;
-      case 3:
+      case 4:
         return 'Establecimiento';
+        break;
+      case 2:
+        return 'Propietario';
         break;
 
       default:
@@ -113,6 +116,9 @@ export class RequisitosListComponent implements OnInit {
     switch (data) {
       case 'file':
         return 'Archivo'
+        break;
+      case 'multifile':
+        return 'Multi archivo'
         break;
       case 'radio':
         return 'Opciones';
@@ -143,15 +149,16 @@ export class RequisitosListComponent implements OnInit {
 
   }
   getCondicion(data){
-    const {condicion_visible,id_municipio} = data;
+   // console.log(data);
+    const {condicion_visible,id_municipio,requerido,condicion_giro} = data;
     if(condicion_visible && id_municipio!=0){
       const arrayCondicion = condicion_visible.match(/\(([^)]+)\)/g);
       const condicionOY = condicion_visible.includes(') || (');
-      let textCondicion=`${condicionOY ? 'Cuando se aplice cualquiera de los siguientes parametros' : 'Cuando se apliquen todos los parametros'}`;
+      let textCondicion=`${condicionOY ? 'Cuando se actualice <b>cualquiera</b> de los siguientes supuestos' : 'Cuando se actualicen <b>todos</b> los supuestos'}`;
       if(arrayCondicion.length==0){
         return "Algo a ocurrido";
       }else{
-        console.log(arrayCondicion);
+       // console.log(arrayCondicion);
         
         for (let i = 0; i < arrayCondicion.length; i++) {
           
@@ -183,6 +190,14 @@ export class RequisitosListComponent implements OnInit {
                                     Cuando el ${element.includes('tipo_persona') ? 'Tipo de persona' : 'caracter del solicitante '} sea  ${condicionTextCaracter}
                               </li>`;
               }else{
+                let  condicionTextCaracter;
+                const elementCaracter = element.split('==');
+                let condicionNombre = elementCaracter[0].match(/\/(\w*)/g)[0].replace('/','');
+                let valorCondicion = elementCaracter[1].replace(')','').replace(' ','').replace(/'/gi,"");
+                textCondicion +=`<li>
+                Cuando el ${element.includes('tipo_persona') ? 'Tipo de persona' : 'caracter del solicitante '} sea  ${valorCondicion}
+          </li>`;
+          return textCondicion;
 
               }
             }/*else if(element.includes('tipo_persona')){
@@ -197,18 +212,52 @@ export class RequisitosListComponent implements OnInit {
         }
       } 
       return textCondicion;
-      return `${textCondicion} // ${condicion_visible}`
-      return condicion_visible;
     }else if(condicion_visible){
-      return "Condicion pre establecida";
-    }else{
+      if(requerido == 3){
+        return "Condicion pre establecida";
+      }
+      if(condicion_visible.includes('||')){
+        let arrayCondicion = condicion_visible.split('||');
+        let textCondicion = "Cuando ";
+        for (let i = 0; i < arrayCondicion.length; i++) {
+          const element = arrayCondicion[i];
+          let arrayElement = element.split('==');
+          if(arrayElement[0].includes('propietario_rad')){
+            textCondicion += `Pro pietario es ${arrayElement[1].includes('propietario_i') ? 'Fisica' : 'Moral'} ${i+1 == arrayCondicion.length ? '':'o '}`;
+          }
+          if(arrayElement[0].includes('arrendatario_rad')){
+            textCondicion += `${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fisica'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+          }
+          if(arrayElement[0].includes('carta_poder_rad')){
+            textCondicion += `${arrayElement[1].includes('persona_fisica') ? 'Fisica' : 'Moral'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+          }
+        }
+        return textCondicion;
+      }else{
+        let textCondicion = "Cuando ";
+        let arrayElement = condicion_visible.split('==');
+          if(arrayElement[0].includes('propietario_rad')){
+            textCondicion += `Propietario es ${arrayElement[1].includes('propietario_i') ? 'Fisica' : 'Moral'}`;
+          }
+          if(arrayElement[0].includes('arrendatario_rad')){
+            textCondicion += `Arrendatario es ${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fisica'} `;
+          }
+          if(arrayElement[0].includes('carta_poder_rad')){
+            textCondicion += `Carta poder es ${arrayElement[1].includes('persona_fisica') ? 'Fisica' : 'Moral'}`;
+          }
+          return textCondicion;
+      }
+    }else if(requerido == 2 && condicion_giro!='' ){
+      return "Condicionado a un giro";
+    }
+    else{
       return "-";
     }
   }
 
   editRequisito(requisito): void {
     this.dialogRef = this._matDialog.open(RequisitosDialogComponent, {
-      panelClass: 'role-form-dialog',
+      panelClass: 'requisito-form-dialog',
       data: {
         requisito,
         action: 'edit'
@@ -221,7 +270,7 @@ export class RequisitosListComponent implements OnInit {
   }
 
   getNextPage(e: PageEvent) {
-    console.log(e);
+    //console.log(e);
     this.page = e.pageIndex + 1;
     this.query.page = e.pageIndex;
     this.getData();
@@ -233,14 +282,14 @@ export class RequisitosListComponent implements OnInit {
     document.querySelector(`.header`).scrollIntoView();
     this._requisitos.getRequisitos(this.page).subscribe(
       (res: any) => {
-        console.log(res);
+       // console.log(res);
         this.total = res.total;
         this.list = res.data;
         this.isLoading = false;
       },
       error => {
         this.isLoading = false;
-        console.log(error);
+      //  console.log(error);
       }
     );
   }
