@@ -59,18 +59,12 @@ export class TramiteComponent implements OnInit {
       console.log(file,argument);
    
       const formData = new FormData();  
+ 
+      formData.append("file", file);
     
-      formData.append('uploadFile', file, file.name);
-      file.inProgress = true;  
-      this._campoDinamico.upload(formData,argument).pipe(  
+     this._campoDinamico.upload(formData,argument).pipe(  
         map(event => {  
-          switch (event.type) {  
-            case HttpEventType.UploadProgress:  
-              file.progress = Math.round(event.loaded * 100 / event.total);  
-              break;  
-            case HttpEventType.Response:  
-              return event;  
-          }  
+          
         }),  
         catchError((error: HttpErrorResponse) => {  
           file.inProgress = false;  
@@ -107,8 +101,11 @@ export class TramiteComponent implements OnInit {
       return formData;
     }
     getFormData2 = object => Object.keys(object).reduce((formData, key) => {
-      formData.append(key, object[key]);
-      formData.append('file', 'dos');
+    
+      if(object[key] != null){
+        formData.append(key, object[key]);
+      }
+    
       console.log(key)
       return formData;
   }, new FormData());
@@ -124,15 +121,15 @@ export class TramiteComponent implements OnInit {
 
   Submit():void{
         this.submitted = true;
-          if(this.filterForm.invalid){
+          if(!this.filterForm.invalid){
           this.validateAll().then((arrayValidated)=>{
            // const formData   = new FormData();   
             var json_arr = JSON.stringify(arrayValidated);
             const formData = new FormData();    
             console.log(this.getFormData2(arrayValidated))
-           /* this._campoDinamico.upload(this.getFormData2(arrayValidated)).pipe().subscribe((event: any) => {  
+            this._campoDinamico.uploadData(this.getFormData2(arrayValidated)).pipe().subscribe((event: any) => {  
             
-            }); */
+            }); 
           })
         }
     }
@@ -141,7 +138,7 @@ export class TramiteComponent implements OnInit {
         let allValues = this.filterForm.value
         Object.keys(this.filterForm.value).forEach((key,index) => {
           if(this.imageContainer[key]){
-            allValues[key] = this.imageContainer[key];
+            allValues[key] = null;
           }
           if(Object.keys(allValues).length-1 == index){
             resolve(allValues)

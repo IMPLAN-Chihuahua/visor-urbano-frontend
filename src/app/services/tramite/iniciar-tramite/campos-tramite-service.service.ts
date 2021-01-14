@@ -20,6 +20,17 @@ export class CamposTramiteServiceService {
   }
     
 
+  public uploadData(formData) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/1-1-2021/`, formData, httpOptions);  
+  }
+    
+
+
   getCamposDinamicos(): Observable<any[]> { 
     const httpOptions = {
       headers: new HttpHeaders({
