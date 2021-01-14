@@ -26,7 +26,7 @@ export class CamposTramiteServiceService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/1-1-2021/`, formData, httpOptions);  
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/1-1-2021`, formData, httpOptions);  
   }
     
 

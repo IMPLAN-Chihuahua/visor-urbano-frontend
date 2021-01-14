@@ -128,7 +128,7 @@
                   <form [formGroup]="filterForm_step2" class="filter-form" (ngSubmit)="Submit()">
                
                     <ng-container *ngFor="let item of questions2">
-                    <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                    <div [ngSwitch]="item.type" *ngIf="item.step==2">
                           <div *ngSwitchCase="'input'">
                             <mat-form-field class="example-full-width">
                               <mat-label>{{item.description}}</mat-label>
@@ -221,7 +221,7 @@
                   <form [formGroup]="filterForm" class="filter-form" (ngSubmit)="Submit()">
                
                     <ng-container *ngFor="let item of questions2">
-                    <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                    <div [ngSwitch]="item.type" *ngIf="item.step==3">
                           <div *ngSwitchCase="'input'">
                             <mat-form-field class="example-full-width">
                               <mat-label>{{item.description}}</mat-label>
@@ -311,12 +311,11 @@
               </mat-expansion-panel-header>
               <div class="pt-20">
                 <div fxLayout="row" fxLayoutAlign="start start" >
-                  
-                  
+                                
                 <form [formGroup]="filterForm" class="filter-form" (ngSubmit)="Submit()">
                
                   <ng-container *ngFor="let item of questions2">
-                  <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                  <div [ngSwitch]="item.type" *ngIf="item.step == 4">
                         <div *ngSwitchCase="'input'">
                           <mat-form-field class="example-full-width">
                             <mat-label>{{item.description}}</mat-label>

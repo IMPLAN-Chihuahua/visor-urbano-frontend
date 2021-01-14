@@ -46,10 +46,7 @@ export class TramiteComponent implements OnInit {
         return this._campoDinamico.getCamposDinamicos().toPromise()
     }
 
-    fileChangeEvent(event , keyName): void {
-    
-
-     
+    fileChangeEvent(event , keyName): void {     
       var numero_files = event.target.files.length;
       for  (var i =  0; i < numero_files; i++){ 
        
