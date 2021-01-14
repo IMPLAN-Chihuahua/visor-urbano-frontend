@@ -12,6 +12,7 @@ import { catchError,map } from 'rxjs/operators';
 export class TramiteComponent implements OnInit {
 
   filterForm       : FormGroup;
+  filterForm_step2 : FormGroup;
   filterFields     : any[];
   questions2       :              [];
   submitted                     = false;
@@ -24,13 +25,17 @@ export class TramiteComponent implements OnInit {
              private fb             : FormBuilder,
              private _campoDinamico : CamposTramiteServiceService,
              private cd             : ChangeDetectorRef) {
-             this.filterForm = this.fb.group({
+             this.filterForm_step2 = this.fb.group({
                 test:[null]
              }); 
+             this.filterForm = this.fb.group({
+              test:[null]
+           }); 
               this._campoDinamico.getCamposDinamicos().subscribe(
                 (res: any) => {
-                    this.questions2 = JSON.parse(JSON.stringify(res.data));
-                    this.filterForm = this.generateFilterForm();      
+                    this.questions2       = JSON.parse(JSON.stringify(res.data));
+                    this.filterForm       = this.generateFilterForm();  
+                    this.filterForm_step2 = this.filterForm;    
                 },
                 error => {
                 }
@@ -56,7 +61,6 @@ export class TramiteComponent implements OnInit {
 
 
     uploadFile(file,argument) {  
-      console.log(file,argument);
    
       const formData = new FormData();  
  

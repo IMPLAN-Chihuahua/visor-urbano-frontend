@@ -125,7 +125,7 @@
                 <div fxLayout="row" fxLayoutAlign="start start" >
                
                
-                  <form [formGroup]="filterForm" class="filter-form" (ngSubmit)="Submit()">
+                  <form [formGroup]="filterForm_step2" class="filter-form" (ngSubmit)="Submit()">
                
                     <ng-container *ngFor="let item of questions2">
                     <div [ngSwitch]="item.type" *ngIf="item.step==1">
