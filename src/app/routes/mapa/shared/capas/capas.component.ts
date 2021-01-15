@@ -34,7 +34,8 @@ export class CapasComponent implements OnChanges {
     }
 
     updateMapaInteraccion(value): void {
-        this.mapaInteraccionSeleccionado.emit(value)
+            this.mapaInteraccionSeleccionado.emit(value)
+            console.log(value)
     }
 
     dibujarAnalisis(value) {

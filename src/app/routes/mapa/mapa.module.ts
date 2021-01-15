@@ -28,13 +28,11 @@ const routes = [
         path     : 'mapa',
         redirectTo: '/mapa/',
         pathMatch: 'full'
-        
     },
     {
         path     : 'mapa/:id',
         //redirectTo: '/mapa/',
         component: MapaComponent,
-        
     },
 ];
 

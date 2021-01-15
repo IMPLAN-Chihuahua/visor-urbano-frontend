@@ -44,7 +44,7 @@
 </div>
 
 <div *ngIf="herramientaActiva==='analisis-comercial'">
-    <p>Seleccione una opción para dibujar.</p>
+    <p>Seleccione una opción de selección a partir de dibujar un tipo de geometría.</p>
     <mat-list>
         <mat-list-item style="width: 100%;">
             <button (click)="dibujarAnalisis('dibujar_analisis_circulo')" style="width: 100%; text-align: left;"
@@ -76,8 +76,11 @@
         <mat-button-toggle [value]="'seleccionar_predio'"><mat-icon style="margin-right: 10px;">location_on</mat-icon>Seleccionar predio</mat-button-toggle>
         <mat-button-toggle [value]="'dibujar_predio'"><mat-icon style="margin-right: 10px;">edit_location</mat-icon>Dibujar predio</mat-button-toggle>
         ocultar por ahora -->
-        <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;" svgIcon="ruler"></mat-icon>Medir distancia (lineal)</mat-button-toggle>
-        <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>Medir área (polígono)</mat-button-toggle>
+        <mat-button-toggle [value]="'medir_distancia'"><mat-icon style="margin-right: 10px;" svgIcon="ruler"></mat-icon>Medir distancia (lineal)</mat-button-toggle>
+        <mat-button-toggle [value]="'medir_area'"><mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>Medir área (polígono)</mat-button-toggle>
         <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;">info</mat-icon>Info de objeto espacial</mat-button-toggle>
+        <mat-button-toggle [value]="'limpiar_medicion'"><mat-icon style="margin-right: 10px;">clear</mat-icon>Limpiar mediciones</mat-button-toggle>
+        <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button *ngIf="mapaInteraccion != 'seleccionar_predio'" (click)="updateMapaInteraccion('seleccionar_predio')"><mat-icon style="margin-right: 10px;">cancel</mat-icon>Cancelar</button>
     </mat-button-toggle-group>
+
 </div>

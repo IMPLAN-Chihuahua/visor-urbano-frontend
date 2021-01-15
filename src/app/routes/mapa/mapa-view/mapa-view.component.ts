@@ -166,7 +166,8 @@ export class MapaViewComponent implements OnInit {
                 if (this.mapZoom < 14) {
                     this.herramientaActiva = 'capas'
                 }
-                if (this.mapZoom >= 11) {
+                if (this.mapZoom >= 10) {
+
                     this.apivujService.getWFSFeature(
                         `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
                     ).subscribe(response => {
@@ -228,7 +229,7 @@ export class MapaViewComponent implements OnInit {
                     console.log("extent", extent)
                     this.aolview.instance.fit(extent, {duration: 0})
                 }
-            }, 100)
+            }, 600)
         })
 
         this.filteredOptions = this.municipioControl.valueChanges.pipe(
@@ -357,7 +358,8 @@ export class MapaViewComponent implements OnInit {
     }
 
     setMapaInteraccion(event) {
-        this.aolInteraction = event;
+        if (this.aolInteraction !== event)
+            this.aolInteraction = event
         console.log("interacción", this.aolInteraction)
     }
 
@@ -384,14 +386,13 @@ export class MapaViewComponent implements OnInit {
 
     municipioSelected(): void {
 
+        this.limpiarMapa()
+
         this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
             this.girosDisponibles = r;
         });
 
         this.filteredGiros = this.girosCtrl.valueChanges.pipe(startWith(null), map(value => this._filterGiro(value)));
-
-
-        this.limpiarMapa()
         this.direccionInput = false;
         this.buscar_domicilio = "";
         this.busquedaDomicilioCoords = [];
@@ -406,19 +407,18 @@ export class MapaViewComponent implements OnInit {
 
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
-                //const capaswms = this.capasWMS;
-                //capaswms[0].cqlFilter = `municipio_id=${this.municipio.id}`;
-                //this.capasWMS = [];
+                let ajustar: boolean = true
+                this.municipioCoords.length > 0 ? ajustar = false : ajustar = true
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
-                const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
-                setTimeout(() => {
-                    //this.capasWMS = capaswms;
-                    this.aolview.instance.fit(
-                        extent, {duration: 500});
-                }, 300);
+                if (ajustar) {
+                    const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
+                    setTimeout(() => {
+                        this.aolview.instance.fit(extent, {duration: 500});
+                    }, 300);
+                }
             },
             error => {
                 // console.log(error)
@@ -475,6 +475,22 @@ export class MapaViewComponent implements OnInit {
         const clickCoord4326 = event.coordinate;
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
         if (this.mapZoom >= 11) {
+            if (this.municipio.id > 0 && this.aolInteraction === 'medir_distancia' && this.mapZoom >= 18) {
+                console.log("click medir distancia")
+
+
+            }
+            if (this.municipio.id > 0 && this.aolInteraction === 'medir_area' && this.mapZoom >= 18) {
+                console.log("click medir area")
+            }
+            if (this.municipio.id > 0 && this.aolInteraction === 'obtener_info' && this.mapZoom >= 18) {
+                console.log("click obtener info")
+            }
+            if (this.municipio.id > 0 && this.aolInteraction === 'limpiar_medicion' && this.mapZoom >= 18) {
+                console.log("click limpiar_medicion")
+                this.aolInteraction = 'seleccionar_predio'
+            }
+
             if (this.municipio.id > 0 && this.aolInteraction === 'seleccionar_predio' && this.mapZoom >= 18) {
                 this.actividaddSeleccionada = '';
                 this.datosDinamicosActual = {};
@@ -699,6 +715,22 @@ export class MapaViewComponent implements OnInit {
                 this.datosPredio.calle = formaddr;
             }
         });
+    }
+
+    medirDistanciaTerminado(event): void {
+        console.log("medirDistanciaTerminado", event)
+    }
+
+    medirAreaTerminado(event): void {
+        console.log("medirAreaTerminado", event)
+    }
+
+    medirDistanciaIniciado(event): void {
+        console.log("medirDistanciaIniciado", event)
+    }
+
+    medirAreaIniciado(event): void {
+        console.log("medirAreaIniciado", event)
     }
 
     comercialPoligonoTerminado(event): void {
