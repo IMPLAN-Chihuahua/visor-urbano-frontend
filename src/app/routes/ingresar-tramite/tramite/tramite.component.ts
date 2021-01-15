@@ -15,12 +15,16 @@ export class TramiteComponent implements OnInit {
 
   filterForm       : FormGroup;
   filterForm_step2 : FormGroup;
+  filterForm_step3 : FormGroup;
+  filterForm_step4 : FormGroup;
+
   filterFields     : any[];
   questions2       :              [];
   submitted                     = false;
   imageContainer                = [];
   imageChangedEvent: any        = {};
   croppedImage     : any        = {};
+
   campos           : string  [] = [];
   camposFile       : string  [] = [];
   constructor(private HttpClient    :HttpClient, 
@@ -30,14 +34,23 @@ export class TramiteComponent implements OnInit {
              this.filterForm_step2 = this.fb.group({
                 test:[null]
              }); 
-             this.filterForm = this.fb.group({
+           /*
+             this.filterForm_step3 = this.fb.group({
               test:[null]
            }); 
+           this.filterForm_step4   = this.fb.group({
+            test:[null]
+           }); */
+            this.filterForm = this.fb.group({
+              test:[null]
+            }); 
               this._campoDinamico.getCamposDinamicos().subscribe(
                 (res: any) => {
                     this.questions2       = JSON.parse(JSON.stringify(res.data));
-                    this.filterForm       = this.generateFilterForm();  
-                    this.filterForm_step2 = this.filterForm;    
+                    this.filterForm       = this.generateFilterForm(1);  
+                    this.filterForm_step2 = this.generateFilterForm(2);  
+                   // this.filterForm_step4 = this.generateFilterForm(3);  
+                    //this.filterForm_step3 =  this.generateFilterForm(4);   
                 },
                 error => {
                 }
@@ -74,11 +87,8 @@ export class TramiteComponent implements OnInit {
 
 
     uploadFile(file,argument) {  
-   
       const formData = new FormData();  
- 
       formData.append("file", file);
-    
      this._campoDinamico.upload(formData,argument).pipe(  
         map(event => {  
           
@@ -136,24 +146,42 @@ export class TramiteComponent implements OnInit {
       return formData;
   }
 
-  Submit():void{
+  Submit(step):void{
+   var filter_form = null;
+    console.log(step);
+      if(step == 1)
+        filter_form = this.filterForm.value;
+
+      if(step == 2)
+        filter_form = this.filterForm_step2.value;  
+       
+      if(step == 3)
+        filter_form = this.filterForm_step3.value;  
+
+      if(step == 4)
+        filter_form = this.filterForm_step4.value;  
+
+
         this.submitted = true;
-          if(!this.filterForm.invalid){
-          this.validateAll().then((arrayValidated)=>{
-           // const formData   = new FormData();   
-            var json_arr = JSON.stringify(arrayValidated);
-            const formData = new FormData();    
-            console.log(this.getFormData2(arrayValidated))
-            this._campoDinamico.uploadData(this.getFormData2(arrayValidated)).pipe().subscribe((event: any) => {  
-            
-            }); 
-          })
-        }
+        //  if(!this.filterForm.invalid){
+          if(step == 1){
+
+          }
+            this.validateAll(filter_form).then((arrayValidated)=>{
+              var json_arr = JSON.stringify(arrayValidated);
+              const formData = new FormData();    
+              console.log(this.getFormData2(arrayValidated))
+              this._campoDinamico.uploadData(this.getFormData2(arrayValidated)).pipe().subscribe((event: any) => {  
+              
+              }); 
+            });
+      //  }
     }
-    validateAll(){
+    validateAll(filter_form){
+
       return new Promise((resolve,reject)=>{
-        let allValues = this.filterForm.value
-        Object.keys(this.filterForm.value).forEach((key,index) => {
+        let allValues = filter_form
+        Object.keys(filter_form).forEach((key,index) => {
           if(this.imageContainer[key]){
             allValues[key] = null;
           }
@@ -163,10 +191,12 @@ export class TramiteComponent implements OnInit {
          });
       })
     }
-    generateFilterForm(): FormGroup {
+    generateFilterForm(step): FormGroup {
         const baseForm = this.fb.group({});
         this.questions2.forEach((field:any) => {
-          baseForm.addControl(field.name, this.generateFormGroup(baseForm, field));
+          if(step == field.step){
+            baseForm.addControl(field.name, this.generateFormGroup(baseForm, field));
+          }
         });
         return baseForm;
     }
