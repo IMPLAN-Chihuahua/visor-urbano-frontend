@@ -143,10 +143,10 @@
 
         <aol-interaction-default></aol-interaction-default>
 
-        <aol-overlay [hidden]="aolInteraction!=='obtener_info'" #popupInfo>
+        <aol-overlay [hidden]="!aolInteraction==='obtener_info' || clickCoord4326.length === 0" #popupInfo>
             <aol-coordinate
-                [x]="-102.89960784538837"
-                [y]="20.782915328286904"
+                [x]="clickCoord4326[0]"
+                [y]="clickCoord4326[1]"
                 [srid]="'EPSG:4326'"
             >
             </aol-coordinate>
@@ -158,7 +158,6 @@
             </aol-content>
         </aol-overlay>
 
-        <div *ngIf="!aolInteraction">
             <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
                                   [source]="dibujoPredio.instance"
                                   (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
@@ -182,7 +181,7 @@
             <aol-interaction-draw *ngIf="aolInteraction==='medir_area' && mapZoom>=18" type="Polygon"
                                   [source]="medicion.instance" (onDrawStart)="medirAreaIniciado($event)"
                                   (onDrawEnd)="medirAreaTerminado($event)"></aol-interaction-draw>
-        </div>
+
 
 
         <!--

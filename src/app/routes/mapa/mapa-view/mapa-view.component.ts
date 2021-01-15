@@ -69,6 +69,7 @@ export class MapaViewComponent implements OnInit {
     errorFormularioMessage = [];
     vistaInicial: boolean = true;
     mapZoom: number = 7;
+    clickCoord4326: number[] = [];
     pasoT: number = 1;
     errorActividadSelected = false;
     activeMedia;
@@ -473,6 +474,7 @@ export class MapaViewComponent implements OnInit {
 
     onClickOverMap(event: any): void {
         const clickCoord4326 = event.coordinate;
+        this.clickCoord4326 = event.coordinate;
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
         if (this.mapZoom >= 11) {
             if (this.municipio.id > 0 && this.aolInteraction === 'medir_distancia' && this.mapZoom >= 18) {
