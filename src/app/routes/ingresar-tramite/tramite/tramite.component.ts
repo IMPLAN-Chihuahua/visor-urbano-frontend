@@ -32,9 +32,8 @@ export class TramiteComponent implements OnInit {
              private _campoDinamico : CamposTramiteServiceService,
              private cd             : ChangeDetectorRef) {
              this.filterForm_step2 = this.fb.group({
-                test:[null]
-             }); 
-             
+               test:[null]
+             });
             this.filterForm_step3 = this.fb.group({
               test:[null]
             }); 
@@ -50,7 +49,7 @@ export class TramiteComponent implements OnInit {
                     this.filterForm       = this.generateFilterForm(1);  
                     this.filterForm_step2 = this.generateFilterForm(2);  
                     this.filterForm_step4 = this.generateFilterForm(3);  
-                    this.filterForm_step3 =  this.generateFilterForm(4);   
+                    this.filterForm_step3 = this.generateFilterForm(4);   
                 },
                 error => {
                 }
@@ -128,11 +127,9 @@ export class TramiteComponent implements OnInit {
       return formData;
     }
     getFormData2 = object => Object.keys(object).reduce((formData, key) => {
-    
       if(object[key] != null){
         formData.append(key, object[key]);
       }
-    
       console.log(key)
       return formData;
   }, new FormData());
@@ -148,28 +145,34 @@ export class TramiteComponent implements OnInit {
 
   Submit(step):void{
    var filter_form = null;
+   var valido = false
     console.log(step);
-      if(step == 1)
+      if(step == 1){
         filter_form = this.filterForm.value;
+        valido      = this.filterForm.valid;
+      }
+      if(step == 2){
+        filter_form = this.filterForm_step2.value; 
+        valido      = this.filterForm_step2.valid;
+      }
+      if(step == 3){
+        filter_form = this.filterForm_step3.value;
+        valido      = this.filterForm_step3.valid;
+      }
+      if(step == 4){
+        filter_form = this.filterForm_step4.value;
+        valido      = this.filterForm_step4.valid;  
+      }
+      
 
-      if(step == 2)
-        filter_form = this.filterForm_step2.value;  
-       
-      if(step == 3)
-        filter_form = this.filterForm_step3.value;  
-
-      if(step == 4)
-        filter_form = this.filterForm_step4.value;  
-
-
-        console.log(filter_form);
-        
-        
         this.submitted = true;
-        //  if(!this.filterForm.invalid){
-          if(step == 1){
-
-          }
+        if(valido){
+            console.log(this.filterForm_step4.valid);
+        }else{
+          console.log("Formulario invalido");
+        }
+       
+       
           /*
             this.validateAll(filter_form).then((arrayValidated)=>{
               var json_arr = JSON.stringify(arrayValidated);
@@ -205,7 +208,6 @@ export class TramiteComponent implements OnInit {
         });
         return baseForm;
     }
-
     generateFormGroup(baseForm: FormGroup, field): FormGroup {
         if (field.group) {
           const formGroup = this.fb.group({});

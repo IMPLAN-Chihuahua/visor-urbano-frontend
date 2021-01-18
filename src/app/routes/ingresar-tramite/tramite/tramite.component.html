@@ -13,7 +13,6 @@
     </div>
   </div>
   <!-- / HEADER -->
-
   <!-- CONTENT -->
   <div class="content p-24">
     <mat-accordion>
@@ -47,7 +46,7 @@
                       <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                       <label>
                         <!--- (change)="fileChangeEvent($event,item.name)" -->
-                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,'sample',i)">
+                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
                       </label>
                     </div>
                     <div
@@ -140,29 +139,27 @@
                 <div [ngSwitch]="item.type" *ngIf="item.step==2">
 
                   <div *ngSwitchCase="'file'" class="vu">
-                    <div class="file">
-
-                      <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
-                      <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
-                      <label>
-                        <!--- (change)="fileChangeEvent($event,item.name)" -->
-                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
-                      </label>
-                    </div>
-                    <!--<div  class="alert">
-                      <div >
-                        Seleccione Archivo {{item.description}}
+                      <div class="file">
+                        <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                        <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+                        <label>
+                          <!--- (change)="fileChangeEvent($event,item.name)" -->
+                          <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
+                        </label>
                       </div>
-                    </div>-->
+                    <div *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted)"
+                    class="alert">
+                      <div *ngIf="filterForm_step2.controls[item.name].errors.required">
+                      Seleccione Archivo {{item.description}}
+                      </div>
+                    </div>
                   </div>
-
                   <div *ngSwitchCase="'input'" class="vu">
                     <mat-form-field appearance="outline">
                       <mat-label>{{item.description}}</mat-label>
                       <input matInput formControlName="{{item.name}}">
                     </mat-form-field>
                   </div>
-
                   <div *ngSwitchCase="'multifile'" class="vu">
                     <div>
                       <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
@@ -175,7 +172,6 @@
                     </div>
                  
                   </div>
-
                   <div *ngSwitchCase="'select'" class="vu">
                     <mat-form-field appearance="fill">
                       <mat-label>{{item.description}}</mat-label>
@@ -187,8 +183,6 @@
                       </select>
                     </mat-form-field>
                   </div>
-
-
                 </div>
               </ng-container>
               <button mat-raised-button type="submit" color="primary">Validar Campo</button>
@@ -213,19 +207,12 @@
 
                   <div *ngSwitchCase="'file'" class="vu">
                     <div class="file">
-
                       <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
                       <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                       <label>
-                        <!--- (change)="fileChangeEvent($event,item.name)" -->
                         <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
                       </label>
                     </div>
-                    <!--<div  class="alert">
-                      <div >
-                        Seleccione Archivo {{item.description}}
-                      </div>
-                    </div>-->
                   </div>
 
                   <div *ngSwitchCase="'input'" class="vu">
@@ -294,11 +281,7 @@
                         <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
                       </label>
                     </div>
-                    <!--<div  class="alert">
-                      <div >
-                        Seleccione Archivo {{item.description}}
-                      </div>
-                    </div>-->
+                  
                   </div>
                   <div *ngSwitchCase="'input'" class="vu">
                     <mat-form-field appearance="outline">
