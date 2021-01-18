@@ -32,13 +32,12 @@
               <ng-container *ngFor="let item of questions2; let i = index">
 
                 <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                  
                   <div *ngSwitchCase="'input'" class="vu">
                     <mat-form-field appearance="outline">
                       <mat-label>{{item.description}}</mat-label>
                       <input matInput formControlName="{{item.name}}">
                     </mat-form-field>
-
-
                   </div>
 
                   <div *ngSwitchCase="'file'" class="vu">
@@ -62,9 +61,7 @@
 
                   <div *ngSwitchCase="'multifile'" class="vu">
                     <div>
-
                       <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
-
                       <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                       <!-- (change)="fileChangeEvent($event,item.name)" -->
                       <label>
@@ -102,13 +99,6 @@
                         </option>
                       </select>
                     </mat-form-field>
-                    <div
-                      *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)"
-                      class="alert">
-
-
-                    </div>
-
                     <!--
                     <div *ngIf="filterForm.controls[item.name].errors.required">
                         Archivo {{item.description}} es requerido
@@ -147,18 +137,60 @@
           <div fxLayout="row" fxLayoutAlign="start start">
             <form [formGroup]="filterForm_step2" class="filter-form" (ngSubmit)="Submit(2)">
               <ng-container *ngFor="let item of questions2; let i = index">
+                <div [ngSwitch]="item.type" *ngIf="item.step==2">
 
-              
+                  <div *ngSwitchCase="'file'" class="vu">
+                    <div class="file">
+
+                      <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                      <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+                      <label>
+                        <!--- (change)="fileChangeEvent($event,item.name)" -->
+                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
+                      </label>
+                    </div>
+                    <!--<div  class="alert">
+                      <div >
+                        Seleccione Archivo {{item.description}}
+                      </div>
+                    </div>-->
+                  </div>
+
+                  <div *ngSwitchCase="'input'" class="vu">
+                    <mat-form-field appearance="outline">
+                      <mat-label>{{item.description}}</mat-label>
+                      <input matInput formControlName="{{item.name}}">
+                    </mat-form-field>
+                  </div>
+
+                  <div *ngSwitchCase="'multifile'" class="vu">
+                    <div>
+                      <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                      <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+                      <!-- (change)="fileChangeEvent($event,item.name)" -->
+                      <label>
+                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)"
+                          multiple>
+                      </label>
+                    </div>
+                 
+                  </div>
+
+                  <div *ngSwitchCase="'select'" class="vu">
+                    <mat-form-field appearance="fill">
+                      <mat-label>{{item.description}}</mat-label>
+                      <select matNativeControl required formControlName="{{item.name}}">
+                        <option [value]="item.opciones_desc.split(',')[i]"
+                          *ngFor="let controlText of item.opciones.split(','); let i = index">
+                          {{controlText}}
+                        </option>
+                      </select>
+                    </mat-form-field>
+                  </div>
+
+
+                </div>
               </ng-container>
-              <div class="vu">
-                <mat-label class="radioLabel" style="font-weight: bold;">1. Tipo de Solicitante</mat-label><br>
-                <mat-radio-group class="example-radio-group">
-                  <mat-radio-button value="1">Proprietario (directamente)</mat-radio-button>
-                  <mat-radio-button value="2">Arrendatario (directamente)</mat-radio-button>
-                  <mat-radio-button value="3">Me otorgaron carta de poder simple ante dos notarios para tramitar
-                  </mat-radio-button>
-                </mat-radio-group>
-              </div>
               <button mat-raised-button type="submit" color="primary">Validar Campo</button>
             </form>
           </div>
@@ -175,6 +207,64 @@
         </mat-expansion-panel-header>
         <div class="pt-20">
           <div fxLayout="row" fxLayoutAlign="start start">
+            <form [formGroup]="filterForm_step3" class="filter-form" (ngSubmit)="Submit(3)">
+              <ng-container *ngFor="let item of questions2; let i = index">
+                <div [ngSwitch]="item.type" *ngIf="item.step==3">
+
+                  <div *ngSwitchCase="'file'" class="vu">
+                    <div class="file">
+
+                      <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                      <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+                      <label>
+                        <!--- (change)="fileChangeEvent($event,item.name)" -->
+                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
+                      </label>
+                    </div>
+                    <!--<div  class="alert">
+                      <div >
+                        Seleccione Archivo {{item.description}}
+                      </div>
+                    </div>-->
+                  </div>
+
+                  <div *ngSwitchCase="'input'" class="vu">
+                    <mat-form-field appearance="outline">
+                      <mat-label>{{item.description}}</mat-label>
+                      <input matInput formControlName="{{item.name}}">
+                    </mat-form-field>
+                  </div>
+
+                  <div *ngSwitchCase="'multifile'" class="vu">
+                    <div>
+                      <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                      <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+                      <!-- (change)="fileChangeEvent($event,item.name)" -->
+                      <label>
+                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)"
+                          multiple>
+                      </label>
+                    </div>
+                 
+                  </div>
+
+                  <div *ngSwitchCase="'select'" class="vu">
+                    <mat-form-field appearance="fill">
+                      <mat-label>{{item.description}}</mat-label>
+                      <select matNativeControl required formControlName="{{item.name}}">
+                        <option [value]="item.opciones_desc.split(',')[i]"
+                          *ngFor="let controlText of item.opciones.split(','); let i = index">
+                          {{controlText}}
+                        </option>
+                      </select>
+                    </mat-form-field>
+                  </div>
+
+
+                </div>
+              </ng-container>
+              <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+            </form>
         
           </div>
         </div>
@@ -192,7 +282,57 @@
         <div class="pt-20">
           <div fxLayout="row" fxLayoutAlign="start start">
 
-
+            <form [formGroup]="filterForm_step4" class="filter-form" (ngSubmit)="Submit(4)">
+              <ng-container *ngFor="let item of questions2; let i = index">
+                <div [ngSwitch]="item.type" *ngIf="item.step==4">
+                  <div *ngSwitchCase="'file'" class="vu">
+                    <div class="file">
+                      <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                      <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+                      <label>
+                        <!--- (change)="fileChangeEvent($event,item.name)" -->
+                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
+                      </label>
+                    </div>
+                    <!--<div  class="alert">
+                      <div >
+                        Seleccione Archivo {{item.description}}
+                      </div>
+                    </div>-->
+                  </div>
+                  <div *ngSwitchCase="'input'" class="vu">
+                    <mat-form-field appearance="outline">
+                      <mat-label>{{item.description}}</mat-label>
+                      <input matInput formControlName="{{item.name}}">
+                    </mat-form-field>
+                  </div>
+                  <div *ngSwitchCase="'multifile'" class="vu">
+                    <div>
+                      <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
+                      <img [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+                      <!-- (change)="fileChangeEvent($event,item.name)" -->
+                      <label>
+                        <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)"
+                          multiple>
+                      </label>
+                    </div>
+                 
+                  </div>
+                  <div *ngSwitchCase="'select'" class="vu">
+                    <mat-form-field appearance="fill">
+                      <mat-label>{{item.description}}</mat-label>
+                      <select matNativeControl required formControlName="{{item.name}}">
+                        <option [value]="item.opciones_desc.split(',')[i]"
+                          *ngFor="let controlText of item.opciones.split(','); let i = index">
+                          {{controlText}}
+                        </option>
+                      </select>
+                    </mat-form-field>
+                  </div>
+                </div>
+              </ng-container>
+              <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+            </form>
           </div>
         </div>
       </mat-expansion-panel>

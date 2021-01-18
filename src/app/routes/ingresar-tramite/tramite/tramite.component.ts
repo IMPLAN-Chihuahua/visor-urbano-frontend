@@ -34,23 +34,23 @@ export class TramiteComponent implements OnInit {
              this.filterForm_step2 = this.fb.group({
                 test:[null]
              }); 
-           /*
-             this.filterForm_step3 = this.fb.group({
-              test:[null]
-           }); 
-           this.filterForm_step4   = this.fb.group({
-            test:[null]
-           }); */
-            this.filterForm = this.fb.group({
+             
+            this.filterForm_step3 = this.fb.group({
               test:[null]
             }); 
+            this.filterForm_step4   = this.fb.group({
+            test:[null]
+           }); 
+           this.filterForm = this.fb.group({
+              test:[null]
+           }); 
               this._campoDinamico.getCamposDinamicos().subscribe(
                 (res: any) => {
                     this.questions2       = JSON.parse(JSON.stringify(res.data));
                     this.filterForm       = this.generateFilterForm(1);  
                     this.filterForm_step2 = this.generateFilterForm(2);  
-                   // this.filterForm_step4 = this.generateFilterForm(3);  
-                    //this.filterForm_step3 =  this.generateFilterForm(4);   
+                    this.filterForm_step4 = this.generateFilterForm(3);  
+                    this.filterForm_step3 =  this.generateFilterForm(4);   
                 },
                 error => {
                 }
@@ -162,11 +162,15 @@ export class TramiteComponent implements OnInit {
         filter_form = this.filterForm_step4.value;  
 
 
+        console.log(filter_form);
+        
+        
         this.submitted = true;
         //  if(!this.filterForm.invalid){
           if(step == 1){
 
           }
+          /*
             this.validateAll(filter_form).then((arrayValidated)=>{
               var json_arr = JSON.stringify(arrayValidated);
               const formData = new FormData();    
@@ -175,7 +179,7 @@ export class TramiteComponent implements OnInit {
               
               }); 
             });
-      //  }
+      //  }*/
     }
     validateAll(filter_form){
 
@@ -194,6 +198,7 @@ export class TramiteComponent implements OnInit {
     generateFilterForm(step): FormGroup {
         const baseForm = this.fb.group({});
         this.questions2.forEach((field:any) => {
+          console.log(step);
           if(step == field.step){
             baseForm.addControl(field.name, this.generateFormGroup(baseForm, field));
           }
