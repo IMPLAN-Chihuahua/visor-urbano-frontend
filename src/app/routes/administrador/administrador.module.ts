@@ -3,7 +3,7 @@ import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { FuseSharedModule } from '@fuse/shared.module';
-
+import { NgxCopilotModule } from  'ngx-copilot';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MtxGridModule } from '@ng-matero/extensions/data-grid';
 import { MatButtonModule } from '@angular/material/button';
@@ -88,6 +88,7 @@ const routes = [
         MatIconModule,
         MatInputModule,
         CommonModule,
+        NgxCopilotModule,
         ScrollToModule.forRoot(),
     ],
     exports     : [

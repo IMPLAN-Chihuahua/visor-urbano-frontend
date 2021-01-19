@@ -8,22 +8,31 @@ import {
   RouterStateSnapshot,
   UrlSegment,
   Router,
+  RoutesRecognized,
+  ActivatedRoute,
 } from '@angular/router';
 import { DOCUMENT } from '@angular/common';
 import { TokenService } from './token.service';
+import { filter, pairwise, map } from 'rxjs/operators';
 
-const LOGIN_URL = 'auth/login';
+const LOGIN_URL = '/login';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
-  private gotoLogin(url?: string) {
+  private gotoLogin(url?: string,route?:any) {
     setTimeout(() => {
       if (/^https?:\/\//g.test(url!)) {
-        this.document.location.href = url as string;
+   //     this.document.location.href = url as string;
       } else {
-        this.router.navigateByUrl(url);
+      //  this.router.navigateByUrl(url);
+        if(route){
+           this.router.navigate([url],{queryParams:{p:btoa(route._routerState.url)}});
+        }else{
+          this.router.navigate([url]);
+        }
+        
       }
     });
   }
@@ -32,12 +41,12 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
     return !!model?.token;
   }
 
-  private process(): boolean {
-    console.log('auth');
+  private process(route:any=''): boolean {
+    console.log(route);
     console.log(this.token.get());
     const res = this.checkJWT(this.token.get<any>(), 1000);
     if (!res) {
-      this.gotoLogin(LOGIN_URL);
+      this.gotoLogin(LOGIN_URL,route);
     }
     return res;
   }
@@ -45,6 +54,7 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
   constructor(
     private router: Router,
     private token: TokenService,
+    private route2:ActivatedRoute,
     @Optional() @Inject(DOCUMENT) private document: any
   ) {}
 
@@ -54,7 +64,7 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
   }
   // route
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
-    return this.process();
+    return this.process(route);
   }
   // all children route
   canActivateChild(childRoute: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
