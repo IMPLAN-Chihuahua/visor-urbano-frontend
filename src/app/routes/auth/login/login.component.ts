@@ -7,7 +7,7 @@ import { AuthService } from '../../../core/authentication/auth.service';
 import { TokenService } from '../../../core/authentication/token.service';
 import { FuseSplashScreenService } from '../../../../@fuse/services/splash-screen.service';
 import { SettingsService } from '../../../core/settings.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
@@ -22,6 +22,7 @@ export class LoginComponent implements OnInit {
     cargando: boolean = true;
     hover1:boolean = false;
     hover2:boolean = false;
+    routeAnterior;
     /**
      * Constructor
      *
@@ -36,6 +37,7 @@ export class LoginComponent implements OnInit {
         private _splash: FuseSplashScreenService,
         private _settings: SettingsService,
         private router: Router,
+        private routerA: ActivatedRoute,
         private _snackBar: MatSnackBar
     ) {
         // Configure the layout
@@ -69,6 +71,15 @@ export class LoginComponent implements OnInit {
             email: ['', [Validators.required, Validators.email]],
             password: ['', Validators.required]
         });
+        console.log(this.router);
+        console.log(this.routerA);
+        //  this.routerA.queryParams.filter(params=>{params.p}).subscribe(params=>{
+        //      console.log();
+        //  })
+       this.routerA.queryParams.subscribe(e=>{
+        this.routeAnterior= e.p;
+         console.log(this.routeAnterior);
+        })
     }
 
     login() {
@@ -90,7 +101,7 @@ export class LoginComponent implements OnInit {
             });
             this.cargando = false;
             this.token.set({ token, uid, username, role });
-            let url = '/administrador';
+            let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/administrador';
             this.router.navigateByUrl(url);
             this._splash.hide();
         }, e => {

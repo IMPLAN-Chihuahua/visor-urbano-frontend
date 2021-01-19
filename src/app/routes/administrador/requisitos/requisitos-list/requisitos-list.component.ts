@@ -35,8 +35,9 @@ export class RequisitosListComponent implements OnInit {
 
   ngOnInit(): void {
     this.columns = [{
-      header: 'Nombre',
+      header: 'Título del requisito',
       field: 'description',
+      description: 'Título del requisito o información a requerir' 
     },
     ///{ header: 'Fundamento', field: 'fundamento', },
     { header: 'Tipo campo', field: 'type', formatter: (data) => this.getType(data.type) },
@@ -128,6 +129,9 @@ export class RequisitosListComponent implements OnInit {
         break;
       case 'input':
         return 'Campo de texto';
+        break;
+      case 'boolean':
+        return 'Responder sí o no';
         break;
 
       default:

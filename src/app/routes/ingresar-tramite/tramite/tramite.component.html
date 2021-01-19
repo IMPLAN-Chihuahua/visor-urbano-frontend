@@ -1,4 +1,5 @@
 <div id="tramite" class="page-layout simple fullwidth">
+<<<<<<< HEAD
   <!-- HEADER -->
   <div class="header fuse-visor-50 p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
     fxLayoutAlign.gt-xs="space-between center">
@@ -332,4 +333,151 @@
     </mat-accordion>
   </div>
   <!-- / CONTENT -->
+=======
+    <!-- HEADER -->
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="secondary-text s-18">home</mat-icon>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Nuevo Trámite</span>
+            </div>
+            <div class="h2 mt-16">
+                Nuevo trámite</div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content p-24">
+
+
+        <mat-accordion>
+            <mat-expansion-panel expanded>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        1. Información del Solicitante
+                    </mat-panel-title>
+                    <mat-panel-description>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <div class="pt-40">
+                    <div fxLayout="row" fxLayoutAlign="start start">
+
+
+                        <form [formGroup]="filterForm" class="filter-form" (ngSubmit)="Submit()">
+
+                            <ng-container *ngFor="let item of questions2">
+                                <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                                    <div *ngSwitchCase="'input'">
+                                        <mat-form-field class="example-full-width">
+                                            <mat-label>{{item.description}}</mat-label>
+                                            <input matInput formControlName="{{item.name}}" placeholder="">
+                                        </mat-form-field>
+                                    </div>
+                                    <div *ngSwitchCase="'file'">
+                                        <div>
+                                            <span>{{item.description}}</span><br />
+                                            <label>
+                                  <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,'sample')">
+                                  Seleccionar Imagen
+                                </label>
+                                        </div>
+                                    </div>
+
+                                    <div *ngSwitchCase="'multifile'">
+                                        <div>
+                                            <span>{{item.description}}</span><br />
+                                            <label>
+                                <input type="file" class="custom-file-upload" (change)="fileChangeEvent($event,'sample')" multiple>
+                                Seleccionar Imagen--
+                              </label>
+                                        </div>
+                                    </div>
+
+                                    <div *ngSwitchCase="'radio'">
+
+                                        <mat-label>{{item.description}}</mat-label><br>
+                                        <mat-radio-group [formControlName]="item.name" *ngIf="item && item.name" formControlName="{{item.name}}">
+                                            <mat-radio-button [value]="item.opciones_desc.split(',')[i]" *ngFor="let controlText of item.opciones.split(','); let i = index">
+                                                {{controlText}}
+                                            </mat-radio-button>
+                                        </mat-radio-group>
+                                    </div>
+
+
+                                    <div *ngSwitchCase="'select'">
+
+                                        <mat-form-field appearance="fill">
+                                            <mat-label>{{item.description}}</mat-label>
+                                            <select matNativeControl required formControlName="{{item.name}}">
+                            <option [value]="item.opciones_desc.split(',')[i]" 
+                                    *ngFor="let controlText of item.opciones.split(','); let i = index"> 
+                              {{controlText}}
+                            </option>
+                          </select>
+                                        </mat-form-field>
+
+                                    </div>
+
+                                </div>
+                            </ng-container>
+
+                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                        </form>
+
+
+                    </div>
+                </div>
+            </mat-expansion-panel>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        2. Información del predio
+                    </mat-panel-title>
+                    <mat-panel-description>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <div class="pt-30">
+                    <div fxLayout="row" fxLayoutAlign="start start">
+
+
+                    </div>
+                </div>
+            </mat-expansion-panel>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        3. Información del negocio
+                    </mat-panel-title>
+                    <mat-panel-description>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <div class="pt-20">
+                    <div fxLayout="row" fxLayoutAlign="start start">
+
+
+                    </div>
+                </div>
+            </mat-expansion-panel>
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        4. Resumen
+                    </mat-panel-title>
+                    <mat-panel-description>
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <div class="pt-20">
+                    <div fxLayout="row" fxLayoutAlign="start start">
+
+
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </mat-accordion>
+
+    </div>
+    <!-- / CONTENT -->
+>>>>>>> 89ecdcb93cb4a42850109e4416b667cd8d423062
 </div>
