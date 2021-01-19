@@ -3,6 +3,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { DialogAvisosPrivacidadComponent } from 'app/pages/dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component';
 import { IniciarTramiteService } from '../../../../services/tramite/iniciar-tramite/iniciar-tramite.service';
 import Swal from 'sweetalert2';
+import { ActivatedRoute, Router } from '@angular/router';
+import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 @Component({
   selector: 'app-iniciar-tramite',
   templateUrl: './iniciar-tramite.component.html',
@@ -10,14 +12,19 @@ import Swal from 'sweetalert2';
 })
 export class IniciarTramiteComponent implements OnInit {
 
-  constructor( public dialog: MatDialog,private tramiteService: IniciarTramiteService) { }
+  constructor( public dialog: MatDialog,private tramiteService: IniciarTramiteService,
+     private route2: Router, private route:ActivatedRoute,private splash: FuseSplashScreenService) { }
 
-  folio = "30-12020";
+  folio:string ;
   id = null;
   existeFolio = false;
   disabled = false;
   ngOnInit(): void {
    // this.validarFolio(); 
+   let folio = this.route.snapshot.params.folio;
+   if(folio){
+    this.folio = atob(folio);
+   }
   }
 
   openDialogAvisos(){
@@ -35,17 +42,23 @@ export class IniciarTramiteComponent implements OnInit {
 
     console.log(this.folio);
     let request = this.tramiteService.existeFolio(this.folio);
+    this.splash.show();
     request.subscribe((res: any) => {
 
-        if (res.data.length>0) {
-          Swal.fire({
-            title: 'Exito!',
-            text: 'Folio Validado Correctamente!',
-            icon: 'success',
-            confirmButtonText: 'Ok'
-        });
-        this.id = res.data[0].id;
-        this.folioValidado(this.id);
+      this.splash.hide();
+      if (res.data.length>0) {
+          // Swal.fire({
+          //     title: 'Exito!',
+          //     text: 'Continuar con el tramite!',
+          //     icon: 'success',
+          //     confirmButtonText: 'Ok'
+          //   }).then(e=>{
+          //     console.log(this.folio);
+          //     console.log(btoa(this.folio));
+          //   });
+          this.id = res.data[0].id;
+          this.folioValidado(this.id);
+          this.route2.navigate([`tramite/nuevo-tramite/${btoa(this.folio)}`])
         console.log(res.data[0].id);
         }else{
          
@@ -58,7 +71,7 @@ export class IniciarTramiteComponent implements OnInit {
         }
     },
     error => {
-     
+      this.splash.hide();
   });
   }
 }

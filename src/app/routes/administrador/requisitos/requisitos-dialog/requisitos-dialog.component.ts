@@ -34,6 +34,7 @@ import { MatChipInputEvent } from "@angular/material/chips";
 import { FuseUtils } from "@fuse/utils/index";
 import { RolesService } from '../../../../services/administrador/roles/roles.service';
 import { UtilsService } from '../../../../services/utils.service';
+import { NgxCopilotService } from 'ngx-copilot';
 
 
 @Component({
@@ -57,7 +58,8 @@ export class RequisitosDialogComponent implements OnInit {
         private _matDialog: MatDialog,
         private _requisitos: RequisitosService,
         private _role: RolesService,
-        private _utilService: UtilsService
+        private _utilService: UtilsService,
+        private  copilot:  NgxCopilotService
     ) {
         this.action = _data.action;
         console.log(_data);
@@ -92,6 +94,7 @@ export class RequisitosDialogComponent implements OnInit {
 
     ngOnInit(): void {
         if (this._data.action == "new") {
+          this.copilot.checkInit();
         } else {
             this.modelRequsito = this._data.requisito;
             console.log(this.modelRequsito);
@@ -114,7 +117,7 @@ export class RequisitosDialogComponent implements OnInit {
             fundamento: [this.modelRequsito.fundamento],
             opciones: this.opcionesDisp,
             //giros : this.fb.array([]),
-            description: [this.modelRequsito.description, Validators.required],
+            description: [this.modelRequsito.description],
             secuencia: [this.modelRequsito.secuencia, Validators.required],
             requerido: [this.modelRequsito.requerido ? this.modelRequsito.requerido.toString() : '', Validators.required],
             condicion_visible: [this.modelRequsito.condicion_visible],
@@ -283,9 +286,9 @@ export class RequisitosDialogComponent implements OnInit {
             data['id'] = this._data.requisito.id;
         }
         this.errors = [];
-        if(!form.description)this.errors.push( "Se debe agregar el nombre del requisito");
-        if(!form.type)this.errors.push( "Se debe agregar el tipo del requisito");
-        if(!form.description_rec)this.errors.push( "Se debe agregar la descripción del requisito");
+        if(!form.description)this.errors.push( "Se debe agregar el título del requisito o información a requerir");
+        if(!form.type)this.errors.push( "Se debe seleccionar el documento o información a requerir");
+        // if(!form.description_rec)this.errors.push( "Se debe agregar la descripción del requisito");
         if (form.type == "select" || form.type == "opciones") {
             if (form.opciones.length > 2) {
                 let elementOpc = "",
@@ -492,6 +495,14 @@ export class RequisitosDialogComponent implements OnInit {
         }
       },e=>console.error(e))
     }
+
+    initPosition  = (stepNumber:any) =>  this.copilot.checkInit(stepNumber);
+	
+    /*Next Step*/
+    nextStep = (stepNumber:any) =>  this.copilot.next(stepNumber);
+    
+    /*Finish*/
+    done= () =>  this.copilot.removeWrapper();
 
     newRole(): void {
         /*

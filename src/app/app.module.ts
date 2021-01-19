@@ -20,6 +20,7 @@ import { SampleModule } from 'app/main/sample/sample.module';
 
 import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
+import { RolesGuard } from './core/authentication/roles.guard';
 import { DefaultInterceptor } from './core/interceptors/default.interceptor';
 
 import { AngularOpenlayersModule } from 'ngx-openlayers';
@@ -34,6 +35,8 @@ const appRoutes: Routes = [
     {
         path      : 'administrador',
         loadChildren: () => import('./routes/administrador/administrador.module').then(m => m.AdministradorModule),
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard],
     },
     { path: 'tramite', loadChildren: () => import('./routes/ingresar-tramite/tramite/tramite.module').then(m => m.TramiteModule) },
 /*

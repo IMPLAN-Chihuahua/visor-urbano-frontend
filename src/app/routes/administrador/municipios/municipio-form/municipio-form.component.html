@@ -1,23 +1,40 @@
-<div class="search-form">
-    <mat-card>
-            
-        <mat-toolbar matDialogTitle class="mat-accent m-0">
-            <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
-                <span class="title dialog-title">{{dialogTitle}}</span>
-       
-                
-            </mat-toolbar-row>
-        </mat-toolbar>
+<div id="mi-municipio" class="page-layout simple fullwidth">
+    <!-- HEADER -->
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="secondary-text s-18">home</mat-icon>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Administrar</span>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Mi municipio</span>
+            </div>
+            <div class="h2 mt-16">
+                <mat-icon class="secondary-text s-18">person</mat-icon> Mi municipio</div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+    <!-- CONTENT -->
+    <div class="content p-24">
+
+
+        <mat-card>
+
+            <mat-toolbar matDialogTitle class="fuse-visor-50 m-0 p-o">
+                <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
+                    <span class="title dialog-title ">{{dialogTitle}}</span>
+                </mat-toolbar-row>
+            </mat-toolbar>
             <form [formGroup]="municipioForm" class="formulario" (submit)="actualizarMunicipio()">
-             
-                <div fxLayout="row" fxLayoutAlign="start start">
+
+                <div fxLayout="row" fxLayoutAlign="start start" class="mt-16">
                     <mat-form-field appearance="outline" fxFlex>
                         <mat-label>Nombre</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                        <input name="nombre" formControlName="nombre" matInput required>
+                        <input name="nombre" disabled formControlName="nombre" matInput required>
                     </mat-form-field>
                 </div>
-                
+
                 <div fxLayout="row" fxLayoutAlign="start start">
                     <mat-form-field appearance="outline" fxFlex>
                         <mat-label>Director</mat-label>
@@ -26,28 +43,44 @@
                     </mat-form-field>
                 </div>
                 <div fxLayout="row" fxLayoutAlign="start start">
-                    <section class="example-section">
-                        <mat-checkbox class="example-margin"  name="ficha_tramite" formControlName="ficha_tramite"  >¿Emite Fecha Tramite?</mat-checkbox>
-                      </section>
-            </div>
-            <div fxLayout="row" fxLayoutAlign="start start">
-                <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>Dias para solventar</mat-label>
-                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                    <input name="dias_solventar"  type="number"  formControlName="dias_solventar" matInput required>
-                </mat-form-field>
-            </div>
-                
-                <div fxLayout="row" fxLayoutAlign="start start">
-                    <input type="file" #UploadFileInput id="fileUpload"  (change)="uploadFile($event.target.files[0])"  name="fileUpload" multiple="multiple" accept="image/*" />
-               </div>
-                  
-                <div fxLayout="row" fxLayoutAlign="start start">
-                    <button  mat-raised-button color="primary" type="submit">Guardar</button>
+                    <mat-form-field appearance="outline" fxFlex>
+                        <mat-label>Ubicación</mat-label>
+                        <mat-icon matSuffix class="secondary-text">place</mat-icon>
+                        <input name="director" formControlName="direccion" matInput required>
+                    </mat-form-field>
                 </div>
-            
+                <div fxLayout="row" fxLayoutAlign="start start">
+                    <mat-form-field appearance="outline" fxFlex>
+                        <mat-label>Teléfono</mat-label>
+                        <mat-icon matSuffix class="secondary-text">call</mat-icon>
+                        <input name="telefono" formControlName="telefono" matInput required>
+                    </mat-form-field>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="start start" class="mt-12 mb-12">
+                    <section class="example-section">
+                        <mat-checkbox class="example-margin" name="ficha_tramite" formControlName="ficha_tramite">¿Emite Fecha Tramite?</mat-checkbox>
+                    </section>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="start start">
+                    <mat-form-field appearance="outline" fxFlex>
+                        <mat-label>Dias para solventar</mat-label>
+                        <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                        <input name="dias_solventar" type="number" formControlName="dias_solventar" matInput required>
+                    </mat-form-field>
+                </div>
+
+                <div fxLayout="row" fxLayoutAlign="start start">
+                    Subir una logo del municipio
+                    <input type="file" #UploadFileInput id="fileUpload" (change)="uploadFile($event.target.files[0])" name="fileUpload" multiple="multiple" accept="image/*" />
+                </div>
+
+                <div fxLayout="row" fxLayoutAlign="start start" class="mt-20">
+                    <button mat-raised-button color="primary" type="submit">Guardar</button>
+                </div>
+
             </form>
-    
+
         </mat-card>
-    
+
+    </div>
 </div>

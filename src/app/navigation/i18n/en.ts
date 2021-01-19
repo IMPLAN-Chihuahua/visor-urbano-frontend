@@ -2,7 +2,7 @@ export const locale = {
     lang: 'en',
     data: {
         'NAV': {
-            'APPLICATIONS': 'Applications',
+            'APPLICATIONS': 'Visor Urbano',
             'SAMPLE'        : {
                 'TITLE': 'Sample',
                 'BADGE': '25'
