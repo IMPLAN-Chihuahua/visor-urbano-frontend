@@ -45,6 +45,7 @@ export class TramiteComponent implements OnInit {
            }); 
               this._campoDinamico.getCamposDinamicos().subscribe(
                 (res: any) => {
+                  console.log(res);
                     this.questions2       = JSON.parse(JSON.stringify(res.data));
                     this.filterForm       = this.generateFilterForm(1);  
                     this.filterForm_step2 = this.generateFilterForm(2);  
@@ -201,7 +202,7 @@ export class TramiteComponent implements OnInit {
     generateFilterForm(step): FormGroup {
         const baseForm = this.fb.group({});
         this.questions2.forEach((field:any) => {
-          console.log(step);
+          console.log(step,field.name,field.type);
           if(step == field.step){
             baseForm.addControl(field.name, this.generateFormGroup(baseForm, field));
           }

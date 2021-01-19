@@ -111,7 +111,7 @@
 
                 </div>
               </ng-container>
-              <div class="vu">
+             <div class="vu">
                 <mat-label class="radioLabel" style="font-weight: bold;">1. Tipo de Solicitante</mat-label><br>
                 <mat-radio-group class="example-radio-group">
                   <mat-radio-button value="1">Proprietario (directamente)</mat-radio-button>
@@ -142,6 +142,7 @@
               <ng-container *ngFor="let item of questions2; let i = index">
                 <div [ngSwitch]="item.type" *ngIf="item.step==2">
 
+                  
                   <div *ngSwitchCase="'file'" class="vu">
                       <div class="file">
                         <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
