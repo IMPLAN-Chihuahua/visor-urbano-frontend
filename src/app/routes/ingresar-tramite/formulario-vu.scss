@@ -1,11 +1,16 @@
 .vu{
-    margin-top: 15px;
+  padding-top: 15px;
 }
 
+button{
+  margin-top: 20px;
+  float: right;
+  
+}
 /*------------------Input text----------------------*/
 
 ::ng-deep .mat-form-field{
-    width: 300px;
+    width: 290px;
     }
 
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex{
@@ -52,6 +57,9 @@
      height: 100%;
      border: 1px  solid#E3E3E3;
      border-radius: 4px;
+     width: 250px;
+     font-size: 12px;
+
      
    }
    
@@ -88,7 +96,7 @@
      
     }
     .ellipsis{
-       width : 300px;
+       width : 250px;
        overflow:hidden;
        display:inline-block;
        text-overflow: ellipsis;
@@ -102,25 +110,25 @@
        cursor: pointer;
      }
    
-     
-   
-   
     @media screen and (min-width: 800px) {
      // this css will only be used when the screen size is min 800px
-     .pt-40 {
-      
-       column-count: 3;
+     .vu-accordion{
+      column-count: 3;
+      -webkit-column-count: 3;
+      -moz-column-count: 3;
+      -webkit-column-break-inside: avoid;
+      page-break-inside: avoid;
+      break-inside: avoid;
+
        }
+
        input[type="file"]{
         -webkit-appearance: none;
         text-align: left !important;
         -webkit-rtl-ordering:  left;
         color: #7C858C;
         padding-left: -50px !important;
-        
-
-
-     }
+       }
        input[type="file"]::-webkit-file-upload-button{
         -webkit-appearance: none;
         float: right;
@@ -132,17 +140,13 @@
         background-color:hsl(233, 24%, 93%);
         font-weight: 13px;
         display: block;
-
-        
      }
      
 .vu-file-upload {
 
      padding: 0! important;
   
-   }
-
-     
+   }  
    
    }
    

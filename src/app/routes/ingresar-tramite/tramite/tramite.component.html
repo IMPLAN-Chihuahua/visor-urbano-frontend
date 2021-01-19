@@ -25,9 +25,11 @@
           <mat-panel-description>
           </mat-panel-description>
         </mat-expansion-panel-header>
-        <div class="pt-40">
+        <div class="pt-40 ">
           <div fxLayout="row" fxLayoutAlign="start start">
             <form [formGroup]="filterForm" class="filter-form" (ngSubmit)="Submit(1)">
+              <div class="vu-accordion">
+
               <ng-container *ngFor="let item of questions2; let i = index">
 
                 <div [ngSwitch]="item.type" *ngIf="item.step==1">
@@ -118,6 +120,8 @@
                   </mat-radio-button>
                 </mat-radio-group>
               </div>
+            </div>
+
               <button mat-raised-button type="submit" color="primary">Validar Campo</button>
             </form>
           </div>
@@ -127,12 +131,12 @@
         <mat-expansion-panel-header>
           <mat-panel-title>
             <img class="ico" src="assets/images/icons/ico-predio.svg">
-            <h3> Información del propetario</h3>
+            <h3> Información del proprietario</h3>
           </mat-panel-title>
           <mat-panel-description>
           </mat-panel-description>
         </mat-expansion-panel-header>
-        <div class="pt-30">
+        <div class="pt-3 vu-accordion" >
           <div fxLayout="row" fxLayoutAlign="start start">
             <form [formGroup]="filterForm_step2" class="filter-form" (ngSubmit)="Submit(2)">
               <ng-container *ngFor="let item of questions2; let i = index">
@@ -184,7 +188,9 @@
                     </mat-form-field>
                   </div>
                 </div>
+
               </ng-container>
+
               <button mat-raised-button type="submit" color="primary">Validar Campo</button>
             </form>
           </div>
@@ -199,7 +205,7 @@
           <mat-panel-description>
           </mat-panel-description>
         </mat-expansion-panel-header>
-        <div class="pt-20">
+        <div class="pt-20 vu-accordion">
           <div fxLayout="row" fxLayoutAlign="start start">
             <form [formGroup]="filterForm_step3" class="filter-form" (ngSubmit)="Submit(3)">
               <ng-container *ngFor="let item of questions2; let i = index">
@@ -252,9 +258,9 @@
               </ng-container>
               <button mat-raised-button type="submit" color="primary">Validar Campo</button>
             </form>
-        
           </div>
-        </div>
+
+          </div>
       </mat-expansion-panel>
 
       <mat-expansion-panel>
@@ -266,10 +272,11 @@
           <mat-panel-description>
           </mat-panel-description>
         </mat-expansion-panel-header>
-        <div class="pt-20">
+        <div class="pt-20 vu-accordion">
           <div fxLayout="row" fxLayoutAlign="start start">
 
             <form [formGroup]="filterForm_step4" class="filter-form" (ngSubmit)="Submit(4)">
+              
               <ng-container *ngFor="let item of questions2; let i = index">
                 <div [ngSwitch]="item.type" *ngIf="item.step==4">
                   <div *ngSwitchCase="'file'" class="vu">
@@ -317,24 +324,10 @@
               <button mat-raised-button type="submit" color="primary">Validar Campo</button>
             </form>
           </div>
-        </div>
-      </mat-expansion-panel>
-
-      <mat-expansion-panel>
-        <mat-expansion-panel-header>
-          <mat-panel-title>
-            <h3>Resumen</h3>
-          </mat-panel-title>
-          <mat-panel-description>
-          </mat-panel-description>
-        </mat-expansion-panel-header>
-        <div class="pt-20">
-          <div fxLayout="row" fxLayoutAlign="start start">
-
-
           </div>
-        </div>
       </mat-expansion-panel>
+
+  
     </mat-accordion>
   </div>
   <!-- / CONTENT -->
