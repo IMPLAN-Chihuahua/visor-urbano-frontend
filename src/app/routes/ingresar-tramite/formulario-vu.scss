@@ -63,6 +63,9 @@ button{
      
    }
    
+   .file{
+     display: inline-block;
+   }
 
      input[type="file"]{
        -webkit-appearance: none;
@@ -72,6 +75,7 @@ button{
        vertical-align: middle;
        direction: rtl;
     }
+    
    
     input[type="file"]::-webkit-file-upload-button{
        -webkit-appearance: none;
@@ -83,8 +87,11 @@ button{
        color: #7C858C;
        background-color:hsl(233, 24%, 93%);
        font-weight: 13px;
+
        
     }
+
+    
    
     input[type="file"]::-webkit-file-upload-button:hover{
      

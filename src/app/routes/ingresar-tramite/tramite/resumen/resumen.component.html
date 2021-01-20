@@ -18,8 +18,6 @@
                 Resumen</div>
         </div>
 
-
-
     </div>
     <!-- / HEADER -->
 
@@ -31,22 +29,9 @@
                 <p class="servicios">Servicios</p>
             </div>
 
-<<<<<<< HEAD
-        
-        
-    </div>
-    <div class="cuerpo" style=" background-color: white;">
-       
-    
-        <div class="info" >
-            <div class="informacion" fxLayout="row"  >
-                <img class="ico" src="assets/images/icons/ico-predio.svg">
-                <h3>Informacion del predio</h3>
-=======
             <div class="clave" fxFlex="50">
                 <p>CLAVE CATASTRAL:</p>
                 <p class="codigo">DG46589865444</p>
->>>>>>> 89ecdcb93cb4a42850109e4416b667cd8d423062
             </div>
 
 
@@ -61,66 +46,55 @@
                     <h3>Information del predio</h3>
                 </div>
                 <div class="row datos" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
-                    <div class="row">
-                        <div class="" fxFlex="33">
-                            <p><b>Tipo de Solicitante</b></p>
-                            <span>Proprietario directamente</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Tipo de Persona</b></p>
-                            <span>Proprietario directamente</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Tipo de Representante</b></p>
-                            <span>Proprietario directamente</span>
-                        </div>
-                    </div>
-                    <div class="row" style="margin-top: 40px; ">
-                        <div class="" fxFlex="33">
-                            <p><b>Tipo de poder</b></p>
-                            <span>Proprietario directamente</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Tipo de Campo 01</b></p>
-                            <span>Campo 01</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Tipo de Campo 02</b></p>
-                            <span>Campo 02</span>
-                        </div>
-                    </div>
 
-                    <div class="row archivos" style="margin-top: 20px; ">
+                    <div class="row  parte1" style="margin-top: 40px; ">
+                        <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==1"> 
+                                <div class="arch"  *ngSwitchCase="'input'"  style="display: inline-block;
+                                ">
+                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                    <span>{{item.value}}</span>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                   
+                    <!--div class="row parteRadio"   style="margin-top: 40px;">
+                        <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                                <div *ngSwitchCase="'radio'"  style="display: inline-block; padding-top: 10px;">
+                                   <p class=ellipsis matTooltip="{{item.description}}" ><b>{{item.description}}</b></p>  
+                                   <br>
+                                   <span>hola</span>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div-->
+
+                  <div class="row archivos" style="margin-top: 50px;">
                         <p>Archivos Adjuntos</p>
 
                     </div>
 
-                    <div class="row file" style="margin-top: 10px; ">
-                        <div class="" fxFlex="33" fxLayout="column">
-                            <p><b>Carta Poder</b></p>
-                            <div class="doc">
-                                <img src="assets/images/icons/ico-file.svg">
-                                <span>Archivo carta poder.pdf</span>
+                    <div class="row file parte1"  >
+                        <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                                <div class="arch"  *ngSwitchCase="'file'"  style="display: inline-block;
+                                ">
+                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                    <div class="doc">
+                                        <img src="assets/images/icons/ico-file.svg">
+                                        <!--span>{{item.value}}</span-->
+                                         <span>documento.pdf</span>
+                                        
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="" fxFlex="33" fxLayout="column">
-                            <p><b>Archivo 01</b></p>
-                            <div class="doc">
-                                <img src="assets/images/icons/ico-file.svg">
-                                <span>Archivo 01.pdf</span>
-                            </div>
-                        </div>
-                        <div class="" fxFlex="33" fxLayout="column">
-                            <p><b>Archivo 02</b></p>
-                            <div class="doc">
-                                <img src="assets/images/icons/ico-file.svg">
-                                <span>Archivo 02.pdf</span>
-                            </div>
-                        </div>
+                        </ng-container>
                     </div>
 
 
-                </div>
+                   </div>
 
                 <!--PARTE 2-->
 
@@ -130,78 +104,40 @@
                 </div>
 
                 <div class="row datosParte2" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
-                    <div class="row">
-                        <div class="" fxFlex="33">
-                            <p><b>Razon Social</b></p>
-                            <span>Nombre</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>RFC</b></p>
-                            <span>RDE765432111</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Correo Electronico</b></p>
-                            <span>mail@gmail.com</span>
-                        </div>
+                 
+                  
+                    <div class="row file parte1" style="margin-top: 40px; ">
+                       <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==2">
+                                <div class="arch"  *ngSwitchCase="'input'"  style="display: inline-block;
+                                ">
+                                    <p class=ellipsis  matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                    <span>{{item.value}}</span>
+                                </div>
+                            </div>
+                        </ng-container>
+                        
                     </div>
-                    <div class="row" style="margin-top: 40px; ">
-                        <div class="" fxFlex="33">
-                            <p><b>Estado</b></p>
-                            <span>Jalisco</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Municipio</b></p>
-                            <span>Zapopan</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Codigo Postal</b></p>
-                            <span>42029</span>
-                        </div>
-                    </div>
-                    <div class="row" style="margin-top: 40px; ">
-                        <div class="" fxFlex="33">
-                            <p><b>Colonia</b></p>
-                            <span>Chapalita</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Calle</b></p>
-                            <span>Eje Central</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Numero Exterior</b></p>
-                            <span>45678</span>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="" fxFlex="33" style="margin-top: 40px; ">
-                            <p><b>Numero Exterior</b></p>
-                            <span>7</span>
-                        </div>
-                    </div>
+                   
                     <div class="row archivos" style="margin-top: 20px; ">
                         <p>Archivos Adjuntos</p>
                     </div>
 
-                    <div class="row file" style="margin-top: 10px; ">
-                        <div class="" fxFlex="33">
-                            <p><b>Carta Poder</b></p>
-                            <div class="doc">
-                                <img src="assets/images/icons/ico-file.svg">
-                                <span>Archivo carta poder.pdf</span>
+                    <div class="row file parte1"  >
+                        <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==2">
+                                <div class="arch"  *ngSwitchCase="'file'"  style="display: inline-block;
+                                ">
+                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                    <div class="doc">
+                                        <img src="assets/images/icons/ico-file.svg">
+                                        <span>{{item.value}}</span>
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Archivo 02</b></p>
-                            <div class="doc">
-                                <img src="assets/images/icons/ico-file.svg">
-                                <span>Archivo 02.pdf</span>
-                            </div>
-                        </div>
+                        </ng-container>
                     </div>
-
-
-
-                </div>
+               </div>
 
                 <!--PARTE 3-->
 
@@ -211,69 +147,43 @@
                 </div>
 
                 <div class="row datosParte3" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
-                    <div class="row" style="margin-top: 40px; ">
-                        <div class="" fxFlex="33">
-                            <p><b>Estado</b></p>
-                            <span>Jalisco</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Municipio</b></p>
-                            <span>Zapopan</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Codigo Postal</b></p>
-                            <span>42029</span>
-                        </div>
+                    <div class="row file parte1" style="margin-top: 40px; ">
+                        <ng-container *ngFor="let item of questions2;">
+                             <div [ngSwitch]="item.type" *ngIf="item.step==4">
+                                 <div class="arch"  *ngSwitchCase="'input'"  style="display: inline-block;
+                                 ">
+                                     <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                     <span>{{item.value}}</span>
+                                 </div>
+                             </div>
+                         </ng-container>
                     </div>
-                    <div class="row" style="margin-top: 40px; ">
-                        <div class="" fxFlex="33">
-                            <p><b>Colonia</b></p>
-                            <span>Chapalita</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Calle</b></p>
-                            <span>Eje Central</span>
-                        </div>
-                        <div class="" fxFlex="33">
-                            <p><b>Numero Exterior</b></p>
-                            <span>45678</span>
-                        </div>
+                  
+ 
+                    <div class="row archivos" style="margin-top: 20px; ">
+                        <p>Archivos Adjuntos</p>
+                    </div>
+                    <div class="row file parte1"  >
+                        <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==4">
+                                <div class="arch"  *ngSwitchCase="'file'"  style="display: inline-block;
+                                ">
+                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                    <div class="doc">
+                                        <img src="assets/images/icons/ico-file.svg">
+                                        <span>{{item.value}}</span>
+                                        <!--span>carta.pdf</span-->
+                                    </div>
+                                </div>
+                            </div>
+                        </ng-container>
                     </div>
                 </div>
 
-<<<<<<< HEAD
-               <!--PARTE 2-->
-
-            <div class="informacion" fxLayout="row"  >
-                <img class="ico" src="assets/images/icons/ico-predio.svg">
-                <h3>Informacion del predio</h3>
-          </div>
-          
-          <div class="row datosParte2" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
-            <div class="row">
-                 <div class="" fxFlex="33">
-                     <p><b>Razon Social</b></p>
-                     <span>Nombre</span>
-                 </div>
-                 <div class="" fxFlex="33">
-                     <p><b>RFC</b></p>
-                     <span>RDE765432111</span>
-                 </div>
-                 <div class="" fxFlex="33">
-                     <p><b>Correo Electronico</b></p>
-                     <span>mail@gmail.com</span>
-                 </div>
-            </div>
-            <div class="row"  style="margin-top: 40px; ">
-                <div class="" fxFlex="33">
-                    <p><b>Estado</b></p>
-                    <span>Jalisco</span>
-=======
                 <!--Parte 4-->
                 <div class="informacion " fxLayout="row">
                     <img class="icon" src="assets/images/icons/ico-comments.svg">
                     <h3>Comentarios de dependencias</h3>
->>>>>>> 89ecdcb93cb4a42850109e4416b667cd8d423062
                 </div>
                 <div class="comentarios">
                     <img src="assets/images/avatars/Abbott.jpg" class="avatar1" />
@@ -289,8 +199,12 @@
 
                 <div class="row foto">
 
-                    <label class="form-label" for="customFile">Adjuntar fotografia </label>
-                    <input type="file" class="form-control" id="customFile" />
+                    <label class="label-file" for="customFile">Adjuntar fotografia </label>
+                     <img src="assets/images/icons/ico_upload.svg">
+                        <label>
+                 
+                          <input type="file" class="vu-file-upload">
+                        </label>
 
                 </div>
                 <div class="radiobutton">
