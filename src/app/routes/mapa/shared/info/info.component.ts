@@ -8,6 +8,7 @@ import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
 import { DatosPredio } from '../../../../models/mapa/DatosPredio';
 import { DialogSuccessComponent } from '../../dialog-success/dialog-success.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-map-info',
@@ -48,7 +49,8 @@ export class InfoComponent implements OnInit {
   // Constructor
   constructor(private apivujService: MapaService,
                 private _formBuilder: FormBuilder,
-                private dialog: MatDialog,) { }
+                private dialog: MatDialog,
+                private route:Router) { }
 
   ngOnInit(): void {
     this.pasoT=1;
@@ -87,14 +89,17 @@ createFromPredio() {
   //console.log(this.predioForm);
 }
 
-openSuccessDialog(): void {
-  this.dialog.open(DialogSuccessComponent, {
+openSuccessDialog(folio): void {
+ let dialogSuccess = this.dialog.open(DialogSuccessComponent, {
       width: '505px',
       height: '479px',
       id: 'successDialog',
       disableClose: true,
-      panelClass: 'myDialogStyle'
+      panelClass: 'myDialogStyle',
   });
+  dialogSuccess.afterClosed().subscribe(r=>{
+      this.route.navigate(['tramite','iniciar-tramite',btoa(folio)])
+  })
 }
 
 actividadSeleccionada(v) {
@@ -229,8 +234,9 @@ consultarRequisitos() {
 
   //console.log(this.dataEnvioPredio);
   this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
+      console.log(x);
       this.cancelarTramite();
-      this.openSuccessDialog();
+      this.openSuccessDialog(x.data.folio);
       this.guardarPoligono(x.data.folio);
       window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
   });

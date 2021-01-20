@@ -13,18 +13,23 @@ import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 export class IniciarTramiteComponent implements OnInit {
 
   constructor( public dialog: MatDialog,private tramiteService: IniciarTramiteService,
-     private route2: Router, private route:ActivatedRoute,private splash: FuseSplashScreenService) { }
+     private route2: Router, private route:ActivatedRoute,private splash: FuseSplashScreenService) {
+       console.log(route);
+      let folio2 = this.route.snapshot.params.folio;
+      if(folio2){
+       this.folio = atob(folio2);
+      }else{
+        this.folio='';
+      }
+      }
 
-  folio:string ;
+  folio:string='';
   id = null;
   existeFolio = false;
   disabled = false;
   ngOnInit(): void {
    // this.validarFolio(); 
-   let folio = this.route.snapshot.params.folio;
-   if(folio){
-    this.folio = atob(folio);
-   }
+   
   }
 
   openDialogAvisos(){

@@ -98,6 +98,7 @@ export class RequisitosDialogComponent implements OnInit {
         } else {
             this.modelRequsito = this._data.requisito;
             console.log(this.modelRequsito);
+            this.modelRequsito.step = this.modelRequsito.step.toString();
             this.getCondiciones();
         }
         this.getRoleMunicipio();

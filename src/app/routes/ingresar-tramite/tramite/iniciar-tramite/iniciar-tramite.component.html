@@ -26,7 +26,7 @@
             <div class="pt-20">
                 <div class="terms" fxLayout="row" fxLayoutAlign="center center">
                     <mat-form-field class="example-full-width" appearance="outline">
-                        <mat-label>Folio: Ejemplo (1-1/2021)</mat-label>
+                        <mat-label>Ejemplo: 1-1/2021</mat-label>
 
                         <input type="text" [(ngModel)]="folio" matInput placeholder="Ingresar el folio que te otorgo el mapa">
                         <mat-icon matSuffix>mode_edit</mat-icon>
@@ -35,7 +35,7 @@
 
                 <div class="terms" fxLayout="row" fxLayoutAlign="center center">
                     <mat-checkbox name="terms" [(ngModel)]="disabled" aria-label="I read and accept" required>
-                        <span>He leído </span>
+                        <span>He leído y acepto el </span>
                     </mat-checkbox>&nbsp;
                     <a (click)="openDialogAvisos()" style="cursor: pointer;">  aviso de privacidad</a>
                 </div>

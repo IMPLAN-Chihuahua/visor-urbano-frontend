@@ -2,11 +2,11 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { RouterModule, Routes,ExtraOptions } from '@angular/router';
+import { RouterModule, Routes, ExtraOptions } from '@angular/router';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { TranslateModule } from '@ngx-translate/core';
 import { MaterialExtensionsModule } from '@ng-matero/extensions';
-import {ScrollToModule} from '@nicky-lenaers/ngx-scroll-to';
+import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 
 import { PagesModule } from 'app/pages/pages.module';
 import { FuseModule } from '@fuse/fuse.module';
@@ -30,53 +30,59 @@ import { AuthModule } from './routes/auth/auth.module';
 const routerOptions: ExtraOptions = {
     anchorScrolling: "enabled",
     scrollPositionRestoration: 'enabled'
-  }
+}
 const appRoutes: Routes = [
     {
-        path      : 'administrador',
+        path: 'administrador',
         loadChildren: () => import('./routes/administrador/administrador.module').then(m => m.AdministradorModule),
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard],
     },
-    { path: 'tramite', loadChildren: () => import('./routes/ingresar-tramite/tramite/tramite.module').then(m => m.TramiteModule) },
-/*
     {
-        path      : 'sample',
-        loadChildren: () => import('./main/sample/sample.module').then(m => m.SampleModule),
+        path: 'tramite',
+        loadChildren: () => import('./routes/ingresar-tramite/tramite/tramite.module').then(m => m.TramiteModule),
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard],
     },
-    {
-        path      : 'tablas',
-        loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
-    }, 
 
+    /*
+        {
+            path      : 'sample',
+            loadChildren: () => import('./main/sample/sample.module').then(m => m.SampleModule),
+            canActivate: [AuthGuard],
+            canActivateChild: [AuthGuard],
+        },
+        {
+            path      : 'tablas',
+            loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
+        }, 
+    
+        {
+            path      : 'auth',
+            loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
+        },
+      /*  {
+            path      : 'mapa',
+            loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
+        },*/
     {
-        path      : 'auth',
-        loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
-    },
-  /*  {
-        path      : 'mapa',
-        loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
-    },*/
-    {
-        path      : '**',
+        path: '**',
         redirectTo: '',
     }
-    
-    
-        
+
+
+
 ];
 
 @NgModule({
     declarations: [
-        AppComponent,  
+        AppComponent,
     ],
-    imports     : [
+    imports: [
         BrowserModule,
         BrowserAnimationsModule,
         HttpClientModule,
-        RouterModule.forRoot(appRoutes,routerOptions),
+        RouterModule.forRoot(appRoutes, routerOptions),
         TranslateModule.forRoot(),
         // Material moment date module
         MatMomentDateModule,
@@ -101,11 +107,10 @@ const appRoutes: Routes = [
         MaterialExtensionsModule,
         ScrollToModule.forRoot(),
     ],
-    bootstrap   : [
+    bootstrap: [
         AppComponent
     ],
-    providers: [{provide: HTTP_INTERCEPTORS, useClass:DefaultInterceptor, multi: true}]
+    providers: [{ provide: HTTP_INTERCEPTORS, useClass: DefaultInterceptor, multi: true }]
 })
-export class AppModule
-{
+export class AppModule {
 }
