@@ -50,6 +50,10 @@
                         <!--- (change)="fileChangeEvent($event,item.name)" -->
                         <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)">
                       </label>
+                      <div class="doc" *ngIf="item.value"> 
+                        <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                        <span>Archivo  item.description</span></a>
+                    </div>
                     </div>
                     <div
                       *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)"
@@ -57,7 +61,12 @@
                       <div *ngIf="filterForm.controls[item.name].errors.required">
                         Seleccione Archivo {{item.description}}
                       </div>
+                     
+             
                     </div>
+                   
+                    
+                    
                   </div>
 
                   <div *ngSwitchCase="'multifile'" class="vu">
@@ -69,6 +78,10 @@
                         <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,'sample',i)"
                           multiple>
                       </label>
+                      <div class="doc" *ngIf="item.value"> 
+                        <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                        <span>Archivo  item.description</span></a>
+                    </div>
                     </div>
                     <div
                       *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)"
@@ -238,6 +251,10 @@
                         <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)"
                           multiple>
                       </label>
+                      <div class="doc" *ngIf="item.value"> 
+                        <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                        <span>Archivo  item.description</span></a>
+                    </div>
                     </div>
                  
                   </div>
@@ -306,6 +323,10 @@
                         <input type="file" class="vu-file-upload" (change)="fileChangeEvent($event,item.name,i)"
                           multiple>
                       </label>
+                      <div class="doc" *ngIf="item.value"> 
+                        <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                        <span>Archivo  item.description</span></a>
+                    </div>
                     </div>
                  
                   </div>

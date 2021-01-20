@@ -36,5 +36,4 @@ export class CamposTramiteServiceService {
     };
     return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos`,httpOptions);
   }
-
 }
