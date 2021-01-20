@@ -10,23 +10,30 @@ export class CamposTramiteServiceService {
 
   constructor(private http: HttpClient, private _token: TokenService) { }
   
-  public upload(formData,nombre_campo) {
+  public upload(formData,nombre_archivo) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/1-1-2021/${nombre_campo}`, formData, httpOptions);  
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/1-1-2021/${nombre_archivo}`, formData, httpOptions);  
   }
     
-
+  public uploadData(formData) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/1-1-2021`, formData, httpOptions);  
+  }
+    
   getCamposDinamicos(): Observable<any[]> { 
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos`,httpOptions);
+    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCampos`,httpOptions);
   }
-
 }
