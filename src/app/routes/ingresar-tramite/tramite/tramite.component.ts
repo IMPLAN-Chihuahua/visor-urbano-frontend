@@ -45,7 +45,7 @@ export class TramiteComponent implements OnInit {
            }); 
               this._campoDinamico.getCamposDinamicos().subscribe(
                 (res: any) => {
-                  console.log(res);
+                
                     this.questions2       = JSON.parse(JSON.stringify(res.data));
                     this.filterForm       = this.generateFilterForm(1);  
                     this.filterForm_step2 = this.generateFilterForm(2);  
@@ -77,8 +77,12 @@ export class TramiteComponent implements OnInit {
 */
     fileChangeEvent(event , keyName): void {     
       var numero_files = event.target.files.length;
+      console.log(keyName);
+      console.log(this.filterForm);
+      console.log(event.target.value);
+
+      this.submitted = false;
       for  (var i =  0; i < numero_files; i++){ 
-       
            this.imageContainer[keyName] = event.target.files[i];
            this.uploadFile( event.target.files[i],keyName);
            this.campos.push(keyName);
@@ -98,7 +102,7 @@ export class TramiteComponent implements OnInit {
           return of(`${argument} upload failed.`);  
         })).subscribe((event: any) => {  
           if (typeof (event) === 'object') {  
-            console.log(event.body);  
+          
           }  
         });  
       }  
@@ -110,7 +114,7 @@ export class TramiteComponent implements OnInit {
       this.getCamposDinamicos();   
     }
     buildFormData(formData, data, parentKey) {
-       console.log(data);
+      
       if (data && typeof data === 'object' && !(data instanceof Date) && !(data instanceof File)) {
         Object.keys(data).forEach(key => {
          this.buildFormData(formData, data[key], parentKey ? `${parentKey}[${key}]` : key);
@@ -122,7 +126,7 @@ export class TramiteComponent implements OnInit {
       }
     }
     jsonToFormData(data) {
-      console.log(data);
+    
       const formData = new FormData(); 
       this.buildFormData(formData, data,null);
       return formData;
@@ -131,7 +135,7 @@ export class TramiteComponent implements OnInit {
       if(object[key] != null){
         formData.append(key, object[key]);
       }
-      console.log(key)
+    
       return formData;
   }, new FormData());
 
@@ -140,14 +144,17 @@ export class TramiteComponent implements OnInit {
       Object.keys(object).forEach(key =>  
          console.log(key,object[key])
       );
-      console.log(formData);
+     
       return formData;
   }
 
-  Submit(step):void{
+  Submit(step,event):void{
+
+   event.preventDefault();
+
    var filter_form = null;
    var valido = false
-    console.log(step);
+    
       if(step == 1){
         filter_form = this.filterForm.value;
         valido      = this.filterForm.valid;
@@ -164,15 +171,13 @@ export class TramiteComponent implements OnInit {
         filter_form = this.filterForm_step4.value;
         valido      = this.filterForm_step4.valid;  
       }
-      
-
-        this.submitted = true;
-        if(valido){
+    
+      this.submitted = true;
+      if(valido){
             console.log(this.filterForm_step4.valid);
-        }else{
+      }else{
           console.log("Formulario invalido");
-        }
-       
+      }
        
           /*
             this.validateAll(filter_form).then((arrayValidated)=>{
@@ -202,7 +207,7 @@ export class TramiteComponent implements OnInit {
     generateFilterForm(step): FormGroup {
         const baseForm = this.fb.group({});
         this.questions2.forEach((field:any) => {
-          console.log(step,field.name,field.type);
+     
           if(step == field.step){
             baseForm.addControl(field.name, this.generateFormGroup(baseForm, field));
           }
