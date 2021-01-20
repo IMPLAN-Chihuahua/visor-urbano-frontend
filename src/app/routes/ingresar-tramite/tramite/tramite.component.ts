@@ -178,17 +178,16 @@ export class TramiteComponent implements OnInit {
       }else{
           console.log("Formulario invalido");
       }
-       
-          /*
-            this.validateAll(filter_form).then((arrayValidated)=>{
+        
+        this.validateAll(filter_form).then((arrayValidated)=>{
               var json_arr = JSON.stringify(arrayValidated);
               const formData = new FormData();    
               console.log(this.getFormData2(arrayValidated))
               this._campoDinamico.uploadData(this.getFormData2(arrayValidated)).pipe().subscribe((event: any) => {  
               
-              }); 
-            });
-      //  }*/
+            }); 
+      });
+      
     }
     validateAll(filter_form){
 
