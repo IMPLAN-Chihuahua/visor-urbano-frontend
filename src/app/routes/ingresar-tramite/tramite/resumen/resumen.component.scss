@@ -1,16 +1,17 @@
-
-.cabeza{
+.cabeza {
     height: 67px;
     background: #E4F0EC 0% 0% no-repeat padding-box;
     border-radius: 20px 20px 0px 0px;
 }
-.cabeza p{
+
+.cabeza p {
     padding-top: 20px;
     padding-left: 20px;
     float: left;
     font: normal normal bold 18px/23px Red Hat Display;
 }
-.servicios{
+
+.servicios {
     width: 150px;
     height: 40px;
     background: #F5FCFA;
@@ -20,106 +21,102 @@
     color: #70CE68;
     padding-top: 8px!important;
     padding-left: 15px;
-
-
 }
-.clave{
+
+.clave {
     float: right;
-    
 }
-.codigo{
-   
-     color: #70CE68;
+
+.codigo {
+    color: #70CE68;
 }
-.informacion{
+
+.informacion {
     height: 47px;
     background-color: #F5FCFA;
     width: 100%;
     box-shadow: 0 4px 2px -2px #D0D0D0;
     padding-left: 20px;
-
-
-
 }
-.informacion h3{
+
+.informacion h3 {
     color: #70CE68;
     padding-top: 15px;
     font-weight: bold;
-
-
 }
-.archivos p{
-    font-style: italic; 
-    color: #70CE68; 
+
+.archivos p {
+    font-style: italic;
+    color: #70CE68;
     font-size: 16px;
     font-weight: bold;
 }
+
 @media screen and (min-width: 800px) {
-
-    .parte1{
-        column-count: 3;
-        -webkit-column-count: 3;
-        -moz-column-count: 3;
-        -webkit-column-break-inside: avoid;
-        page-break-inside: avoid;
-        break-inside: avoid;  
+    .parte1 {
+        display: grid !important;
+        grid-gap: 1rem;
+        grid-template-columns: 33% 33% 33%;
+        grid-template-rows: auto;
     }
-
-    .parteRadio{
+    .parteRadio {
         column-count: 3;
         -webkit-column-count: 3;
         -moz-column-count: 3;
         -webkit-column-break-inside: avoid;
         page-break-inside: avoid;
-        break-inside: avoid;  
+        break-inside: avoid;
     }
 }
 
-
-.file img{
+.file img {
     width: 18px;
-   height: 23px;
+    height: 23px;
 }
-.file span{
+
+.file span {
     padding-left: 5px;
-    color: #2680EB;  
+    color: #2680EB;
 }
-.doc{
+
+.doc {
     background: #FAFAFA 0% 0% no-repeat padding-box;
     width: 198px;
     height: 40px;
-   // padding-top: 10px;
+    // padding-top: 10px;
     padding-left: 10px;
     border-radius: 5px;
     text-overflow: ellipsis;
-
-    
 }
-.label-file{
+
+.label-file {
     margin-right: 20px;
 }
 
-.doc span{
+.doc span {
     text-overflow: ellipsis;
-
 }
 
-.mat-button-wrapper{
+.mat-button-wrapper {
     color: #E4F0EC !important;
 }
-.comentarios{
+
+.comentarios {
     margin-top: 30px;
     margin-left: 5%;
 }
-.avatar1{
-    width:40px;
+
+.avatar1 {
+    width: 40px;
     border-radius: 50%;
-    float:left;
+    float: left;
 }
-.text{
+
+.text {
     margin-left: 70px;
 }
-.escribirCom{
+
+.escribirCom {
     width: 90%;
     height: 84px;
     background: #F0F1F27E 0% 0% no-repeat padding-box;
@@ -131,30 +128,31 @@
     padding-top: 10px;
 }
 
-.foto{
+.foto {
     margin-top: 20px;
     margin-left: 5%;
 }
+
 .example-form {
     min-width: 150px;
     max-width: 500px;
     width: 100%;
-  }
-  
-  .example-full-width {
-    width: 50%;
-  }
+}
 
-.radiobutton{
+.example-full-width {
+    width: 50%;
+}
+
+.radiobutton {
     margin-top: 70px;
     text-align: center;
-
 }
-.mat-radio-button ~ .mat-radio-button {
+
+.mat-radio-button~.mat-radio-button {
     margin-left: 170px;
-  }
-  
-.firma{
+}
+
+.firma {
     margin-top: 30px;
     padding-left: 20px;
     padding-top: 10px;
@@ -166,26 +164,22 @@
     border-radius: 19px;
     opacity: 1;
     margin-left: 5%;
-    
-
 }
-.firma-button{
-    
-text-align: center;
-font: normal normal bold 16px/21px Red Hat Display;
-letter-spacing: 0.4px;
-color: #5B9468;
-width: 280px;
-height: 40px;
-background: #ADD6A9 0% 0% no-repeat padding-box;
-border-radius: 20px;
 
+.firma-button {
+    text-align: center;
+    font: normal normal bold 16px/21px Red Hat Display;
+    letter-spacing: 0.4px;
+    color: #5B9468;
+    width: 280px;
+    height: 40px;
+    background: #ADD6A9 0% 0% no-repeat padding-box;
+    border-radius: 20px;
 }
 
 .firmabtn {
     margin: 32px auto 24px auto;
-    .link{
-       
+    .link {
         width: 280px;
         height: 40px;
         text-align: center;
@@ -195,33 +189,21 @@ border-radius: 20px;
         border-radius: 20px;
         opacity: 1;
         margin-top: 15px;
-
     }
-
-    .ico_aceptar{
+    .ico_aceptar {
         width: 20px;
         float: left;
     }
-
-    
 }
-
 
 .register {
     margin-top: 30px;
     margin-left: 10%;
-  
-    
-  
 }
 
-
-
-
-.regresarbtn  {
+.regresarbtn {
     margin: 32px auto 24px auto;
-    .link{
-       
+    .link {
         width: 280px;
         height: 40px;
         text-align: center;
@@ -231,14 +213,12 @@ border-radius: 20px;
         border-radius: 20px;
         opacity: 1;
         margin-top: 15px;
-
     }
 }
 
 .guardarbtn {
     margin: 32px auto 24px auto;
-    .link{
-       
+    .link {
         width: 280px;
         height: 40px;
         text-align: center;
@@ -248,11 +228,8 @@ border-radius: 20px;
         border-radius: 20px;
         opacity: 1;
         margin-top: 15px;
-
     }
-   .iconA{
-       padding-left: 5px!important;
-   }
-
+    .iconA {
+        padding-left: 5px!important;
+    }
 }
-

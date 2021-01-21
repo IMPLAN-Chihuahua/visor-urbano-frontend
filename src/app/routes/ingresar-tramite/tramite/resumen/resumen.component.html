@@ -46,19 +46,20 @@
                     <h3>Information del predio</h3>
                 </div>
                 <div class="row datos" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
-
-                    <div class="row  parte1" style="margin-top: 40px; ">
-                        <ng-container *ngFor="let item of questions2;">
-                            <div [ngSwitch]="item.type" *ngIf="item.step==1"> 
-                                <div class="arch"  *ngSwitchCase="'input'"  style="display: inline-block;
+                    <div fxLayout="row" fxLayoutAlign="space-between">
+                        <div class="row  parte1" style="margin-top: 40px; ">
+                            <ng-container *ngFor="let item of questions2;">
+                                <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                                    <div class="arch" *ngSwitchCase="'input'" style="display: inline-block;
                                 ">
-                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
-                                    <span>{{item.value}}</span>
+                                        <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
+                                        <span>{{item.value}}</span>
+                                    </div>
                                 </div>
-                            </div>
-                        </ng-container>
+                            </ng-container>
+                        </div>
                     </div>
-                   
+
                     <!--div class="row parteRadio"   style="margin-top: 40px;">
                         <ng-container *ngFor="let item of questions2;">
                             <div [ngSwitch]="item.type" *ngIf="item.step==1">
@@ -70,31 +71,34 @@
                             </div>
                         </ng-container>
                     </div-->
-
-                  <div class="row archivos" style="margin-top: 50px;">
+                    <br>
+                    <div class="row archivos" style="margin-top: 50px;">
                         <p>Archivos Adjuntos</p>
 
                     </div>
+                    <div fxLayout="row" fxLayoutAlign="space-between">
 
-                    <div class="row file parte1"  >
-                        <ng-container *ngFor="let item of questions2;">
-                            <div [ngSwitch]="item.type" *ngIf="item.step==1">
-                                <div class="arch"  *ngSwitchCase="'file'"  style="display: inline-block;
-                                ">
-                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
-                                    <div class="doc">
-                                        <img src="assets/images/icons/ico-file.svg">
-                                        <!--span>{{item.value}}</span-->
-                                         <span>documento.pdf</span>
-                                        
+                        <div class="row file parte1">
+                            <ng-container *ngFor="let item of questions2;">
+                                <div *ngIf="item.step==1 && item.type=='file'">
+                                    <div class="arch" style="display: inline-block;
+                                    ">
+                                        <!-- {{item | json}} -->
+                                        <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
+                                        <div class="doc">
+                                            <img src="assets/images/icons/ico-file.svg">
+                                            <!--span>{{item.value}}</span-->
+                                            <span>documento.pdf</span>
+
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </ng-container>
+                            </ng-container>
+                        </div>
                     </div>
 
 
-                   </div>
+                </div>
 
                 <!--PARTE 2-->
 
@@ -104,31 +108,31 @@
                 </div>
 
                 <div class="row datosParte2" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
-                 
-                  
+
+
                     <div class="row file parte1" style="margin-top: 40px; ">
-                       <ng-container *ngFor="let item of questions2;">
+                        <ng-container *ngFor="let item of questions2;">
                             <div [ngSwitch]="item.type" *ngIf="item.step==2">
-                                <div class="arch"  *ngSwitchCase="'input'"  style="display: inline-block;
+                                <div class="arch" *ngSwitchCase="'input'" style="display: inline-block;
                                 ">
-                                    <p class=ellipsis  matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
                                     <span>{{item.value}}</span>
                                 </div>
                             </div>
                         </ng-container>
-                        
+
                     </div>
-                   
+
                     <div class="row archivos" style="margin-top: 20px; ">
                         <p>Archivos Adjuntos</p>
                     </div>
 
-                    <div class="row file parte1"  >
+                    <div class="row file parte1">
                         <ng-container *ngFor="let item of questions2;">
                             <div [ngSwitch]="item.type" *ngIf="item.step==2">
-                                <div class="arch"  *ngSwitchCase="'file'"  style="display: inline-block;
+                                <div class="arch" *ngSwitchCase="'file'" style="display: inline-block;
                                 ">
-                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
                                     <div class="doc">
                                         <img src="assets/images/icons/ico-file.svg">
                                         <span>{{item.value}}</span>
@@ -137,7 +141,7 @@
                             </div>
                         </ng-container>
                     </div>
-               </div>
+                </div>
 
                 <!--PARTE 3-->
 
@@ -149,26 +153,26 @@
                 <div class="row datosParte3" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
                     <div class="row file parte1" style="margin-top: 40px; ">
                         <ng-container *ngFor="let item of questions2;">
-                             <div [ngSwitch]="item.type" *ngIf="item.step==4">
-                                 <div class="arch"  *ngSwitchCase="'input'"  style="display: inline-block;
+                            <div [ngSwitch]="item.type" *ngIf="item.step==4">
+                                <div class="arch" *ngSwitchCase="'input'" style="display: inline-block;
                                  ">
-                                     <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
-                                     <span>{{item.value}}</span>
-                                 </div>
-                             </div>
-                         </ng-container>
+                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
+                                    <span>{{item.value}}</span>
+                                </div>
+                            </div>
+                        </ng-container>
                     </div>
-                  
- 
+
+
                     <div class="row archivos" style="margin-top: 20px; ">
                         <p>Archivos Adjuntos</p>
                     </div>
-                    <div class="row file parte1"  >
+                    <div class="row file parte1">
                         <ng-container *ngFor="let item of questions2;">
                             <div [ngSwitch]="item.type" *ngIf="item.step==4">
-                                <div class="arch"  *ngSwitchCase="'file'"  style="display: inline-block;
+                                <div class="arch" *ngSwitchCase="'file'" style="display: inline-block;
                                 ">
-                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p> 
+                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
                                     <div class="doc">
                                         <img src="assets/images/icons/ico-file.svg">
                                         <span>{{item.value}}</span>
@@ -200,8 +204,8 @@
                 <div class="row foto">
 
                     <label class="label-file" for="customFile">Adjuntar fotografia </label>
-                     <img src="assets/images/icons/ico_upload.svg">
-                        <label>
+                    <img src="assets/images/icons/ico_upload.svg">
+                    <label>
                  
                           <input type="file" class="vu-file-upload">
                         </label>

@@ -283,7 +283,7 @@ export class RequisitosDialogComponent implements OnInit {
             condicion_giro:"",
 
         };
-        if(this._data.actions == "edit"){
+        if(this._data.action == "edit"){
             data['id'] = this._data.requisito.id;
         }
         this.errors = [];
@@ -321,7 +321,7 @@ export class RequisitosDialogComponent implements OnInit {
             return;
         }
         
-        data.name = FuseUtils.getCleanedString(form.description).replace(/ /gi,"")+"visor";
+        data.name = FuseUtils.getCleanedString(form.description).replace(/ /gi,"")+"visor"+`${new Date().getHours()}`;
         data.type = form.type;
         data.description = form.description;
         data.description_rec = form.description_rec;
@@ -409,6 +409,7 @@ export class RequisitosDialogComponent implements OnInit {
                 50
             );
         } else {
+          console.log(data);
             this.saveRequisito(data);
         }
     }

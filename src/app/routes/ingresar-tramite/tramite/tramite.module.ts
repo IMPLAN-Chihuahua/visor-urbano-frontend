@@ -19,8 +19,9 @@ import { ResumenComponent } from './resumen/resumen.component';
 
 
 const routes: Routes = [
-  { path: '', component: TramiteComponent },
+  { path: 'nuevo-tramite/:folio', component: TramiteComponent },
   { path: 'iniciar-tramite', component: IniciarTramiteComponent },
+  { path: 'iniciar-tramite/:folio', component: IniciarTramiteComponent },
   { path: 'lista', component: ListaComponent  },
   { path: 'resumen', component: ResumenComponent },
 
