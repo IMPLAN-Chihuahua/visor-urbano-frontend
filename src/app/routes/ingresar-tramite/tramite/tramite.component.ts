@@ -63,7 +63,6 @@ export class TramiteComponent implements OnInit {
         return this._campoDinamico.getCamposDinamicos().toPromise()
     }
 /*
-
     fileChangeEvent(event: any, keyName, index:any): void {
       this.imageChangedEvent[keyName] = event;
       
@@ -81,7 +80,7 @@ export class TramiteComponent implements OnInit {
       var numero_files = event.target.files.length;
     
       this.submitted = false;
-      console.log(event.target.files[i].type);
+    
       for  (var i =  0; i < numero_files; i++){ 
            if(event.target.files[i].size>5242880){
             Swal.fire({
@@ -104,6 +103,7 @@ export class TramiteComponent implements OnInit {
     uploadFile(file,argument) {  
       const formData = new FormData();  
       formData.append("file", file);
+      formData.append("folio", btoa('39-1/2021'));
      this._campoDinamico.upload(formData,argument).pipe(  
         map(event => {  
           
