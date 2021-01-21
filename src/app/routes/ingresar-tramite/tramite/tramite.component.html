@@ -9,7 +9,7 @@
             </div>
             <div class="h2 mt-16">
                 Nuevo trámite</div>
-        </div>
+            </div>
     </div>
     <!-- / HEADER -->
     <!-- CONTENT -->
@@ -46,6 +46,8 @@
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
                                                             class="vu-file-upload"
+                                                            data-max-size="2048"
+                                                            accept="application/pdf, image/gif,image/jpeg,image/png"
                                                             (change)="fileChangeEvent($event,item.name,i)">
                                                     </label>
 
@@ -84,7 +86,7 @@
                                         <div class="vu" *ngSwitchCase="'radio'">
                                             <mat-label class="radioLabel" style="font-weight: bold;">
                                                 {{item.description}}</mat-label><br>
-                                            <mat-radio-group class="example-radio-group" [(ngModel)]="item.value" [value]="item.value" [disabled]="item.tipo_tramite =='consulta' || item.tipo_tramite =='consulta_requisitos'" [formControlName]="item.name" *ngIf="item && item.name" formControlName="{{item.name}}">
+                                            <mat-radio-group class="example-radio-group" [value]="item.value" [formControlName]="item.name" *ngIf="item && item.name" formControlName="{{item.name}}">
                                                 <mat-radio-button [value]="item.opciones_desc.split('|')[i]" *ngFor="let controlText of item.opciones.split('|'); let i = index">
                                                     {{controlText}}
                                                 </mat-radio-button>
@@ -233,12 +235,13 @@
                                                     <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
                                                         <span>Archivo {{item.description}}</span></a>
                                                 </div>
+                                                <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)" class="alert">
+                                                  <div *ngIf="filterForm_step3.controls[item.name].errors.required">
+                                                      Seleccione Archivo {{item.description}}
+                                                  </div>
+                                              </div>
                                             </div>
-                                            <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)" class="alert">
-                                                <div *ngIf="filterForm_step3.controls[item.name].errors.required">
-                                                    Seleccione Archivo {{item.description}}
-                                                </div>
-                                            </div>
+                                         
                                         </div>
                                         <div class="vu" *ngSwitchCase="'radio'">
                                             <mat-label class="radioLabel" style="font-weight: bold;">{{item.description}}
@@ -320,22 +323,26 @@
                                             <div class="file">
                                                 <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-
-
                                                     <img fxFlex="10%" [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                     <input type="file" formControlName="{{item.name}}"
                                                         class="vu-file-upload"
                                                         (change)="fileChangeEvent($event,item.name,i)">
                                                 </label>
-
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
                                                     <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
                                                         <span>Archivo {{item.description}}</span></a>
                                                 </div>
+                                                <div *ngIf="filterForm_step4.controls[item.name].invalid && (filterForm_step4.controls[item.name].dirty || filterForm_step4.controls[item.name].touched || submitted)" class="alert">
+                                                  <div *ngIf="filterForm_step4.controls[item.name].errors.required">
+                                                      Seleccione Archivo {{item.description}}
+                                                  </div>
+                                              </div>
+                                                
                                             </div>
 
+                                        
 
                                         </div>
                                         <div *ngSwitchCase="'input'" class="vu">
