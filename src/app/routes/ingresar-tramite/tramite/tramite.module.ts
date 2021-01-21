@@ -23,7 +23,7 @@ const routes: Routes = [
   { path: 'iniciar-tramite', component: IniciarTramiteComponent },
   { path: 'iniciar-tramite/:folio', component: IniciarTramiteComponent },
   { path: 'lista', component: ListaComponent  },
-  { path: 'resumen', component: ResumenComponent },
+  { path: 'resumen/:folio', component: ResumenComponent },
 
 
 ];
