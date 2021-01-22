@@ -16,6 +16,7 @@ export class IniciarTramiteComponent implements OnInit {
      private route2: Router, private route:ActivatedRoute,private splash: FuseSplashScreenService) {
        console.log(route);
       let folio2 = this.route.snapshot.params.folio;
+      console.log(folio2);
       if(folio2){
        this.folio = atob(folio2);
       }else{

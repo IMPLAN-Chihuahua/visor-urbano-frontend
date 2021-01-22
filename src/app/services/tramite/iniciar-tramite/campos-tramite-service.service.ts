@@ -3,29 +3,41 @@ import { Injectable } from '@angular/core';
 import { TokenService } from '@core/authentication/token.service';
 import { Observable } from 'rxjs';
 import { environment } from '@env/environment';
+import { ActivatedRoute } from '@angular/router';
 @Injectable({
   providedIn: 'root'
 })
 export class CamposTramiteServiceService {
 
-  constructor(private http: HttpClient, private _token: TokenService) { }
+  constructor(private http: HttpClient, private _token: TokenService,private activatedRoute: ActivatedRoute) { 
+
+   /* this.activatedRoute.queryParams.subscribe(params => {
+    //  let date = params['startdate'];
+      console.log(params); // Print the parameter to the console. 
+  });*/
+  }
   
   public upload(formData,nombre_archivo) {
+
+    
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/${btoa('1-2/2021')}/${nombre_archivo}`, formData, httpOptions);  
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/${nombre_archivo}`, formData, httpOptions);  
   }
     
   public uploadData(formData) {
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+   this.activatedRoute.snapshot.params.folio;
+    console.log(folio);
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/${btoa('1-2/2021')}`, formData, httpOptions);  
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/${folio}`, formData, httpOptions);  
   }
     
   getCamposDinamicos(): Observable<any[]> { 

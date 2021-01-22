@@ -5,6 +5,7 @@ import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramit
 import { of } from 'rxjs';
 import Swal from 'sweetalert2';
 import { catchError,map } from 'rxjs/operators';
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
@@ -32,7 +33,8 @@ export class TramiteComponent implements OnInit {
              private fb             : FormBuilder,
              private fb4             : FormBuilder,
              private _campoDinamico : CamposTramiteServiceService,
-             private cd             : ChangeDetectorRef) {
+             private cd             : ChangeDetectorRef,
+             private activatedRoute: ActivatedRoute) {
              this.filterForm_step2 = this.fb.group({
                test:[null]
              });
@@ -101,14 +103,25 @@ export class TramiteComponent implements OnInit {
 
 
     uploadFile(file,argument) {  
+      var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+      console.log(atob(folio));
       const formData = new FormData();  
       formData.append("file", file);
-      formData.append("folio", btoa('39-1/2021'));
+      formData.append("folio", folio);
      this._campoDinamico.upload(formData,argument).pipe(  
         map(event => {  
+          console.log(event);
           
         }),  
         catchError((error: HttpErrorResponse) => {  
+          var Error =error.error.error;
+          Swal.fire({
+            title: 'Error!',
+            text: Error,
+            icon: 'error',
+            confirmButtonText: 'Ok'
+        });
+      
           file.inProgress = false;  
           return of(`${argument} upload failed.`);  
         })).subscribe((event: any) => {  
