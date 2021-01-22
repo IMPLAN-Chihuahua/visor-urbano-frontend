@@ -9,7 +9,7 @@
             </div>
             <div class="h2 mt-16">
                 Nuevo trámite</div>
-            </div>
+        </div>
     </div>
     <!-- / HEADER -->
     <!-- CONTENT -->
@@ -27,9 +27,9 @@
                 <div class="pt-40 h-100-p">
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
-                            <div class="vu-accordion">
+                            <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
-                                    <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step==1" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                         <div *ngSwitchCase="'input'" class="vu">
                                             <mat-form-field appearance="outline">
                                                 <mat-label>{{item.description}}</mat-label>
@@ -126,17 +126,17 @@
 
 
                         <form [formGroup]="filterForm_step2" class="filter-form w-100-p" (ngSubmit)="Submit(2,$event)">
-                            <div class="vu-accordion">
+                            <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
-                                    <div [ngSwitch]="item.type" *ngIf="item.step==2">
-                                        <div *ngSwitchCase="'file'" class="vu">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step==2" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                        <div *ngSwitchCase="'file'" class="vu" fxFlex="100">
                                             <div class="file">
                                                 <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
 
 
-                                                    <img fxFlex="10%" [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
-                                                    <label fxFlex="90%">
+                                                    <img fxFlex="10" [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
+                                                    <label fxFlex="90">
                                                     <input type="file" formControlName="{{item.name}}"
                                                         class="vu-file-upload"
                                                         (change)="fileChangeEvent($event,item.name,i)">
@@ -212,11 +212,10 @@
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step3" class="filter-form w-100-p" (ngSubmit)="Submit(3,$event)">
-                            <div class="vu-accordion">
-
-
+                            <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
-                                    <div [ngSwitch]="item.type" *ngIf="item.step==3">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step==3" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+
                                         <div *ngSwitchCase="'file'" class="vu">
                                             <div class="file">
                                                 <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
@@ -236,12 +235,12 @@
                                                         <span>Archivo {{item.description}}</span></a>
                                                 </div>
                                                 <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)" class="alert">
-                                                  <div *ngIf="filterForm_step3.controls[item.name].errors.required">
-                                                      Seleccione Archivo {{item.description}}
-                                                  </div>
-                                              </div>
+                                                    <div *ngIf="filterForm_step3.controls[item.name].errors.required">
+                                                        Seleccione Archivo {{item.description}}
+                                                    </div>
+                                                </div>
                                             </div>
-                                         
+
                                         </div>
                                         <div class="vu" *ngSwitchCase="'radio'">
                                             <mat-label class="radioLabel" style="font-weight: bold;">{{item.description}}
@@ -315,10 +314,10 @@
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step4" class="filter-form w-100-p" (ngSubmit)="Submit(4,$event)">
-                            <div class="vu-accordion">
-
+                            <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
-                                    <div [ngSwitch]="item.type" *ngIf="item.step==4">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step==4" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+
                                         <div *ngSwitchCase="'file'" class="vu">
                                             <div class="file">
                                                 <span class=ellipsis matTooltip="{{item.description}}">{{item.description}}</span><br />
@@ -335,14 +334,14 @@
                                                         <span>Archivo {{item.description}}</span></a>
                                                 </div>
                                                 <div *ngIf="filterForm_step4.controls[item.name].invalid && (filterForm_step4.controls[item.name].dirty || filterForm_step4.controls[item.name].touched || submitted)" class="alert">
-                                                  <div *ngIf="filterForm_step4.controls[item.name].errors.required">
-                                                      Seleccione Archivo {{item.description}}
-                                                  </div>
-                                              </div>
-                                                
+                                                    <div *ngIf="filterForm_step4.controls[item.name].errors.required">
+                                                        Seleccione Archivo {{item.description}}
+                                                    </div>
+                                                </div>
+
                                             </div>
 
-                                        
+
 
                                         </div>
                                         <div *ngSwitchCase="'input'" class="vu">
