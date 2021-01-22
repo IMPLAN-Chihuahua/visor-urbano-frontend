@@ -37,7 +37,7 @@ export class CamposTramiteServiceService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/${folio}`, formData, httpOptions);  
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text`, formData, httpOptions);  
   }
     
   getCamposDinamicos(): Observable<any[]> { 
