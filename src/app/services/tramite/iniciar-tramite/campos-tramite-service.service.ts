@@ -16,7 +16,7 @@ export class CamposTramiteServiceService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/1-1-2021/${nombre_archivo}`, formData, httpOptions);  
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/${btoa('1-2/2021')}/${nombre_archivo}`, formData, httpOptions);  
   }
     
   public uploadData(formData) {
@@ -25,7 +25,7 @@ export class CamposTramiteServiceService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/1-1-2021`, formData, httpOptions);  
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text/${btoa('1-2/2021')}`, formData, httpOptions);  
   }
     
   getCamposDinamicos(): Observable<any[]> { 

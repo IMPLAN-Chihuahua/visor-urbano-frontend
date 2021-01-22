@@ -1,53 +1,50 @@
 <div id="tramite" class="page-layout simple fullwidth">
-
     <!-- HEADER -->
     <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
-
                 <!--span class="secondary-text">Tramites </span>
                <span class="secondary-text">Nuevo Trámite</span-->
-                <div class="h3 mt-16">
-                    Tramites
-                </div>
-                <div class="h3 mt-16" style="margin-left: 20px;">
+                <div class="h3 mt-16">Tramites</div>
+                <div class="h3 mt-16" style="margin-left: 20px">
                     Nuevo Trámite
                 </div>
             </div>
-            <div class="h2 mt-16">
-                Resumen</div>
+            <div class="h2 mt-16">Resumen</div>
         </div>
-
     </div>
     <!-- / HEADER -->
 
     <!-- CONTENT -->
-    <div class="content p-24" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
+    <div class="content p-24" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
         <div class="cabeza row" fxLayout="row" fxLayoutAlign="center center" fxLayout.gt-xs="row">
-            <div class="giro" fxFlex="50%" style="float: left;">
-                <p>GIRO DEL SOLICITANTE:
+            <div class="giro" fxFlex="70%" style="float: left">
+                <p>
+                    GIRO DEL SOLICITANTE:
                     <mat-progress-bar mode="buffer" *ngIf="loading"></mat-progress-bar>
                 </p>
-                <p class="servicios" *ngIf="!loading">{{infoTramite.nombre_scian}}</p>
-            </div>
-
-            <div class="clave" fxFlex="50%">
-                <p>FOLIO:
-                    <mat-progress-bar mode="buffer" *ngIf="loading"></mat-progress-bar>
+                <p class="servicios" *ngIf="!loading">
+                    {{ infoTramite.nombre_scian }}
                 </p>
-                <p class="servicios" *ngIf="!loading">{{infoTramite.folio}}</p>
             </div>
 
-
-
+            <div class="clave" fxFlex="30%">
+                <p>
+                    <!-- <mtx-loader [loading]="true" type="spinner" hasBackDrop="hasBackdrop"> -->
+                    FOLIO:
+                    <mat-progress-bar mode="buffer" *ngIf="loading"></mat-progress-bar>
+                    <!-- </mtx-loader> -->
+                </p>
+                <p class="servicios" *ngIf="!loading">
+                    {{ infoTramite.folio }}
+                </p>
+            </div>
         </div>
-        <div class="cuerpo" style=" background-color: white;">
-
-
+        <div class="cuerpo" style="background-color: white">
             <div class="info">
-                <div id="informacion-predio">
+                <div id="informacion-general">
                     <div class="informacion" fxLayout="row">
-                        <img class="ico" src="assets/images/icons/ico-predio.svg">
+                        <img class="ico" src="assets/images/icons/ico-predio.svg" />
                         <h3>Información general</h3>
                     </div>
                     <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loading">
@@ -57,70 +54,231 @@
                         <div class="w-p-100" fxLayout="column" fxLayoutAlign="center">
                             <div class="">
                                 <div fxFlex="60%" fxLayoutAlign="center center">
-                                    <div style="width: 100% !important;" fxLayout="row">
+                                    <div style="width: 100% !important" fxLayout="row">
                                         <div fxFlex="100%">
                                             <div>
-                                                <p><b>Superficie de la actividad a solicitar:</b>
+                                                <p>
+                                                    <b>Superficie de la
+                                                        actividad a
+                                                        solicitar:</b>
                                                 </p>
-                                                <span>{{infoTramite.superficie_actividad}} mts<sup>2</sup></span>
+                                                <span>{{
+                                                        infoTramite.superficie_actividad
+                                                    }}
+                                                    mts<sup>2</sup></span>
                                             </div>
                                             <div class="mt-10">
-                                                <p><b>Superficie de la propiedad:</b>
+                                                <p>
+                                                    <b>Superficie de la
+                                                        propiedad:</b>
                                                 </p>
-                                                <span>{{infoTramite.superficie_propiedad}} mts<sup>2</sup></span>
+                                                <span>{{
+                                                        infoTramite.superficie_propiedad
+                                                    }}
+                                                    mts<sup>2</sup></span>
                                             </div>
-
                                         </div>
                                         <div fxFlex="100%">
                                             <div>
-                                                <p><b>Tipo de persona que solicita:</b>
+                                                <p>
+                                                    <b>Tipo de persona que
+                                                        solicita:</b>
                                                 </p>
-                                                <span>{{infoTramite.tipo_persona}}</span>
+                                                <span>{{
+                                                    infoTramite.tipo_persona
+                                                }}</span>
                                             </div>
                                             <div class="mt-10">
-                                                <p><b>Caracter del solicitante:</b>
+                                                <p>
+                                                    <b>Caracter del
+                                                        solicitante:</b>
                                                 </p>
-                                                <span>{{infoTramite.caracter_solicitante}}</span>
+                                                <span>{{
+                                                    infoTramite.caracter_solicitante
+                                                }}</span>
                                             </div>
                                         </div>
                                         <div fxFlex="100%">
                                             <div>
-                                                <p><b>Ubicación del predio:</b>
+                                                <p>
+                                                    <b>Ubicación del predio:</b>
                                                 </p>
-                                                <span>{{infoTramite.calle}}</span>
+                                                <span>{{
+                                                    infoTramite.calle
+                                                }}</span>
                                             </div>
                                             <div class="mt-10">
-                                                <p><b>Ver consula requisitos:</b>
+                                                <p>
+                                                    <b>Ver consula
+                                                        requisitos:</b>
                                                 </p>
                                                 <a [href]="consultaPDF" target="_blank">Ver PDF</a>
                                             </div>
                                         </div>
-
                                     </div>
                                 </div>
-                                <div fxFlex="40%" fxLayoutAlign="center" style="border-left: 10px solid #70CE68 !important;">
-                                    <img [src]="infoTramite.url_minimapa" style="width: 250px; height: 250px;" alt="">
+                                <div fxFlex="40%" fxLayoutAlign="center" style="
+                                        border-left: 10px solid #70ce68 !important;
+                                    ">
+                                    <img [src]="infoTramite.url_minimapa" style="width: 250px; height: 250px" alt="" />
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- Inicio información del predio -->
-                <div id="informacion-predio">
+                <div id="informacion-solicitante" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
-                        <img class="ico" src="assets/images/icons/ico-predio.svg">
-                        <h3>Information del predio</h3>
+                        <img class="ico" src="assets/images/icons/ico_predio.svg" />
+                        <h3>Information del solicitante</h3>
                     </div>
-                    <div class="row datos" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
+                    <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
+                        <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
+                    </div>
+                    <div class="m-28" *ngIf="!loadingCampos">
+                        <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                            <ng-container *ngFor="let item of questions2" fxFlex="33%">
+                                <div [ngSwitch]="item.type" *ngIf="item.step == 1">
+                                    <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
+                                        <p class="ellipsis" matTooltip="{{
+                                                    item.description
+                                                }}">
+                                            <b>{{ item.description }}</b>
+                                        </p>
+                                        <span>{{ item.value }}</span>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+
+                        <!--div class="row parteRadio"   style="margin-top: 40px;">
+                        <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                                <div *ngSwitchCase="'radio'"  style="display: inline-block; padding-top: 10px;">
+                                   <p class=ellipsis matTooltip="{{item.description}}" ><b>{{item.description}}</b></p>  
+                                   <br>
+                                   <span>hola</span>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div-->
+                        <br />
+                        <div class="row archivos" style="margin-top: 50px">
+                            <p>Archivos Adjuntos</p>
+                        </div>
                         <div fxLayout="row" fxLayoutAlign="space-between">
-                            <div class="row  parte1" style="margin-top: 40px; ">
-                                <ng-container *ngFor="let item of questions2;">
-                                    <div [ngSwitch]="item.type" *ngIf="item.step==1">
-                                        <div class="arch" *ngSwitchCase="'input'" style="display: inline-block;
-                                ">
-                                            <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b>
+                            <div class="row file parte1">
+                                <ng-container *ngFor="let item of questions2">
+                                    <div *ngIf="
+                                            item.step == 1 &&
+                                            item.type == 'file'
+                                        ">
+                                        <div class="arch" style="display: inline-block">
+                                            <!-- {{item | json}} -->
+                                            <p class="ellipsis" matTooltip="{{
+                                                    item.description
+                                                }}">
+                                                <b>{{ item.description }}</b>
                                             </p>
-                                            <span>{{item.value}}</span>
+                                            <div class="doc">
+                                                <img src="assets/images/icons/ico-file.svg" />
+                                                <!--span>{{item.value}}</span-->
+                                                <span>documento.pdf</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Inicio informacion del propietario -->
+                <div id="informacion-propietario" *ngIf="!loadingCampos">
+                    <div class="informacion" fxLayout="row">
+                        <img class="ico" src="assets/images/icons/ico_predio.svg" />
+                        <h3>Information del Propietario</h3>
+                    </div>
+                    <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
+                        <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
+                    </div>
+                    <div class="m-28" *ngIf="!loadingCampos">
+                        <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                            <ng-container *ngFor="let item of questions2" fxFlex="33%">
+                                <div [ngSwitch]="item.type" *ngIf="item.step == 2">
+                                    <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
+                                        <p class="ellipsis" matTooltip="{{
+                                                    item.description
+                                                }}">
+                                            <b>{{ item.description }}</b>
+                                        </p>
+                                        <span>{{ item.value }}</span>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </div>
+
+                        <!--div class="row parteRadio"   style="margin-top: 40px;">
+                        <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                                <div *ngSwitchCase="'radio'"  style="display: inline-block; padding-top: 10px;">
+                                   <p class=ellipsis matTooltip="{{item.description}}" ><b>{{item.description}}</b></p>  
+                                   <br>
+                                   <span>hola</span>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div-->
+                        <br />
+                        <div class="row archivos" style="margin-top: 50px">
+                            <p>Archivos Adjuntos</p>
+                        </div>
+                        <div fxLayout="row" fxLayoutAlign="space-between">
+                            <div class="row file parte1">
+                                <ng-container *ngFor="let item of questions2">
+                                    <div *ngIf="
+                                            item.step == 2 &&
+                                            item.type == 'file'
+                                        ">
+                                        <div class="arch" style="display: inline-block">
+                                            <!-- {{item | json}} -->
+                                            <p class="ellipsis" matTooltip="{{
+                                                    item.description
+                                                }}">
+                                                <b>{{ item.description }}</b>
+                                            </p>
+                                            <div class="doc">
+                                                <img src="assets/images/icons/ico-file.svg" />
+                                                <!--span>{{item.value}}</span-->
+                                                <span>documento.pdf</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Inicio informacion del predio -->
+                <div id="informacion-predio" *ngIf="!loadingCampos">
+                    <div class="informacion" fxLayout="row">
+                        <img class="ico" src="assets/images/icons/ico-predio.svg" />
+                        <h3>Information del Predio</h3>
+                    </div>
+                    <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
+                        <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
+                    </div>
+                    <div class="m-28" *ngIf="!loadingCampos">
+                        <div fxLayout="row" fxLayoutAlign="space-between">
+                            <div class="row parte1" style="margin-top: 10px">
+                                <ng-container *ngFor="let item of questions2">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step == 3">
+                                        <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
+                                            <p class="ellipsis" matTooltip="{{
+                                                    item.description
+                                                }}">
+                                                <b>{{ item.description }}</b>
+                                            </p>
+                                            <span>{{ item.value }}</span>
                                         </div>
                                     </div>
                                 </ng-container>
@@ -138,202 +296,193 @@
                             </div>
                         </ng-container>
                     </div-->
-                        <br>
-                        <div class="row archivos" style="margin-top: 50px;">
+                        <br />
+                        <div class="row archivos" style="margin-top: 50px">
                             <p>Archivos Adjuntos</p>
-
                         </div>
                         <div fxLayout="row" fxLayoutAlign="space-between">
-
                             <div class="row file parte1">
-                                <ng-container *ngFor="let item of questions2;">
-                                    <div *ngIf="item.step==1 && item.type=='file'">
-                                        <div class="arch" style="display: inline-block;
-                                    ">
+                                <ng-container *ngFor="let item of questions2">
+                                    <div *ngIf="
+                                            item.step == 3 &&
+                                            item.type == 'file'
+                                        ">
+                                        <div class="arch" style="display: inline-block">
                                             <!-- {{item | json}} -->
-                                            <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b>
+                                            <p class="ellipsis" matTooltip="{{
+                                                    item.description
+                                                }}">
+                                                <b>{{ item.description }}</b>
                                             </p>
                                             <div class="doc">
-                                                <img src="assets/images/icons/ico-file.svg">
+                                                <img src="assets/images/icons/ico-file.svg" />
                                                 <!--span>{{item.value}}</span-->
                                                 <span>documento.pdf</span>
-
                                             </div>
                                         </div>
                                     </div>
                                 </ng-container>
                             </div>
                         </div>
-
-
                     </div>
-
-
                 </div>
-
-                <!--PARTE 2-->
-
-                <div class="informacion" fxLayout="row">
-                    <img class="ico" src="assets/images/icons/ico-predio.svg">
-                    <h3>Information del predio</h3>
-                </div>
-
-                <div class="row datosParte2" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
-
-
-                    <div class="row file parte1" style="margin-top: 40px; ">
-                        <ng-container *ngFor="let item of questions2;">
-                            <div [ngSwitch]="item.type" *ngIf="item.step==2">
-                                <div class="arch" *ngSwitchCase="'input'" style="display: inline-block;
-                                ">
-                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
-                                    <span>{{item.value}}</span>
-                                </div>
-                            </div>
-                        </ng-container>
-
+                <!-- Inicio informacion del establecimiento -->
+                <div id="informacion-establecimiento" *ngIf="!loadingCampos">
+                    <div class="informacion" fxLayout="row">
+                        <img class="ico" src="assets/images/icons/ico-establecimiento.svg" />
+                        <h3>Information del Establecimiento</h3>
                     </div>
-
-                    <div class="row archivos" style="margin-top: 20px; ">
-                        <p>Archivos Adjuntos</p>
+                    <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
+                        <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
                     </div>
-
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of questions2;">
-                            <div [ngSwitch]="item.type" *ngIf="item.step==2">
-                                <div class="arch" *ngSwitchCase="'file'" style="display: inline-block;
-                                ">
-                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
-                                    <div class="doc">
-                                        <img src="assets/images/icons/ico-file.svg">
-                                        <span>{{item.value}}</span>
+                    <div class="m-28" *ngIf="!loadingCampos">
+                        <div fxLayout="row" fxLayoutAlign="space-between">
+                            <div class="row parte1" style="margin-top: 10px">
+                                <ng-container *ngFor="let item of questions2">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step == 4">
+                                        <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
+                                            <p class="ellipsis" matTooltip="{{
+                                                    item.description
+                                                }}">
+                                                <b>{{ item.description }}</b>
+                                            </p>
+                                            <span>{{ item.value }}</span>
+                                        </div>
                                     </div>
+                                </ng-container>
+                            </div>
+                        </div>
+
+                        <!--div class="row parteRadio"   style="margin-top: 40px;">
+                        <ng-container *ngFor="let item of questions2;">
+                            <div [ngSwitch]="item.type" *ngIf="item.step==1">
+                                <div *ngSwitchCase="'radio'"  style="display: inline-block; padding-top: 10px;">
+                                   <p class=ellipsis matTooltip="{{item.description}}" ><b>{{item.description}}</b></p>  
+                                   <br>
+                                   <span>hola</span>
                                 </div>
                             </div>
                         </ng-container>
-                    </div>
-                </div>
-
-                <!--PARTE 3-->
-
-                <div class="informacion" fxLayout="row">
-                    <img class="ico" src="assets/images/icons/ico-establecimiento.svg">
-                    <h3>Informacion del Establecimiento</h3>
-                </div>
-
-                <div class="row datosParte3" style="margin-top: 30px; margin-left: 10%; margin-bottom: 30px;">
-                    <div class="row file parte1" style="margin-top: 40px; ">
-                        <ng-container *ngFor="let item of questions2;">
-                            <div [ngSwitch]="item.type" *ngIf="item.step==4">
-                                <div class="arch" *ngSwitchCase="'input'" style="display: inline-block;
-                                 ">
-                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
-                                    <span>{{item.value}}</span>
-                                </div>
-                            </div>
-                        </ng-container>
-                    </div>
-
-
-                    <div class="row archivos" style="margin-top: 20px; ">
-                        <p>Archivos Adjuntos</p>
-                    </div>
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of questions2;">
-                            <div [ngSwitch]="item.type" *ngIf="item.step==4">
-                                <div class="arch" *ngSwitchCase="'file'" style="display: inline-block;
-                                ">
-                                    <p class=ellipsis matTooltip="{{item.description}}"><b>{{item.description}}</b></p>
-                                    <div class="doc">
-                                        <img src="assets/images/icons/ico-file.svg">
-                                        <span>{{item.value}}</span>
-                                        <!--span>carta.pdf</span-->
+                    </div-->
+                        <br />
+                        <div class="row archivos" style="margin-top: 50px">
+                            <p>Archivos Adjuntos</p>
+                        </div>
+                        <div fxLayout="row" fxLayoutAlign="space-between">
+                            <div class="row file parte1">
+                                <ng-container *ngFor="let item of questions2">
+                                    <div *ngIf="
+                                            item.step == 4 &&
+                                            item.type == 'file'
+                                        ">
+                                        <div class="arch" style="display: inline-block">
+                                            <!-- {{item | json}} -->
+                                            <p class="ellipsis" matTooltip="{{
+                                                    item.description
+                                                }}">
+                                                <b>{{ item.description }}</b>
+                                            </p>
+                                            <div class="doc">
+                                                <img src="assets/images/icons/ico-file.svg" />
+                                                <!--span>{{item.value}}</span-->
+                                                <span>documento.pdf</span>
+                                            </div>
+                                        </div>
                                     </div>
-                                </div>
+                                </ng-container>
                             </div>
-                        </ng-container>
+                        </div>
                     </div>
                 </div>
+                <div id="comentarios">
 
-                <!--Parte 4-->
-                <div class="informacion " fxLayout="row">
-                    <img class="icon" src="assets/images/icons/ico-comments.svg">
-                    <h3>Comentarios de dependencias</h3>
-                </div>
-                <div class="comentarios">
-                    <img src="assets/images/avatars/Abbott.jpg" class="avatar1" />
+                    <div class="informacion" fxLayout="row">
+                        <img class="icon" src="assets/images/icons/ico-comments.svg" />
+                        <h3>Comentarios de dependencias</h3>
+                    </div>
+                    <div class="comentarios">
+                        <img src="assets/images/avatars/Abbott.jpg" class="avatar1" />
 
-                    <div class="text">
-                        <p><b>Nombre Apellido</b></p>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</p>
+                        <div class="text">
+                            <p><b>Nombre Apellido</b></p>
+                            <p>
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua
+                            </p>
+                        </div>
+                    </div>
+                    <div class="escribirCom">
+                        <p>
+                            <b>Escribe tus comentarios de tramite para las otras
+                                dependencias (posibles cambios que puedan
+                                afectarlos)</b>
+                        </p>
+                    </div>
+
+                    <div class="row foto">
+                        <label class="label-file" for="customFile">Adjuntar fotografia
+                        </label>
+                        <img src="assets/images/icons/ico_upload.svg" />
+                        <label>
+                            <input type="file" class="vu-file-upload" />
+                        </label>
+                    </div>
+                    <div class="radiobutton">
+                        <mat-radio-group aria-label="Select an option">
+                            <mat-radio-button value="1">Aprobado</mat-radio-button>
+                            <mat-radio-button value="2">Prevenir</mat-radio-button>
+                            <mat-radio-button value="3">Rechazado</mat-radio-button>
+                        </mat-radio-group>
                     </div>
                 </div>
-                <div class="escribirCom">
-                    <p><b>Escribe tus comentarios de tramite para las otras dependencias (posibles cambios que puedan
-                            afectarlos)</b></p>
-                </div>
-
-                <div class="row foto">
-
-                    <label class="label-file" for="customFile">Adjuntar fotografia </label>
-                    <img src="assets/images/icons/ico_upload.svg">
-                    <label>
-
-                        <input type="file" class="vu-file-upload">
-                    </label>
-
-                </div>
-                <div class="radiobutton">
-                    <mat-radio-group aria-label="Select an option">
-                        <mat-radio-button value="1">Aprobado</mat-radio-button>
-                        <mat-radio-button value="2">Prevenir</mat-radio-button>
-                        <mat-radio-button value="3">Rechazado</mat-radio-button>
-
-                    </mat-radio-group>
-                </div>
-
 
 
                 <!--Parte 5-->
+                <div id="firmaElectronica">
 
-                <div class="informacion " fxLayout="row" style="margin-top: 40px;">
-                    <img class="icon" src="assets/images/icons/ico-sign.svg">
-                    <h3>Firma Electronica</h3>
-                </div>
-                <div class="firma">
-                    <p><b>Cadena Original a Firmar</b></p>
-                    <span>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor sed do eiusmod
-                    tempor .</span>
-                </div>
+                    <div class="informacion" fxLayout="row" style="margin-top: 40px">
+                        <img class="icon" src="assets/images/icons/ico-sign.svg" />
+                        <h3>Firma Electronica</h3>
+                    </div>
+                    <div class="firma">
+                        <p><b>Cadena Original a Firmar</b></p>
+                        <span>{{cadena}}</span>
+                    </div>
 
-                <div class="firmabtn" fxLayout="column" fxLayoutAlign="center center">
-                    <a class="link">Firmar Solicitud</a>
-                </div>
+                    <div class="firmabtn" fxLayout="row" fxLayoutAlign="space-evenly center">
+                        <button mat-raised-button class="button-visor-cancel">
+                            No tengo firma electrónica
+                        </button>
+                        <button mat-raised-button class="button-visor-confirm">
+                            <mat-icon>lock</mat-icon>
+                            Firmar solicitud
+                        </button>
+                    </div>
 
-                <div class="firma" fxLayout="row">
-                    <img class="ico_aceptar" style="width: 40px;" src="assets/images/icons/ico_aceptar.svg">
-                    <p style="padding-top: 15px;"><b>Cadena Firmada</b></p>
+                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star">
+                        <div>
+                            <p class="" style="padding-top: 15px"><b>Cadena Firmada</b></p>
+                        </div>
+                        <div fxLayout="row">
+                            <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
+                            <p class="accent-300-fg" style="overflow-wrap: anywhere;"><b>U0hBMjU2KGZpcm1hX2xpY2VuY2lhc19naXJvLzIxM0RTQURBUy9jZXJfZmlsZS5jZXIucGVtKT0gMTE3YTlkZmZkMGNhYWVlMWRkYjMzNWFkZDM4MjAwNDE5ZDg1OTk1MDRlYTcxYjIzYWM1NjJlYTAzODYzNTc3NA0KU0hBMjU2KGZpcm1hX2xpY2VuY2lhc19naXJvLzIxM0RTQURBUy9jYWRlbmEudHh0KT0gNjMzNjhjNzkzMDU5NDUwODUwZTkwN2ExMThmMDgzZmI4MjFiZTg1NDdkM2E4N2RjZjU2NjdiMjQxM2JhMzYzOQ0K</b></p>
 
+                        </div>
+                    </div>
                 </div>
 
                 <div class="botones" fxLayout="row">
                     <div class="regresarbtn" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex>
-
                         <a class="link">Regresar a Editar</a>
                     </div>
 
                     <div class="guardarbtn" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex>
-
                         <!--a class="link" > <img class="iconA" src="assets/images/icons/ico_aceptar1.svg"><span>Guardar</span></a-->
                         <a class="link">Guardar</a>
                     </div>
                 </div>
             </div>
-
-
-
         </div>
 
         <!-- / CONTENT -->
-
     </div>
+</div>

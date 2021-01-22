@@ -4,7 +4,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { TramiteComponent } from './tramite.component';
 import { FuseSharedModule } from '@fuse/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { MtxGridModule } from '@ng-matero/extensions';
+import { MtxGridModule, MtxLoaderModule } from '@ng-matero/extensions';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -38,6 +38,7 @@ const routes: Routes = [
         FuseSharedModule,
         MtxGridModule,
         NgxDatatableModule,
+        MtxLoaderModule,
         MatButtonModule,
         MatCheckboxModule,
         MatFormFieldModule,

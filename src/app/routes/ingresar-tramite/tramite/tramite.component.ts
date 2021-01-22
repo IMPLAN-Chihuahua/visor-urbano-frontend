@@ -81,7 +81,7 @@ export class TramiteComponent implements OnInit {
       var numero_files = event.target.files.length;
     
       this.submitted = false;
-      console.log(event.target.files[i].type);
+     // console.log(event.target.files[i].type);
       for  (var i =  0; i < numero_files; i++){ 
            if(event.target.files[i].size>5242880){
             Swal.fire({
