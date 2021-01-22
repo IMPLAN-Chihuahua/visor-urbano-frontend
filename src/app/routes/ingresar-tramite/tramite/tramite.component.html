@@ -27,9 +27,9 @@
                 <div class="pt-40 h-100-p">
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
-                            <div fxLayout="row wrap" fxLayoutAlign="space-around center">
+                            <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
-                                    <div [ngSwitch]="item.type" *ngIf="item.step==1" fxFlex="33" fxFlex.sm="45" fxFlex.xs="100">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step==1" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                         <div *ngSwitchCase="'input'" class="vu">
                                             <mat-form-field appearance="outline">
                                                 <mat-label>{{item.description}}</mat-label>
@@ -126,7 +126,7 @@
 
 
                         <form [formGroup]="filterForm_step2" class="filter-form w-100-p" (ngSubmit)="Submit(2,$event)">
-                            <div fxLayout="row wrap" fxLayoutAlign="space-around center">
+                            <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
                                     <div [ngSwitch]="item.type" *ngIf="item.step==2" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                         <div *ngSwitchCase="'file'" class="vu" fxFlex="100">
@@ -212,9 +212,9 @@
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step3" class="filter-form w-100-p" (ngSubmit)="Submit(3,$event)">
-                            <div fxLayout="row wrap" fxLayoutAlign="space-around center">
+                            <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
-                                    <div [ngSwitch]="item.type" *ngIf="item.step==3" fxFlex="33" fxFlex.sm="45" fxFlex.xs="100">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step==3" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
 
                                         <div *ngSwitchCase="'file'" class="vu">
                                             <div class="file">
@@ -314,7 +314,7 @@
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step4" class="filter-form w-100-p" (ngSubmit)="Submit(4,$event)">
-                            <div fxLayout="row wrap" fxLayoutAlign="space-around center">
+                            <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
                                     <div [ngSwitch]="item.type" *ngIf="item.step==4" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
 
