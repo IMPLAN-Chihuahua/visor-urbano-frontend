@@ -599,7 +599,6 @@ export class MapaViewComponent implements OnInit {
                             console.log("Datos predio", this.datosPredio)
                             this.aolInteraction = 'seleccionar_predio'
                         } else {
-                            // abrir bottomsheet para preguntar si dibujar
                             this.openBottomSheet()
                         }
                     },
@@ -899,6 +898,8 @@ export class MapaViewComponent implements OnInit {
                     return p[0] + ' ' + p[1];
                 }).join(', ') + ')';
             }).join(', ') + ')';
+
+        console.log("polyPredioWKT32613", polyPredioWKT32613)
 
         // falta lo del mini mapa al dibujar, hay que crear una capa temporal o algo asi
         //this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=777&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
