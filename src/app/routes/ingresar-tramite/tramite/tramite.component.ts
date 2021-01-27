@@ -59,6 +59,7 @@ export class TramiteComponent implements OnInit {
       error => {
       }
     );
+    this.validarIngreso();
   }
 
   public GetCurrentUserInformation(): Promise<any> {
@@ -282,5 +283,20 @@ export class TramiteComponent implements OnInit {
       error => {
       }
     );
+  }
+
+
+  validarIngreso(){
+    const formData = new FormData();
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    formData.append("folio", folio);
+    this._campoDinamico.validarIngreso(formData).subscribe(
+      (res: any) => {
+           console.log('Hola');
+      },
+      error => {
+      }
+    );
+
   }
 }
