@@ -71,6 +71,7 @@ export class MapaViewComponent implements OnInit {
     vistaInicial: boolean = true;
     mapZoom: number = 7;
     clickCoord4326 = [];
+    clickCoord32613 = [];
     pasoT: number = 1;
     errorActividadSelected = false;
     activeMedia;
@@ -246,6 +247,10 @@ export class MapaViewComponent implements OnInit {
             map(value => typeof value === 'string' ? value : value.label),
             map(label => label ? this._mapaBaseFilter(label) : this.mapasBase.slice())
         );
+    }
+
+    quitarPopupInfo(): void {
+        this.WMSInfo = {mostrar: false, contenido: []};
     }
 
     displayFn(municipio: Municipio): string {
@@ -477,7 +482,9 @@ export class MapaViewComponent implements OnInit {
     onClickOverMap(event: any): void {
         const clickCoord4326 = event.coordinate;
         this.clickCoord4326 = event.coordinate;
+        console.log(this.clickCoord4326)
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
+        this.clickCoord32613 = clickCoord32613
         const resolution = this.aolmap.instance.getView().getResolution()
 
         if (this.mapZoom >= 11) {
@@ -488,9 +495,15 @@ export class MapaViewComponent implements OnInit {
                 console.log("click medir area")
             }
             if (this.municipio.id > 0 && this.aolInteraction === 'obtener_info' && this.mapZoom >= 18) {
+                this.WMSInfo = {mostrar: false, contenido: []};
                 console.log("click obtener info")
                 console.log(this.SourceWMS)
-                this.SourceWMS.forEach(source => {
+                if (this.SourceWMS.length) {
+                    this.WMSInfo.mostrar = true
+
+                    let urlsInfo = []
+
+                    this.SourceWMS.forEach(source => {
                         const layersName = source.instance.getParams().LAYERS.split(":")
                         let nombreCapa
                         layersName.length === 2 ? nombreCapa = layersName[1] : nombreCapa = layersName[0]
@@ -498,18 +511,21 @@ export class MapaViewComponent implements OnInit {
                         const urlInfo = source.instance.getGetFeatureInfoUrl(this.clickCoord4326, resolution, 'EPSG:4326',
                             {'INFO_FORMAT': 'application/json', FEATURE_COUNT: 10})
                         console.log("urlInfo", urlInfo)
-
-                        this.apivujService.getWFSFeature(urlInfo).subscribe(response => {
-                            console.log("datosCapa", response)
-                            if (response.numberReturned > 0) {
-                                this.WMSInfo.mostrar = true
-                                this.WMSInfo.contenido.push({nombre: nombreCapa, datos: response})
-                            }
-
-                            console.log("this.WMSInfo", this.WMSInfo)
-                            console.log("this.clickCoord4326", this.clickCoord4326)
+                        urlsInfo.push([nombreCapa, urlInfo])
+                    })
+                    if (urlsInfo.length) {
+                        urlsInfo.forEach(url => {
+                            this.apivujService.getWFSFeature(url[1]).subscribe(response => {
+                                console.log("datosCapa", response)
+                                if (response.numberReturned > 0) {
+                                    this.WMSInfo.contenido.push({nombre: url[0], datos: response})
+                                }
+                                console.log("this.WMSInfo", this.WMSInfo)
+                                console.log("this.clickCoord4326", this.clickCoord4326)
+                            })
                         })
-                })
+                    }
+                }
             }
             if (this.municipio.id > 0 && this.aolInteraction === 'limpiar_medicion' && this.mapZoom >= 18) {
                 console.log("click limpiar_medicion")

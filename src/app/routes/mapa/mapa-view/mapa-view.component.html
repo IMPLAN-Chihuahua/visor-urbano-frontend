@@ -95,12 +95,15 @@
     </div>
 </ng-template>
 
+
 <div class="map-container" style="height: 100%; width: 100%">
+
     <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
              [loadTilesWhileInteracting]="true">
         <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="'EPSG:4326'">
             <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
+
         <aol-control-defaults></aol-control-defaults>
 
         <aol-control>
@@ -143,26 +146,6 @@
 
         <aol-interaction-default></aol-interaction-default>
 
-        <aol-overlay *ngIf="WMSInfo.mostrar" #popupOverlay [autoPan]="true">
-            <aol-coordinate
-                [x]="clickCoord4326[0]"
-                [y]="clickCoord4326[1]"
-                [srid]="'EPSG:4326'"
-            >
-            </aol-coordinate>
-            <aol-content>
-                <div #popupInfo class="ol-popup">
-                    <a (click)="aolInteraction='seleccionar_predio'" #popupCloser class="ol-popup-closer"></a>
-                    <div id="popup-info-content">
-                        <p [innerText]="clickCoord4326"></p>
-                        <div *ngFor="let info of WMSInfo.contenido">
-                            <div>{{ info }}</div>
-                            <hr>
-                        </div>
-                    </div>
-                </div>
-            </aol-content>
-        </aol-overlay>
 
         <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
                               [source]="dibujoPredio.instance"
@@ -224,12 +207,33 @@
                                 VERSION: capa.version,
                                 TILED: true
                                 }" #SourceWMS>
+                <aol-overlay *ngIf="WMSInfo.mostrar" #popupOverlay [autoPan]="true">
+                    <aol-coordinate
+                        [x]="clickCoord4326[0]"
+                        [y]="clickCoord4326[1]"
+                        [srid]="'EPSG:4326'"
+                    >
+                    </aol-coordinate>
+                    <aol-content>
+                        <div #popupInfo class="ol-popup">
+                            <a (click)="quitarPopupInfo()" #popupCloser class="ol-popup-closer"></a>
+                            <div id="popup-info-content">
+                                <p [innerText]="clickCoord4326"></p>
+                                <div *ngFor="let info of WMSInfo.contenido">
+                                    <div>{{ info.nombre }} {{ info }}</div>
+                                    <hr>
+                                </div>
+                            </div>
+                        </div>
+                    </aol-content>
+                </aol-overlay>
             </aol-source-tilewms>
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16"
                             [url]="capa.url"></aol-source-xyz>
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0"
                             [url]="capa.url"></aol-source-xyz>
-            -->
+
+
         </aol-layer-tile>
 
 
