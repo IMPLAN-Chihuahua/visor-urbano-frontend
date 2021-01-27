@@ -10,16 +10,20 @@ import { ActivatedRoute } from '@angular/router';
 export class CamposTramiteServiceService {
 
   constructor(private http: HttpClient, private _token: TokenService,private activatedRoute: ActivatedRoute) { 
-
    /* this.activatedRoute.queryParams.subscribe(params => {
     //  let date = params['startdate'];
       console.log(params); // Print the parameter to the console. 
   });*/
   }
-  
+  public validarIngreso(formData){
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post<any>(environment.SERVER_ORIGIN + `tramites/ingreso`, formData, httpOptions);  
+  }
   public upload(formData,nombre_archivo) {
-
-    
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
@@ -27,7 +31,7 @@ export class CamposTramiteServiceService {
     };
     return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/${nombre_archivo}`, formData, httpOptions);  
   }
-    
+   
   public uploadData(formData) {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
    this.activatedRoute.snapshot.params.folio;
