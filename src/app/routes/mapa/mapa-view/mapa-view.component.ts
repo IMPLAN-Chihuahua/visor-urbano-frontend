@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, Input, OnInit, ViewChild, ViewChildren, QueryList} from '@angular/core';
 import {FormControl} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
@@ -64,6 +64,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('barraLateral', {static: true}) barraLateral: ElementRef;
     @ViewChild('formularioDinamico') formularioDinamico: ElementRef;
     @ViewChild(InfoComponent) infoComponent: InfoComponent;
+    @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
     errorFormulario = false;
     geoserver_url = environment.SERVER_ORIGIN_GEO_SERVER
     errorFormularioMessage = [];
@@ -84,6 +85,7 @@ export class MapaViewComponent implements OnInit {
     estadoCoords = [];
     predioCoords = [];
     aolInteraction = 'seleccionar_predio';
+    WMSInfo = [];
     girosSeleccionados: string[] = [];
     nombresGirosSeleccionados: string[] = [];
     predioArea = '';
@@ -476,17 +478,50 @@ export class MapaViewComponent implements OnInit {
         const clickCoord4326 = event.coordinate;
         this.clickCoord4326 = event.coordinate;
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
+        const resolution = this.aolmap.instance.getView().getResolution()
+
         if (this.mapZoom >= 11) {
             if (this.municipio.id > 0 && this.aolInteraction === 'medir_distancia' && this.mapZoom >= 18) {
                 console.log("click medir distancia")
-
-
             }
             if (this.municipio.id > 0 && this.aolInteraction === 'medir_area' && this.mapZoom >= 18) {
                 console.log("click medir area")
             }
             if (this.municipio.id > 0 && this.aolInteraction === 'obtener_info' && this.mapZoom >= 18) {
                 console.log("click obtener info")
+
+                let capasVisibles = []
+                this.capasMunicipio.forEach(val => {
+                    capasVisibles.push(val)
+                })
+                capasVisibles = capasVisibles.filter(val => val.type === 'wms').filter(val => val.visible)
+                console.log(capasVisibles)
+                console.log("view resolution", this.aolmap.instance.getView().getResolution())
+
+                console.log(this.SourceWMS)
+                let datosCapas = []
+                this.SourceWMS.forEach(source => {
+                    if (source.componentType === 'source') {
+                        const layersName = source.instance.getParams().LAYERS.split(":")
+                        let nombreCapa
+                        layersName.length === 2 ? nombreCapa = layersName[1] : nombreCapa = layersName[0]
+                        console.log("source", nombreCapa)
+                        const urlInfo = source.instance.getGetFeatureInfoUrl(this.clickCoord4326, resolution, 'EPSG:4326',
+                            {'INFO_FORMAT': 'application/json', FEATURE_COUNT: 10})
+                        console.log("urlInfo", urlInfo)
+
+                        this.apivujService.getWFSFeature(urlInfo).subscribe(response => {
+                            console.log("datosCapa", response)
+                            if (response.numberReturned > 0)
+                                datosCapas.push({nombre: nombreCapa, datos: response})
+
+                            console.log("this.WMSInfo", this.WMSInfo)
+                            console.log("this.clickCoord4326", this.clickCoord4326)
+                        })
+                    }
+                })
+                this.WMSInfo = datosCapas
+                console.log("datosCapas", this.WMSInfo)
             }
             if (this.municipio.id > 0 && this.aolInteraction === 'limpiar_medicion' && this.mapZoom >= 18) {
                 console.log("click limpiar_medicion")
@@ -580,7 +615,6 @@ export class MapaViewComponent implements OnInit {
                         nombre: response.features[0].properties.nombre
                     }
                     this.municipioId = response.features[0].properties.id
-
                     this.municipioSelected()
                 }
             });

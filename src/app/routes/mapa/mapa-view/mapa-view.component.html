@@ -143,7 +143,7 @@
 
         <aol-interaction-default></aol-interaction-default>
 
-        <aol-overlay *ngShow="!aolInteraction==='obtener_info' || clickCoord4326.length === 0" #popupInfo>
+        <aol-overlay *ngIf="WMSInfo.length > 0" #popupInfo>
             <aol-coordinate
                 [x]="clickCoord4326[0]"
                 [y]="clickCoord4326[1]"
@@ -153,35 +153,39 @@
             <aol-content>
                 <div id="popup-info" class="ol-popup">
                     <a (click)="aolInteraction='seleccionar_predio'" id="popup-info-closer" class="ol-popup-closer"></a>
-                    <div id="popup-info-content">Meh</div>
+                    <div id="popup-info-content">
+                        <div *ngFor="let info of WMSInfo">
+                            <div>{{ info }}</div>
+                            <hr>
+                        </div>
+                    </div>
                 </div>
             </aol-content>
         </aol-overlay>
 
-            <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
-                                  [source]="dibujoPredio.instance"
-                                  (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
+                              [source]="dibujoPredio.instance"
+                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
 
-            <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
-                                  [source]="dibujoComercial.instance"
-                                  (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
+                              [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-            <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle"
-                                  [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance"
-                                  (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle"
+                              [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-            <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
-                                  [source]="dibujoComercial.instance"
-                                  (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
+                              [source]="dibujoComercial.instance"
+                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-            <aol-interaction-draw *ngIf="aolInteraction==='medir_distancia' && mapZoom>=18" type="LineString"
-                                  [source]="medicion.instance" (onDrawStart)="medirDistanciaIniciado($event)"
-                                  (onDrawEnd)="medirDistanciaTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='medir_distancia' && mapZoom>=18" type="LineString"
+                              [source]="medicion.instance" (onDrawStart)="medirDistanciaIniciado($event)"
+                              (onDrawEnd)="medirDistanciaTerminado($event)"></aol-interaction-draw>
 
-            <aol-interaction-draw *ngIf="aolInteraction==='medir_area' && mapZoom>=18" type="Polygon"
-                                  [source]="medicion.instance" (onDrawStart)="medirAreaIniciado($event)"
-                                  (onDrawEnd)="medirAreaTerminado($event)"></aol-interaction-draw>
-
+        <aol-interaction-draw *ngIf="aolInteraction==='medir_area' && mapZoom>=18" type="Polygon"
+                              [source]="medicion.instance" (onDrawStart)="medirAreaIniciado($event)"
+                              (onDrawEnd)="medirAreaTerminado($event)"></aol-interaction-draw>
 
 
         <!--
@@ -210,15 +214,15 @@
 
 
         <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index"
-                        [opacity]="capa.opacity">
+                        [opacity]="capa.opacity" #SourceWMS>
             <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url" [params]="{
-                                LAYERS: capa.layers,
                                 FORMAT: capa.format,
+                                LAYERS: capa.layers,
                                 SRS: capa.projection,
                                 CRS: capa.projection,
                                 VERSION: capa.version,
                                 TILED: true
-                                }">
+                                }" #SourceWMS>
             </aol-source-tilewms>
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16"
                             [url]="capa.url"></aol-source-xyz>
