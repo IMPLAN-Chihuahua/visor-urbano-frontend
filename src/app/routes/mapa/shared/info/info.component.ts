@@ -1,14 +1,15 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormGroup, Validators, FormBuilder, FormControl} from '@angular/forms';
-import {MatDialog} from '@angular/material/dialog';
-import {environment} from '@env/environment';
-import {fuseAnimations} from '@fuse/animations';
-import {MapaService} from 'app/services/mapa/mapa.service';
-import {Observable} from 'rxjs';
-import {map, startWith} from 'rxjs/operators';
-import {DatosPredio} from '../../../../models/mapa/DatosPredio';
-import {DialogSuccessComponent} from '../../dialog-success/dialog-success.component';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup, Validators, FormBuilder, FormControl } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { environment } from '@env/environment';
+import { fuseAnimations } from '@fuse/animations';
+import { MapaService } from 'app/services/mapa/mapa.service';
+import { Observable } from 'rxjs';
+import { map, startWith } from 'rxjs/operators';
+import { DatosPredio } from '../../../../models/mapa/DatosPredio';
+import { DialogSuccessComponent } from '../../dialog-success/dialog-success.component';
 import * as turf from '@turf/turf';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-map-info',
@@ -48,53 +49,54 @@ export class InfoComponent implements OnInit {
 
     // Constructor
     constructor(private apivujService: MapaService,
-                private _formBuilder: FormBuilder,
-                private dialog: MatDialog,
-                private route:Router) { }
-
-  ngOnInit(): void {
-    this.pasoT=1;
-    this.filteredActividades = this.controlActividades.valueChanges
-                .pipe(startWith(''), map(value => this._filterActividades(value)));
-  }
-  cancelarTramite() {
-    this.barraIOpen = false;
-    //this.tramiteList.nativeElement.style.cssText = 'display:none';
-    this.pasoT = 1;
-}
+        private _formBuilder: FormBuilder,
+        private dialog: MatDialog,
+        private route: Router) { }
 
     ngOnInit(): void {
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
     }
-
     cancelarTramite() {
         this.barraIOpen = false;
         //this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
     }
 
+
     predioForm: FormGroup;
     predioForm2: FormGroup;
 
-openSuccessDialog(folio): void {
- let dialogSuccess = this.dialog.open(DialogSuccessComponent, {
-      width: '505px',
-      height: '479px',
-      id: 'successDialog',
-      disableClose: true,
-      panelClass: 'myDialogStyle',
-  });
-  dialogSuccess.afterClosed().subscribe(r=>{
-      this.route.navigate(['tramite','iniciar-tramite',btoa(folio)])
-  })
-}
+    iniciarTramite(): void {
+        this.pasoT = 2;
+        this.createFromPredio();
+    }
+
+    openSuccessDialog(folio): void {
+        let dialogSuccess = this.dialog.open(DialogSuccessComponent, {
+            width: '505px',
+            height: '479px',
+            id: 'successDialog',
+            disableClose: true,
+            panelClass: 'myDialogStyle',
+        });
+        dialogSuccess.afterClosed().subscribe(r => {
+            this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
+        })
+    }
+
+    actividadSeleccionada(v) {
+        //console.log(v);
+        this.actividadSelected = v.codigo;
+        this.actividaddSeleccionada = v.SCIAN;
+        this.predioForm.get('nombre').errors
+      }
 
     guardarPoligono(folio = ''): void {
         const data = {
             folio: folio === '' ? folio : 0,
-            geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
+            geom: { "type": "Polygon", "coordinates": [this.predioCoords] },
             area: turf.area(turf.polygon([this.predioCoords]))
         }
         area: turf.area(turf.polygon([this.predioCoords]))
@@ -114,122 +116,139 @@ openSuccessDialog(folio): void {
         });
         //console.log(this.predioForm);
     }
-
-    openSuccessDialog(): void {
-        this.dialog.open(DialogSuccessComponent, {
-            width: '505px',
-            height: '479px',
-            id: 'successDialog',
-            disableClose: true,
-            panelClass: 'myDialogStyle'
-        });
-    }
-
-consultarRequisitos() {
-  //console.log(this.predioForm,typeof this.actividadSelected);
-  if (this.predioForm.valid) {
-      this.errorFormulario = false;
-      this.dataEnvioPredio = this.predioForm.value;
-  } else {
-      this.errorFormulario = true;
-  }
-  if(typeof this.actividadSelected=='undefined'){
+    
+campoDinamicoFunction(e) {
+    if (e.campo_afectado != '') {
+        if (e.campo_afectado.includes(',')) {
+            let arrayAfectado = e.campo_afectado.split(',');
+            for (let index = 0; index < arrayAfectado.length; index++) {
+                const element = arrayAfectado[index];
+                if (e.value == this.datosDinamicosActual[element].condicion_visible) {
+                    this.datosDinamicosActual[element].visible = true;
+                } else {
+                    this.datosDinamicosActual[element].visible = false;
+                    this.datosDinamicosActual[element].value = null;
+                }
+            }
+        } else {
+            if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
   
-      this.errorFormulario = true;
-      this.errorActividadSelected=true;
-    //  return;
-  }else{
-    //  this.errorFormulario = false;
-      this.errorActividadSelected=false;
-  }
-  this.errorFormularioMessage=[];
-
-  let camposDinamicos = {};
-  this.dataEnvioPredio['id_municipio'] = this.municipio.id;
-  this.dataEnvioPredio['municipio'] = this.municipio.nombre;
-  this.dataEnvioPredio['codigo_scian'] = this.actividadSelected;
-  this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
-  this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
-  this.dataEnvioPredio['url_minimapa'] = this.datosPredio.url_minimapa;
-  this.dataEnvioPredio['restricciones'] = new Object();
-  switch (this.datosDinamicosActual['quien_tramita'].value) {
-      case 'carta_poder':
-          this.dataEnvioPredio['caracter'] = 'Carta poder';
-          if (this.datosDinamicosActual['carta_poder_rad'].value == 'persona_fisica') {
-              this.dataEnvioPredio['tipo_persona'] = 'Fisica';
-          } else {
-              this.dataEnvioPredio['tipo_persona'] = 'Moral';
-          }
-          break;
-      case 'propietario':
-          this.dataEnvioPredio['caracter'] = 'Propietario';
-          if (this.datosDinamicosActual['propietario_rad'].value == 'propietario_i') {
-              this.dataEnvioPredio['tipo_persona'] = 'Fisica';
-          } else {
-              this.dataEnvioPredio['tipo_persona'] = 'Moral';
-          }
-          break;
-      case 'arrendatario':
-          this.dataEnvioPredio['caracter'] = 'Arrendatario';
-          if (this.datosDinamicosActual['arrendatario_rad'].value == 'arrendatario_i') {
-              this.dataEnvioPredio['tipo_persona'] = 'Fisica';
-          } else {
-              this.dataEnvioPredio['tipo_persona'] = 'Moral';
-          }
-          break;
-
+                this.datosDinamicosActual[e.campo_afectado].visible = true;
+            } else {
+                this.datosDinamicosActual[e.campo_afectado].visible = false;
+                this.datosDinamicosActual[e.campo_afectado].value = null;
+  
+            }
+        }
+  
+    }
   }
 
-  if(this.datosPredio.area_predio<this.dataEnvioPredio.superficie){
-      if((this.datosPredio.area_predio*.7)>this.datosPredio.area_construccion){
-        //  console.log('Error es mayor la superficie y menor del 70 %');
-          this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= true;
-          
-      }else{
-          this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= false;
-      }
-  }else{
-      this.dataEnvioPredio['restricciones']['bloque_construccion_actividad']= false;
-  }
-  this.dataEnvioPredio['restricciones']['escuelas']= (typeof this.datosPredio.escuelas =='undefined' ) ? false: true;
-  this.dataEnvioPredio['restricciones']['edificios_gobierno']= (typeof this.datosPredio.edificios_gobierno =='undefined' ) ? false: true;
-  this.dataEnvioPredio['restricciones']['centros_salud']= (typeof this.datosPredio.edificios_gobierno=='undefined' ) ? false: true;
-  this.dataEnvioPredio['restricciones']['cuerpos_agua']= ( typeof this.datosPredio.cuerpos_agua =='undefined' ) ? false: true;
-  //console.log(this.datosPredio.cuerpos_agua);
-  this.camposDiamicosMunicipio.forEach(element => {
-      if (element.requerido == 1) {
-          if (element.value) {
-              camposDinamicos[element.name] = element.value;
-          } else {
-              this.errorFormularioMessage.push(element.description);
-              this.errorFormulario = true;
-          }
-      }
-      if (element.requerido == 3 && this.datosDinamicosActual[element.name].visible) {
-          if (element.value) {
-              camposDinamicos[element.name] = element.value;
-          } else {
-              this.errorFormularioMessage.push(element.description);
-              this.errorFormulario = true;
-          }
-      }
+    consultarRequisitos() {
+        //console.log(this.predioForm,typeof this.actividadSelected);
+        if (this.predioForm.valid) {
+            this.errorFormulario = false;
+            this.dataEnvioPredio = this.predioForm.value;
+        } else {
+            this.errorFormulario = true;
+        }
+        if (typeof this.actividadSelected == 'undefined') {
 
-  });
- // console.log(this.errorFormularioMessage);
-  if (this.errorFormulario == true) {
-      return;
-  }
-  this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
+            this.errorFormulario = true;
+            this.errorActividadSelected = true;
+            //  return;
+        } else {
+            //  this.errorFormulario = false;
+            this.errorActividadSelected = false;
+        }
+        this.errorFormularioMessage = [];
 
-  //console.log(this.dataEnvioPredio);
-  this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
-      console.log(x);
-      this.cancelarTramite();
-      this.openSuccessDialog(x.data.folio);
-      this.guardarPoligono(x.data.folio);
-      window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
-  });
-//  console.log(JSON.stringify(this.dataEnvioPredio));
+        let camposDinamicos = {};
+        this.dataEnvioPredio['id_municipio'] = this.municipio.id;
+        this.dataEnvioPredio['municipio'] = this.municipio.nombre;
+        this.dataEnvioPredio['codigo_scian'] = this.actividadSelected;
+        this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
+        this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
+        this.dataEnvioPredio['url_minimapa'] = this.datosPredio.url_minimapa;
+        this.dataEnvioPredio['restricciones'] = new Object();
+        switch (this.datosDinamicosActual['quien_tramita'].value) {
+            case 'carta_poder':
+                this.dataEnvioPredio['caracter'] = 'Carta poder';
+                if (this.datosDinamicosActual['carta_poder_rad'].value == 'persona_fisica') {
+                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                } else {
+                    this.dataEnvioPredio['tipo_persona'] = 'Moral';
+                }
+                break;
+            case 'propietario':
+                this.dataEnvioPredio['caracter'] = 'Propietario';
+                if (this.datosDinamicosActual['propietario_rad'].value == 'propietario_i') {
+                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                } else {
+                    this.dataEnvioPredio['tipo_persona'] = 'Moral';
+                }
+                break;
+            case 'arrendatario':
+                this.dataEnvioPredio['caracter'] = 'Arrendatario';
+                if (this.datosDinamicosActual['arrendatario_rad'].value == 'arrendatario_i') {
+                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                } else {
+                    this.dataEnvioPredio['tipo_persona'] = 'Moral';
+                }
+                break;
+
+        }
+
+        if (this.datosPredio.area_predio < this.dataEnvioPredio.superficie) {
+            if ((this.datosPredio.area_predio * .7) > this.datosPredio.area_construccion) {
+                //  console.log('Error es mayor la superficie y menor del 70 %');
+                this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = true;
+
+            } else {
+                this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = false;
+            }
+        } else {
+            this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = false;
+        }
+        this.dataEnvioPredio['restricciones']['escuelas'] = (typeof this.datosPredio.escuelas == 'undefined') ? false : true;
+        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = (typeof this.datosPredio.edificios_gobierno == 'undefined') ? false : true;
+        this.dataEnvioPredio['restricciones']['centros_salud'] = (typeof this.datosPredio.edificios_gobierno == 'undefined') ? false : true;
+        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = (typeof this.datosPredio.cuerpos_agua == 'undefined') ? false : true;
+        //console.log(this.datosPredio.cuerpos_agua);
+        this.camposDiamicosMunicipio.forEach(element => {
+            if (element.requerido == 1) {
+                if (element.value) {
+                    camposDinamicos[element.name] = element.value;
+                } else {
+                    this.errorFormularioMessage.push(element.description);
+                    this.errorFormulario = true;
+                }
+            }
+            if (element.requerido == 3 && this.datosDinamicosActual[element.name].visible) {
+                if (element.value) {
+                    camposDinamicos[element.name] = element.value;
+                } else {
+                    this.errorFormularioMessage.push(element.description);
+                    this.errorFormulario = true;
+                }
+            }
+
+        });
+        // console.log(this.errorFormularioMessage);
+        if (this.errorFormulario == true) {
+            return;
+        }
+        this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
+
+        //console.log(this.dataEnvioPredio);
+        this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
+            console.log(x);
+            this.cancelarTramite();
+            this.openSuccessDialog(x.data.folio);
+            this.guardarPoligono(x.data.folio);
+            window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
+        });
+        //  console.log(JSON.stringify(this.dataEnvioPredio));
 
     }
 
