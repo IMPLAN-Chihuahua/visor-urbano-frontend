@@ -20,6 +20,6 @@
     display: block;
 }
 
-.capas-content1 {
-    background-color: #ffffff;
+::ng-deep .mat-button-toggle-label-content {
+    text-align: left;
 }

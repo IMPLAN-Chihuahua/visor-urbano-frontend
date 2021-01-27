@@ -25,7 +25,8 @@
                         "tsConfig": "tsconfig.app.json",
                         "assets": [
                             "src/favicon.ico",
-                            "src/assets"
+                            "src/assets",
+                            { "glob": "mdi.svg", "input": "./node_modules/@mdi/angular-material", "output": "./assets" }
                         ],
                         "styles": [
                             "./node_modules/animate.css/animate.min.css",

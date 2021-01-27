@@ -21,19 +21,19 @@ import { SidebarComponent } from './shared/sidebar/sidebar.component';
 import { SheetDibujarComponent } from './shared/sheet-dibujar/sheet-dibujar.component';
 import { DialogComercialComponent } from './shared/dialog-comercial/dialog-comercial.component';
 import { CapasComponent } from './shared/capas/capas.component';
+import { AnalisisComercialComponent } from './shared/analisis-comercial/analisis-comercial.component';
+import {MtxUtilsModule} from "@ng-matero/extensions/utils";
 
 const routes = [
     {
         path     : 'mapa',
         redirectTo: '/mapa/',
         pathMatch: 'full'
-        
     },
     {
         path     : 'mapa/:id',
         //redirectTo: '/mapa/',
         component: MapaComponent,
-        
     },
 ];
 
@@ -48,8 +48,9 @@ const routes = [
         SheetDibujarComponent,
         DialogComercialComponent,
         CapasComponent,
+        AnalisisComercialComponent,
     ],
-    imports     : [
+    imports: [
         RouterModule.forChild(routes),
         TranslateModule,
         FuseSharedModule,
@@ -59,7 +60,8 @@ const routes = [
         MatFormFieldModule,
         MatIconModule,
         MatInputModule,
-        MaterialModule
+        MaterialModule,
+        MtxUtilsModule
     ],
     exports     : [
       MapaComponent

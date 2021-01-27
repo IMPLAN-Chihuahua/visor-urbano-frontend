@@ -1,38 +1,86 @@
-<mat-tab-group>
-    <mat-tab label="Capas">
-
-        <mat-list>
-            <mat-list-item *ngFor="let capa of capasMunicipio; let indice = index">
-                <h3 matLine style="padding: 0 0 0 4px;">
-                    <mat-checkbox style="margin-right: 12px;" [(ngModel)]="capasMunicipio[indice]['visible']" (change)="updateCapasMunicipio()"></mat-checkbox>
-                    <button mat-icon-button color="primary">
+<div *ngIf="herramientaActiva==='capas'">
+    <mat-tab-group>
+        <mat-tab label="Capas">
+            <mat-list>
+                <mat-list-item *ngFor="let capa of capasMunicipio; let indice = index">
+                    <h3 matLine style="padding: 0 0 0 4px;">
+                        <mat-checkbox style="margin-right: 12px;"
+                                      matTooltip="{{ capasMunicipio[indice]['visible'] ? 'Desctivar esta capa' : 'Activar esta capa' }}"
+                                      [(ngModel)]="capasMunicipio[indice]['visible']"
+                                      (change)="updateCapasMunicipio()"></mat-checkbox>
+                        <button mat-icon-button color="primary" matTooltip="Zoom a esta capa">
                             <mat-icon>zoom_out_map</mat-icon>
                         </button>
-                    <button mat-icon-button color="secondary" (click)="capaOpacidad = indice">
+                        <button mat-icon-button color="secondary" matTooltip="Opacidad de esta capa"
+                                (click)="capaOpacidad == indice ? capaOpacidad = undefined : capaOpacidad = indice">
                             <mat-icon>brightness_6</mat-icon>
-                        </button> {{ capa.label }}
-                </h3>
-                <h3 matLine *ngIf="capaOpacidad === indice;" style="margin-top: -10px; padding: 0 4px 0 4px;">
-                    <mat-slider (input)="valueChange()" style="width: 100%;" [(ngModel)]="capasMunicipio[indice]['opacity']" min="0" max="1" step="0.05" (change)="updateCapasMunicipio()"></mat-slider>
-                </h3>
-            </mat-list-item>
-        </mat-list>
-    </mat-tab>
-    <mat-tab label="Simbología">
-
-        <mat-accordion>
-            <mat-expansion-panel *ngFor="let capa of capasMunicipio|filter:'wms'; let indice = index">
-                <mat-expansion-panel-header>
-                    <mat-panel-title>
+                        </button>
                         {{ capa.label }}
-                    </mat-panel-title>
-                </mat-expansion-panel-header>
-                <img *ngIf="capa.url.endsWith('?')" src="{{ capa.url }}service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
-                <img *ngIf="!capa.url.endsWith('?')" src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
-            </mat-expansion-panel>
-        </mat-accordion>
+                    </h3>
+                    <h3 matLine *ngIf="capaOpacidad === indice;" style="margin-top: -10px; padding: 0 4px 0 4px;">
+                        <mat-slider (input)="updateCapasMunicipio()" style="width: 100%;"
+                                    [(ngModel)]="capasMunicipio[indice]['opacity']" min="0" max="1" step="0.05"
+                                    (change)="updateCapasMunicipio()"></mat-slider>
+                    </h3>
+                </mat-list-item>
+            </mat-list>
+        </mat-tab>
+        <mat-tab label="Simbología">
+            <mat-accordion>
+                <mat-expansion-panel *ngFor="let capa of capasMunicipioWMS()">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            {{ capa.label }}
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <img *ngIf="capa.url.endsWith('?')" alt="Leyenda WMS"
+                         src="{{ capa.url }}service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
+                    <img *ngIf="!capa.url.endsWith('?')" alt="Leyenda WMS"
+                         src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
+                </mat-expansion-panel>
+            </mat-accordion>
+        </mat-tab>
+    </mat-tab-group>
+</div>
 
+<div *ngIf="herramientaActiva==='analisis-comercial'">
+    <p>Seleccione una opción de selección a partir de dibujar un tipo de geometría.</p>
+    <mat-list>
+        <mat-list-item style="width: 100%;">
+            <button (click)="dibujarAnalisis('dibujar_analisis_circulo')" style="width: 100%; text-align: left;"
+                    mat-raised-button>
+                <mat-icon style="margin-right: 10px; margin-left: -6px;">radio_button_unchecked</mat-icon>
+                Dibujar círculo
+            </button>
+        </mat-list-item>
+        <mat-list-item style="width: 100%;">
+            <button (click)="dibujarAnalisis('dibujar_analisis_caja')" style="width: 100%; text-align: left;"
+                    mat-raised-button>
+                <mat-icon style="margin-right: 10px; margin-left: -6px;">crop_3_2</mat-icon>
+                Dibujar caja
+            </button>
+        </mat-list-item>
+        <mat-list-item>
+            <button (click)="dibujarAnalisis('dibujar_analisis_poligono')" style="width: 100%; text-align: left;"
+                    mat-raised-button>
+                <mat-icon style="margin-right: 10px; margin-left: -6px;">star_border</mat-icon>
+                Dibujar polígono
+            </button>
+        </mat-list-item>
+    </mat-list>
+</div>
 
-    </mat-tab>
+<div *ngIf="herramientaActiva === 'herramientas-seleccion'">
+    <mat-button-toggle-group vertical class="full-width" [(ngModel)]="mapaInteraccion" (change)="updateMapaInteraccion(mapaInteraccion)">
+        <!-- ocultar por ahora
+        <mat-button-toggle [value]="'seleccionar_predio'"><mat-icon style="margin-right: 10px;">location_on</mat-icon>Seleccionar predio</mat-button-toggle>
+        <mat-button-toggle [value]="'dibujar_predio'"><mat-icon style="margin-right: 10px;">edit_location</mat-icon>Dibujar predio</mat-button-toggle>
+        ocultar por ahora -->
+        <mat-button-toggle [value]="'medir_distancia'"><mat-icon style="margin-right: 10px;" svgIcon="ruler"></mat-icon>Medir distancia (lineal)</mat-button-toggle>
+        <mat-button-toggle [value]="'medir_area'"><mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>Medir área (polígono)</mat-button-toggle>
+        <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;">info</mat-icon>Info de objeto espacial</mat-button-toggle>
+        <mat-button-toggle [value]="'limpiar_medicion'"><mat-icon style="margin-right: 10px;">clear</mat-icon>Limpiar mediciones</mat-button-toggle>
+        <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button *ngIf="mapaInteraccion != 'seleccionar_predio'" (click)="updateMapaInteraccion('seleccionar_predio')"><mat-icon style="margin-right: 10px;">cancel</mat-icon>Cancelar</button>
+    </mat-button-toggle-group>
 
-</mat-tab-group>
+</div>

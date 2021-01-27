@@ -1,53 +1,53 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, Validators,FormBuilder, FormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { environment } from '@env/environment';
-import { fuseAnimations } from '@fuse/animations';
-import { MapaService } from 'app/services/mapa/mapa.service';
-import { Observable } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
-import { DatosPredio } from '../../../../models/mapa/DatosPredio';
-import { DialogSuccessComponent } from '../../dialog-success/dialog-success.component';
-import { Router } from '@angular/router';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {FormGroup, Validators, FormBuilder, FormControl} from '@angular/forms';
+import {MatDialog} from '@angular/material/dialog';
+import {environment} from '@env/environment';
+import {fuseAnimations} from '@fuse/animations';
+import {MapaService} from 'app/services/mapa/mapa.service';
+import {Observable} from 'rxjs';
+import {map, startWith} from 'rxjs/operators';
+import {DatosPredio} from '../../../../models/mapa/DatosPredio';
+import {DialogSuccessComponent} from '../../dialog-success/dialog-success.component';
+import * as turf from '@turf/turf';
 
 @Component({
-  selector: 'app-map-info',
-  templateUrl: './info.component.html',
-  styleUrls: ['./info.component.scss'],
-  animations: fuseAnimations
+    selector: 'app-map-info',
+    templateUrl: './info.component.html',
+    styleUrls: ['./info.component.scss'],
+    animations: fuseAnimations
 })
 export class InfoComponent implements OnInit {
-  @Input('activeMedia') activeMedia: any;
-  @Input('barraIOpen') barraIOpen: any;
-  @Input('municipio') municipio: any;
-  @Input('DatosPredio') datosPredio: DatosPredio;
-  @Input('predioCoords') predioCoords: any;
-  @Input('datosDinamicosActual') datosDinamicosActual: any= {};
-  @Input('pasoT') pasoT: number = 1;
-  @Input('camposDiamicosMunicipio') camposDiamicosMunicipio: any;
-  @Input('actividadesEconomicas')  actividadesEconomicas: any;
-  @Output() barra = new EventEmitter<boolean>();
+    @Input('activeMedia') activeMedia: any;
+    @Input('barraIOpen') barraIOpen: any;
+    @Input('municipio') municipio: any;
+    @Input('DatosPredio') datosPredio: DatosPredio;
+    @Input('predioCoords') predioCoords: any;
+    @Input('datosDinamicosActual') datosDinamicosActual: any = {};
+    @Input('pasoT') pasoT: number = 1;
+    @Input('camposDiamicosMunicipio') camposDiamicosMunicipio: any;
+    @Input('actividadesEconomicas') actividadesEconomicas: any;
+    @Output() barra = new EventEmitter<boolean>();
 
-  //
+    //
 
-  cargandoMunicipio = false;
-  actividaddSeleccionada: any;
-  filteredActividades: Observable<any[]>;
- 
-  actividadSelected;
-  controlActividades = new FormControl();
+    cargandoMunicipio = false;
+    actividaddSeleccionada: any;
+    filteredActividades: Observable<any[]>;
 
-  errorFormulario = false;
-  errorFormularioMessage = [];
-  errorActividadSelected=false;
+    actividadSelected;
+    controlActividades = new FormControl();
 
-  //datosDinamicosActual = {};
-  //camposDiamicosMunicipio: any;
-  dataEnvioPredio: any = {};
+    errorFormulario = false;
+    errorFormularioMessage = [];
+    errorActividadSelected = false;
+
+    //datosDinamicosActual = {};
+    //camposDiamicosMunicipio: any;
+    dataEnvioPredio: any = {};
 
 
-  // Constructor
-  constructor(private apivujService: MapaService,
+    // Constructor
+    constructor(private apivujService: MapaService,
                 private _formBuilder: FormBuilder,
                 private dialog: MatDialog,
                 private route:Router) { }
@@ -63,31 +63,20 @@ export class InfoComponent implements OnInit {
     this.pasoT = 1;
 }
 
-predioForm: FormGroup;
-predioForm2: FormGroup;
+    ngOnInit(): void {
+        this.pasoT = 1;
+        this.filteredActividades = this.controlActividades.valueChanges
+            .pipe(startWith(''), map(value => this._filterActividades(value)));
+    }
 
-iniciarTramite(): void {
-  this.pasoT = 2;
-  this.createFromPredio();
-}
-guardarPoligono(folio=''): void {
-        const data = {folio: folio==='' ? folio:0 , geom: {"type": "Polygon", "coordinates": [this.predioCoords]}}
+    cancelarTramite() {
+        this.barraIOpen = false;
+        //this.tramiteList.nativeElement.style.cssText = 'display:none';
+        this.pasoT = 1;
+    }
 
-    this.apivujService.guardarRegistroTramite(data).subscribe(response => {
-        console.log(response)
-    })
-}
-createFromPredio() {
-  this.predioForm = this._formBuilder.group({
-      nombre: ['', Validators.required],
-      calle: [this.datosPredio.calle, Validators.required],
-      colonia: [this.datosPredio.colonia.nombre || '', Validators.required],
-      localidad: [this.datosPredio.localidad.nombre || '', Validators.required],
-      actividad: ['', Validators.required],
-      superficie: ['', [Validators.required, Validators.min(1),Validators.max(1000)]],
-  });
-  //console.log(this.predioForm);
-}
+    predioForm: FormGroup;
+    predioForm2: FormGroup;
 
 openSuccessDialog(folio): void {
  let dialogSuccess = this.dialog.open(DialogSuccessComponent, {
@@ -102,39 +91,39 @@ openSuccessDialog(folio): void {
   })
 }
 
-actividadSeleccionada(v) {
-  //console.log(v);
-  this.actividadSelected = v.codigo;
-  this.actividaddSeleccionada = v.SCIAN;
-  this.predioForm.get('nombre').errors
-}
+    guardarPoligono(folio = ''): void {
+        const data = {
+            folio: folio === '' ? folio : 0,
+            geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
+            area: turf.area(turf.polygon([this.predioCoords]))
+        }
+        area: turf.area(turf.polygon([this.predioCoords]))
+        this.apivujService.guardarRegistroTramite(data).subscribe(response => {
+            console.log(response)
+        })
+    }
 
-campoDinamicoFunction(e) {
-  if (e.campo_afectado != '') {
-      if (e.campo_afectado.includes(',')) {
-          let arrayAfectado = e.campo_afectado.split(',');
-          for (let index = 0; index < arrayAfectado.length; index++) {
-              const element = arrayAfectado[index];
-              if (e.value == this.datosDinamicosActual[element].condicion_visible) {
-                  this.datosDinamicosActual[element].visible = true;
-              } else {
-                  this.datosDinamicosActual[element].visible = false;
-                  this.datosDinamicosActual[element].value = null;
-              }
-          }
-      } else {
-          if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
+    createFromPredio() {
+        this.predioForm = this._formBuilder.group({
+            nombre: ['', Validators.required],
+            calle: [this.datosPredio.calle, Validators.required],
+            colonia: [this.datosPredio.colonia.nombre || '', Validators.required],
+            localidad: [this.datosPredio.localidad.nombre || '', Validators.required],
+            actividad: ['', Validators.required],
+            superficie: ['', [Validators.required, Validators.min(1), Validators.max(1000)]],
+        });
+        //console.log(this.predioForm);
+    }
 
-              this.datosDinamicosActual[e.campo_afectado].visible = true;
-          } else {
-              this.datosDinamicosActual[e.campo_afectado].visible = false;
-              this.datosDinamicosActual[e.campo_afectado].value = null;
-
-          }
-      }
-
-  }
-}
+    openSuccessDialog(): void {
+        this.dialog.open(DialogSuccessComponent, {
+            width: '505px',
+            height: '479px',
+            id: 'successDialog',
+            disableClose: true,
+            panelClass: 'myDialogStyle'
+        });
+    }
 
 consultarRequisitos() {
   //console.log(this.predioForm,typeof this.actividadSelected);
@@ -242,13 +231,13 @@ consultarRequisitos() {
   });
 //  console.log(JSON.stringify(this.dataEnvioPredio));
 
-}
+    }
 
-private _filterActividades(value) {
-  const filterValue = value.toLowerCase();
-  //console.log(filterValue);
-  return this.actividadesEconomicas.filter(option => option.SCIAN.toLowerCase().includes(filterValue));
-}
+    private _filterActividades(value) {
+        const filterValue = value.toLowerCase();
+        //console.log(filterValue);
+        return this.actividadesEconomicas.filter(option => option.SCIAN.toLowerCase().includes(filterValue));
+    }
 
 
 }

@@ -1,38 +1,50 @@
-import {Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, ViewChild} from '@angular/core';
+import {Component, Input, Output, EventEmitter, OnChanges, SimpleChanges} from '@angular/core';
+
 
 @Component({
     selector: 'app-capas',
     templateUrl: './capas.component.html',
     styleUrls: ['./capas.component.scss']
 })
-export class CapasComponent implements OnInit, OnChanges {
+export class CapasComponent implements OnChanges {
     @Input() capasMunicipio: any;
+    @Input() herramientaActiva: string;
+    @Input() mapaInteraccion: string;
     @Output() capasMunicipioChange = new EventEmitter();
+    @Output() dibujoAnalisisComercial: EventEmitter<string> = new EventEmitter<string>()
+    @Output() mapaInteraccionSeleccionado: EventEmitter<string> = new EventEmitter<string>()
     capaOpacidad: number = undefined;
 
     constructor() {
     }
 
+    print(val) {
+        console.log(val)
+    }
+
+    capasMunicipioWMS(): any {
+        return this.capasMunicipio ? this.capasMunicipio.filter(val => val.type === 'wms') : []
+    }
+
     updateCapasMunicipio(): void {
         if (this.capasMunicipio) {
-            console.log("this.capasMunicipio updateCapasMunicipio", this.capasMunicipio)
-            this.capaOpacidad = undefined;
             this.capasMunicipioChange.emit(this.capasMunicipio)
+            this.mapaInteraccionSeleccionado.emit(this.mapaInteraccion)
         }
     }
 
-    valueChange(): void {
-        console.log("valueChange", this.capasMunicipio)
-        this.capasMunicipioChange.emit(this.capasMunicipio)
+    updateMapaInteraccion(value): void {
+            this.mapaInteraccionSeleccionado.emit(value)
+            console.log(value)
+    }
+
+    dibujarAnalisis(value) {
+        console.log(value);
+        this.dibujoAnalisisComercial.emit(value);
     }
 
     ngOnChanges(changes: SimpleChanges) {
-        console.log("changes", changes.capasMunicipio)
         this.updateCapasMunicipio();
     }
-
-    ngOnInit(): void {
-    }
-
 
 }
