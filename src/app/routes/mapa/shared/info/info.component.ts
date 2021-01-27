@@ -1,15 +1,15 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, Validators, FormBuilder, FormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { environment } from '@env/environment';
-import { fuseAnimations } from '@fuse/animations';
-import { MapaService } from 'app/services/mapa/mapa.service';
-import { Observable } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
-import { DatosPredio } from '../../../../models/mapa/DatosPredio';
-import { DialogSuccessComponent } from '../../dialog-success/dialog-success.component';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {FormGroup, Validators, FormBuilder, FormControl} from '@angular/forms';
+import {MatDialog} from '@angular/material/dialog';
+import {environment} from '@env/environment';
+import {fuseAnimations} from '@fuse/animations';
+import {MapaService} from 'app/services/mapa/mapa.service';
+import {Observable} from 'rxjs';
+import {map, startWith} from 'rxjs/operators';
+import {DatosPredio} from '../../../../models/mapa/DatosPredio';
+import {DialogSuccessComponent} from '../../dialog-success/dialog-success.component';
 import * as turf from '@turf/turf';
-import { Router } from '@angular/router';
+import {Router} from '@angular/router';
 
 @Component({
     selector: 'app-map-info',
@@ -49,15 +49,17 @@ export class InfoComponent implements OnInit {
 
     // Constructor
     constructor(private apivujService: MapaService,
-        private _formBuilder: FormBuilder,
-        private dialog: MatDialog,
-        private route: Router) { }
+                private _formBuilder: FormBuilder,
+                private dialog: MatDialog,
+                private route: Router) {
+    }
 
     ngOnInit(): void {
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
     }
+
     cancelarTramite() {
         this.barraIOpen = false;
         //this.tramiteList.nativeElement.style.cssText = 'display:none';
@@ -91,12 +93,12 @@ export class InfoComponent implements OnInit {
         this.actividadSelected = v.codigo;
         this.actividaddSeleccionada = v.SCIAN;
         this.predioForm.get('nombre').errors
-      }
+    }
 
     guardarPoligono(folio = ''): void {
         const data = {
             folio: folio === '' ? folio : 0,
-            geom: { "type": "Polygon", "coordinates": [this.predioCoords] },
+            geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
             area: turf.area(turf.polygon([this.predioCoords]))
         }
         area: turf.area(turf.polygon([this.predioCoords]))
@@ -116,33 +118,33 @@ export class InfoComponent implements OnInit {
         });
         //console.log(this.predioForm);
     }
-    
-campoDinamicoFunction(e) {
-    if (e.campo_afectado != '') {
-        if (e.campo_afectado.includes(',')) {
-            let arrayAfectado = e.campo_afectado.split(',');
-            for (let index = 0; index < arrayAfectado.length; index++) {
-                const element = arrayAfectado[index];
-                if (e.value == this.datosDinamicosActual[element].condicion_visible) {
-                    this.datosDinamicosActual[element].visible = true;
+
+    campoDinamicoFunction(e) {
+        if (e.campo_afectado != '') {
+            if (e.campo_afectado.includes(',')) {
+                let arrayAfectado = e.campo_afectado.split(',');
+                for (let index = 0; index < arrayAfectado.length; index++) {
+                    const element = arrayAfectado[index];
+                    if (e.value == this.datosDinamicosActual[element].condicion_visible) {
+                        this.datosDinamicosActual[element].visible = true;
+                    } else {
+                        this.datosDinamicosActual[element].visible = false;
+                        this.datosDinamicosActual[element].value = null;
+                    }
+                }
+            } else {
+                if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
+
+                    this.datosDinamicosActual[e.campo_afectado].visible = true;
                 } else {
-                    this.datosDinamicosActual[element].visible = false;
-                    this.datosDinamicosActual[element].value = null;
+                    this.datosDinamicosActual[e.campo_afectado].visible = false;
+                    this.datosDinamicosActual[e.campo_afectado].value = null;
+
                 }
             }
-        } else {
-            if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
-  
-                this.datosDinamicosActual[e.campo_afectado].visible = true;
-            } else {
-                this.datosDinamicosActual[e.campo_afectado].visible = false;
-                this.datosDinamicosActual[e.campo_afectado].value = null;
-  
-            }
+
         }
-  
     }
-  }
 
     consultarRequisitos() {
         //console.log(this.predioForm,typeof this.actividadSelected);
