@@ -29,6 +29,9 @@
                         <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
+                                    <div *ngIf="['nombre_dueno_negocio','nombre_dueno_negocio_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)" fxFlex="100">
+                                        <H2>{{ item.description }}</H2>
+                                    </div>
                                     <div [ngSwitch]="item.type" *ngIf="item.step==1" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                         <div *ngSwitchCase="'input'" class="vu">
                                             <mat-form-field appearance="outline">
@@ -54,7 +57,7 @@
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
                                                     <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
-                                                        <span>Archivo {{item.description}}</span></a>
+                                                        <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
                                             <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)" class="alert">
@@ -176,8 +179,8 @@
                                             <mat-form-field appearance="fill">
                                                 <mat-label>{{item.description}}</mat-label>
                                                 <select matNativeControl required formControlName="{{item.name}}">
-                                                <option [value]="item.opciones_desc.split(',')[i]"
-                                                    *ngFor="let controlText of item.opciones.split(','); let i = index">
+                                                <option [value]="item.opciones_desc.split('|')[i]"
+                                                    *ngFor="let controlText of item.opciones.split('|'); let i = index">
                                                     {{controlText}}
                                                 </option>
                                             </select>
@@ -286,8 +289,8 @@
                                             <mat-form-field appearance="fill">
                                                 <mat-label>{{item.description}}</mat-label>
                                                 <select matNativeControl required formControlName="{{item.name}}">
-                                                <option [value]="item.opciones_desc.split(',')[i]"
-                                                    *ngFor="let controlText of item.opciones.split(','); let i = index">
+                                                <option [value]="item.opciones_desc.split('|')[i]"
+                                                    *ngFor="let controlText of item.opciones.split('|'); let i = index">
                                                     {{controlText}}
                                                 </option>
                                             </select>
@@ -378,8 +381,8 @@
                                             <mat-form-field appearance="fill">
                                                 <mat-label>{{item.description}}</mat-label>
                                                 <select matNativeControl required formControlName="{{item.name}}">
-                                                <option [value]="item.opciones_desc.split(',')[i]"
-                                                    *ngFor="let controlText of item.opciones.split(','); let i = index">
+                                                <option [value]="item.opciones_desc.split('|')[i]"
+                                                    *ngFor="let controlText of item.opciones.split('|'); let i = index">
                                                     {{controlText}}
                                                 </option>
                                             </select>

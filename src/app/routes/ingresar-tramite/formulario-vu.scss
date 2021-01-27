@@ -20,6 +20,33 @@ button {
     padding-top: 5px !important;
 }
 
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-end {
+    // border-radius: 50px !important;
+    border-top-right-radius: 50px !important;
+    border-bottom-right-radius: 50px !important;
+    width: 40% !important;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-start {
+    // border-radius: 50px !important;
+    border-top-left-radius: 50px !important;
+    border-bottom-left-radius: 50px !important;
+    width: 40% !important;
+}
+
+::ng-deep .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float .mat-form-field-outline-gap {
+    border-top-color: currentColor !important;
+}
+
+::ng-deep .mat-form-field-label {
+    position: absolute;
+    left: 15px !important;
+}
+
+::ng-deep .mat-form-field .mat-input-element {
+    padding-left: 15px !important;
+}
+
 
 /*------------------Input Radio button----------------------*/
 

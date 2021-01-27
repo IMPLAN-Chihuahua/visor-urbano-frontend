@@ -8,18 +8,20 @@
     padding-top: 20px;
     padding-left: 20px;
     float: left;
-    font: normal normal bold 18px/23px Red Hat Display;
+    font: normal normal bold 15px/15px Red Hat Display;
 }
 
 .servicios {
     width: auto;
-    height: 40px;
+    height: auto;
     background: #F5FCFA;
     border-radius: 6px;
     margin-left: 15px;
+    margin-right: 15px;
     margin-top: 10px;
     color: #70CE68;
     padding: 8px!important;
+    word-break: break-all;
 }
 
 .clave {

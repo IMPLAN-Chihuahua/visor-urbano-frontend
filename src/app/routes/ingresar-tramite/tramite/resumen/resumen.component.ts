@@ -5,6 +5,8 @@ import { ResumenService } from '../../../../services/tramite/resumen.service';
 import { ConsultaRequisitos } from '../../../../models/administrador/consulta_requisito.models';
 import { fuseAnimations } from '@fuse/animations/index';
 import { environment } from '@env/environment';
+import { MatDialog } from '@angular/material/dialog';
+import { FirmarComponent } from '../shared/firmar/firmar.component';
 
 
 @Component({
@@ -20,11 +22,15 @@ export class ResumenComponent implements OnInit {
   loading=true;
   loadingCampos=true;
   consultaPDF = '';
+  env=environment.SERVER_ORIGIN;
   cadena='';
+  dialogRef;
+
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
     private route:ActivatedRoute,
+    private _matDialog: MatDialog,
   ) {
     this.folio = atob(this.route.snapshot.params.folio);
     this._resumenService.getInfoTramite(this.folio).subscribe(
@@ -65,5 +71,19 @@ export class ResumenComponent implements OnInit {
    this.generateCadena();
   }
 
+  openFirma(){
+    this.dialogRef = this._matDialog.open(FirmarComponent, {
+       width:'350px',
+         panelClass: 'firmar-form-dialog',
+         data      : {
+           action: 'firmar',
+           cadena: this.cadena,
+         },
+     });
+     this.dialogRef.afterClosed()
+         .subscribe((response:any) => {
+          // this.list.getData();
+         });
+  }
 
 }

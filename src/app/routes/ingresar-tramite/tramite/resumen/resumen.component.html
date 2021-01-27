@@ -130,38 +130,32 @@
                 <div id="informacion-solicitante" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
                         <img class="ico" src="assets/images/icons/ico_predio.svg" />
-                        <h3>Information del solicitante</h3>
+                        <h3>Información del solicitante</h3>
                     </div>
                     <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                         <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
                     </div>
                     <div class="m-28" *ngIf="!loadingCampos">
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
-                            <ng-container *ngFor="let item of questions2" fxFlex="33%">
-                                <div [ngSwitch]="item.type" *ngIf="item.step == 1">
+                            <ng-container *ngFor="let item of questions2">
+
+                                <div *ngIf="['nombre_dueno_negocio','nombre_dueno_negocio_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)" fxFlex="100">
+                                    <H2>{{ item.description }}</H2>
+                                </div>
+                                <div [ngSwitch]="item.type" *ngIf="item.step == 1 && item.type=='input'" fxFlex="33">
                                     <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
                                         <p class="ellipsis" matTooltip="{{
-                                                    item.description
+                                                    item.value
                                                 }}">
-                                            <b>{{ item.description }}</b>
+                                            <b>{{ item.description }}: </b>
+                                            <br>
+                                            <span class="font-weight-100">{{ item.value }}</span>
                                         </p>
-                                        <span>{{ item.value }}</span>
                                     </div>
                                 </div>
                             </ng-container>
                         </div>
 
-                        <!--div class="row parteRadio"   style="margin-top: 40px;">
-                        <ng-container *ngFor="let item of questions2;">
-                            <div [ngSwitch]="item.type" *ngIf="item.step==1">
-                                <div *ngSwitchCase="'radio'"  style="display: inline-block; padding-top: 10px;">
-                                   <p class=ellipsis matTooltip="{{item.description}}" ><b>{{item.description}}</b></p>  
-                                   <br>
-                                   <span>hola</span>
-                                </div>
-                            </div>
-                        </ng-container>
-                    </div-->
                         <br />
                         <div class="row archivos" style="margin-top: 50px">
                             <p>Archivos Adjuntos</p>
@@ -180,10 +174,11 @@
                                                 }}">
                                                 <b>{{ item.description }}</b>
                                             </p>
-                                            <div class="doc">
-                                                <img src="assets/images/icons/ico-file.svg" />
-                                                <!--span>{{item.value}}</span-->
-                                                <span>documento.pdf</span>
+                                            <div class="doc" fxLayout="row" fxLayoutAlign="center center">
+                                                <a [href]="env+''+item.value" target="_blank">
+                                                    <!--span>{{item.value}}</span-->
+                                                    <span><img src="assets/images/icons/ico-file.svg" /> Ver documento</span>
+                                                </a>
                                             </div>
                                         </div>
                                     </div>
@@ -196,16 +191,19 @@
                 <div id="informacion-propietario" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
                         <img class="ico" src="assets/images/icons/ico_predio.svg" />
-                        <h3>Information del Propietario</h3>
+                        <h3>Información del Propietario</h3>
                     </div>
                     <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                         <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
                     </div>
                     <div class="m-28" *ngIf="!loadingCampos">
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
-                            <ng-container *ngFor="let item of questions2" fxFlex="33%">
+                            <ng-container *ngFor="let item of questions2">
+                                <div *ngIf="['nombre_propietario','razon_social'].includes(item.name)" fxFlex="100">
+                                    <H2>{{ item.description }}</H2>
+                                </div>
                                 <div [ngSwitch]="item.type" *ngIf="item.step == 2">
-                                    <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
+                                    <div class="arch" *ngSwitchCase="'input'" style="display: inline-block" fxFlex="33%">
                                         <p class="ellipsis" matTooltip="{{
                                                     item.description
                                                 }}">
@@ -262,7 +260,7 @@
                 <div id="informacion-predio" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
                         <img class="ico" src="assets/images/icons/ico-predio.svg" />
-                        <h3>Information del Predio</h3>
+                        <h3>Información del Predio</h3>
                     </div>
                     <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                         <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
@@ -330,7 +328,7 @@
                 <div id="informacion-establecimiento" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
                         <img class="ico" src="assets/images/icons/ico-establecimiento.svg" />
-                        <h3>Information del Establecimiento</h3>
+                        <h3>Información del Establecimiento</h3>
                     </div>
                     <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                         <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
@@ -394,7 +392,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="comentarios">
+                <!-- <div id="comentarios">
 
                     <div class="informacion" fxLayout="row">
                         <img class="icon" src="assets/images/icons/ico-comments.svg" />
@@ -433,7 +431,7 @@
                             <mat-radio-button value="3">Rechazado</mat-radio-button>
                         </mat-radio-group>
                     </div>
-                </div>
+                </div> -->
 
 
                 <!--Parte 5-->
@@ -452,7 +450,7 @@
                         <button mat-raised-button class="button-visor-cancel">
                             No tengo firma electrónica
                         </button>
-                        <button mat-raised-button class="button-visor-confirm">
+                        <button (click)="openFirma()" mat-raised-button class="button-visor-confirm">
                             <mat-icon>lock</mat-icon>
                             Firmar solicitud
                         </button>
