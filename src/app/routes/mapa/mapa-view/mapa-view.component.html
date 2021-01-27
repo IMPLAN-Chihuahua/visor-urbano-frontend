@@ -143,7 +143,7 @@
 
         <aol-interaction-default></aol-interaction-default>
 
-        <aol-overlay *ngIf="WMSInfo.length > 0" #popupInfo>
+        <aol-overlay *ngIf="WMSInfo.mostrar" #popupOverlay [autoPan]="true">
             <aol-coordinate
                 [x]="clickCoord4326[0]"
                 [y]="clickCoord4326[1]"
@@ -151,10 +151,11 @@
             >
             </aol-coordinate>
             <aol-content>
-                <div id="popup-info" class="ol-popup">
-                    <a (click)="aolInteraction='seleccionar_predio'" id="popup-info-closer" class="ol-popup-closer"></a>
+                <div #popupInfo class="ol-popup">
+                    <a (click)="aolInteraction='seleccionar_predio'" #popupCloser class="ol-popup-closer"></a>
                     <div id="popup-info-content">
-                        <div *ngFor="let info of WMSInfo">
+                        <p [innerText]="clickCoord4326"></p>
+                        <div *ngFor="let info of WMSInfo.contenido">
                             <div>{{ info }}</div>
                             <hr>
                         </div>
@@ -214,7 +215,7 @@
 
 
         <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index"
-                        [opacity]="capa.opacity" #SourceWMS>
+                        [opacity]="capa.opacity">
             <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url" [params]="{
                                 FORMAT: capa.format,
                                 LAYERS: capa.layers,

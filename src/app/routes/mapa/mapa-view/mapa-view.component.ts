@@ -70,7 +70,7 @@ export class MapaViewComponent implements OnInit {
     errorFormularioMessage = [];
     vistaInicial: boolean = true;
     mapZoom: number = 7;
-    clickCoord4326: number[] = [];
+    clickCoord4326 = [];
     pasoT: number = 1;
     errorActividadSelected = false;
     activeMedia;
@@ -85,7 +85,7 @@ export class MapaViewComponent implements OnInit {
     estadoCoords = [];
     predioCoords = [];
     aolInteraction = 'seleccionar_predio';
-    WMSInfo = [];
+    WMSInfo = {mostrar: false, contenido: []};
     girosSeleccionados: string[] = [];
     nombresGirosSeleccionados: string[] = [];
     predioArea = '';
@@ -489,19 +489,8 @@ export class MapaViewComponent implements OnInit {
             }
             if (this.municipio.id > 0 && this.aolInteraction === 'obtener_info' && this.mapZoom >= 18) {
                 console.log("click obtener info")
-
-                let capasVisibles = []
-                this.capasMunicipio.forEach(val => {
-                    capasVisibles.push(val)
-                })
-                capasVisibles = capasVisibles.filter(val => val.type === 'wms').filter(val => val.visible)
-                console.log(capasVisibles)
-                console.log("view resolution", this.aolmap.instance.getView().getResolution())
-
                 console.log(this.SourceWMS)
-                let datosCapas = []
                 this.SourceWMS.forEach(source => {
-                    if (source.componentType === 'source') {
                         const layersName = source.instance.getParams().LAYERS.split(":")
                         let nombreCapa
                         layersName.length === 2 ? nombreCapa = layersName[1] : nombreCapa = layersName[0]
@@ -512,16 +501,15 @@ export class MapaViewComponent implements OnInit {
 
                         this.apivujService.getWFSFeature(urlInfo).subscribe(response => {
                             console.log("datosCapa", response)
-                            if (response.numberReturned > 0)
-                                datosCapas.push({nombre: nombreCapa, datos: response})
+                            if (response.numberReturned > 0) {
+                                this.WMSInfo.mostrar = true
+                                this.WMSInfo.contenido.push({nombre: nombreCapa, datos: response})
+                            }
 
                             console.log("this.WMSInfo", this.WMSInfo)
                             console.log("this.clickCoord4326", this.clickCoord4326)
                         })
-                    }
                 })
-                this.WMSInfo = datosCapas
-                console.log("datosCapas", this.WMSInfo)
             }
             if (this.municipio.id > 0 && this.aolInteraction === 'limpiar_medicion' && this.mapZoom >= 18) {
                 console.log("click limpiar_medicion")
