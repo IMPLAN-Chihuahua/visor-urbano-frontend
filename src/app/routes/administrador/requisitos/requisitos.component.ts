@@ -8,7 +8,7 @@ import { RequisitosDialogComponent } from './requisitos-dialog/requisitos-dialog
 import { FormGroup } from '@angular/forms';
 import { fuseAnimations } from '@fuse/animations';
 import { RequisitosListComponent } from './requisitos-list/requisitos-list.component';
-
+import  {NgxCopilotService}  from  'ngx-copilot';
 @Component({
   templateUrl: './requisitos.component.html',
   styleUrls: ['./requisitos.component.scss'],
@@ -20,10 +20,11 @@ export class RequisitosComponent implements OnInit {
  
   constructor(
     private _matDialog: MatDialog,
-    
+    private  copilot:  NgxCopilotService
     ) { }
     dialogRef;
   ngOnInit(): void {
+    this.copilot.checkInit();
   }
 
   newRequisito(): void

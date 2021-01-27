@@ -4,7 +4,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { TramiteComponent } from './tramite.component';
 import { FuseSharedModule } from '@fuse/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { MtxGridModule } from '@ng-matero/extensions';
+import { MtxGridModule, MtxLoaderModule } from '@ng-matero/extensions';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -16,20 +16,22 @@ import { IniciarTramiteComponent } from './iniciar-tramite/iniciar-tramite.compo
 import { ListaComponent } from './lista/lista.component';
 
 import { ResumenComponent } from './resumen/resumen.component';
+import { FirmarComponent } from './shared/firmar/firmar.component';
 
 
 const routes: Routes = [
-  { path: '', component: TramiteComponent },
+  { path: 'nuevo-tramite/:folio', component: TramiteComponent },
   { path: 'iniciar-tramite', component: IniciarTramiteComponent },
+  { path: 'iniciar-tramite/:folio', component: IniciarTramiteComponent },
   { path: 'lista', component: ListaComponent  },
-  { path: 'resumen', component: ResumenComponent },
+  { path: 'resumen/:folio', component: ResumenComponent },
 
 
 ];
 
 @NgModule({
 
-  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent],
+  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent],
   imports: [
     CommonModule,
     TranslateModule,
@@ -37,6 +39,7 @@ const routes: Routes = [
         FuseSharedModule,
         MtxGridModule,
         NgxDatatableModule,
+        MtxLoaderModule,
         MatButtonModule,
         MatCheckboxModule,
         MatFormFieldModule,

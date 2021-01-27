@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRouteSnapshot } from '@angular/router';
 import {
   HttpEvent,
   HttpInterceptor,
@@ -24,7 +24,8 @@ export class DefaultInterceptor implements HttpInterceptor {
     private router: Router,
     private token: TokenService,
     private settings: SettingsService,
-    private _splash: FuseSplashScreenService
+    private _splash: FuseSplashScreenService,
+ //   private routeActive: ActivatedRouteSnapshot,
   ) {
 //console.log(123);
 
@@ -64,9 +65,6 @@ export class DefaultInterceptor implements HttpInterceptor {
   private handleOkReq(event: HttpEvent<any>): Observable<any> {
     if (event instanceof HttpResponse) {
       const body: any = event.body;
-     // console.log(body);
-     // this._splash.hide();
-      // failure: { code: **, msg: 'failure' }
       // success: { code: 0,  msg: 'success', data: {} }
       if (body && event.status !== 0) {
 
@@ -94,7 +92,10 @@ export class DefaultInterceptor implements HttpInterceptor {
           });
         }
         this.token.clear();
-        setTimeout(() => window.location.href = '/login');
+        console.log(this.router);
+        //let rou: any = this.routeActive;
+        //this.router.navigate([url],{queryParams:{p:btoa(route._routerState.url)}});
+        setTimeout(() => window.location.href = `/login?p=${btoa(this.router.routerState.snapshot.url)}`);
         break;
       case 403:
       case 404:

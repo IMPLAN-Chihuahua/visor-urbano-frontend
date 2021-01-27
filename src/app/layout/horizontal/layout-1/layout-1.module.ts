@@ -11,6 +11,7 @@ import { QuickPanelModule } from 'app/layout/components/quick-panel/quick-panel.
 import { ToolbarModule } from 'app/layout/components/toolbar/toolbar.module';
 
 import { HorizontalLayout1Component } from 'app/layout/horizontal/layout-1/layout-1.component';
+import { NgxCopilotModule } from 'ngx-copilot';
 
 @NgModule({
     declarations: [
@@ -18,7 +19,7 @@ import { HorizontalLayout1Component } from 'app/layout/horizontal/layout-1/layou
     ],
     imports     : [
         MatSidenavModule,
-
+        NgxCopilotModule,
         FuseSharedModule,
         FuseSidebarModule,
         FuseThemeOptionsModule,

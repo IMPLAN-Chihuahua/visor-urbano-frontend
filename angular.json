@@ -29,6 +29,8 @@
                             { "glob": "mdi.svg", "input": "./node_modules/@mdi/angular-material", "output": "./assets" }
                         ],
                         "styles": [
+                            "./node_modules/animate.css/animate.min.css",
+                            "./node_modules/ngx-copilot/src/lib/ngx-copilot.css",
                             "src/styles.scss"
                         ],
                         "scripts": [],

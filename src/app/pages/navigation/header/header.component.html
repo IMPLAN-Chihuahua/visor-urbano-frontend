@@ -13,15 +13,15 @@
           <mat-icon>more_vert</mat-icon>
            </button>
             <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;">
-                <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>
-                <button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button>
-                <button mat-button class="button-b" routerLink="/mapa" routerLinkActive="active">Mapa</button>
-                <button mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</button>
-                <button mat-button class="button-b" (click)="sectionView('noticias')">Noticias</button>
-                <button mat-button (click)="openDialog()" class="button-b">Contacto</button>
-                <button mat-button *ngIf="false">
-                <mat-icon>account_circle</mat-icon>
-              </button>
+                <a mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</a>
+                <a mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</a>
+                <a mat-button class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a>
+                <a mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</a>
+                <a mat-button class="button-b" (click)="sectionView('noticias')">Noticias</a>
+                <a mat-button (click)="openDialog()" class="button-b">Contacto</a>
+                <a mat-button *ngIf="false">
+                    <mat-icon>account_circle</mat-icon>
+                </a>
             </div>
 
         </div>
@@ -34,7 +34,7 @@
 <mat-menu #menu="matMenu" fxLayoutAlign="end">
     <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>
     <button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button>
-    <button mat-button class="button-b" routerLink="/mapa" routerLinkActive="active">Mapa</button>
+    <a mat-button class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a>
     <button mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</button>
     <button mat-button class="button-b" (click)="sectionView('noticias')">Noticias</button>
     <button mat-button (click)="openDialog()" class="button-b">Contacto</button>
