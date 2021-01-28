@@ -25,7 +25,6 @@ import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {MatChipInputEvent} from "@angular/material/chips";
 import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
-import {Location} from '@angular/common'
 
 
 @Component({
@@ -47,7 +46,6 @@ export class MapaViewComponent implements OnInit {
         private _bottomSheet: MatBottomSheet,
         private _requisitos: RequisitosService,
         private mapaService: MapaService,
-        private location: Location,
     ) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
