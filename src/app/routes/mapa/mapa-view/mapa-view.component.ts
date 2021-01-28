@@ -268,6 +268,7 @@ export class MapaViewComponent implements OnInit {
 
     setNuevoPoligonoID(id): void {
         this.nuevoPoligonoID = id
+        this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
         console.log("setNuevoPoligonoID", this.nuevoPoligonoID)
     }
 
@@ -938,12 +939,12 @@ export class MapaViewComponent implements OnInit {
                 duration: 500,
                 padding: [0, 0, 0, 300]
             });
+            console.log("this.datosPredio", this.datosPredio)
+            console.log("this.datosPredio", this.nuevoPoligonoID)
+            this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
-            console.log("this.datosPredio", this.datosPredio)
-            // falta lo del mini mapa al dibujar, hay que crear una capa temporal o algo asi
-            this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${this.nuevoPoligonoID}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
         }, 500);
     }
 
