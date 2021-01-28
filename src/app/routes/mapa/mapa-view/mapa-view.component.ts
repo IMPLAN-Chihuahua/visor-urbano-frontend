@@ -138,7 +138,7 @@ export class MapaViewComponent implements OnInit {
     separatorKeysCodes: number[] = [ENTER, COMMA];
     girosCtrl = new FormControl();
     girosDisponibles: Object[];
-
+    nuevoPoligonoID: number;
 
     @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
     @ViewChild('aolview') aolview: any;
@@ -264,7 +264,11 @@ export class MapaViewComponent implements OnInit {
     herramientaSeleccionada(event): void {
         this.herramientaActiva = event
         console.log(event)
+    }
 
+    setNuevoPoligonoID(id): void {
+        this.nuevoPoligonoID = id
+        console.log("setNuevoPoligonoID", this.nuevoPoligonoID)
     }
 
     private _filterGiro(value: any) {
@@ -901,8 +905,7 @@ export class MapaViewComponent implements OnInit {
 
         console.log("polyPredioWKT32613", polyPredioWKT32613)
 
-        // falta lo del mini mapa al dibujar, hay que crear una capa temporal o algo asi
-        //this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=777&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+
 
         this.getDatosEscuelas(polyPredioWKT32613)
         this.getDatosCentrosSalud(polyPredioWKT32613)
@@ -930,7 +933,8 @@ export class MapaViewComponent implements OnInit {
         });
 
         setTimeout(() => {
-            this.aolview.instance.fit(turf.bbox(turf.buffer(polygon, 10, {units: 'meters'})), {
+            const bbox = turf.bbox(turf.buffer(polygon, 10, {units: 'meters'}))
+            this.aolview.instance.fit(bbox, {
                 duration: 500,
                 padding: [0, 0, 0, 300]
             });
@@ -938,6 +942,8 @@ export class MapaViewComponent implements OnInit {
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
             console.log("this.datosPredio", this.datosPredio)
+            // falta lo del mini mapa al dibujar, hay que crear una capa temporal o algo asi
+            this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${this.nuevoPoligonoID}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
         }, 500);
     }
 

@@ -12,7 +12,8 @@
 
 <app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [predioCoords]="predioCoords"
               [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio"
-              [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"></app-map-info>
+              [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"
+              (nuevoPoligonoID)="setNuevoPoligonoID($event)"></app-map-info>
 
 <div class="capas" @animate [@slideInRightTwo]="panelHerramientas" fxLayout="row" *ngIf="municipio.id > 0">
     <div class="left" fxFlex="20%" fxLayoutAlign="center" (click)="panelHerramientas=!panelHerramientas">
@@ -214,6 +215,7 @@
                         [srid]="'EPSG:4326'"
                     >
                     </aol-coordinate>
+
                     <aol-content>
                         <div #popupInfo class="ol-popup">
                             <a (click)="quitarPopupInfo()" #popupCloser class="ol-popup-closer"></a>

@@ -28,6 +28,7 @@ export class InfoComponent implements OnInit {
     @Input('camposDiamicosMunicipio') camposDiamicosMunicipio: any;
     @Input('actividadesEconomicas') actividadesEconomicas: any;
     @Output() barra = new EventEmitter<boolean>();
+    @Output() nuevoPoligonoID = new EventEmitter<number>();
 
     //
 
@@ -72,7 +73,15 @@ export class InfoComponent implements OnInit {
 
     iniciarTramite(): void {
         this.pasoT = 2;
+        this.guardarPoligono().subscribe(response => {
+            console.log("guardarPoligono response", response)
+            console.log("guardarPoligono response id", response.id)
+            let id = btoa(response.id)
+            console.log("id", id)
+            this.nuevoPoligonoID.emit(response.id)
+        })
         this.createFromPredio();
+
     }
 
     openSuccessDialog(folio): void {
@@ -95,16 +104,14 @@ export class InfoComponent implements OnInit {
         this.predioForm.get('nombre').errors
     }
 
-    guardarPoligono(folio = ''): void {
+    guardarPoligono(folio = ''): Observable<any> {
         const data = {
-            folio: folio === '' ? folio : 0,
+            folio: folio,
             geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
             area: turf.area(turf.polygon([this.predioCoords]))
         }
         area: turf.area(turf.polygon([this.predioCoords]))
-        this.apivujService.guardarRegistroTramite(data).subscribe(response => {
-            console.log(response)
-        })
+        return this.apivujService.guardarRegistroTramite(data)
     }
 
     createFromPredio() {
@@ -247,8 +254,9 @@ export class InfoComponent implements OnInit {
             console.log(x);
             this.cancelarTramite();
             this.openSuccessDialog(x.data.folio);
-            this.guardarPoligono(x.data.folio);
+
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
+
         });
         //  console.log(JSON.stringify(this.dataEnvioPredio));
 
