@@ -364,14 +364,17 @@
             <aol-source-geojson [url]="capaAnalisisComercialURL"></aol-source-geojson>
         </aol-layer-vector>
 
-        
-        <div id="popUpS" #popUps   [className]="WMSInfo.mostrar? 'primary-50-bg popCustom':''">
-            
-            <div class="popContentCustom" class=""><div *ngFor="let info of WMSInfo.contenido">
-                <div>{{ info.nombre }} {{ info | json }}</div>
-                <hr>
-            </div></div>
+
+        <div id="popUpS" #popUps [className]="WMSInfo.mostrar? 'primary-50-bg popCustom':''">
+
+            <div class="popContentCustom">
+                <a #popupCloser class="ol-popup-closer"></a>
+                <div *ngFor="let info of WMSInfo.contenido">
+                    <div>{{ info.nombre }} {{ info | json }}</div>
+                    <hr>
+                </div>
             </div>
+        </div>
 
     </aol-map>
 </div>

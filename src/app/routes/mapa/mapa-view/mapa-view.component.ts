@@ -269,7 +269,7 @@ export class MapaViewComponent implements OnInit {
 
     setNuevoPoligonoID(id): void {
         this.nuevoPoligonoID = id
-        this.datosPredio.url_minimapa= this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
+        this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
         console.log("setNuevoPoligonoID", this.nuevoPoligonoID)
     }
 
@@ -506,25 +506,24 @@ export class MapaViewComponent implements OnInit {
                 console.log(this.SourceWMS)
                 this.WMSInfo.mostrar = true
                 console.log(this.popUps);
-                    let urlsInfo = []
-                    this.popUp = new ol.Overlay({
-                        element: this.popUps.nativeElement,
-                        position: event.coordinate,
-                        autoPan: true,
-                        autoPanAnimation: {
-                          source: event.coordinate
-                        }
-                      });
-
-                      console.log(this.popUp);
-                    let d = this.popUp.setPosition(clickCoord4326);
-                    console.log(this.aolmap.instance);
-                    this.aolmap.instance.addOverlay(this.popUp);
-                    console.log(d);
-                    let idt = ol.Map;
-                    console.log(idt);
+                let urlsInfo = []
+                this.popUp = new ol.Overlay({
+                    element: this.popUps.nativeElement,
+                    position: event.coordinate,
+                    autoPan: true,
+                    autoPanAnimation: {
+                        source: event.coordinate
+                    }
+                });
+                console.log(this.popUp);
+                let d = this.popUp.setPosition(clickCoord4326);
+                console.log(this.aolmap.instance);
+                this.aolmap.instance.addOverlay(this.popUp);
+                console.log(d);
+                let idt = ol.Map;
+                console.log(idt);
                 if (this.SourceWMS.length) {
-                    
+
                     this.SourceWMS.forEach(source => {
                         const layersName = source.instance.getParams().LAYERS.split(":")
                         let nombreCapa
@@ -924,7 +923,6 @@ export class MapaViewComponent implements OnInit {
         console.log("polyPredioWKT32613", polyPredioWKT32613)
 
 
-
         this.getDatosEscuelas(polyPredioWKT32613)
         this.getDatosCentrosSalud(polyPredioWKT32613)
         this.getDatosEdificiosGobierno(polyPredioWKT32613)
@@ -977,6 +975,3 @@ export class MapaViewComponent implements OnInit {
         return this.mapasBase.filter(option => option.label.toLowerCase().indexOf(filterValue) === 0);
     }
 }
-
-
-
