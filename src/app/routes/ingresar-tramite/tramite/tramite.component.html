@@ -15,7 +15,7 @@
     <!-- CONTENT -->
     <div class="content p-24">
         <mat-accordion>
-            <mat-expansion-panel expanded>
+            <mat-expansion-panel expanded *ngIf="step1_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico_predio.svg">
@@ -115,7 +115,7 @@
                     </div>
                 </div>
             </mat-expansion-panel>
-            <mat-expansion-panel>
+            <mat-expansion-panel *ngIf="step2_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico-predio.svg">
@@ -126,8 +126,6 @@
                 </mat-expansion-panel-header>
                 <div class="pt-20">
                     <div fxLayout="row" fxLayoutAlign="space-between">
-
-
                         <form [formGroup]="filterForm_step2" class="filter-form w-100-p" (ngSubmit)="Submit(2,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
@@ -203,7 +201,7 @@
                     </div>
                 </div>
             </mat-expansion-panel>
-            <mat-expansion-panel>
+            <mat-expansion-panel *ngIf="step3_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico-establecimiento.svg">
@@ -305,7 +303,7 @@
                     </div>
                 </div>
             </mat-expansion-panel>
-            <mat-expansion-panel>
+            <mat-expansion-panel *ngIf="step4_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico-establecimiento.svg">
@@ -398,6 +396,10 @@
                 </div>
             </mat-expansion-panel>
         </mat-accordion>
+    <div *ngIf="step4_completed && step3_completed && step3_completed && step1_completed">
+        <button mat-raised-button type="button" color="primary">Continuar</button>
+    </div>        
+
     </div>
     <!-- / CONTENT -->
 </div>

@@ -20,6 +20,16 @@ export class TramiteComponent implements OnInit {
   filterForm_step3: FormGroup;
   filterForm_step4: FormGroup;
 
+  step1_visible = false;
+  step2_visible = false;
+  step3_visible = false;
+  step4_visible = false;
+
+  step1_completed = true;
+  step2_completed = true;
+  step3_completed = true;
+  step4_completed = true;
+
   filterFields: any[];
   questions2: [];
   submitted = false;
@@ -51,6 +61,24 @@ export class TramiteComponent implements OnInit {
       (res: any) => {
 
         this.questions2 = JSON.parse(JSON.stringify(res.data));
+        res.data.forEach(element => {
+          if(element.step == 1){
+            this.step1_visible = true;
+            this.step1_completed = false;
+          }
+          if(element.step == 2){
+            this.step2_visible = true;
+            this.step2_completed = false;
+          }
+          if(element.step == 3){
+            this.step3_visible = true;
+            this.step3_completed = false;
+          }
+          if(element.step == 4){
+            this.step4_visible = true;
+            this.step4_completed = false;
+          }
+        });
         this.filterForm = this.generateFilterForm(1);
         this.filterForm_step2 = this.generateFilterForm(2);
         this.filterForm_step4 = this.generateFilterForm(4);
@@ -105,13 +133,13 @@ export class TramiteComponent implements OnInit {
 
   uploadFile(file, argument) {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-    console.log(atob(folio));
+   
     const formData = new FormData();
     formData.append("file", file);
     formData.append("folio", folio);
     this._campoDinamico.upload(formData, argument).pipe(
       map(event => {
-        console.log(event);
+        
 
       }),
       catchError((error: HttpErrorResponse) => {
@@ -255,7 +283,11 @@ export class TramiteComponent implements OnInit {
         if (field.type == "file") {
           baseForm.addControl(field.name, new FormControl('', [Validators.required]));
         } else {
-          baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required]));
+          if(field.type == "input" &&  field.description_rec == '|+|'){      
+            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required]));
+          }else{ 
+             baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, null));
+          }
         }
       }
     });
