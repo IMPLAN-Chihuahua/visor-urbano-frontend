@@ -208,13 +208,7 @@
                                 VERSION: capa.version,
                                 TILED: true
                                 }" #SourceWMS>
-                <aol-overlay *ngIf="WMSInfo.mostrar" #popupOverlay [autoPan]="true">
-                    <aol-coordinate
-                        [x]="clickCoord4326[0]"
-                        [y]="clickCoord4326[1]"
-                        [srid]="'EPSG:4326'"
-                    >
-                    </aol-coordinate>
+                <!-- <aol-overlay *ngIf="WMSInfo.mostrar" #popupOverlay [autoPan]="true">
 
                     <aol-content>
                         <div #popupInfo class="ol-popup">
@@ -228,7 +222,7 @@
                             </div>
                         </div>
                     </aol-content>
-                </aol-overlay>
+                </aol-overlay> -->
             </aol-source-tilewms>
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16"
                             [url]="capa.url"></aol-source-xyz>
@@ -369,6 +363,15 @@
         <aol-layer-vector zIndex="0" *ngIf="capaAnalisisComercialURL !== ''">
             <aol-source-geojson [url]="capaAnalisisComercialURL"></aol-source-geojson>
         </aol-layer-vector>
+
+        
+        <div id="popUpS" #popUps   [className]="WMSInfo.mostrar? 'primary-50-bg popCustom':''">
+            
+            <div class="popContentCustom" class=""><div *ngFor="let info of WMSInfo.contenido">
+                <div>{{ info.nombre }} {{ info | json }}</div>
+                <hr>
+            </div></div>
+            </div>
 
     </aol-map>
 </div>

@@ -36,6 +36,7 @@ import {RequisitosService} from "../../../services/administrador/requisitos/requ
 export class MapaViewComponent implements OnInit {
     active: boolean;
     nombre: string;
+    popUp: ol.Overlay;
     private mediaSub: Subscription;
 
     constructor(
@@ -46,6 +47,7 @@ export class MapaViewComponent implements OnInit {
         private _bottomSheet: MatBottomSheet,
         private _requisitos: RequisitosService,
         private mapaService: MapaService,
+        private elementRef: ElementRef
     ) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
@@ -61,6 +63,7 @@ export class MapaViewComponent implements OnInit {
 
     @ViewChild('barraLateral', {static: true}) barraLateral: ElementRef;
     @ViewChild('formularioDinamico') formularioDinamico: ElementRef;
+    @ViewChild('popUps') popUps: ElementRef;
     @ViewChild(InfoComponent) infoComponent: InfoComponent;
     @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
     errorFormulario = false;
@@ -266,7 +269,7 @@ export class MapaViewComponent implements OnInit {
 
     setNuevoPoligonoID(id): void {
         this.nuevoPoligonoID = id
-        this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
+        this.datosPredio.url_minimapa= this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
         console.log("setNuevoPoligonoID", this.nuevoPoligonoID)
     }
 
@@ -501,11 +504,27 @@ export class MapaViewComponent implements OnInit {
                 this.WMSInfo = {mostrar: false, contenido: []};
                 console.log("click obtener info")
                 console.log(this.SourceWMS)
-                if (this.SourceWMS.length) {
-                    this.WMSInfo.mostrar = true
-
+                this.WMSInfo.mostrar = true
+                console.log(this.popUps);
                     let urlsInfo = []
+                    this.popUp = new ol.Overlay({
+                        element: this.popUps.nativeElement,
+                        position: event.coordinate,
+                        autoPan: true,
+                        autoPanAnimation: {
+                          source: event.coordinate
+                        }
+                      });
 
+                      console.log(this.popUp);
+                    let d = this.popUp.setPosition(clickCoord4326);
+                    console.log(this.aolmap.instance);
+                    this.aolmap.instance.addOverlay(this.popUp);
+                    console.log(d);
+                    let idt = ol.Map;
+                    console.log(idt);
+                if (this.SourceWMS.length) {
+                    
                     this.SourceWMS.forEach(source => {
                         const layersName = source.instance.getParams().LAYERS.split(":")
                         let nombreCapa
