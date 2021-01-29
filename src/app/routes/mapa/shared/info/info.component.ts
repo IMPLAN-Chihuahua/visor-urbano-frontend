@@ -210,10 +210,10 @@ campoDinamicoFunction(e) {
         } else {
             this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = false;
         }
-        this.dataEnvioPredio['restricciones']['escuelas'] = (typeof this.datosPredio.escuelas == 'undefined') ? false : true;
-        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = (typeof this.datosPredio.edificios_gobierno == 'undefined') ? false : true;
-        this.dataEnvioPredio['restricciones']['centros_salud'] = (typeof this.datosPredio.edificios_gobierno == 'undefined') ? false : true;
-        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = (typeof this.datosPredio.cuerpos_agua == 'undefined') ? false : true;
+        this.dataEnvioPredio['restricciones']['escuelas'] = typeof this.datosPredio.escuelas != 'undefined';
+        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = typeof this.datosPredio.edificios_gobierno != 'undefined';
+        this.dataEnvioPredio['restricciones']['centros_salud'] = typeof this.datosPredio.edificios_gobierno != 'undefined';
+        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = typeof this.datosPredio.cuerpos_agua != 'undefined';
         //console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
