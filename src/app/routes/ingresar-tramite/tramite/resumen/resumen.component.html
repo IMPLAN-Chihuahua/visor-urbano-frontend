@@ -5,10 +5,11 @@
             <div fxLayout="row" fxLayoutAlign="start center">
                 <!--span class="secondary-text">Tramites </span>
                <span class="secondary-text">Nuevo Trámite</span-->
-                <div class="h3 mt-16">Tramites</div>
-                <div class="h3 mt-16" style="margin-left: 20px">
-                    Nuevo Trámite
-                </div>
+                <mat-icon class="secondary-text s-18">home</mat-icon>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Trámites</span>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Nuevo Trámite</span>
             </div>
             <div class="h2 mt-16">Resumen</div>
         </div>
@@ -112,7 +113,9 @@
                                                     <b>Ver consula
                                                         requisitos:</b>
                                                 </p>
-                                                <a [href]="consultaPDF" target="_blank">Ver PDF</a>
+                                                <div class="doc" fxLayout="row" fxLayoutAlign="center center">
+                                                    <a [href]="consultaPDF" target="_blank"><img class="pl-4" src="assets/images/icons/ico-file.svg" /> Ver PDF</a>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -139,7 +142,7 @@
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
                             <ng-container *ngFor="let item of questions2">
 
-                                <div *ngIf="['nombre_dueno_negocio','nombre_dueno_negocio_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)" fxFlex="100">
+                                <div *ngIf="['nombre_dueno_negocio','razon_social_dueno_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral','razon_social'].includes(item.name)" fxFlex="100">
                                     <H2>{{ item.description }}</H2>
                                 </div>
                                 <div [ngSwitch]="item.type" *ngIf="item.step == 1 && item.type=='input'" fxFlex="33">
@@ -443,26 +446,26 @@
                     </div>
                     <div class="firma">
                         <p><b>Cadena Original a Firmar</b></p>
-                        <span>{{cadena}}</span>
+                        <span style="overflow-wrap: anywhere;">{{cadena}}</span>
                     </div>
 
-                    <div class="firmabtn" fxLayout="row" fxLayoutAlign="space-evenly center">
-                        <button mat-raised-button class="button-visor-cancel">
+                    <div class="firmabtn" fxLayout="column" fxLayoutAlign="space-evenly center">
+                        <button mat-raised-button class="button-visor-cancel" fxFlex="100">
                             No tengo firma electrónica
                         </button>
-                        <button (click)="openFirma()" mat-raised-button class="button-visor-confirm">
+                        <button (click)="openFirma()" mat-raised-button class="button-visor-confirm" fxFlex="100">
                             <mat-icon>lock</mat-icon>
                             Firmar solicitud
                         </button>
                     </div>
 
-                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star">
+                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
                         <div>
                             <p class="" style="padding-top: 15px"><b>Cadena Firmada</b></p>
                         </div>
                         <div fxLayout="row">
                             <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
-                            <p class="accent-300-fg" style="overflow-wrap: anywhere;"><b>U0hBMjU2KGZpcm1hX2xpY2VuY2lhc19naXJvLzIxM0RTQURBUy9jZXJfZmlsZS5jZXIucGVtKT0gMTE3YTlkZmZkMGNhYWVlMWRkYjMzNWFkZDM4MjAwNDE5ZDg1OTk1MDRlYTcxYjIzYWM1NjJlYTAzODYzNTc3NA0KU0hBMjU2KGZpcm1hX2xpY2VuY2lhc19naXJvLzIxM0RTQURBUy9jYWRlbmEudHh0KT0gNjMzNjhjNzkzMDU5NDUwODUwZTkwN2ExMThmMDgzZmI4MjFiZTg1NDdkM2E4N2RjZjU2NjdiMjQxM2JhMzYzOQ0K</b></p>
+                            <p class="accent-300-fg" style="overflow-wrap: anywhere;"><b> {{cadena_firmada}} </b></p>
 
                         </div>
                     </div>
@@ -473,7 +476,7 @@
                         <a class="link">Regresar a Editar</a>
                     </div>
 
-                    <div class="guardarbtn" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+                    <div class="guardarbtn" fxLayout="column" *ngIf="cadena_firmada!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }" fxLayoutAlign.gt-xs="space-between center" fxFlex>
                         <!--a class="link" > <img class="iconA" src="assets/images/icons/ico_aceptar1.svg"><span>Guardar</span></a-->
                         <a class="link">Guardar</a>
                     </div>
