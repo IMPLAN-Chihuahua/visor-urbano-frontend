@@ -365,14 +365,36 @@
         </aol-layer-vector>
 
 
-        <div id="popUpS" #popUps [className]="WMSInfo.mostrar? 'primary-50-bg popCustom':''">
-
+        <div id="popUpS" #popUps [className]="WMSInfo.mostrar? 'white-50-bg popCustom':''">
             <div class="popContentCustom">
-                <a #popupCloser class="ol-popup-closer"></a>
-                <div *ngFor="let info of WMSInfo.contenido">
-                    <div>{{ info.nombre }} {{ info | json }}</div>
-                    <hr>
-                </div>
+                <a #popupCloser [className]="WMSInfo.mostrar? 'ol-popup-closer':''" (click)="quitarPopupInfo()"></a>
+                <mat-accordion>
+                    <mat-expansion-panel hideToggle *ngFor="let info of WMSInfo.contenido">
+                        <mat-expansion-panel-header class="green-30-bg">
+                            <mat-panel-title class="white-50">
+                                <b>{{ info.nombre }}</b>
+                            </mat-panel-title>
+                        </mat-expansion-panel-header>
+                        <!-- <p>{{ info.datos.features }}</p> -->
+                        <div *ngIf="info.datos.features.length > 0">
+                            <div *ngFor="let feature of info.datos.features; let indice = index;">
+                                <p *ngIf="feature.id != ''"><b>{{ feature.id }}</b></p>
+                                <table mat-table [dataSource]="dataTableKeyValue(feature.properties)" style="width: 100%;">
+                                    <ng-container matColumnDef="clave">
+                                        <th mat-header-cell *matHeaderCellDef> Clave </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.clave}} </td>
+                                    </ng-container>
+                                    <ng-container matColumnDef="valor">
+                                        <th mat-header-cell *matHeaderCellDef> Valor </th>
+                                        <td mat-cell *matCellDef="let element"> {{element.valor}} </td>
+                                    </ng-container>
+                                    <tr mat-header-row *matHeaderRowDef="['clave', 'valor']"></tr>
+                                    <tr mat-row *matRowDef="let row; columns: ['clave', 'valor'];"></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </mat-expansion-panel>
+                </mat-accordion>
             </div>
         </div>
 

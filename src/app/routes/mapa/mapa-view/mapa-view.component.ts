@@ -254,6 +254,10 @@ export class MapaViewComponent implements OnInit {
         this.WMSInfo = {mostrar: false, contenido: []};
     }
 
+    dataTableKeyValue(data) {
+        return Object.entries(data).map(val => {return {clave: val[0], valor: String(val[1])}})
+    }
+
     displayFn(municipio: Municipio): string {
         if (municipio) {
             this.municipioId = municipio.id;
@@ -515,9 +519,7 @@ export class MapaViewComponent implements OnInit {
                         source: event.coordinate
                     }
                 });
-                console.log(this.popUp);
                 let d = this.popUp.setPosition(clickCoord4326);
-                console.log(this.aolmap.instance);
                 this.aolmap.instance.addOverlay(this.popUp);
                 console.log(d);
                 let idt = ol.Map;
@@ -539,6 +541,7 @@ export class MapaViewComponent implements OnInit {
                             this.apivujService.getWFSFeature(url[1]).subscribe(response => {
                                 console.log("datosCapa", response)
                                 if (response.numberReturned > 0) {
+                                    // filtrar solo vectores
                                     this.WMSInfo.contenido.push({nombre: url[0], datos: response})
                                 }
                                 console.log("this.WMSInfo", this.WMSInfo)
@@ -962,7 +965,6 @@ export class MapaViewComponent implements OnInit {
             this.barraIOpen = true
         }, 500);
     }
-
 
     private _filter(nombre: string): Municipio[] {
         const filterValue = nombre.toLowerCase();
