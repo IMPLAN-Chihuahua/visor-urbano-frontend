@@ -254,9 +254,15 @@ export class MapaViewComponent implements OnInit {
         this.WMSInfo = {mostrar: false, contenido: []};
     }
 
+    showNombreCapa(data) {
+        return data.split(".")[0]
+    }
+
     dataTableKeyValue(data) {
         return Object.entries(data).map(val => {return {clave: val[0], valor: String(val[1])}})
     }
+
+
 
     displayFn(municipio: Municipio): string {
         if (municipio) {
