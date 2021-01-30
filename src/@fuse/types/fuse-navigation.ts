@@ -5,6 +5,7 @@ export interface FuseNavigationItem
     type: 'item' | 'group' | 'collapsable';
     translate?: string;
     icon?: string;
+    typeIcon?: string;
     hidden?: boolean;
     url?: string;
     classes?: string;

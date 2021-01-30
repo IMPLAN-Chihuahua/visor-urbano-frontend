@@ -44,6 +44,12 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard],
     },
+    { 
+        path: 'tramites', 
+        loadChildren: () => import('./routes/tramites/tramites.module').then(m => m.TramitesModule),
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard], 
+    },
 
     /*
         {
