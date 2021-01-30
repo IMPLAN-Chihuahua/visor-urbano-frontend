@@ -28,6 +28,7 @@ import { DialogMunicipioComponent } from './municipios/dialog-municipio/dialog-m
 import { MunicipioFormComponent } from './municipios/municipio-form/municipio-form.component';
 import { DialogUserRoleComponent } from './usuarios/dialog-user-role/dialog-user-role.component';
 import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
+import { MtxLoaderModule } from '@ng-matero/extensions';
 
 const routes = [
     {
@@ -81,6 +82,7 @@ const routes = [
         FuseSharedModule,    
         FuseSharedModule,
         MtxGridModule,
+        MtxLoaderModule,
         NgxDatatableModule,
         MatButtonModule,
         MatCheckboxModule,

@@ -1,0 +1,9 @@
+<mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+</mtx-grid>
+
+<ng-template #statusTpl let-row let-index="index" let-col="colDef">
+    <button mat-raised-button class="button-visor-new" fxFlex="100">
+        <mat-icon>visibility</mat-icon>
+       Ver detalle
+    </button>
+</ng-template>

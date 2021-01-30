@@ -17,6 +17,7 @@ import { ListaComponent } from './lista/lista.component';
 
 import { ResumenComponent } from './resumen/resumen.component';
 import { FirmarComponent } from './shared/firmar/firmar.component';
+import { ResumenTramiteComponent } from './shared/resumen-tramite/resumen-tramite.component';
 
 
 const routes: Routes = [
@@ -31,7 +32,7 @@ const routes: Routes = [
 
 @NgModule({
 
-  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent],
+  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent, ResumenTramiteComponent],
   imports: [
     CommonModule,
     TranslateModule,

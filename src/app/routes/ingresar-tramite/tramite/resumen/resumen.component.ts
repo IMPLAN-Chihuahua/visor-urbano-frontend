@@ -2,11 +2,10 @@ import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { ResumenService } from '../../../../services/tramite/resumen.service';
-import { ConsultaRequisitos } from '../../../../models/administrador/consulta_requisito.models';
 import { fuseAnimations } from '@fuse/animations/index';
-import { environment } from '@env/environment';
 import { MatDialog } from '@angular/material/dialog';
 import { FirmarComponent } from '../shared/firmar/firmar.component';
+
 
 
 @Component({
@@ -17,13 +16,14 @@ import { FirmarComponent } from '../shared/firmar/firmar.component';
 })
 export class ResumenComponent implements OnInit {
   questions2: [];
-  folio  ;
-  infoTramite:ConsultaRequisitos;
+  folio ='' ;
+  id_tramite  ;
+  curp  ;
   loading=true;
   loadingCampos=true;
   consultaPDF = '';
-  env=environment.SERVER_ORIGIN;
   cadena='';
+  cadena_firmada='';
   dialogRef;
 
   constructor(
@@ -33,43 +33,14 @@ export class ResumenComponent implements OnInit {
     private _matDialog: MatDialog,
   ) {
     this.folio = atob(this.route.snapshot.params.folio);
-    this._resumenService.getInfoTramite(this.folio).subscribe(
-      (r:any)=>{
-        console.log(this.folio);
-        console.log(r)
-        this.infoTramite = r.data[0];
-        this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data[0].id.toString())}`;
-        this.loading = false;
-    //    this.generateCadena();
-      },e=>{
-        console.error(e);
-      }
-    );
-    this._campoDinamico.getCamposDinamicos().subscribe(
-      (res: any) => {
-        console.log(res);
-        this.questions2 = JSON.parse(JSON.stringify(res.data));
-        this.loadingCampos=false;
-      },
-      error => {
-        this.loadingCampos=false;
-      }
-    );
+
     
-    //'Nombre|=|Sergio Alejandro Villafan Anguiano |+|Tramite|=|1231|+|Actividad|=|12311|+|RFC|=|SDASDADSA|+|CURP|=|ASDASDASD';
-  }
-  generateCadena(){
-    const inter =setInterval(()=>{
-      console.log('Prueba');
-      if(this.loading == false && this.loadingCampos==false){
-        this.cadena=`Nombre|=|Sergio Alejandro Villafan Anguiano |+|Tramite|=|${this.folio}|+|Actividad|=|${this.infoTramite.codigo_scian}|+|RFC|=|SDASDADSA|+|CURP|=|ASDASDASD` ;
-        clearInterval(inter);
-      }
-    },500)
-}
+    }
+
   ngOnInit(): void {
-   this.generateCadena();
+  // this.generateCadena();
   }
+
 
   openFirma(){
     this.dialogRef = this._matDialog.open(FirmarComponent, {
@@ -78,12 +49,29 @@ export class ResumenComponent implements OnInit {
          data      : {
            action: 'firmar',
            cadena: this.cadena,
+           curp: this.curp,
+           id_tramite: this.id_tramite,
+           parte_tramite: 'firmar_licencia_tramite',
          },
      });
      this.dialogRef.afterClosed()
          .subscribe((response:any) => {
-          // this.list.getData();
+           if(response.status){
+             this.cadena_firmada = response.cadena;
+           }
          });
+  }
+
+  cadenaAfirmar(event){
+    this.curp = event.curp;
+    this.cadena = event.cadena;
+  }
+  loadingOff(event){
+    this.id_tramite = event.id_tramite;
+    this.loading = event.loading;
+    if(event.cadenaFirmada!=0){
+      this.cadena_firmada = event.cadenaFirmada;
+    }
   }
 
 }

@@ -42,15 +42,20 @@ body {
     font-size: 12px;
 }
 
+.mat-progress-bar-buffer {
+    //  background-color: #F5F5F5 !important;
+}
+
 .button-visor-confirm {
     max-width: 100% !important;
+    min-width: 120px;
     height: 40px !important;
     background: #70CE68 0% 0% no-repeat padding-box !important;
     box-shadow: 0px 10px 20px #90969514 !important;
     border-radius: 20px !important;
     opacity: 1 !important;
     text-align: center !important;
-    font: normal normal bold 16px/21px Red Hat Display;
+    // font: normal normal bold 16px/21px Red Hat Display;
     letter-spacing: 0.4px !important;
     color: #FFFFFF !important;
     opacity: 1 !important;
@@ -145,14 +150,14 @@ body {
 
 .mtx-grid-main {
     border-radius: 25px 25px 0px 0px;
-    -webkit-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
-    -moz-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
-    box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+    // -webkit-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+    // -moz-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+    // box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
 }
 
 .mtx-grid-main .mat-header-cell {
     font-weight: bold !important;
-    color: black !important;
+    //color: black !important;
 }
 
 .example-radio-group {
