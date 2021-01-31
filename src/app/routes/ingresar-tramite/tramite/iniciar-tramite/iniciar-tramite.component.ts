@@ -42,6 +42,7 @@ export class IniciarTramiteComponent implements OnInit {
     this.tramiteService.actualizarUsuario(id)
     .subscribe(resp=>{   
    
+      console.log(resp);
     })
   }
   validarFolio(){
@@ -51,6 +52,7 @@ export class IniciarTramiteComponent implements OnInit {
     this.splash.show();
     request.subscribe((res: any) => {
 
+      console.log(res);
       this.splash.hide();
       if (res.data.length>0) {
           // Swal.fire({

@@ -237,7 +237,7 @@ export class TramiteComponent implements OnInit {
     var valido = false
 
     if (step == 1) {
-      filter_form = this.filterForm.value;
+      filter_form = this.filterForm.value;   
       valido = this.filterForm.valid;
       this.step_actual = 1;
     }
@@ -362,6 +362,21 @@ export class TramiteComponent implements OnInit {
     );
   }
 
+  extandex(step){
+    step = step +1;
+    if(step ==5 ){
+      step =4;
+    }
+    var max1 = ( step == 1  ) ? true : false ;
+    var max2 = ( step == 2  ) ? true : false ;
+    var max3 = ( step == 3  ) ? true : false ;
+    var max4 = ( step == 4  ) ? true : false ;
+    this.isExpanded1     = max1;
+    this.isExpanded2     = max2;
+    this.isExpanded3     = max3;
+    this.isExpanded4     = max4;
+  }
+
 
   validarIngreso() {
     const formData = new FormData();
@@ -369,7 +384,8 @@ export class TramiteComponent implements OnInit {
     formData.append("folio", folio);
     this._campoDinamico.validarIngreso(formData).subscribe(
       (res: any) => {
-        console.log('Hola');
+        
+        this.extandex(res);
       },
       error => {
       }
