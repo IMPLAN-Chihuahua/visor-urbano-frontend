@@ -26,32 +26,44 @@
             <div id="firmaElectronica" *ngIf="!loading">
                 <div class="informacion mt-28" fxLayout="row">
                     <img class="icon" src="assets/images/icons/ico-sign.svg" />
-                    <h3>Firma Electronica</h3>
+                    <h3> {{role>1 ? 'Enviar tramite' : 'Firma Electronica' }} </h3>
                 </div>
-                <div class="firma">
-                    <p><b>Cadena Original a Firmar</b></p>
-                    <span style="overflow-wrap: anywhere;">{{cadena}}</span>
-                </div>
+                <div class="firmaDiv" *ngIf="role==1">
 
-                <div class="firmabtn" fxLayout="column" fxLayoutAlign="space-evenly center" *ngIf="cadena_firmada==''">
-                    <button mat-raised-button class="button-visor-cancel" fxFlex="100">
-                        No tengo firma electrónica
-                    </button>
-                    <button (click)="openFirma()" mat-raised-button class="button-visor-confirm" fxFlex="100">
-                        <mat-icon>lock</mat-icon>
-                        Firmar solicitud
-                    </button>
-                </div>
-
-                <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
-                    <div>
-                        <p class="" style="padding-top: 15px"><b>Cadena Firmada</b></p>
+                    <div class="firma">
+                        <p><b> Cadena Original a Firmar</b></p>
+                        <span style="overflow-wrap: anywhere;">{{cadena}}</span>
                     </div>
-                    <div fxLayout="row">
-                        <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
-                        <p class="accent-300-fg" style="overflow-wrap: anywhere;"><b> {{cadena_firmada}} </b></p>
 
+                    <div class="firmabtn" fxLayout="column" fxLayoutAlign="space-evenly center" *ngIf="cadena_firmada==''">
+                        <button mat-raised-button class="button-visor-cancel" fxFlex="100">
+                            No tengo firma electrónica
+                        </button>
+                        <button (click)="openFirma()" mat-raised-button class="button-visor-confirm" fxFlex="100">
+                            <mat-icon>lock</mat-icon>
+                            Firmar solicitud
+                        </button>
                     </div>
+
+                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
+                        <div>
+                            <p class="" style="padding-top: 15px"><b>Cadena Firmada</b></p>
+                        </div>
+                        <div fxLayout="row">
+                            <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
+                            <p class="accent-300-fg" style="overflow-wrap: anywhere;"><b> {{cadena_firmada}} </b></p>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="ventanilla mt-44" *ngIf="role>1" fxLayout="column" fxLayoutAlign="center center">
+                    <div fxFlex="100">
+                        <H2>Descargar y adjuntar carta responsiva </H2>
+                    </div>
+                    <button mat-raised-button class="button-visor-download" fxFlex="30">
+                        <mat-icon><img src="assets/icons/visor/ico-descargar.svg"></mat-icon>
+                        Descargar
+                    </button>
                 </div>
             </div>
 

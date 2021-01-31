@@ -5,6 +5,7 @@ import { ResumenService } from '../../../../services/tramite/resumen.service';
 import { fuseAnimations } from '@fuse/animations/index';
 import { MatDialog } from '@angular/material/dialog';
 import { FirmarComponent } from '../shared/firmar/firmar.component';
+import { TokenService } from '@core/authentication/token.service';
 
 
 
@@ -25,15 +26,17 @@ export class ResumenComponent implements OnInit {
   cadena='';
   cadena_firmada='';
   dialogRef;
+  role;
 
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
     private route:ActivatedRoute,
     private _matDialog: MatDialog,
+    private _token: TokenService
   ) {
     this.folio = atob(this.route.snapshot.params.folio);
-
+    this.role = this._token.get().role;
     
     }
 
