@@ -24,12 +24,13 @@ export class CamposTramiteServiceService {
     return this.http.post<any>(environment.SERVER_ORIGIN + `tramites/ingreso`, formData, httpOptions);  
   }
   public upload(formData,nombre_archivo) {
-    const httpOptions = {
+   return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/${nombre_archivo}`, formData ,{
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
-    };
-    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite/${nombre_archivo}`, formData, httpOptions);  
+      observe: 'events',
+      reportProgress: true
+    });  
   }
    
   public uploadData(formData) {
