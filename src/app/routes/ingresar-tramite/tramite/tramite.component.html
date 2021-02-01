@@ -450,11 +450,8 @@
                 </div>
             </mat-expansion-panel>
         </mat-accordion>
-        <div *ngIf="step4_completed && step3_completed && step3_completed && step1_completed">
-            <button mat-raised-button type="button" color="primary">Continuar</button>
-        </div>
-
-        <div class="terms" fxLayout="row" fxLayoutAlign="center center">
+       
+        <div class="terms"  *ngIf="formCompleted" fxLayout="row" fxLayoutAlign="center center">
             <button type="button" mat-button class="button-visor-confirm" (click)="verResumen()">Continuar</button>
         </div>
 

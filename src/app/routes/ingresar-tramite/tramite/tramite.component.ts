@@ -35,6 +35,7 @@ export class TramiteComponent implements OnInit {
   isExpanded2     = false;
   isExpanded3     = false;
   isExpanded4     = false;
+  formCompleted   = false;
   filterFields: any[];
   questions2: [];
   submitted = false;
@@ -136,7 +137,7 @@ export class TramiteComponent implements OnInit {
 
   verResumen() {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-    this.route2.navigate([`tramite/resumen/${btoa(folio)}`])
+    this.route2.navigate([`tramite/resumen/${folio}`])
   }
   uploadFile(file, argument) {
     console.log(argument);
@@ -215,17 +216,18 @@ export class TramiteComponent implements OnInit {
     if (object[key] != null) {
       formData.append(key, object[key]);
     }
-    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-    formData.append("folio", folio);
-    formData.append("step_actual", this.step_actual);
+    
     return formData;
   }, new FormData());
 
   getFormData(object) {
     const formData = new FormData();
     Object.keys(object).forEach(key =>
-      console.log(key, object[key])
+      formData.append(key, object[key])
     );
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    formData.append("folio", folio);
+    formData.append("step_actual", this.step_actual);
 
     return formData;
   }
@@ -237,13 +239,13 @@ export class TramiteComponent implements OnInit {
     var valido = false
 
     if (step == 1) {
-      filter_form = this.filterForm.value;   
-      valido = this.filterForm.valid;
+      filter_form      = this.filterForm.value;   
+      valido           = this.filterForm.valid;
       this.step_actual = 1;
     }
     if (step == 2) {
-      filter_form = this.filterForm_step2.value;
-      valido = this.filterForm_step2.valid;
+      filter_form      = this.filterForm_step2.value;
+      valido           = this.filterForm_step2.valid;
       this.step_actual = 2;
     }
     if (step == 3) {
@@ -262,15 +264,18 @@ export class TramiteComponent implements OnInit {
       this.validateAll(filter_form).then((arrayValidated) => {
         var json_arr = JSON.stringify(arrayValidated);
         const formData = new FormData();
-        this._campoDinamico.uploadData(this.getFormData2(arrayValidated)).pipe()
+        this._campoDinamico.uploadData(this.getFormData(arrayValidated)).pipe()
           .subscribe(
             result => {
+              this.isExpanded2     = true;
+              
               Swal.fire({
                 title: 'Cambios Realizados!',
                 text: 'Se guardo correctamente',
                 icon: 'success',
                 confirmButtonText: 'Ok'
-              });
+              },);
+             
             },
             error => {
               console.log(error.error.error);
@@ -363,6 +368,7 @@ export class TramiteComponent implements OnInit {
   }
 
   extandex(step){
+    console.log(step);
     step = step +1;
     if(step ==5 ){
       step =4;
@@ -371,6 +377,7 @@ export class TramiteComponent implements OnInit {
     var max2 = ( step == 2  ) ? true : false ;
     var max3 = ( step == 3  ) ? true : false ;
     var max4 = ( step == 4  ) ? true : false ;
+    console.log(max1,max2,max3,max4);
     this.isExpanded1     = max1;
     this.isExpanded2     = max2;
     this.isExpanded3     = max3;
@@ -384,8 +391,12 @@ export class TramiteComponent implements OnInit {
     formData.append("folio", folio);
     this._campoDinamico.validarIngreso(formData).subscribe(
       (res: any) => {
-        
-        this.extandex(res);
+                     
+        if(res['step_actual'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1 ){
+          this.formCompleted = true;
+        }
+     
+        this.extandex(res['step_actual']);
       },
       error => {
       }

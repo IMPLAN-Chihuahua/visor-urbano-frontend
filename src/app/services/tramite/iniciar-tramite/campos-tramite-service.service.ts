@@ -35,8 +35,7 @@ export class CamposTramiteServiceService {
    
   public uploadData(formData) {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-   this.activatedRoute.snapshot.params.folio;
-    console.log(folio);
+    this.activatedRoute.snapshot.params.folio;
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
@@ -46,11 +45,12 @@ export class CamposTramiteServiceService {
   }
     
   getCamposDinamicos(): Observable<any[]> { 
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCampos`,httpOptions);
+    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCampos/${folio}`,httpOptions);
   }
 }
