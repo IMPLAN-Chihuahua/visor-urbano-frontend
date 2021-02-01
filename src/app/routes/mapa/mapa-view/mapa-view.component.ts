@@ -150,7 +150,9 @@ export class MapaViewComponent implements OnInit {
     measureTooltipElement: any;
     measureTooltip: any;
     continuePolygonMsg: string = 'Click para continuar dibujando el polígono';
-    continueLineMsg : string = 'Click para continuar dibujando la línea';
+    continueLineMsg: string = 'Click para continuar dibujando la línea';
+
+    capaMediciones: any;
 
     @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
     @ViewChild('aolview') aolview: any;
@@ -169,6 +171,8 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
+
+
         setTimeout(() => {
             this.aolmap.instance.on('moveend', (e) => {
                 this.mapZoom = e.map.getView().getZoom()
@@ -204,6 +208,25 @@ export class MapaViewComponent implements OnInit {
                         this.municipioUnselected();
                 }
             });
+            this.capaMediciones = new ol.layer.Vector({
+                source: new ol.source.Vector,
+                style: new ol.style.Style({
+                    fill: new ol.style.Fill({
+                        color: 'rgba(255, 255, 255, 0.2)',
+                    }),
+                    stroke: new ol.style.Stroke({
+                        color: '#ffcc33',
+                        width: 2,
+                    }),
+                    image: new ol.style.Circle({
+                        radius: 7,
+                        fill: new ol.style.Fill({
+                            color: '#ffcc33',
+                        }),
+                    }),
+                }),
+            });
+            this.aolmap.instance.addLayer(this.capaMediciones)
         }, 300)
 
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
@@ -292,9 +315,10 @@ export class MapaViewComponent implements OnInit {
     }
 
     dataTableKeyValue(data) {
-        return Object.entries(data).map(val => {return {clave: val[0], valor: String(val[1])}})
+        return Object.entries(data).map(val => {
+            return {clave: val[0], valor: String(val[1])}
+        })
     }
-
 
 
     displayFn(municipio: Municipio): string {
@@ -428,7 +452,7 @@ export class MapaViewComponent implements OnInit {
         this.aolmap.instance.addOverlay(this.measureTooltip);
     }
 
-    createHelpTooltip(){
+    createHelpTooltip() {
         if (this.helpTooltipElement) {
             this.helpTooltipElement.parentNode.removeChild(this.helpTooltipElement);
         }
@@ -442,6 +466,28 @@ export class MapaViewComponent implements OnInit {
         this.aolmap.instance.addOverlay(this.helpTooltip);
     }
 
+    formatArea(polygon) {
+        var area = ol.Sphere.getArea(polygon);
+        var output;
+        if (area > 10000) {
+            output = Math.round((area / 1000000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
+        } else {
+            output = Math.round(area * 100) / 100 + ' ' + 'm<sup>2</sup>';
+        }
+        return output;
+    };
+
+    formatLength(line) {
+        var length = ol.Sphere.getLength(line);
+        var output;
+        if (length > 100) {
+            output = Math.round((length / 1000) * 100) / 100 + ' ' + 'km';
+        } else {
+            output = Math.round(length * 100) / 100 + ' ' + 'm';
+        }
+        return output;
+    };
+
     setMapaInteraccion(event) {
         if (this.aolInteraction !== event)
             this.aolInteraction = event
@@ -450,13 +496,21 @@ export class MapaViewComponent implements OnInit {
             this.pointerMoveHandler(evt);
         })
 
-        if (this.aolInteraction === 'medir_distancia') {
+
+        if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
+
             console.log("interacción", this.aolInteraction)
             console.log("Medir Distancia")
             let source = new ol.source.Vector();
-            let drawLine = new ol.interaction.Draw({
+            let draw
+            let tipo
+            if (this.aolInteraction === 'medir_distancia')
+                tipo = 'LineString'
+            if (this.aolInteraction === 'medir_area')
+                tipo = 'Polygon'
+            draw = new ol.interaction.Draw({
                 source: source,
-                type: 'LineString',
+                type: tipo,
                 style: new ol.style.Style({
                     fill: new ol.style.Fill({
                         color: 'rgba(255, 255, 255, 0.2)',
@@ -477,16 +531,48 @@ export class MapaViewComponent implements OnInit {
                     }),
                 }),
             });
+            this.aolmap.instance.addInteraction(draw);
 
-            this.aolmap.instance.addInteraction(drawLine);
+
             this.createMeasureTooltip();
             this.createHelpTooltip();
+
+            let listener;
+            draw.on('drawstart', (evt) => {
+                // set sketch
+                this.sketch = evt.feature;
+
+                /** @type {import("../src/ol/coordinate.js").Coordinate|undefined} */
+                let tooltipCoord = evt.coordinate;
+
+                listener = this.sketch.getGeometry().on('change', (evt) => {
+                    let geom = evt.target;
+                    let output;
+                    if (geom instanceof ol.geom.Polygon) {
+                        output = this.formatArea(geom);
+                        tooltipCoord = geom.getInteriorPoint().getCoordinates();
+                    } else if (geom instanceof ol.geom.LineString) {
+                        output = this.formatLength(geom);
+                        tooltipCoord = geom.getLastCoordinate();
+                    }
+                    this.measureTooltipElement.innerHTML = output;
+                    this.measureTooltip.setPosition(tooltipCoord);
+                });
+            });
+
+            draw.on('drawend', () => {
+                this.measureTooltipElement.className = 'ol-tooltip ol-tooltip-static';
+                this.measureTooltip.setOffset([0, -7]);
+                // unset sketch
+                this.sketch = null;
+                // unset tooltip so that a new one can be created
+                this.measureTooltipElement = null;
+                this.createMeasureTooltip();
+                ol.Observable.unByKey(listener);
+            });
         }
 
-        if (this.aolInteraction === 'medir_area') {
-            console.log("interacción", this.aolInteraction)
-            console.log("Medir Área")
-        }
+
     }
 
     dibujoCaja = ol.interaction.Draw.createBox()
