@@ -467,8 +467,8 @@ export class MapaViewComponent implements OnInit {
     }
 
     formatArea(polygon) {
-        var area = ol.Sphere.getArea(polygon);
-        var output;
+        let area = ol.Sphere.getArea(polygon, {projection: ol.proj.get('EPSG:4326')});;
+        let output;
         if (area > 10000) {
             output = Math.round((area / 1000000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
         } else {
@@ -478,8 +478,10 @@ export class MapaViewComponent implements OnInit {
     };
 
     formatLength(line) {
-        var length = ol.Sphere.getLength(line);
-        var output;
+        let length = ol.Sphere.getLength(line, {projection: ol.proj.get('EPSG:4326')});
+
+        console.log(length)
+        let output;
         if (length > 100) {
             output = Math.round((length / 1000) * 100) / 100 + ' ' + 'km';
         } else {
@@ -538,20 +540,27 @@ export class MapaViewComponent implements OnInit {
             this.createHelpTooltip();
 
             let listener;
-            draw.on('drawstart', (evt) => {
+            draw.on('drawstart', (e) => {
                 // set sketch
-                this.sketch = evt.feature;
+                this.sketch = e.feature;
 
                 /** @type {import("../src/ol/coordinate.js").Coordinate|undefined} */
-                let tooltipCoord = evt.coordinate;
+                let tooltipCoord = e.coordinate;
 
                 listener = this.sketch.getGeometry().on('change', (evt) => {
                     let geom = evt.target;
+                    console.log("geom", geom)
+                    console.log("evt", evt)
+                    console.log("evt.target", evt.target)
                     let output;
-                    if (geom instanceof ol.geom.Polygon) {
+                    if (this.aolInteraction === 'medir_area') {
                         output = this.formatArea(geom);
+                        console.log("geom", geom)
+                        console.log("geom.getInteriorPoint()", geom.getInteriorPoint())
+                        console.log("geom.getInteriorPoint() getCoordinates", geom.getInteriorPoint().getCoordinates())
                         tooltipCoord = geom.getInteriorPoint().getCoordinates();
-                    } else if (geom instanceof ol.geom.LineString) {
+                    } else if (this.aolInteraction === 'medir_distancia') {
+                        console.log("medir area")
                         output = this.formatLength(geom);
                         tooltipCoord = geom.getLastCoordinate();
                     }
