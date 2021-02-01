@@ -152,7 +152,11 @@ export class MapaViewComponent implements OnInit {
     continuePolygonMsg: string = 'Click para continuar dibujando el polígono';
     continueLineMsg: string = 'Click para continuar dibujando la línea';
 
-    capaMediciones: any;
+    capaMediciones: ol.layer.Vector;
+    sourceMediciones: ol.source.Vector;
+    dibujosMediciones: any[];
+    medicionesDistancia: any[] = [];
+    medicionesArea: any[] = [];
 
     @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
     @ViewChild('aolview') aolview: any;
@@ -160,6 +164,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('dialogActividades') dialogActividades: any;
     @ViewChild('aolfeatureMunicipio') aolfeatureMunicipio: any;
     @ViewChild('limiteEstatal') limiteEstatal: any;
+    @ViewChild('mediciones') mediciones: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
     @ViewChild('dibujoPredio') dibujoPredio: any;
     @ViewChild('dibujoComercial') dibujoComercial: any;
@@ -171,6 +176,8 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
+
+
 
 
         setTimeout(() => {
@@ -208,8 +215,10 @@ export class MapaViewComponent implements OnInit {
                         this.municipioUnselected();
                 }
             });
+            this.sourceMediciones = new ol.source.Vector();
             this.capaMediciones = new ol.layer.Vector({
-                source: new ol.source.Vector,
+                source: this.sourceMediciones,
+                zIndex: 20,
                 style: new ol.style.Style({
                     fill: new ol.style.Fill({
                         color: 'rgba(255, 255, 255, 0.2)',
@@ -467,7 +476,8 @@ export class MapaViewComponent implements OnInit {
     }
 
     formatArea(polygon) {
-        let area = ol.Sphere.getArea(polygon, {projection: ol.proj.get('EPSG:4326')});;
+        let area = ol.Sphere.getArea(polygon, {projection: ol.proj.get('EPSG:4326')});
+        ;
         let output;
         if (area > 10000) {
             output = Math.round((area / 1000000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
@@ -498,12 +508,11 @@ export class MapaViewComponent implements OnInit {
             this.pointerMoveHandler(evt);
         })
 
-
         if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
 
             console.log("interacción", this.aolInteraction)
             console.log("Medir Distancia")
-            let source = new ol.source.Vector();
+            //let source = new ol.source.Vector();
             let draw
             let tipo
             if (this.aolInteraction === 'medir_distancia')
@@ -511,7 +520,7 @@ export class MapaViewComponent implements OnInit {
             if (this.aolInteraction === 'medir_area')
                 tipo = 'Polygon'
             draw = new ol.interaction.Draw({
-                source: source,
+                source: this.sourceMediciones,
                 type: tipo,
                 style: new ol.style.Style({
                     fill: new ol.style.Fill({
@@ -549,18 +558,16 @@ export class MapaViewComponent implements OnInit {
 
                 listener = this.sketch.getGeometry().on('change', (evt) => {
                     let geom = evt.target;
-                    console.log("geom", geom)
-                    console.log("evt", evt)
-                    console.log("evt.target", evt.target)
                     let output;
                     if (this.aolInteraction === 'medir_area') {
                         output = this.formatArea(geom);
-                        console.log("geom", geom)
-                        console.log("geom.getInteriorPoint()", geom.getInteriorPoint())
-                        console.log("geom.getInteriorPoint() getCoordinates", geom.getInteriorPoint().getCoordinates())
-                        tooltipCoord = geom.getInteriorPoint().getCoordinates();
+                        try {
+                            tooltipCoord = geom.getInteriorPoint().getCoordinates();
+                        }
+                        catch {
+                            tooltipCoord = geom.getLastCoordinate();
+                        }
                     } else if (this.aolInteraction === 'medir_distancia') {
-                        console.log("medir area")
                         output = this.formatLength(geom);
                         tooltipCoord = geom.getLastCoordinate();
                     }
@@ -570,14 +577,24 @@ export class MapaViewComponent implements OnInit {
             });
 
             draw.on('drawend', () => {
-                this.measureTooltipElement.className = 'ol-tooltip ol-tooltip-static';
-                this.measureTooltip.setOffset([0, -7]);
+                if (this.sketch) {
+                    console.log("drawend", this.sketch.getGeometry().getCoordinates())
+
+                    if (tipo === 'LineString')
+                        this.medicionesDistancia.push(this.sketch.getGeometry().getCoordinates())
+                    if (tipo === 'Polygon')
+                        this.medicionesArea.push(this.sketch.getGeometry().getCoordinates())
+
+                    this.measureTooltipElement.className = 'ol-tooltip ol-tooltip-static';
+                    this.measureTooltip.setOffset([0, -7]);
+                }
                 // unset sketch
                 this.sketch = null;
                 // unset tooltip so that a new one can be created
                 this.measureTooltipElement = null;
                 this.createMeasureTooltip();
                 ol.Observable.unByKey(listener);
+
             });
         }
 

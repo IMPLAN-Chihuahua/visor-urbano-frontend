@@ -340,7 +340,6 @@
             </aol-source-vector>
         </aol-layer-vector>
 
-
         <aol-layer-vector zIndex="14" *ngIf="busquedaDomicilioCoords.length > 0">
             <aol-source-vector>
                 <aol-feature #puntoDomicilio>
@@ -363,6 +362,42 @@
 
         <aol-layer-vector zIndex="0" *ngIf="capaAnalisisComercialURL !== ''">
             <aol-source-geojson [url]="capaAnalisisComercialURL"></aol-source-geojson>
+        </aol-layer-vector>
+
+
+        <aol-layer-vector zIndex="15">
+            <aol-source-vector>
+                <aol-feature>
+                    <aol-geometry-linestring>
+                        <aol-collection-coordinates [coordinates]="medicionesDistancia" [srid]="'EPSG:4326'">
+                        </aol-collection-coordinates>
+                    </aol-geometry-linestring>
+                    <aol-style>
+                        <aol-style-fill [color]="'rgba(255, 255, 255, 0.2)'"></aol-style-fill>
+                        <aol-style-stroke [color]="'#ffcc33'" [width]="2"></aol-style-stroke>
+                        <aol-style-circle [radius]="7">
+                            <aol-style-fill [color]="'#ffcc33'"></aol-style-fill>
+                        </aol-style-circle>
+                    </aol-style>
+                </aol-feature>
+            </aol-source-vector>
+        </aol-layer-vector>
+        <aol-layer-vector zIndex="15">
+            <aol-source-vector>
+                <aol-feature>
+                    <aol-geometry-polygon>
+                        <aol-collection-coordinates [coordinates]="medicionesArea" [srid]="'EPSG:4326'">
+                        </aol-collection-coordinates>
+                    </aol-geometry-polygon>
+                    <aol-style>
+                        <aol-style-fill [color]="'rgba(255, 255, 255, 0.2)'"></aol-style-fill>
+                        <aol-style-stroke [color]="'#ffcc33'" [width]="2"></aol-style-stroke>
+                        <aol-style-circle [radius]="7">
+                            <aol-style-fill [color]="'#ffcc33'"></aol-style-fill>
+                        </aol-style-circle>
+                    </aol-style>
+                </aol-feature>
+            </aol-source-vector>
         </aol-layer-vector>
 
 
