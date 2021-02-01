@@ -37,6 +37,9 @@ export class MapaViewComponent implements OnInit {
     active: boolean;
     nombre: string;
     popUp: ol.Overlay;
+
+    algo: ol.Observable;
+
     private mediaSub: Subscription;
 
     constructor(
@@ -140,6 +143,14 @@ export class MapaViewComponent implements OnInit {
     girosCtrl = new FormControl();
     girosDisponibles: Object[];
     nuevoPoligonoID: number;
+
+    sketch: any;
+    helpTooltipElement: any;
+    helpTooltip: any;
+    measureTooltipElement: any;
+    measureTooltip: any;
+    continuePolygonMsg: string = 'Click para continuar dibujando el polígono';
+    continueLineMsg : string = 'Click para continuar dibujando la línea';
 
     @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
     @ViewChild('aolview') aolview: any;
@@ -249,6 +260,28 @@ export class MapaViewComponent implements OnInit {
             map(label => label ? this._mapaBaseFilter(label) : this.mapasBase.slice())
         );
     }
+
+    pointerMoveHandler(evt) {
+        if (evt.dragging) {
+            return;
+        }
+        /** @type {string} */
+        let helpMsg = 'Click para empezar a dibujar';
+
+        if (this.sketch) {
+            var geom = this.sketch.getGeometry();
+            if (geom instanceof ol.geom.Polygon) {
+                helpMsg = this.continuePolygonMsg;
+            } else if (geom instanceof ol.geom.LineString) {
+                helpMsg = this.continueLineMsg;
+            }
+        }
+
+        this.helpTooltipElement.innerHTML = helpMsg;
+        this.helpTooltip.setPosition(evt.coordinate);
+
+        this.helpTooltipElement.classList.remove('hidden');
+    };
 
     quitarPopupInfo(): void {
         this.WMSInfo = {mostrar: false, contenido: []};
@@ -381,10 +414,79 @@ export class MapaViewComponent implements OnInit {
         this.aolInteraction = tipo;
     }
 
+    createMeasureTooltip() {
+        if (this.measureTooltipElement) {
+            this.measureTooltipElement.parentNode.removeChild(this.measureTooltipElement);
+        }
+        this.measureTooltipElement = document.createElement('div');
+        this.measureTooltipElement.className = 'ol-tooltip ol-tooltip-measure';
+        this.measureTooltip = new ol.Overlay({
+            element: this.measureTooltipElement,
+            offset: [0, -15],
+            positioning: 'bottom-center',
+        });
+        this.aolmap.instance.addOverlay(this.measureTooltip);
+    }
+
+    createHelpTooltip(){
+        if (this.helpTooltipElement) {
+            this.helpTooltipElement.parentNode.removeChild(this.helpTooltipElement);
+        }
+        this.helpTooltipElement = document.createElement('div');
+        this.helpTooltipElement.className = 'ol-tooltip hidden';
+        this.helpTooltip = new ol.Overlay({
+            element: this.helpTooltipElement,
+            offset: [15, 0],
+            positioning: 'center-left',
+        });
+        this.aolmap.instance.addOverlay(this.helpTooltip);
+    }
+
     setMapaInteraccion(event) {
         if (this.aolInteraction !== event)
             this.aolInteraction = event
-        console.log("interacción", this.aolInteraction)
+
+        this.aolmap.instance.on('pointermove', (evt) => {
+            this.pointerMoveHandler(evt);
+        })
+
+        if (this.aolInteraction === 'medir_distancia') {
+            console.log("interacción", this.aolInteraction)
+            console.log("Medir Distancia")
+            let source = new ol.source.Vector();
+            let drawLine = new ol.interaction.Draw({
+                source: source,
+                type: 'LineString',
+                style: new ol.style.Style({
+                    fill: new ol.style.Fill({
+                        color: 'rgba(255, 255, 255, 0.2)',
+                    }),
+                    stroke: new ol.style.Stroke({
+                        color: 'rgba(0, 0, 0, 0.5)',
+                        lineDash: [10, 10],
+                        width: 2,
+                    }),
+                    image: new ol.style.Circle({
+                        radius: 5,
+                        stroke: new ol.style.Stroke({
+                            color: 'rgba(0, 0, 0, 0.7)',
+                        }),
+                        fill: new ol.style.Fill({
+                            color: 'rgba(255, 255, 255, 0.2)',
+                        }),
+                    }),
+                }),
+            });
+
+            this.aolmap.instance.addInteraction(drawLine);
+            this.createMeasureTooltip();
+            this.createHelpTooltip();
+        }
+
+        if (this.aolInteraction === 'medir_area') {
+            console.log("interacción", this.aolInteraction)
+            console.log("Medir Área")
+        }
     }
 
     dibujoCaja = ol.interaction.Draw.createBox()
@@ -531,7 +633,6 @@ export class MapaViewComponent implements OnInit {
                 let idt = ol.Map;
                 console.log(idt);
                 if (this.SourceWMS.length) {
-
                     this.SourceWMS.forEach(source => {
                         const layersName = source.instance.getParams().LAYERS.split(":")
                         let nombreCapa
@@ -561,6 +662,7 @@ export class MapaViewComponent implements OnInit {
                 console.log("click limpiar_medicion")
                 this.aolInteraction = 'seleccionar_predio'
             }
+
 
             if (this.municipio.id > 0 && this.aolInteraction === 'seleccionar_predio' && this.mapZoom >= 18) {
                 this.actividaddSeleccionada = '';

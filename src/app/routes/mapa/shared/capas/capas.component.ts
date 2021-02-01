@@ -29,13 +29,11 @@ export class CapasComponent implements OnChanges {
     updateCapasMunicipio(): void {
         if (this.capasMunicipio) {
             this.capasMunicipioChange.emit(this.capasMunicipio)
-            this.mapaInteraccionSeleccionado.emit(this.mapaInteraccion)
         }
     }
 
     updateMapaInteraccion(value): void {
             this.mapaInteraccionSeleccionado.emit(value)
-            console.log(value)
     }
 
     dibujarAnalisis(value) {

@@ -164,6 +164,7 @@
                               [source]="dibujoComercial.instance"
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
+        <!--
         <aol-interaction-draw *ngIf="aolInteraction==='medir_distancia' && mapZoom>=18" type="LineString"
                               [source]="medicion.instance" (onDrawStart)="medirDistanciaIniciado($event)"
                               (onDrawEnd)="medirDistanciaTerminado($event)"></aol-interaction-draw>
@@ -171,7 +172,7 @@
         <aol-interaction-draw *ngIf="aolInteraction==='medir_area' && mapZoom>=18" type="Polygon"
                               [source]="medicion.instance" (onDrawStart)="medirAreaIniciado($event)"
                               (onDrawEnd)="medirAreaTerminado($event)"></aol-interaction-draw>
-
+        -->
 
         <!--
         <div id="popup-info" class="ol-popup" *ngIf="aolInteraction=='obtener_info'">
