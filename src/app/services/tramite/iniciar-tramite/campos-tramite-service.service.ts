@@ -35,8 +35,7 @@ export class CamposTramiteServiceService {
    
   public uploadData(formData) {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-   this.activatedRoute.snapshot.params.folio;
-    console.log(folio);
+    this.activatedRoute.snapshot.params.folio;
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
