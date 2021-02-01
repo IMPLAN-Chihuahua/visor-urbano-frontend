@@ -176,10 +176,6 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
-
-
-
-
         setTimeout(() => {
             this.aolmap.instance.on('moveend', (e) => {
                 this.mapZoom = e.map.getView().getZoom()
@@ -504,15 +500,13 @@ export class MapaViewComponent implements OnInit {
         if (this.aolInteraction !== event)
             this.aolInteraction = event
 
-        this.aolmap.instance.on('pointermove', (evt) => {
-            this.pointerMoveHandler(evt);
-        })
-
         if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
+            this.aolmap.instance.on('pointermove', (evt) => {
+                this.pointerMoveHandler(evt);
+            })
 
             console.log("interacción", this.aolInteraction)
-            console.log("Medir Distancia")
-            //let source = new ol.source.Vector();
+
             let draw
             let tipo
             if (this.aolInteraction === 'medir_distancia')
@@ -577,17 +571,12 @@ export class MapaViewComponent implements OnInit {
             });
 
             draw.on('drawend', () => {
-                if (this.sketch) {
-                    console.log("drawend", this.sketch.getGeometry().getCoordinates())
 
-                    if (tipo === 'LineString')
-                        this.medicionesDistancia.push(this.sketch.getGeometry().getCoordinates())
-                    if (tipo === 'Polygon')
-                        this.medicionesArea.push(this.sketch.getGeometry().getCoordinates())
+                    console.log("drawend", this.sketch.getGeometry().getCoordinates())
 
                     this.measureTooltipElement.className = 'ol-tooltip ol-tooltip-static';
                     this.measureTooltip.setOffset([0, -7]);
-                }
+
                 // unset sketch
                 this.sketch = null;
                 // unset tooltip so that a new one can be created
