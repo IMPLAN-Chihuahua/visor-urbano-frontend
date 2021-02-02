@@ -9,6 +9,9 @@ import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
 
 import { navigation } from 'app/navigation/navigation';
 import { LocalStorageService } from '@shared/services/storage.service';
+import { TokenService } from '@core/authentication/token.service';
+import { SettingsService } from '@core/settings.service';
+import Swal from 'sweetalert2';
 
 @Component({
     selector     : 'toolbar',
@@ -43,6 +46,8 @@ export class ToolbarComponent implements OnInit, OnDestroy
         private _fuseSidebarService: FuseSidebarService,
         private _translateService: TranslateService,
         private _store: LocalStorageService,
+        private token: TokenService,
+        private settings: SettingsService
     )
     {
         this.user = this._store.get('usr');
@@ -120,6 +125,19 @@ export class ToolbarComponent implements OnInit, OnDestroy
 
         // Set the selected language from default languages
         this.selectedLanguage = _.find(this.languages, {id: this._translateService.currentLang});
+    }
+
+    cerrar(){
+        // Swal.fire({
+        //     title:'Sesión expirada',
+        //     text:'Ingresa usuario',
+        //     icon:'info',
+        //     confirmButtonText:'Muy bien'
+        //   });
+        
+        this.token.clear();
+        this.settings.removeUser();
+        setTimeout(() => window.location.href = `/login`,1000);
     }
 
     /**
