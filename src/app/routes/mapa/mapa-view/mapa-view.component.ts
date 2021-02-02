@@ -492,8 +492,8 @@ export class MapaViewComponent implements OnInit {
         let area = ol.Sphere.getArea(polygon, {projection: ol.proj.get('EPSG:4326')});
         ;
         let output;
-        if (area > 10000) {
-            output = Math.round((area / 1000000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
+        if (area > 1000) {
+            output = Math.round((area / 1000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
         } else {
             output = Math.round(area * 100) / 100 + ' ' + 'm<sup>2</sup>';
         }
@@ -503,7 +503,7 @@ export class MapaViewComponent implements OnInit {
     formatLength(line) {
         let length = ol.Sphere.getLength(line, {projection: ol.proj.get('EPSG:4326')});
         let output;
-        if (length > 100) {
+        if (length > 1000) {
             output = Math.round((length / 1000) * 100) / 100 + ' ' + 'km';
         } else {
             output = Math.round(length * 100) / 100 + ' ' + 'm';
