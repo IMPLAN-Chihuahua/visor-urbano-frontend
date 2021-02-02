@@ -79,7 +79,6 @@
         <mat-button-toggle [value]="'medir_distancia'"><mat-icon style="margin-right: 10px;" svgIcon="ruler"></mat-icon>Medir distancia (lineal)</mat-button-toggle>
         <mat-button-toggle [value]="'medir_area'"><mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>Medir área (polígono)</mat-button-toggle>
         <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;">info</mat-icon>Info de objeto espacial</mat-button-toggle>
-        <mat-button-toggle [value]="'limpiar_medicion'" (click)="borrarMediciones()"><mat-icon style="margin-right: 10px;">clear</mat-icon>Limpiar mediciones</mat-button-toggle>
         <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button *ngIf="sourceMediciones.getFeatures().length > 0" (click)="updateMapaInteraccion('limpiar_medicion')"><mat-icon style="margin-right: 10px;">clear</mat-icon>Limpiar mediciones</button>
         <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button *ngIf="mapaInteraccion == 'obtener_info'" (click)="updateMapaInteraccion('seleccionar_predio')"><mat-icon style="margin-right: 10px;">cancel</mat-icon>Cancelar</button>
     </mat-button-toggle-group>

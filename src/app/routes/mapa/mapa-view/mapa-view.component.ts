@@ -175,10 +175,6 @@ export class MapaViewComponent implements OnInit {
 
     @Input('idMunicipio') idActualIngresado: string;
 
-    limpiarMediciones() {
-        console.log("limpiar")
-        this.sourceMediciones = new ol.source.Vector();
-    }
 
     ngOnInit(): void {
         setTimeout(() => {
@@ -515,13 +511,28 @@ export class MapaViewComponent implements OnInit {
         return output;
     };
 
+    quitarOverlays() {
+        this.capaMediciones.getSource().clear()
+        this.aolmap.instance.getOverlays().getArray().slice(0).forEach(overlay => {
+            this.aolmap.instance.removeOverlay(overlay);
+        })
+    }
+
     setMapaInteraccion(event) {
         console.log("event", event)
         this.aolmap.instance.removeInteraction(this.drawMedicion);
         this.aolInteraction = event
 
+        if (this.aolInteraction === 'seleccionar_predio') {
+            this.quitarOverlays()
+        }
+        if (this.aolInteraction === 'dibujar_predio') {
+            this.quitarOverlays()
+        }
+
         if (this.aolInteraction === 'limpiar_medicion') {
-            this.limpiarMediciones();
+            this.quitarOverlays()
+            this.aolInteraction = 'seleccionar_predio'
         }
 
 
