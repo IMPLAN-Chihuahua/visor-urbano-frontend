@@ -50,7 +50,7 @@
     <div class="search2" fxLayout="row" fxLayoutAlign="start center">
         <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'"
                [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)"/>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white">
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" (click)="ubicar_domicilio(buscar_domicilio)">
             <img class="" src="./assets/icons/visor/Ico_busqueda.svg"/>
         </mat-icon>
     </div>

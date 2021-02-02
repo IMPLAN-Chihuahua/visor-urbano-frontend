@@ -715,23 +715,25 @@ export class MapaViewComponent implements OnInit {
     }
 
     ubicar_domicilio(domicilio) {
-        this.apivujService.getGoogleMapsGeo(
-            `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
-        ).subscribe(res_domicilio => {
-            if (res_domicilio.results.length > 0) {
-                const viewport = res_domicilio.results[0].geometry.viewport;
-                this.busquedaDomicilioCoords = [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]
-                const punto = turf.point(this.busquedaDomicilioCoords)
-                const municipio = turf.polygon([this.municipioCoords])
-                if (turf.booleanWithin(punto, municipio)) {
-                    const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
-                    this.aolview.instance.fit(extent, {duration: 1000})
-                } else {
-                    this.busquedaDomicilioCoords = [];
-                    //console.log("no está dentro del municipio");
+        if (domicilio.length > 6) {
+            this.apivujService.getGoogleMapsGeo(
+                `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+            ).subscribe(res_domicilio => {
+                if (res_domicilio.results.length > 0) {
+                    const viewport = res_domicilio.results[0].geometry.viewport;
+                    this.busquedaDomicilioCoords = [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]
+                    const punto = turf.point(this.busquedaDomicilioCoords)
+                    const municipio = turf.polygon([this.municipioCoords])
+                    if (turf.booleanWithin(punto, municipio)) {
+                        const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
+                        this.aolview.instance.fit(extent, {duration: 1000})
+                    } else {
+                        this.busquedaDomicilioCoords = [];
+                        //console.log("no está dentro del municipio");
+                    }
                 }
-            }
-        });
+            });
+        }
     }
 
     onClickOverMap(event: any): void {
