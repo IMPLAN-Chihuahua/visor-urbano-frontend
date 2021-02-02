@@ -39,12 +39,13 @@ export class ListComponent implements OnInit {
             {
                 header: "Folio",
                 field: "folio",
+                width:'100px'
             },
             {
                 header: "Direccion",
                 field: "calle",
                 formatter: (item) => {
-                    return `${item.calle} colonia ${item.colonia}`;
+                    return `${item.calle} col - ${item.colonia}`;
                 },
             },
             {

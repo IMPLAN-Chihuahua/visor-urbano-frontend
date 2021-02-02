@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { ResumenService } from '../../../../services/tramite/resumen.service';
 import { fuseAnimations } from '@fuse/animations/index';
@@ -7,6 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { FirmarComponent } from '../shared/firmar/firmar.component';
 import { TokenService } from '@core/authentication/token.service';
 import { environment } from '@env/environment';
+import Swal from 'sweetalert2';
 
 
 
@@ -35,7 +36,8 @@ export class ResumenComponent implements OnInit {
     private _resumenService: ResumenService,
     private route:ActivatedRoute,
     private _matDialog: MatDialog,
-    private _token: TokenService
+    private _token: TokenService,
+    private _route:Router
   ) {
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
@@ -89,8 +91,28 @@ export class ResumenComponent implements OnInit {
   }
 
   continuar(){
-    this._resumenService.tramiteContinuar(this.folio).subscribe(e=>{
-      console.log(e);
+    this._resumenService.tramiteContinuar(this.folio).subscribe((r:any)=>{
+      console.log(r);
+      Swal.fire({
+        title:'Muy bien!',
+        text:'Continuar',
+        icon:'success',
+        allowOutsideClick:false,
+        showLoaderOnConfirm:true,
+        confirmButtonText:'Ok!'
+      }).then((result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed) {
+          this._route.navigate(['/tramites']);
+        }
+      });
+      if(r.data.apertura_provisional_url !=false){
+        window.open(`${environment.SERVER_ORIGIN}${r.data.apertura_provisional_url}`,'_blank');
+      }
+      if(r.data.acuse_firma_electronica_url){
+        window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}`,'_blank');
+      }
+
     },e=>{console.error(e);})
   }
 
