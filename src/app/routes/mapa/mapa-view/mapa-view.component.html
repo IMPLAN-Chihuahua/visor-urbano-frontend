@@ -4,10 +4,8 @@
 
 </app-map-header>
 
-<app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen"
-                 (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
-                 (herramientaActivaSeleccionada)="herramientaSeleccionada($event)" [mapZoom]="mapZoom"
-                 (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
+<app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen" (barra)="barraProcesar($event)" [activeMedia]="activeMedia" (herramientaActivaSeleccionada)="herramientaSeleccionada($event)" [mapZoom]="mapZoom"
+    (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
 </app-map-sidebar>
 
 <app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [predioCoords]="predioCoords"
@@ -31,27 +29,23 @@
 
 <div class="search-wrapper">
     <div class="search" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios
-               [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio"/>
-        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()"
-                          [displayWith]="displayFn">
+        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio" />
+        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()" [displayWith]="displayFn">
             <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
                 {{ option.nombre }}
             </mat-option>
         </mat-autocomplete>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio"
-                  #toolTipT="matTooltip">
-            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg"/>
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
+            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg" />
         </mat-icon>
 
     </div>
 </div>
 <div class="search-wrapper2" *ngIf="!direccionInput" @animate [@slideInLeft]="direccionInput">
     <div class="search2" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'"
-               [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)"/>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white">
-            <img class="" src="./assets/icons/visor/Ico_busqueda.svg"/>
+        <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'" [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)" />
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" (click)="ubicar_domicilio(buscar_domicilio)">
+            <img class="" src="./assets/icons/visor/Ico_busqueda.svg" />
         </mat-icon>
     </div>
 </div>
@@ -70,14 +64,11 @@
         <mat-form-field style="width: 100%;">
             <mat-label>Seleccione los giros que desea buscar (máximo 5)</mat-label>
             <mat-chip-list #chipList>
-                <mat-chip *ngFor="let giro of girosSeleccionados" [selectable]="true" [removable]="true"
-                          (removed)="quitarGiro(giro)">
+                <mat-chip *ngFor="let giro of girosSeleccionados" [selectable]="true" [removable]="true" (removed)="quitarGiro(giro)">
                     {{giro}}
                     <mat-icon matChipRemove>cancel</mat-icon>
                 </mat-chip>
-                <input placeholder="Giros" #giroInput [formControl]="girosCtrl" [matAutocomplete]="auto"
-                       [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-                       (matChipInputTokenEnd)="agregarGiro($event)">
+                <input placeholder="Giros" #giroInput [formControl]="girosCtrl" [matAutocomplete]="auto" [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes" (matChipInputTokenEnd)="agregarGiro($event)">
             </mat-chip-list>
             <mat-autocomplete #auto="matAutocomplete" (optionSelected)="giroSeleccionado($event)">
                 <mat-option *ngFor="let giro of filteredGiros | async" [value]="giro">
@@ -100,8 +91,7 @@
 
 <div class="map-container" style="height: 100%; width: 100%">
 
-    <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
-             [loadTilesWhileInteracting]="true">
+    <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
         <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="'EPSG:4326'">
             <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
         </aol-view>
@@ -149,21 +139,13 @@
         <aol-interaction-default></aol-interaction-default>
 
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
-                              [source]="dibujoPredio.instance"
-                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon" [source]="dibujoPredio.instance" (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
-                              [source]="dibujoComercial.instance"
-                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle"
-                              [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance"
-                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle" [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
-                              [source]="dibujoComercial.instance"
-                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
         <!--
         <aol-interaction-draw *ngIf="aolInteraction==='medir_distancia' && mapZoom>=18" type="LineString"
@@ -193,15 +175,12 @@
                 "></aol-source-xyz>
         </aol-layer-tile> -->
         <aol-layer-tile>
-            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'"
-                                [attributions]="'Gobierno de Jalisco'"
-                                [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
+            <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'" [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
             </aol-source-tilewms>
         </aol-layer-tile>
 
 
-        <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index"
-                        [opacity]="capa.opacity">
+        <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index" [opacity]="capa.opacity">
             <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url" [params]="{
                                 FORMAT: capa.format,
                                 LAYERS: capa.layers,
@@ -226,10 +205,8 @@
                     </aol-content>
                 </aol-overlay> -->
             </aol-source-tilewms>
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16"
-                            [url]="capa.url"></aol-source-xyz>
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0"
-                            [url]="capa.url"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16" [url]="capa.url"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url"></aol-source-xyz>
 
 
         </aol-layer-tile>
@@ -253,8 +230,7 @@
         <aol-layer-vector zIndex="11">
             <aol-source-vector #dibujoPredio>
                 <aol-style>
-                    <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
-                                    [textBaseLine]="'middle'"></aol-style-text>
+                    <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'" [textBaseLine]="'middle'"></aol-style-text>
                     <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
                     <aol-style-fill [color]="'#7edd7622'"></aol-style-fill>
                 </aol-style>
@@ -264,8 +240,7 @@
         <aol-layer-vector zIndex="15">
             <aol-source-vector #dibujoComercial>
                 <aol-style>
-                    <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
-                                    [textBaseLine]="'middle'"></aol-style-text>
+                    <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'" [textBaseLine]="'middle'"></aol-style-text>
                     <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
                     <aol-style-fill [color]="'#7edd7622'"></aol-style-fill>
                 </aol-style>
@@ -333,12 +308,10 @@
             <aol-source-vector>
                 <aol-feature #puntoDomicilio>
                     <aol-geometry-point>
-                        <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]"
-                                        [srid]="'EPSG:4326'"></aol-coordinate>
+                        <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]" [srid]="'EPSG:4326'"></aol-coordinate>
                     </aol-geometry-point>
                     <aol-style>
-                        <aol-style-icon
-                            [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
+                        <aol-style-icon [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
                         </aol-style-icon>
                         <aol-style-circle [radius]="10">
                             <aol-style-stroke [color]="'white'" [width]="2"></aol-style-stroke>

@@ -1,12 +1,14 @@
 import { AfterViewInit, Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { ResumenService } from '../../../../services/tramite/resumen.service';
-import { ConsultaRequisitos } from '../../../../models/administrador/consulta_requisito.models';
 import { fuseAnimations } from '@fuse/animations/index';
-import { environment } from '@env/environment';
 import { MatDialog } from '@angular/material/dialog';
 import { FirmarComponent } from '../shared/firmar/firmar.component';
+import { TokenService } from '@core/authentication/token.service';
+import { environment } from '@env/environment';
+import Swal from 'sweetalert2';
+
 
 
 @Component({
@@ -17,58 +19,50 @@ import { FirmarComponent } from '../shared/firmar/firmar.component';
 })
 export class ResumenComponent implements OnInit {
   questions2: [];
-  folio  ;
-  infoTramite:ConsultaRequisitos;
+  folio ='' ;
+  id_tramite  ;
+  curp  ;
   loading=true;
   loadingCampos=true;
   consultaPDF = '';
-  env=environment.SERVER_ORIGIN;
   cadena='';
+  cadena_firmada='';
   dialogRef;
-
+  role;
+  folio64;
+  cartaResponsiva;
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
     private route:ActivatedRoute,
     private _matDialog: MatDialog,
+    private _token: TokenService,
+    private _route:Router
   ) {
+    this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
-    this._resumenService.getInfoTramite(this.folio).subscribe(
-      (r:any)=>{
-        console.log(this.folio);
-        console.log(r)
-        this.infoTramite = r.data[0];
-        this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data[0].id.toString())}`;
-        this.loading = false;
-    //    this.generateCadena();
-      },e=>{
-        console.error(e);
-      }
-    );
-    this._campoDinamico.getCamposDinamicos().subscribe(
-      (res: any) => {
-        console.log(res);
-        this.questions2 = JSON.parse(JSON.stringify(res.data));
-        this.loadingCampos=false;
-      },
-      error => {
-        this.loadingCampos=false;
-      }
-    );
+    this.role = this._token.get().role;
     
-    //'Nombre|=|Sergio Alejandro Villafan Anguiano |+|Tramite|=|1231|+|Actividad|=|12311|+|RFC|=|SDASDADSA|+|CURP|=|ASDASDASD';
-  }
-  generateCadena(){
-    const inter =setInterval(()=>{
-      console.log('Prueba');
-      if(this.loading == false && this.loadingCampos==false){
-        this.cadena=`Nombre|=|Sergio Alejandro Villafan Anguiano |+|Tramite|=|${this.folio}|+|Actividad|=|${this.infoTramite.codigo_scian}|+|RFC|=|SDASDADSA|+|CURP|=|ASDASDASD` ;
-        clearInterval(inter);
-      }
-    },500)
-}
+    }
+
   ngOnInit(): void {
-   this.generateCadena();
+  // this.generateCadena();
+  }
+
+  carta(){
+    window.open(`${environment.SERVER_ORIGIN}cartaResponsiva/${btoa(this.folio)}`,'_blank');
+  }
+
+  subirCarta(event){
+    const formData = new FormData();
+    formData.append("file", event.target.files[0]);
+    formData.append("carta", "true");
+    this._resumenService.uploadCarta(formData,this.folio).subscribe((r:any)=>{
+   //   console.log(r);
+      this.cartaResponsiva = r.data;
+    },e=>{
+      console.error(e);
+    });
   }
 
   openFirma(){
@@ -78,12 +72,59 @@ export class ResumenComponent implements OnInit {
          data      : {
            action: 'firmar',
            cadena: this.cadena,
+           curp: this.curp,
+           id_tramite: this.id_tramite,
+           parte_tramite: 'firmar_licencia_tramite',
          },
      });
      this.dialogRef.afterClosed()
          .subscribe((response:any) => {
-          // this.list.getData();
+           if(response.status){
+             this.cadena_firmada = response.cadena;
+           }
          });
+  }
+
+  cadenaAfirmar(event){
+    this.curp = event.curp;
+    this.cadena = event.cadena;
+  }
+
+  continuar(){
+    this._resumenService.tramiteContinuar(this.folio).subscribe((r:any)=>{
+      console.log(r);
+      Swal.fire({
+        title:'Muy bien!',
+        text:'Continuar',
+        icon:'success',
+        allowOutsideClick:false,
+        showLoaderOnConfirm:true,
+        confirmButtonText:'Ok!'
+      }).then((result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed) {
+          this._route.navigate(['/tramites']);
+        }
+      });
+      if(r.data.apertura_provisional_url !=false){
+        window.open(`${environment.SERVER_ORIGIN}${r.data.apertura_provisional_url}`,'_blank');
+      }
+      if(r.data.acuse_firma_electronica_url){
+        window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}`,'_blank');
+      }
+
+    },e=>{console.error(e);})
+  }
+
+  loadingOff(event){
+    this.id_tramite = event.id_tramite;
+    this.loading = event.loading;
+    if(event.cadenaFirmada!=0){
+      this.cadena_firmada = event.cadenaFirmada;
+    }
+    if(event.carta_responsiva!=0){
+      this.cartaResponsiva = event.carta_responsiva;
+    }
   }
 
 }

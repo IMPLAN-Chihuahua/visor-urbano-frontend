@@ -5,6 +5,7 @@ import { filter, takeUntil } from 'rxjs/operators';
 import { FuseConfigService } from '@fuse/services/config.service';
 import { FuseNavigationService } from '@fuse/components/navigation/navigation.service';
 import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
+import { navigationUser } from 'app/navigation/navigationUser';
 
 @Component({
     selector     : 'navbar-horizontal-style-1',
@@ -53,7 +54,8 @@ export class NavbarHorizontalStyle1Component implements OnInit, OnDestroy
                 takeUntil(this._unsubscribeAll)
             )
             .subscribe(() => {
-                this.navigation = this._fuseNavigationService.getCurrentNavigation();
+                this.navigation = navigationUser;
+                // this.navigation = this._fuseNavigationService.getCurrentNavigation();
             });
 
         // Subscribe to the config changes

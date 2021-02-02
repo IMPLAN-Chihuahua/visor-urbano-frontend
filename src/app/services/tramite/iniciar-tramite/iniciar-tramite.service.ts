@@ -25,7 +25,7 @@ export class IniciarTramiteService {
         'Authorization': this._token.get().token,
       }),
     };
-    console.log(this._token.get());
+   
     return this.http.put<ConsultaRequisitos[]>(environment.SERVER_ORIGIN +`requisitos_validar/folio/${id}`,this.data,httpOptions);
   } 
 

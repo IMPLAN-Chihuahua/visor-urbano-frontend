@@ -5,7 +5,7 @@ import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramit
 import { of } from 'rxjs';
 import Swal from 'sweetalert2';
 import { catchError, map } from 'rxjs/operators';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
@@ -13,13 +13,29 @@ import { ActivatedRoute } from '@angular/router';
 })
 
 export class TramiteComponent implements OnInit {
+  progress: number = 0;
+  mostrarbar:string  = null;
   @ViewChild('img') imagen;
 
   filterForm: FormGroup;
   filterForm_step2: FormGroup;
   filterForm_step3: FormGroup;
   filterForm_step4: FormGroup;
-
+  step_actual = null;
+  step1_visible   = false;
+  step2_visible   = false;
+  step3_visible   = false;
+  step4_visible   = false;
+  loading         = true;
+  step1_completed = true;
+  step2_completed = true;
+  step3_completed = true;
+  step4_completed = true;
+  isExpanded1     = true;
+  isExpanded2     = false;
+  isExpanded3     = false;
+  isExpanded4     = false;
+  formCompleted   = false;
   filterFields: any[];
   questions2: [];
   submitted = false;
@@ -34,6 +50,7 @@ export class TramiteComponent implements OnInit {
     private fb4: FormBuilder,
     private _campoDinamico: CamposTramiteServiceService,
     private cd: ChangeDetectorRef,
+    private route2: Router,
     private activatedRoute: ActivatedRoute) {
     this.filterForm_step2 = this.fb.group({
       test: [null]
@@ -44,13 +61,31 @@ export class TramiteComponent implements OnInit {
     this.filterForm_step4 = this.fb4.group({
       test: [null]
     });
-    this.filterForm = this.fb.group({
+    this.filterForm       = this.fb.group({
       test: [null]
     });
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
 
         this.questions2 = JSON.parse(JSON.stringify(res.data));
+        res.data.forEach(element => {
+          if (element.step == 1) {
+            this.step1_visible   = true;
+            this.step1_completed = false;
+          }
+          if (element.step == 2) {
+            this.step2_visible   = true;
+            this.step2_completed = false;
+          }
+          if (element.step == 3) {
+            this.step3_visible   = true;
+            this.step3_completed = false;
+          }
+          if (element.step == 4) {
+            this.step4_visible   = true;
+            this.step4_completed = false;
+          }
+        });
         this.filterForm = this.generateFilterForm(1);
         this.filterForm_step2 = this.generateFilterForm(2);
         this.filterForm_step4 = this.generateFilterForm(4);
@@ -81,9 +116,7 @@ export class TramiteComponent implements OnInit {
   */
   fileChangeEvent(event, keyName): void {
     var numero_files = event.target.files.length;
-
     this.submitted = false;
-
     for (var i = 0; i < numero_files; i++) {
       if (event.target.files[i].size > 5242880) {
         Swal.fire({
@@ -95,24 +128,47 @@ export class TramiteComponent implements OnInit {
 
       } else {
         this.imageContainer[keyName] = event.target.files[i];
-        this.uploadFile(event.target.files[i], keyName);
+        this.uploadFile(event.target.files[i], keyName)
         this.campos.push(keyName);
       }
 
     }
   }
 
-
-  uploadFile(file, argument) {
+  verResumen() {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-    console.log(atob(folio));
+    this.route2.navigate([`tramite/resumen/${folio}`])
+  }
+  uploadFile(file, argument) {
+    console.log(argument);
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     const formData = new FormData();
     formData.append("file", file);
     formData.append("folio", folio);
     this._campoDinamico.upload(formData, argument).pipe(
       map(event => {
-        console.log(event);
+        console.log(event.type);
+        switch (event.type) {
+          case HttpEventType.Sent:
+            console.log('Request has been made!');
+            break;
+          case HttpEventType.ResponseHeader:
+            console.log('Response header has been received!');
+            break;
+          case HttpEventType.UploadProgress:
+            this.progress = Math.round(event.loaded * 1000 / event.total);
+            console.log(this.progress,'......',event.total);
+            this.mostrarbar = argument;
+            break;
+          case HttpEventType.Response:
+            console.log('User successfully created!', event.body);
+            setTimeout(() => {
+              this.progress = 0;
+              this.mostrarbar = null;
+            }, 1500);
 
+
+        }
       }),
       catchError((error: HttpErrorResponse) => {
         var Error = error.error.error;
@@ -160,16 +216,18 @@ export class TramiteComponent implements OnInit {
     if (object[key] != null) {
       formData.append(key, object[key]);
     }
-    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-    formData.append("folio", folio);
+    
     return formData;
   }, new FormData());
 
   getFormData(object) {
     const formData = new FormData();
     Object.keys(object).forEach(key =>
-      console.log(key, object[key])
+      formData.append(key, object[key])
     );
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    formData.append("folio", folio);
+    formData.append("step_actual", this.step_actual);
 
     return formData;
   }
@@ -177,40 +235,58 @@ export class TramiteComponent implements OnInit {
   Submit(step, event): void {
 
     event.preventDefault();
-
     var filter_form = null;
-    var valido      = false
+    var valido = false
 
     if (step == 1) {
-      filter_form = this.filterForm.value;
-      valido      = this.filterForm.valid;
+      filter_form      = this.filterForm.value;   
+      valido           = this.filterForm.valid;
+      this.step_actual = 1;
     }
     if (step == 2) {
-      filter_form = this.filterForm_step2.value;
-      valido      = this.filterForm_step2.valid;
+      filter_form      = this.filterForm_step2.value;
+      valido           = this.filterForm_step2.valid;
+      this.step_actual = 2;
     }
     if (step == 3) {
       filter_form = this.filterForm_step3.value;
-      valido      = this.filterForm_step3.valid;
+      valido = this.filterForm_step3.valid;
+      this.step_actual = 3;
     }
     if (step == 4) {
       filter_form = this.filterForm_step4.value;
-      valido      = this.filterForm_step4.valid;
+      valido = this.filterForm_step4.valid;
+      this.step_actual = 4;
     }
- 
+
     this.submitted = true;
     if (valido) {
       this.validateAll(filter_form).then((arrayValidated) => {
         var json_arr = JSON.stringify(arrayValidated);
-        const formData = new FormData();   
-        this._campoDinamico.uploadData(this.getFormData2(arrayValidated)).pipe().subscribe((event: any) => {
-          Swal.fire({
-            title: 'Cambios Realizados!',
-            text: 'Se guardo correctamente',
-            icon: 'success',
-            confirmButtonText: 'Ok'
-          });
-        });
+        const formData = new FormData();
+        this._campoDinamico.uploadData(this.getFormData(arrayValidated)).pipe()
+          .subscribe(
+            result => {
+              this.isExpanded2     = true;
+              
+              Swal.fire({
+                title: 'Cambios Realizados!',
+                text: 'Se guardo correctamente',
+                icon: 'success',
+                confirmButtonText: 'Ok'
+              },);
+             
+            },
+            error => {
+              console.log(error.error.error);
+              Swal.fire({
+                title: 'Error!',
+                text: error.error.error,
+                icon: 'error',
+                confirmButtonText: 'Ok'
+              });
+            }
+          );
       });
     } else {
       Swal.fire({
@@ -219,11 +295,12 @@ export class TramiteComponent implements OnInit {
         icon: 'error',
         confirmButtonText: 'Ok'
       });
-  
+
     }
 
   }
   validateAll(filter_form) {
+
 
     return new Promise((resolve, reject) => {
       let allValues = filter_form
@@ -255,10 +332,15 @@ export class TramiteComponent implements OnInit {
         if (field.type == "file") {
           baseForm.addControl(field.name, new FormControl('', [Validators.required]));
         } else {
-          baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required]));
+          if (field.type == "input" && field.description_rec == '|+|') {
+            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required]));
+          } else {
+            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, null));
+          }
         }
       }
     });
+    this.loading = false;
     return baseForm;
   }
 
@@ -285,14 +367,36 @@ export class TramiteComponent implements OnInit {
     );
   }
 
+  extandex(step){
+    console.log(step);
+    step = step +1;
+    if(step ==5 ){
+      step =4;
+    }
+    var max1 = ( step == 1  ) ? true : false ;
+    var max2 = ( step == 2  ) ? true : false ;
+    var max3 = ( step == 3  ) ? true : false ;
+    var max4 = ( step == 4  ) ? true : false ;
+    console.log(max1,max2,max3,max4);
+    this.isExpanded1     = max1;
+    this.isExpanded2     = max2;
+    this.isExpanded3     = max3;
+    this.isExpanded4     = max4;
+  }
 
-  validarIngreso(){
+
+  validarIngreso() {
     const formData = new FormData();
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     formData.append("folio", folio);
     this._campoDinamico.validarIngreso(formData).subscribe(
       (res: any) => {
-           console.log('Hola');
+                     
+        if(res['step_uno'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1 ){
+          this.formCompleted = true;
+        }
+     
+        this.extandex(res['step_actual']);
       },
       error => {
       }
