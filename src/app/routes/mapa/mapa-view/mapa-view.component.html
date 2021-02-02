@@ -23,7 +23,8 @@
     <div class="herramientas p-16" fxFlex="100%">
         <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva"
                    (dibujoAnalisisComercial)="dibujarAnalisis($event)"
-                   [mapaInteraccion]="aolInteraction"
+                   [mapaInteraccion]="aolInteraction" [sourceMediciones]="sourceMediciones"
+                   (limpiarMediciones)="limpiarMediciones()"
                    (mapaInteraccionSeleccionado)="setMapaInteraccion($event)"></app-capas>
     </div>
 </div>

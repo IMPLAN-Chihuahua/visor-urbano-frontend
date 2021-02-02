@@ -175,6 +175,10 @@ export class MapaViewComponent implements OnInit {
 
     @Input('idMunicipio') idActualIngresado: string;
 
+    limpiarMediciones() {
+        console.log("limpiar")
+        this.sourceMediciones = new ol.source.Vector();
+    }
 
     ngOnInit(): void {
         setTimeout(() => {
@@ -296,6 +300,22 @@ export class MapaViewComponent implements OnInit {
         }
         /** @type {string} */
         let helpMsg = 'Click para empezar a dibujar';
+
+        if (this.aolInteraction === 'seleccionar_predio') {
+            helpMsg = 'Click sobre un predio para seleccionarlo';
+        }
+
+        if (this.aolInteraction === 'obtener_info') {
+            helpMsg = 'Click sobre algún objeto para obtener su información';
+        }
+
+        if (this.aolInteraction === 'dibujar_predio') {
+            helpMsg = 'Click para empezar a dibujar';
+            if (this.predioCoords.length > 0) {
+                helpMsg = 'Click para seguir a dibujando';
+            }
+        }
+
 
         if (this.sketch) {
             var geom = this.sketch.getGeometry();
@@ -500,6 +520,10 @@ export class MapaViewComponent implements OnInit {
         this.aolmap.instance.removeInteraction(this.drawMedicion);
         this.aolInteraction = event
 
+        if (this.aolInteraction === 'limpiar_medicion') {
+            this.limpiarMediciones();
+        }
+
 
         if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
             this.aolmap.instance.on('pointermove', (evt) => {
@@ -513,6 +537,7 @@ export class MapaViewComponent implements OnInit {
                 tipo = 'LineString'
             if (this.aolInteraction === 'medir_area')
                 tipo = 'Polygon'
+
             this.drawMedicion = new ol.interaction.Draw({
                 source: this.sourceMediciones,
                 type: tipo,
@@ -537,8 +562,6 @@ export class MapaViewComponent implements OnInit {
                 }),
             });
             this.aolmap.instance.addInteraction(this.drawMedicion);
-
-
 
             this.createMeasureTooltip();
             this.createHelpTooltip();
@@ -572,6 +595,7 @@ export class MapaViewComponent implements OnInit {
             });
 
             this.drawMedicion.on('drawend', () => {
+                console.log(this.sourceMediciones.getFeatures().length)
                 if (this.sketch) {
                     console.log("drawend", this.sketch.getGeometry().getCoordinates())
                     this.measureTooltipElement.className = 'ol-tooltip-medir ol-tooltip-medir-static';
