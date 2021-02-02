@@ -60,21 +60,45 @@
                     <div fxFlex="100">
                         <H2>Descargar y adjuntar carta responsiva </H2>
                     </div>
-                    <button mat-raised-button class="button-visor-download" fxFlex="30">
+                    <button mat-raised-button class="button-visor-download" (click)="carta()" fxFlex="30">
                         <mat-icon><img src="assets/icons/visor/ico-descargar.svg"></mat-icon>
                         Descargar
                     </button>
+
+                    <div class="file w-300 mt-12" fxFlex="50">
+                        <span class=ellipsis>Adjuntar carta responsiva</span><br />
+                        <div fxLayout="row">
+                            <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
+                            <label fxFlex="90%">
+                                <input type="file" (change)="subirCarta($event)"
+                                class="vu-file-upload"
+                                data-max-size="2048"
+                                accept=".pdf">
+                            </label>
+                        </div>
+                    </div>
+                    <button mat-raised-button class="button-visor-new" *ngIf="cartaResponsiva!=''" (click)="carta()" fxFlex="30">
+                        <mat-icon><img src="assets/icons/visor/ico-descargar.svg"></mat-icon>
+                          Carta 
+                    </button>
+
+
                 </div>
             </div>
 
             <div class="botones" fxLayout="row" *ngIf="!loading">
-                <div class="regresarbtn" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex *ngIf="cadena_firmada==''">
-                    <a class="link">Regresar a Editar</a>
+                <div class="regresarbtn" style="cursor: pointer;" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex *ngIf="(cadena_firmada=='' && cartaResponsiva=='') || (cartaResponsiva=='')">
+                    <a class="link" routerLink="/tramite/nuevo-tramite/{{folio64}}">Regresar a Editar</a>
+
                 </div>
 
-                <div class="guardarbtn" fxLayout="column" *ngIf="cadena_firmada!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+                <div class="mb-16" fxLayout="column" *ngIf="cadena_firmada!='' || cartaResponsiva!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }" fxLayoutAlign.gt-xs="space-between center" fxFlex>
                     <!--a class="link" > <img class="iconA" src="assets/images/icons/ico_aceptar1.svg"><span>Guardar</span></a-->
-                    <a class="link">Continuar</a>
+                    <button mat-raised-button class="button-visor-confirm" (click)="continuar()" fxFlex="30">
+                        
+                        continuar
+                    </button>
+                    <!-- <a class="link">Continuar</a> -->
                 </div>
             </div>
         </div>

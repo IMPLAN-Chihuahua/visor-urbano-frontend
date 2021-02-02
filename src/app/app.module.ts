@@ -51,26 +51,6 @@ const appRoutes: Routes = [
         canActivateChild: [AuthGuard], 
     },
 
-    /*
-        {
-            path      : 'sample',
-            loadChildren: () => import('./main/sample/sample.module').then(m => m.SampleModule),
-            canActivate: [AuthGuard],
-            canActivateChild: [AuthGuard],
-        },
-        {
-            path      : 'tablas',
-            loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
-        }, 
-    
-        {
-            path      : 'auth',
-            loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
-        },
-      /*  {
-            path      : 'mapa',
-            loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
-        },*/
     {
         path: '**',
         redirectTo: '',

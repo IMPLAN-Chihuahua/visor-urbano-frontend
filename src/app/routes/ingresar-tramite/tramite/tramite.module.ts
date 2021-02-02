@@ -18,6 +18,7 @@ import { ListaComponent } from './lista/lista.component';
 import { ResumenComponent } from './resumen/resumen.component';
 import { FirmarComponent } from './shared/firmar/firmar.component';
 import { ResumenTramiteComponent } from './shared/resumen-tramite/resumen-tramite.component';
+import { ResumenGuard } from './resumen/resumen.guard';
 
 
 const routes: Routes = [
@@ -25,7 +26,7 @@ const routes: Routes = [
   { path: 'iniciar-tramite', component: IniciarTramiteComponent },
   { path: 'iniciar-tramite/:folio', component: IniciarTramiteComponent },
   { path: 'lista', component: ListaComponent  },
-  { path: 'resumen/:folio', component: ResumenComponent },
+  { path: 'resumen/:folio', component: ResumenComponent, canActivate:[ResumenGuard] },
 
 
 ];

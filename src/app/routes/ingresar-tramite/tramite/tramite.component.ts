@@ -392,7 +392,7 @@ export class TramiteComponent implements OnInit {
     this._campoDinamico.validarIngreso(formData).subscribe(
       (res: any) => {
                      
-        if(res['step_actual'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1 ){
+        if(res['step_uno'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1 ){
           this.formCompleted = true;
         }
      

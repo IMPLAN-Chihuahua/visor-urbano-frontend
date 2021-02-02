@@ -47,7 +47,7 @@ export class ResumenTramiteComponent implements OnInit {
         ////console.log(this.infoTramite)
         this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
         this.loading = false;
-        this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma});
+        this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.carta_responsiva || 0});
     //    this.generateCadena();
       },e=>{
         console.error(e);

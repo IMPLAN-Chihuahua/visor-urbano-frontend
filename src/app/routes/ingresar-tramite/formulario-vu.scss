@@ -91,7 +91,8 @@ mat-radio-button:checked {
     border-radius: 4px;
     width: 100%;
     font-size: 12px;
-    color: transparent !important;
+    white-space: pre-wrap;
+    //color: transparent !important;
 }
 
 .file {
