@@ -90,17 +90,19 @@ export class LoginComponent implements OnInit {
             const token  = e.access_token,
                 uid      = e.user.id,
                 username = e.user.email,
-                role     = e.user.role_id;
+                role     = e.user.role_id,
+                expiration     = e.expiration;
             this._settings.setUser({
                 id: uid,
                 name: e.user.name,
                 email: username,
                 avatar: '/assets/images/default.png',
                 rol: e.user.role_id,
-                rol_name: e.user.role_name
+                rol_name: e.user.role_name,
+                id_municipio: e.user.id_municipio
             });
             this.cargando = false;
-            this.token.set({ token, uid, username, role });
+            this.token.set({ token, uid, username, role, expiration });
             let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/administrador';
             this.router.navigateByUrl(url);
             this._splash.hide();

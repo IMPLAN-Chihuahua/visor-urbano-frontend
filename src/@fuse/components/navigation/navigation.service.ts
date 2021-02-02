@@ -164,9 +164,9 @@ export class FuseNavigationService
         // Check if the navigation exists
         if ( !this._registry[key] )
         {
-            console.warn(`The navigation with the key '${key}' doesn't exist in the registry.`);
+           // console.warn(`The navigation with the key '${key}' doesn't exist in the registry.`);
 
-            return;
+            return false;
         }
 
         // Return the sidebar

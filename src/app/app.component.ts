@@ -15,6 +15,10 @@ import { navigation } from 'app/navigation/navigation';
 import { locale as navigationEs } from 'app/navigation/i18n/esp';
 import { locale as navigationEnglish } from 'app/navigation/i18n/en';
 import { locale as navigationTurkish } from 'app/navigation/i18n/tr';
+import { navigationRevisor } from 'app/navigation/navigationRevisor';
+import { navigationVentanilla } from 'app/navigation/navigationVentanilla';
+import { navigationUser } from 'app/navigation/navigationUser';
+import { TokenService } from './core/authentication/token.service';
 
 @Component({
     selector   : 'app',
@@ -49,17 +53,55 @@ export class AppComponent implements OnInit, OnDestroy
         private _fuseSplashScreenService: FuseSplashScreenService,
         private _fuseTranslationLoaderService: FuseTranslationLoaderService,
         private _translateService: TranslateService,
-        private _platform: Platform
+        private _platform: Platform,
+        private _token: TokenService
     )
     {
         // Get default navigation
-        this.navigation = navigation;
+       // this.navigation = navigationUser;
+        switch (this._token.get<any>().role) {
+            case 0:
+            case 1:
+                
+                    this._fuseNavigationService.setCurrentNavigation('user-nav');
+                    this._fuseNavigationService.register('user-nav',navigationUser);
+                
+                break;
+            case 2:
 
+                this._fuseNavigationService.register('ventanilla-nav',navigationVentanilla);
+                this._fuseNavigationService.setCurrentNavigation('ventanilla-nav');
+                
+                break;
+            case 3:
+
+                this._fuseNavigationService.register('revisor-nav',navigationRevisor);
+                this._fuseNavigationService.setCurrentNavigation('revisor-nav');
+                
+                break;
+            case 4:
+            //console.log(navigation);
+                this._fuseNavigationService.register('director-nav',navigation);
+                this._fuseNavigationService.setCurrentNavigation('director-nav');
+                break;
+            case 5:
+                this._fuseNavigationService.register('director-nav',navigation);
+                this._fuseNavigationService.setCurrentNavigation('director-nav');
+                
+                break;
+            default:
+
+                this._fuseNavigationService.register('revisor-nav',navigationRevisor);
+                this._fuseNavigationService.setCurrentNavigation('revisor-nav');
+
+                break;
+        
+        }
         // Register the navigation to the service
-        this._fuseNavigationService.register('main', this.navigation);
+        //this._fuseNavigationService.register('main', this.navigation);
 
         // Set the main navigation as our current navigation
-        this._fuseNavigationService.setCurrentNavigation('main');
+        // this._fuseNavigationService.setCurrentNavigation('main');
 
         // Add languages
         this._translateService.addLangs(['en', 'tr','esp']);
