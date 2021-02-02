@@ -12,7 +12,7 @@ export class CapasComponent implements OnChanges {
     @Input() mapaInteraccion: string;
     @Input() sourceMediciones: any;
     @Output() capasMunicipioChange = new EventEmitter();
-    @Output() limpiarMediciones = new EventEmitter();
+    //@Output() limpiarMediciones = new EventEmitter();
     @Output() dibujoAnalisisComercial: EventEmitter<string> = new EventEmitter<string>()
     @Output() mapaInteraccionSeleccionado: EventEmitter<string> = new EventEmitter<string>()
     capaOpacidad: number = undefined;
@@ -36,11 +36,7 @@ export class CapasComponent implements OnChanges {
 
     updateMapaInteraccion(value): void {
         this.mapaInteraccionSeleccionado.emit(value)
-    }
-
-
-    borrarMediciones(): void {
-        this.limpiarMediciones.emit(true)
+        //this.limpiarMediciones.emit(true)
     }
 
 

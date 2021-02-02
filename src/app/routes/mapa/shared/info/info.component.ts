@@ -219,10 +219,10 @@ export class InfoComponent implements OnInit {
         } else {
             this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = false;
         }
-        this.dataEnvioPredio['restricciones']['escuelas'] = typeof this.datosPredio.escuelas != 'undefined';
-        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = typeof this.datosPredio.edificios_gobierno != 'undefined';
-        this.dataEnvioPredio['restricciones']['centros_salud'] = typeof this.datosPredio.edificios_gobierno != 'undefined';
-        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = typeof this.datosPredio.cuerpos_agua != 'undefined';
+        this.dataEnvioPredio['restricciones']['escuelas'] = !!this.datosPredio.escuelas;
+        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = !!this.datosPredio.edificios_gobierno;
+        this.dataEnvioPredio['restricciones']['centros_salud'] = !!this.datosPredio.edificios_gobierno;
+        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = !!this.datosPredio.cuerpos_agua;
         //console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
