@@ -62,9 +62,8 @@ export class AppComponent implements OnInit, OnDestroy
         switch (this._token.get<any>().role) {
             case 0:
             case 1:
-                
-                    this._fuseNavigationService.setCurrentNavigation('user-nav');
                     this._fuseNavigationService.register('user-nav',navigationUser);
+                    this._fuseNavigationService.setCurrentNavigation('user-nav');
                 
                 break;
             case 2:

@@ -30,7 +30,8 @@ export class ResumenComponent implements OnInit {
   dialogRef;
   role;
   folio64;
-  cartaResponsiva;
+  cartaResponsiva='';
+  cartaResponsivaUp='';
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -59,7 +60,7 @@ export class ResumenComponent implements OnInit {
     formData.append("carta", "true");
     this._resumenService.uploadCarta(formData,this.folio).subscribe((r:any)=>{
    //   console.log(r);
-      this.cartaResponsiva = r.data;
+      this.cartaResponsivaUp = r.data;
     },e=>{
       console.error(e);
     });
@@ -122,8 +123,9 @@ export class ResumenComponent implements OnInit {
     if(event.cadenaFirmada!=0){
       this.cadena_firmada = event.cadenaFirmada;
     }
-    if(event.carta_responsiva!=0){
-      this.cartaResponsiva = event.carta_responsiva;
+    if(event.cartaResponsiva!=0){
+      console.log(event);
+      this.cartaResponsivaUp = event.carta_responsiva;
     }
   }
 
