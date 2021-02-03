@@ -308,10 +308,11 @@
                                         }}">
                                         <b>{{ item.description }}</b>
                                     </p>
-                                    <div class="doc">
-                                        <img src="assets/images/icons/ico-file.svg" />
-                                        <!--span>{{item.value}}</span-->
-                                        <span>documento.pdf</span>
+                                    <div class="doc" fxLayout="row" fxLayoutAlign="center center">
+                                        <a [href]="env+''+item.value" target="_blank">
+                                            <!--span>{{item.value}}</span-->
+                                            <span><img src="assets/images/icons/ico-file.svg" /> Ver documento</span>
+                                        </a>
                                     </div>
                                 </div>
                             </div>

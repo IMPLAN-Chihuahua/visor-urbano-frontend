@@ -94,7 +94,7 @@ export class RequisitosDialogComponent implements OnInit {
 
     ngOnInit(): void {
         if (this._data.action == "new") {
-          this.copilot.checkInit();
+          // this.copilot.checkInit();
         } else {
             this.modelRequsito = this._data.requisito;
             console.log(this.modelRequsito);

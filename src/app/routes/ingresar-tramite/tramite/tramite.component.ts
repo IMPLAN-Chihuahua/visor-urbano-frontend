@@ -6,6 +6,7 @@ import { of } from 'rxjs';
 import Swal from 'sweetalert2';
 import { catchError, map } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
@@ -16,7 +17,7 @@ export class TramiteComponent implements OnInit {
   progress: number = 0;
   mostrarbar:string  = null;
   @ViewChild('img') imagen;
-
+  env = environment.SERVER_ORIGIN;
   filterForm: FormGroup;
   filterForm_step2: FormGroup;
   filterForm_step3: FormGroup;
@@ -145,6 +146,8 @@ export class TramiteComponent implements OnInit {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("folio", folio);
+    console.log(file);
+    console.log(formData);
     this._campoDinamico.upload(formData, argument).pipe(
       map(event => {
         console.log(event.type);
@@ -267,8 +270,8 @@ export class TramiteComponent implements OnInit {
         this._campoDinamico.uploadData(this.getFormData(arrayValidated)).pipe()
           .subscribe(
             result => {
-              this.isExpanded2     = true;
-              
+              // this.isExpanded2     = true;
+              this.extandex(this.step_actual);
               Swal.fire({
                 title: 'Cambios Realizados!',
                 text: 'Se guardo correctamente',
@@ -297,7 +300,7 @@ export class TramiteComponent implements OnInit {
       });
 
     }
-
+    this.validarIngreso();
   }
   validateAll(filter_form) {
 

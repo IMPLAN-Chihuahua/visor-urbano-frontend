@@ -27,6 +27,12 @@ $typography: mat-typography-config( $font-family: 'Red Hat Display', $title: mat
 @import "src/app/routes/auth/register/register.theme";
 @import "src/app/routes/administrador/usuarios/usuarios.theme";
 // Define a mixin for easier access
+@import '~@ng-matero/extensions/theming';
+@mixin matero-admin-theme($theme) {
+    //@include material-extensions-theme($theme);
+    //@include custom-table-theme($theme);
+}
+
 @mixin components-theme($theme) {
     // Layout components
     @include chat-panel-theme($theme);
@@ -55,9 +61,38 @@ body.theme-default {
     @include fuse-core-theme($theme);
     // Apply the theme to the user components
     @include components-theme($theme);
+    @include matero-admin-theme($theme);
     // Generate Fuse color classes for primary, accent and warn colors
     $palettes: ( primary: $default-primary-palette, accent: $default-accent-palette, warn: $default-warn-palette);
     @include fuse-color-classes($palettes);
+    $is-dark-theme: map-get($theme, is-dark);
+    $background: map-get($theme, 'background');
+    $foreground: map-get($theme, 'foreground');
+    $row-hover-bg: mat-color($mat-indigo, 50);
+    $row-odd-bg: mat-color($mat-gray, 100);
+    $row-hover-bg-dark: mat-color($mat-blue-gray, 900);
+    $row-odd-bg-dark: lighten(mat-color($mat-gray, 900), 10%);
+    mtx-grid.mtx-grid {
+        .mat-table {
+            &.mat-table-striped {
+                .mat-row-odd {
+                    background-color: if($is-dark-theme, $row-odd-bg-dark, $row-odd-bg);
+                }
+            }
+            &.mat-table-hover {
+                .mat-row {
+                    &:hover {
+                        background-color: if($is-dark-theme, $row-hover-bg-dark, $row-hover-bg);
+                    }
+                }
+            }
+            .mat-row {
+                &.selected {
+                    background-color: if($is-dark-theme, $row-hover-bg-dark, $row-hover-bg);
+                }
+            }
+        }
+    }
 }
 
 // -----------------------------------------------------------------------------------------------------

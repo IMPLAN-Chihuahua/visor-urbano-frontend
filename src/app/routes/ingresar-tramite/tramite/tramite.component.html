@@ -32,7 +32,7 @@
                         <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
-                                    <div *ngIf="['nombre_dueno_negocio','nombre_dueno_negocio_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)" fxFlex="100">
+                                    <div *ngIf="['nombre_dueno_negocio','razon_social_dueno_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)" fxFlex="100">
                                         <H2>{{ item.description }}</H2>
                                     </div>
                                     <div [ngSwitch]="item.type" *ngIf="item.step==1" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
@@ -58,7 +58,7 @@
 
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img src="assets/images/icons/ico-file.svg">
                                                         <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
@@ -78,7 +78,7 @@
                                                         (change)="fileChangeEvent($event,item.name,i)" multiple>
                                                 </label>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img src="assets/images/icons/ico-file.svg">
                                                         <span>Archivo {{item.description}}</span></a>
                                                 </div>
                                             </div>
@@ -112,7 +112,7 @@
                                 </ng-container>
                             </div>
                             <br>
-                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                            <button mat-raised-button type="submit" color="primary">Continuar</button>
                         </form>
                     </div>
                 </div>
@@ -131,6 +131,9 @@
                         <form [formGroup]="filterForm_step2" class="filter-form w-100-p" (ngSubmit)="Submit(2,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
+                                    <div *ngIf="['nombre_propietario','razon_social'].includes(item.name)" fxFlex="100">
+                                        <H2>{{ item.description }}</H2>
+                                    </div>
                                     <div [ngSwitch]="item.type" *ngIf="item.step==2" fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                         <div *ngSwitchCase="'file'" class="vu" fxFlex="100">
                                             <div class="file">
@@ -148,7 +151,7 @@
                                                     <mat-progress-bar mode="buffer"></mat-progress-bar>
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img src="assets/images/icons/ico-file.svg">
                                                         <span>Archivo {{item.description}}</span></a>
                                                 </div>
                                             </div>
@@ -160,6 +163,7 @@
                                             </div>
 
                                         </div>
+
                                         <div *ngSwitchCase="'input'" class="vu">
                                             <mat-form-field appearance="outline">
                                                 <mat-label>{{item.description}}</mat-label>
@@ -202,7 +206,7 @@
                                     </div>
                                 </ng-container>
                             </div>
-                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                            <button mat-raised-button type="submit" color="primary">Continuar</button>
                         </form>
                     </div>
                 </div>
@@ -238,7 +242,7 @@
 
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img src="assets/images/icons/ico-file.svg">
                                                         <span>Archivo {{item.description}}</span></a>
                                                 </div>
                                                 <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)" class="alert">
@@ -286,8 +290,8 @@
                                                         (change)="fileChangeEvent($event,item.name,i)" multiple>
                                                 </label>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
-                                                        <span>Archivo item.description</span></a>
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img src="assets/images/icons/ico-file.svg">
+                                                        <span>Archivo ver archivo</span></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -305,7 +309,7 @@
                                     </div>
                                 </ng-container>
                             </div>
-                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                            <button mat-raised-button type="submit" color="primary">Continuar</button>
 
                         </form>
                     </div>
@@ -339,7 +343,7 @@
                                                     </label>
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img src="assets/images/icons/ico-file.svg">
                                                         <span>Archivo {{item.description}}</span></a>
                                                 </div>
                                                 <div *ngIf="filterForm_step4.controls[item.name].invalid && (filterForm_step4.controls[item.name].dirty || filterForm_step4.controls[item.name].touched || submitted)" class="alert">
@@ -369,7 +373,7 @@
                                                         (change)="fileChangeEvent($event,item.name,i)" multiple>
                                                 </label>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img src="assets/images/icons/ico-file.svg">
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img src="assets/images/icons/ico-file.svg">
                                                         <span>Archivo item.description</span></a>
                                                 </div>
                                             </div>
@@ -399,7 +403,7 @@
                                 </ng-container>
                             </div>
 
-                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                            <button mat-raised-button type="submit" color="primary">Continuar</button>
                         </form>
                     </div>
                 </div>

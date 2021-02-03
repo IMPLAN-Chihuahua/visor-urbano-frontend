@@ -59,6 +59,9 @@ export class InfoComponent implements OnInit {
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
+            // console.log(this.datosPredio);
+            // console.log(this.datosPredio.cuerpos_agua==="");
+            // console.log(this.datosPredio.cuerpos_agua ? "con info":"sin info");
     }
 
     cancelarTramite() {
@@ -219,10 +222,10 @@ export class InfoComponent implements OnInit {
         } else {
             this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = false;
         }
-        this.dataEnvioPredio['restricciones']['escuelas'] = !!this.datosPredio.escuelas;
-        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = !!this.datosPredio.edificios_gobierno;
-        this.dataEnvioPredio['restricciones']['centros_salud'] = !!this.datosPredio.edificios_gobierno;
-        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = !!this.datosPredio.cuerpos_agua;
+        this.dataEnvioPredio['restricciones']['escuelas'] =  Object.entries(this.datosPredio.escuelas).length > 0 ? true: false;
+        this.dataEnvioPredio['restricciones']['edificios_gobierno'] =Object.entries(this.datosPredio.edificios_gobierno).length > 0 ? true: false; 
+        this.dataEnvioPredio['restricciones']['centros_salud'] =Object.entries(this.datosPredio.centros_salud).length > 0 ? true: false;
+        this.dataEnvioPredio['restricciones']['cuerpos_agua'] =Object.entries(this.datosPredio.cuerpos_agua).length > 0 ? true: false; 
         //console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
