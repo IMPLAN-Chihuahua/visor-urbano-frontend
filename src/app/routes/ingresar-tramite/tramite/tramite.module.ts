@@ -19,10 +19,11 @@ import { ResumenComponent } from './resumen/resumen.component';
 import { FirmarComponent } from './shared/firmar/firmar.component';
 import { ResumenTramiteComponent } from './shared/resumen-tramite/resumen-tramite.component';
 import { ResumenGuard } from './resumen/resumen.guard';
+import { IniciarTramiteGuard } from './iniciar-tramite/iniciar-tramite.guard';
 
 
 const routes: Routes = [
-  { path: 'nuevo-tramite/:folio', component: TramiteComponent },
+  { path: 'nuevo-tramite/:folio', component: TramiteComponent ,canActivate:[IniciarTramiteGuard]},
   { path: 'iniciar-tramite', component: IniciarTramiteComponent },
   { path: 'iniciar-tramite/:folio', component: IniciarTramiteComponent },
   { path: 'lista', component: ListaComponent  },
