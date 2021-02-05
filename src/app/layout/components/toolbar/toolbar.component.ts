@@ -11,6 +11,9 @@ import { navigation } from 'app/navigation/navigation';
 import { LocalStorageService } from '@shared/services/storage.service';
 import { TokenService } from '@core/authentication/token.service';
 import { SettingsService } from '@core/settings.service';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogCambiarContrasenaComponent} from 'app/routes/auth/dialog-cambiar-contrasena/dialog-cambiar-contrasena.component';
+
 import Swal from 'sweetalert2';
 
 @Component({
@@ -47,7 +50,9 @@ export class ToolbarComponent implements OnInit, OnDestroy
         private _translateService: TranslateService,
         private _store: LocalStorageService,
         private token: TokenService,
-        private settings: SettingsService
+        private settings: SettingsService,
+        public dialog: MatDialog,
+
     )
     {
         this.user = this._store.get('usr');
@@ -187,5 +192,10 @@ export class ToolbarComponent implements OnInit, OnDestroy
 
         // Use the selected language for translations
         this._translateService.use(lang.id);
+    }
+    openDialogContrasena(){
+        this.dialog.open(DialogCambiarContrasenaComponent,{
+     
+        });
     }
 }
