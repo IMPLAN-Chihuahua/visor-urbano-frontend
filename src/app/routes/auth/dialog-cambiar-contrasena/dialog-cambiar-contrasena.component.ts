@@ -68,7 +68,7 @@ export class DialogCambiarContrasenaComponent implements OnInit {
           confirmButtonText: 'Ok'
         });
         this.dialogRef.close();
-        this.router.navigateByUrl('/login');
+        //this.router.navigateByUrl('/login');
 
       },
       error => {
