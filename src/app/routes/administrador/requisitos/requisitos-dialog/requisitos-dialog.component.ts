@@ -48,6 +48,15 @@ export class RequisitosDialogComponent implements OnInit {
     public action: string;
     public dialogTitle: string;
     errors = [];
+    btnCss = {
+      'background-color': '#70CE68',
+       'color': 'white' 
+    };
+    btnCssCancel = {
+      'background-color': 'red',
+       'color': 'white' 
+    };
+  
     @ViewChild("errorsdiv") errorDiv: ElementRef;
 
     constructor(

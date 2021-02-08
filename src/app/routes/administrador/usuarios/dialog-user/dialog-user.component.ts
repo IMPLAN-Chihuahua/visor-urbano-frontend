@@ -9,6 +9,11 @@ import { UserAdmin } from '../../../../models/administrador/useradmin';
   styleUrls: ['./dialog-user.component.scss']
 })
 export class DialogUserComponent implements OnInit {
+  btnCss = {
+    'background-color': '#70CE68',
+     'color': 'white' 
+  };
+
 
   constructor(
     public matDialogRef: MatDialogRef<DialogUserComponent>,
