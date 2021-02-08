@@ -14,9 +14,9 @@ export class IniciarTramiteComponent implements OnInit {
 
   constructor( public dialog: MatDialog,private tramiteService: IniciarTramiteService,
      private route2: Router, private route:ActivatedRoute,private splash: FuseSplashScreenService) {
-       console.log(route);
+      
       let folio2 = this.route.snapshot.params.folio;
-      console.log(folio2);
+      
       if(folio2){
        this.folio = atob(folio2);
       }else{
@@ -42,17 +42,17 @@ export class IniciarTramiteComponent implements OnInit {
     this.tramiteService.actualizarUsuario(id)
     .subscribe(resp=>{   
    
-      console.log(resp);
+    
     })
   }
   validarFolio(){
 
-    console.log(this.folio);
+  
     let request = this.tramiteService.existeFolio(this.folio);
     this.splash.show();
     request.subscribe((res: any) => {
 
-      console.log(res);
+     
       this.splash.hide();
       if (res.data.length>0) {
           // Swal.fire({

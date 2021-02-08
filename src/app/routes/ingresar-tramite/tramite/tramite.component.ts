@@ -6,8 +6,10 @@ import { of } from 'rxjs';
 import Swal from 'sweetalert2';
 import { catchError, map } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ResumenService } from 'app/services/tramite/resumen.service';
 import { environment } from '@env/environment';
 @Component({
+
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
   styleUrls: ['./tramite.component.scss', '../formulario-vu.scss']
@@ -37,13 +39,14 @@ export class TramiteComponent implements OnInit {
   isExpanded3     = false;
   isExpanded4     = false;
   formCompleted   = false;
+  step1_propietarios = false;
+  folio           =   '';
   filterFields: any[];
   questions2: [];
   submitted = false;
   imageContainer = [];
   imageChangedEvent: any = {};
   croppedImage: any = {};
-
   campos: string[] = [];
   camposFile: string[] = [];
   constructor(private HttpClient: HttpClient,
@@ -52,6 +55,7 @@ export class TramiteComponent implements OnInit {
     private _campoDinamico: CamposTramiteServiceService,
     private cd: ChangeDetectorRef,
     private route2: Router,
+    private _resumenService: ResumenService,
     private activatedRoute: ActivatedRoute) {
     this.filterForm_step2 = this.fb.group({
       test: [null]
@@ -87,10 +91,12 @@ export class TramiteComponent implements OnInit {
             this.step4_completed = false;
           }
         });
+        this.folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
         this.filterForm = this.generateFilterForm(1);
         this.filterForm_step2 = this.generateFilterForm(2);
         this.filterForm_step4 = this.generateFilterForm(4);
         this.filterForm_step3 = this.generateFilterForm(3);
+        this.getInfoConsultaRequisitos();
       },
       error => {
       }
@@ -236,7 +242,7 @@ export class TramiteComponent implements OnInit {
   }
 
   Submit(step, event): void {
-
+  
     event.preventDefault();
     var filter_form = null;
     var valido = false
@@ -244,6 +250,9 @@ export class TramiteComponent implements OnInit {
     if (step == 1) {
       filter_form      = this.filterForm.value;   
       valido           = this.filterForm.valid;
+      if(this.step1_propietarios){
+        valido = true;
+      }
       this.step_actual = 1;
     }
     if (step == 2) {
@@ -347,6 +356,20 @@ export class TramiteComponent implements OnInit {
     return baseForm;
   }
 
+  getInfoConsultaRequisitos(){
+    this._resumenService.getInfoTramite(atob(this.folio)).subscribe(
+      (r:any)=>{
+        if(r.data['info'].tipo_persona == 'Fiísca'  && r.data['info'].caracter_solicitante == 'Propietario' ){
+                this.step1_propietarios = true;
+        }else{
+                this.step1_propietarios = false;
+        }
+        
+      },e=>{
+        console.error(e);
+      }
+    );
+  }
   /*generateFormGroup(baseForm: FormGroup, field): FormGroup {
     var disabled = false;
       if (field.group) {
