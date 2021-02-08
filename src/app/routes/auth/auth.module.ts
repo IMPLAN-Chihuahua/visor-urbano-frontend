@@ -14,6 +14,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { ChangePasswordComponent } from './change-password/change-password.component';
+import { DialogCambiarContrasenaComponent } from './dialog-cambiar-contrasena/dialog-cambiar-contrasena.component';
 
 const routes = [
     {
@@ -31,6 +32,10 @@ const routes = [
     {
         path     : 'changePassword',
         component: ChangePasswordComponent
+    },
+    {
+        path     : 'CambiarContrasena',
+        component: DialogCambiarContrasenaComponent
     }
 ];
 
@@ -39,7 +44,8 @@ const routes = [
         RegisterComponent,
         LoginComponent,
         RecuperarComponent,
-        ChangePasswordComponent
+        ChangePasswordComponent,
+        DialogCambiarContrasenaComponent
     ],
     imports     : [
         RouterModule.forChild(routes),
@@ -55,7 +61,8 @@ const routes = [
         RegisterComponent,  
         LoginComponent,
         RecuperarComponent,
-        ChangePasswordComponent
+        ChangePasswordComponent,
+        DialogCambiarContrasenaComponent
     ]
 })
 
