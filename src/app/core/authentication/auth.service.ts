@@ -59,7 +59,7 @@ export class AuthService {
     };
       console.log(currentPassword,passwordConfirm,httpOptions);
 
-      return this.http.post<any>(environment.SERVER_ORIGIN + 'validar', {currentPassword: currentPassword, passwordConfirm: passwordConfirm},httpOptions)
+      return this.http.post<any>(environment.SERVER_ORIGIN + 'cambiarContrasena', {currentPassword: currentPassword, passwordConfirm: passwordConfirm},httpOptions)
           .pipe(
             tap((token: any) => {
               return token.data
