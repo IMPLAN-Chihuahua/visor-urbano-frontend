@@ -147,16 +147,15 @@ export class TramiteComponent implements OnInit {
     this.route2.navigate([`tramite/resumen/${folio}`])
   }
   uploadFile(file, argument) {
-    console.log(argument);
+   
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     const formData = new FormData();
     formData.append("file", file);
     formData.append("folio", folio);
-    console.log(file);
-    console.log(formData);
+ 
     this._campoDinamico.upload(formData, argument).pipe(
       map(event => {
-        console.log(event.type);
+       
         switch (event.type) {
           case HttpEventType.Sent:
             console.log('Request has been made!');
@@ -312,15 +311,18 @@ export class TramiteComponent implements OnInit {
     this.validarIngreso();
   }
   validateAll(filter_form) {
-
-
     return new Promise((resolve, reject) => {
       let allValues = filter_form
       Object.keys(filter_form).forEach((key, index) => {
+       
         if (this.imageContainer[key]) {
+         
           allValues[key] = null;
+          delete allValues[key]; 
+        
         }
-        if (Object.keys(allValues).length - 1 == index) {
+        if(Object.keys(allValues).length - 1 == index) {
+       
           resolve(allValues)
         }
       });
@@ -394,7 +396,7 @@ export class TramiteComponent implements OnInit {
   }
 
   extandex(step){
-    console.log(step);
+  
     step = step +1;
     if(step ==5 ){
       step =4;
@@ -403,7 +405,7 @@ export class TramiteComponent implements OnInit {
     var max2 = ( step == 2  ) ? true : false ;
     var max3 = ( step == 3  ) ? true : false ;
     var max4 = ( step == 4  ) ? true : false ;
-    console.log(max1,max2,max3,max4);
+ 
     this.isExpanded1     = max1;
     this.isExpanded2     = max2;
     this.isExpanded3     = max3;
