@@ -19,10 +19,10 @@ import { MaterialModule } from '../../material.module';
 
 const routes = [
   {
-      path     : ''
+      path     : 'notificaciones/list',
   },
   {
-      path     : 'detalle/:id/:type'
+      path     : 'notificaciones/detalle/:id/:type'
   },
 ]
 
@@ -45,7 +45,7 @@ const routes = [
   
   ],
   exports: [
-    ,
+    
     MatToolbarModule,
     MatButtonModule,
     MatIconModule,
