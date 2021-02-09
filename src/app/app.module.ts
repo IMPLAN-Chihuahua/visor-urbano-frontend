@@ -26,6 +26,7 @@ import { DefaultInterceptor } from './core/interceptors/default.interceptor';
 import { AngularOpenlayersModule } from 'ngx-openlayers';
 import { MapaModule } from './routes/mapa/mapa.module';
 import { AuthModule } from './routes/auth/auth.module';
+import { NotificacionesModule } from './routes/notificaciones/notificaciones.module';
 
 const routerOptions: ExtraOptions = {
     anchorScrolling: "enabled",
@@ -92,6 +93,7 @@ const appRoutes: Routes = [
         //extensions
         MaterialExtensionsModule,
         ScrollToModule.forRoot(),
+        NotificacionesModule,
     ],
     bootstrap: [
         AppComponent
