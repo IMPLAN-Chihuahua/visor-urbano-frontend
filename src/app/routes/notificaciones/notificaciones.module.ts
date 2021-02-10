@@ -24,19 +24,25 @@ import { ListComponent } from './list/list.component';
 import { NotificacionesComponent } from './notificaciones.component';
 import { NotificacionesDialogComponent } from './notificaciones-dialog/notificaciones-dialog.component';
 
+import { DetalleComponent } from './detalle/detalle.component';
 
 
 
 
 
 const routes = [
+
   {
       path     : 'notificaciones/list', component: NotificacionesComponent
-  }
+  },
 
  /* {
       path     : 'notificaciones/detalle/:id/:type'
   },*/
+   //   path     : 'notificaciones/detalle/:id/:type',
+  {path :'notificaciones/detalle',
+      component: DetalleComponent
+  },
 ]
 
 @NgModule({
@@ -44,7 +50,8 @@ const routes = [
 
   ListComponent,
   NotificacionesComponent,
-  NotificacionesDialogComponent],
+  NotificacionesDialogComponent,
+  DetalleComponent],
   imports: [
     RouterModule.forChild(routes),
     CommonModule,

@@ -16,14 +16,18 @@ import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 
 import { TramitesComponent } from './tramites.component';
 import { ListComponent } from './list/list.component';
+import { RevisionComponent } from './revision/revision.component';
+import { ResumenTramiteComponent } from '../ingresar-tramite/tramite/shared/resumen-tramite/resumen-tramite.component';
+import { ResumenTramiteRevisionComponent } from './resumen/resumen-tramite-revision.component';
 
 
 const routes = [
-  { path: '', component: TramitesComponent }
+  { path: '', component: TramitesComponent },
+  { path: 'revision/:folio', component: RevisionComponent }
 ];
 
 @NgModule({
-  declarations: [TramitesComponent, ListComponent],
+  declarations: [TramitesComponent, ListComponent, RevisionComponent,ResumenTramiteRevisionComponent],
   imports: [
         CommonModule,
         TranslateModule,
