@@ -12,24 +12,25 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { MatListModule } from '@angular/material/list';
 import { MaterialModule } from '../../material.module';
+import { DetalleComponent } from './detalle/detalle.component';
 
 
 
 
 
 const routes = [
+
   {
-      path     : 'notificaciones/list',
-  },
-  {
-      path     : 'notificaciones/detalle/:id/:type'
+   //   path     : 'notificaciones/detalle/:id/:type',
+      path :'notificaciones/detalle',
+      component: DetalleComponent
   },
 ]
 
 @NgModule({
   declarations: [
 
-  ],
+  DetalleComponent],
   imports: [
     RouterModule.forChild(routes),
     CommonModule,
