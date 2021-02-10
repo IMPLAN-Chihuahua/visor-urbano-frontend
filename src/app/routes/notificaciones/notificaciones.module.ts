@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
+
 import { CommonModule } from '@angular/common';
 
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -10,8 +11,19 @@ import { FlexLayoutModule, GridModule } from '@angular/flex-layout';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
+import { NgxCopilotModule } from  'ngx-copilot';
+import { NgxDatatableModule } from '@swimlane/ngx-datatable';
+import { MtxGridModule } from '@ng-matero/extensions/data-grid';
+import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
+
+
+
 import { MatListModule } from '@angular/material/list';
 import { MaterialModule } from '../../material.module';
+import { ListComponent } from './list/list.component';
+import { NotificacionesComponent } from './notificaciones.component';
+import { NotificacionesDialogComponent } from './notificaciones-dialog/notificaciones-dialog.component';
+
 
 
 
@@ -19,17 +31,20 @@ import { MaterialModule } from '../../material.module';
 
 const routes = [
   {
-      path     : 'notificaciones/list',
-  },
-  {
+      path     : 'notificaciones/list', component: NotificacionesComponent
+  }
+
+ /* {
       path     : 'notificaciones/detalle/:id/:type'
-  },
+  },*/
 ]
 
 @NgModule({
   declarations: [
 
-  ],
+  ListComponent,
+  NotificacionesComponent,
+  NotificacionesDialogComponent],
   imports: [
     RouterModule.forChild(routes),
     CommonModule,
@@ -37,12 +52,18 @@ const routes = [
     MatButtonModule,
     MatIconModule,
     MatGridListModule,
+    MatGridListModule,
+    MtxGridModule,
+    NgxCopilotModule,
+    NgxDatatableModule,
 
     BrowserAnimationsModule,
     FlexLayoutModule,
     MaterialModule,
-    MatListModule
+    MatListModule,
+    ScrollToModule.forRoot(),
   
+
   ],
   exports: [
     
@@ -53,7 +74,7 @@ const routes = [
 
     BrowserAnimationsModule,
     FlexLayoutModule,
-    MatListModule
+    MatListModule, 
   ]
 })
 
