@@ -17,6 +17,7 @@ import { NotificacionesDialogComponent } from '../notificaciones-dialog/notifica
 export class ListComponent implements OnInit {
 
   columns: MtxGridColumn[] = [];
+  datos: any;
 
 
     list = [];
@@ -72,10 +73,8 @@ export class ListComponent implements OnInit {
         const dialogRef = this.dialog.open(NotificacionesDialogComponent, {
           
           });
-          let datos = this.getData();
-          console.log(datos);
-
-          return datos;
+         
+          //return datos;
 
     
     }
