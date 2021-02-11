@@ -1,15 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 
 @Component({
-  selector: 'app-capas-municipio',
-  templateUrl: './capas-municipio.component.html',
-  styleUrls: ['./capas-municipio.component.scss']
+    selector: 'app-capas-municipio',
+    templateUrl: './capas-municipio.component.html',
+    styleUrls: ['./capas-municipio.component.scss']
 })
 export class CapasMunicipioComponent implements OnInit {
 
-  constructor() { }
+    constructor() {
+    }
 
-  ngOnInit(): void {
-  }
+    ngOnInit(): void {
+    }
+
+    newCapa() {
+        console.log("newCapa")
+    }
 
 }
