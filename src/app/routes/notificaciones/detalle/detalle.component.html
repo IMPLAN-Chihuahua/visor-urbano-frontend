@@ -19,8 +19,6 @@
 
     <!-- CONTENT -->
     <div class="content p-24" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
-
-
         <div class="cabeza row" fxLayout="row" fxLayoutAlign="center center" fxLayout.gt-xs="row">
             <div class="giro" fxFlex="70%" style="float: left">
                 <p>
@@ -44,13 +42,12 @@
                 </p>
             </div>
         </div>
-
         <div class="cuerpo">
             <div class="info">
                 <div id="informacion-general">
                     <div class="informacion" fxLayout="row">
-                        <img class="ico" src="assets/images/icons/ico-predio.svg" />
-                        <h3>Información Notificacion</h3>
+                        <img class="ico" src="assets/images/icons/ico-notificacion.svg" />
+                        <h3>Información de la notificación</h3>
                     </div>
                     <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loading">
                         <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
@@ -113,7 +110,7 @@
                                         </div>
                                     </div>
                                 </div>
-                               
+
                             </div>
                         </div>
                     </div>
@@ -126,7 +123,7 @@
                     <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                         <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
                     </div>
-                    <div class="m-28" >
+                    <div class="m-28">
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
                             <ng-container *ngFor="let item of campos_dinamicos">
                                 <div [ngSwitch]="item.type" *ngIf="item.step == 3 && item.type != 'file'" fxFlex="33">
@@ -141,85 +138,71 @@
                                         <p class="ellipsis">
                                             <b>{{ item.description }}: </b>
                                             <br>
-                                            <span class="font-weight-100">  {{radioOption(item)}}  </span>
+                                            <span class="font-weight-100"> {{radioOption(item)}} </span>
                                         </p>
                                     </div>
                                     <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
                                         <p class="ellipsis">
                                             <b>{{ item.description }}: </b>
                                             <br>
-                                            <span class="font-weight-100">  {{radioOption(item)}}  </span>
+                                            <span class="font-weight-100"> {{radioOption(item)}} </span>
                                         </p>
                                     </div>
                                 </div>
                             </ng-container>
                         </div>
                         <br />
-                      
+
                     </div>
-                </div> 
+                </div>
             </div>
         </div>
         <div class="cuerpo">
             <div id="firmaElectronica" *ngIf="!loading">
-               
                 <div class="firmaDiv">
                     <div id="paper">
-                    <embed src="http://localhost/sistema-de-roles-/public/consulta_requisitos/requisitos/MS0xLzIwMjE=/MQ==" 
-                    style="width: 400px; height: 500px; margin-left: 28%;"  
-                    type="application/pdf">
+                        <embed
+                            src="http://localhost/sistema-de-roles-/public/consulta_requisitos/requisitos/MS0xLzIwMjE=/MQ=="
+                            style="width: 400px; height: 500px; margin-left: 28%;" type="application/pdf">
+                    </div>
                 </div>
-                </div>
-              
-              
             </div>
         </div>
-        
+
         <div class="cuerpo">
             <div id="firmaElectronica" *ngIf="!loading">
                 <div class="informacion mt-28" fxLayout="row">
-                    <img class="icon"  src="assets/images/icons/ico-comments.svg" />
+                    <img class="icon" src="assets/images/icons/ico-comments.svg" />
                     <h3> Comentarios</h3>
                 </div>
                 <div class="firmaDiv" *ngIf="role==1">
-
-                  
-
-                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
+                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada!=''"
+                        [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
                         <div>
                             <p class="" style="padding-top: 15px"><b>Cadena Firmada</b></p>
                         </div>
                         <div fxLayout="row">
                             <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
                             <p class="accent-300-fg" style="overflow-wrap: anywhere;"><b> {{cadena_firmada}} </b></p>
-
                         </div>
                     </div>
                 </div>
-              
-                <div class="ventanilla mt-44" *ngIf="role>1" fxLayout="column" fxLayoutAlign="center center">
-                
 
-                    <textarea matInput
-                    cdkTextareaAutosize
-                    #autosize="cdkTextareaAutosize"
-                    cdkAutosizeMinRows="10"
-                    cdkAutosizeMaxRows="100"></textarea>
+                <div class="ventanilla mt-44" *ngIf="role>1" fxLayout="column" fxLayoutAlign="center center">
+
+                    <textarea matInput cdkTextareaAutosize #autosize="cdkTextareaAutosize" cdkAutosizeMinRows="10"
+                        cdkAutosizeMaxRows="60"></textarea>
 
                 </div>
             </div>
-           
-
             <div class="botones" fxLayout="row" *ngIf="!loading">
-                <div class="regresarbtn" style="cursor: pointer;" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex *ngIf="(role ==1 && cadena_firmada=='') || (role>1 && cartaResponsivaUp=='')">
+                <div class="regresarbtn" style="cursor: pointer;" fxLayout="column"
+                    fxLayoutAlign.gt-xs="space-between center" fxFlex
+                    *ngIf="(role ==1 && cadena_firmada=='') || (role>1 && cartaResponsivaUp=='')">
                     <a class="link" routerLink="/tramite/nuevo-tramite/{{folio64}}">Finalizar</a>
-
                 </div>
-
-           
             </div>
         </div>
-
         <!-- / CONTENT -->
     </div>
 </div>
