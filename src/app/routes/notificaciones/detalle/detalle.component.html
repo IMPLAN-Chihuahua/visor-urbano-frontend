@@ -118,38 +118,37 @@
                         </div>
                     </div>
                 </div>
-                <div id="informacion-propietario" *ngIf="!loadingCampos">
+                <div id="informacion-predio" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
-                        <img class="ico" src="assets/images/icons/ico_predio.svg" />
+                        <img class="ico" src="assets/images/icons/ico-predio.svg" />
                         <h3>Información del Predio</h3>
                     </div>
                     <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                         <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
                     </div>
-                    <div class="m-28" *ngIf="!loadingCampos">
+                    <div class="m-28" >
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
-                            <ng-container >
-                              
-                                <div  fxFlex="33">
-                                    <div class="arch"  style="display: inline-block">
+                            <ng-container *ngFor="let item of campos_dinamicos">
+                                <div [ngSwitch]="item.type" *ngIf="item.step == 3 && item.type != 'file'" fxFlex="33">
+                                    <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
                                         <p class="ellipsis" [matTooltip]="item.value">
-                                            <b>Superficie de la actividad a solicitar: </b>
+                                            <b>{{ item.description }}: </b>
                                             <br>
-                                            <span class="font-weight-100">123</span>
+                                            <span class="font-weight-100">{{ item.value }}</span>
                                         </p>
                                     </div>
-                                    <div class="arch"  style="display: inline-block">
+                                    <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
                                         <p class="ellipsis">
-                                            <b>Tipo de persona que solicita: </b>
+                                            <b>{{ item.description }}: </b>
                                             <br>
-                                            <span class="font-weight-100">  32  </span>
+                                            <span class="font-weight-100">  {{radioOption(item)}}  </span>
                                         </p>
                                     </div>
-                                    <div class="arch"  style="display: inline-block">
+                                    <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
                                         <p class="ellipsis">
-                                            <b>detalle: </b>
+                                            <b>{{ item.description }}: </b>
                                             <br>
-                                            <span class="font-weight-100">    </span>
+                                            <span class="font-weight-100">  {{radioOption(item)}}  </span>
                                         </p>
                                     </div>
                                 </div>
@@ -157,9 +156,108 @@
                         </div>
                         <br />
                       
-                        
                     </div>
                 </div>
+               
+            </div>
+        </div>
+
+        <div class="cuerpo">
+            <div id="firmaElectronica" *ngIf="!loading">
+                <div class="informacion mt-28" fxLayout="row">
+                    <img class="icon" src="assets/images/icons/ico-sign.svg" />
+                    <h3> {{role>1 ? 'Enviar tramite' : 'Firma Electronica' }} </h3>
+                </div>
+                <div class="firmaDiv">
+
+                
+                    <embed src="http://localhost/sistema-de-roles-/public/consulta_requisitos/requisitos/MS0xLzIwMjE=/MQ==" 
+                    style="width: 100%;height: 500px" 
+                    type="application/pdf">
+                
+                  
+                </div>
+              
+                <div class="ventanilla mt-44" *ngIf="role>1" fxLayout="column" fxLayoutAlign="center center">
+                   
+
+                  
+                  
+                  
+                </div>
+            </div>
+        </div>
+        
+        <div class="cuerpo">
+            <div id="firmaElectronica" *ngIf="!loading">
+                <div class="informacion mt-28" fxLayout="row">
+                    <img class="icon" src="assets/images/icons/ico-sign.svg" />
+                    <h3> {{role>1 ? 'Enviar tramite' : 'Firma Electronica' }} </h3>
+                </div>
+                <div class="firmaDiv" *ngIf="role==1">
+
+                    <div class="firma">
+                        <p><b> Cadena Original a Firmar</b></p>
+                        <span style="overflow-wrap: anywhere;">{{cadena}}</span>
+                    </div>
+
+                    <div class="firmabtn" fxLayout="column" fxLayoutAlign="space-evenly center" *ngIf="cadena_firmada==''">
+                        <button mat-raised-button class="button-visor-cancel" fxFlex="100">
+                            No tengo firma electrónica
+                        </button>
+                        <button (click)="openFirma()" mat-raised-button class="button-visor-confirm" fxFlex="100">
+                            <mat-icon>lock</mat-icon>
+                            Firmar solicitud
+                        </button>
+                    </div>
+
+                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
+                        <div>
+                            <p class="" style="padding-top: 15px"><b>Cadena Firmada</b></p>
+                        </div>
+                        <div fxLayout="row">
+                            <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
+                            <p class="accent-300-fg" style="overflow-wrap: anywhere;"><b> {{cadena_firmada}} </b></p>
+
+                        </div>
+                    </div>
+                </div>
+              
+                <div class="ventanilla mt-44" *ngIf="role>1" fxLayout="column" fxLayoutAlign="center center">
+                    <div fxFlex="100">
+                        <H2>Descargar y adjuntar carta responsiva </H2>
+                    </div>
+                    <button mat-raised-button class="button-visor-download" *ngIf="cartaResponsivaUp==''" (click)="carta()" fxFlex="30">
+                        <mat-icon><img src="assets/icons/visor/ico-descargar.svg"></mat-icon>
+                        Descargar
+                    </button>
+
+                    <div class="file w-300 mt-12" fxFlex="50" *ngIf="cartaResponsivaUp==''">
+                        <span class=ellipsis>Adjuntar carta responsiva</span><br />
+                        <div fxLayout="row">
+                            <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
+                            <label fxFlex="90%">
+                                <input type="file" (change)="subirCarta($event)"
+                                class="vu-file-upload"
+                                data-max-size="2048"
+                                accept=".pdf">
+                            </label>
+                        </div>
+                    </div>
+                    {{cartaResponsivaUp}}
+                   
+
+                </div>
+            </div>
+           
+
+            <div class="botones" fxLayout="row" *ngIf="!loading">
+                <div class="regresarbtn" style="cursor: pointer;" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex *ngIf="(role ==1 && cadena_firmada=='') || (role>1 && cartaResponsivaUp=='')">
+                    <a class="link" routerLink="/tramite/nuevo-tramite/{{folio64}}">Regresar a Editar</a>
+
+                </div>
+
+           
             </div>
         </div>
 
