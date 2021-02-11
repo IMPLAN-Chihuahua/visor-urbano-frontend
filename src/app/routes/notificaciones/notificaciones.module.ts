@@ -21,8 +21,8 @@ import { DetalleComponent } from './detalle/detalle.component';
 const routes = [
 
   {
-   //   path     : 'notificaciones/detalle/:id/:type',
-      path :'notificaciones/detalle',
+     //path     : 'notificaciones/detalle/:id/:type',
+      path :'notificaciones/detalle/:folio',
       component: DetalleComponent
   },
 ]
@@ -38,7 +38,6 @@ const routes = [
     MatButtonModule,
     MatIconModule,
     MatGridListModule,
-
     BrowserAnimationsModule,
     FlexLayoutModule,
     MaterialModule,
@@ -51,7 +50,6 @@ const routes = [
     MatButtonModule,
     MatIconModule,
     MatGridListModule,
-
     BrowserAnimationsModule,
     FlexLayoutModule,
     MatListModule
