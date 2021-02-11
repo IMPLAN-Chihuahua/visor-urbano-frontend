@@ -6,9 +6,6 @@ import { MatDialog } from "@angular/material/dialog";
 import { NotificacionesDialogComponent } from '../notificaciones-dialog/notificaciones-dialog.component';
 
 
-
-
-
 @Component({
   selector: 'notificaciones-list',
   templateUrl: './list.component.html',
@@ -17,11 +14,15 @@ import { NotificacionesDialogComponent } from '../notificaciones-dialog/notifica
 export class ListComponent implements OnInit {
 
   columns: MtxGridColumn[] = [];
-  datos: any;
+  datos: [];
+  selectedRow;
+  HighlightRow : Number;  
 
 
     list = [];
     total = 0;
+    index = 0;
+
     isLoading = true;
     page = 0;
     editId = 0;
@@ -32,7 +33,7 @@ export class ListComponent implements OnInit {
     dialogRef;
 
     constructor(
-        private _listado: NotificacionesService,
+        public _listado: NotificacionesService,
         public dialog: MatDialog,
 
     ) {}
@@ -68,18 +69,21 @@ export class ListComponent implements OnInit {
     };
 
  
-    verNotificacion(){
+   /* verNotificacion(index): void {
 
         const dialogRef = this.dialog.open(NotificacionesDialogComponent, {
-          
-          });
-         
-          //return datos;
+        
+        });
+        this._listado.getData(this.page).subscribe(
+            (res: any) => {
 
-    
-    }
+             this.datos = res.data.data;
+             console.log( this.datos);
 
-       
+            });
+        }*/
+            
+      
 
     
     getEstado(data) {

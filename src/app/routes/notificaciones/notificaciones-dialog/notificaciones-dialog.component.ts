@@ -19,6 +19,9 @@ export class NotificacionesDialogComponent implements OnInit {
   action:string;
   local_data:any;
 
+  folio = '83-1/2021';
+  municipio ='Chapala';
+
   constructor(public dialogRef: MatDialogRef<any>,) {
 
    }
@@ -27,6 +30,7 @@ export class NotificacionesDialogComponent implements OnInit {
     this.dialogRef.updateSize('35%', '75%');
 
   }
+  
 
   
 
