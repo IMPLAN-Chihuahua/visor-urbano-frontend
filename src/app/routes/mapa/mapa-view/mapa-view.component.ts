@@ -38,8 +38,6 @@ export class MapaViewComponent implements OnInit {
     nombre: string;
     popUp: ol.Overlay;
 
-    algo: ol.Observable;
-
     private mediaSub: Subscription;
 
     constructor(
@@ -98,7 +96,6 @@ export class MapaViewComponent implements OnInit {
     prediocoord: any;
     direccionInput: boolean = true;
     capasMunicipio: Observable<CapaMapa[]>;
-    capasWMS: CapaWMS[] = [];
     construccionCoords = [];
     datosPredio: any = {
         localidad: {},

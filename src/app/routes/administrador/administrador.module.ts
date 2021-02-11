@@ -29,6 +29,8 @@ import { MunicipioFormComponent } from './municipios/municipio-form/municipio-fo
 import { DialogUserRoleComponent } from './usuarios/dialog-user-role/dialog-user-role.component';
 import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 import { MtxLoaderModule } from '@ng-matero/extensions';
+import { CapasMunicipioComponent } from './capas-municipio/capas-municipio.component';
+import { CapasMunicipioListComponent } from './capas-municipio/capas-municipio-list/capas-municipio-list.component';
 
 const routes = [
     {
@@ -55,6 +57,10 @@ const routes = [
         path     : 'requisitos',
         component: RequisitosComponent
     },
+    {
+        path     : 'capas-municipio',
+        component: CapasMunicipioComponent
+    },
 
 ];
 
@@ -74,6 +80,8 @@ const routes = [
         DialogMunicipioComponent,
         MunicipioFormComponent,
         DialogUserRoleComponent,
+        CapasMunicipioComponent,
+        CapasMunicipioListComponent,
         
     ],
     imports     : [
