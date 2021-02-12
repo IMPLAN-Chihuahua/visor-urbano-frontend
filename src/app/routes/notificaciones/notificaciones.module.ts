@@ -26,27 +26,18 @@ import { NotificacionesDialogComponent } from './notificaciones-dialog/notificac
 
 import { DetalleComponent } from './detalle/detalle.component';
 
-
-
-
-
 const routes = [
-
   {
       path     : 'notificaciones/list', component: NotificacionesComponent
-  },
-
- 
+  }, 
    //   path     : 'notificaciones/detalle/:id/:type',
   {
     path :'notificaciones/detalle/:folio',
       component: DetalleComponent
   },
 ]
-
 @NgModule({
   declarations: [
-
   ListComponent,
   NotificacionesComponent,
   NotificacionesDialogComponent,
