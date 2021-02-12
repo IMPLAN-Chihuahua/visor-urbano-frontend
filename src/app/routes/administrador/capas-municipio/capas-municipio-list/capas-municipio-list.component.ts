@@ -8,7 +8,7 @@ import {MapaService} from '../../../../services/mapa/mapa.service'
     styleUrls: ['./capas-municipio-list.component.scss']
 })
 export class CapasMunicipioListComponent implements OnInit {
-    @ViewChild('statusTpl', { static: true }) statusTpl: TemplateRef<any>;
+    @ViewChild('statusTpl', {static: true}) statusTpl: TemplateRef<any>;
 
     columns: MtxGridColumn[] = [];
     list = [];
@@ -27,12 +27,12 @@ export class CapasMunicipioListComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        this.columns = [{
-            header: 'Nombre de capa',
-            field: 'label',
-            description: 'Nombre de la capa'
-        },
-            ///{ header: 'Fundamento', field: 'fundamento', },
+        this.columns = [
+            {
+                header: 'Nombre de capa',
+                field: 'label',
+                description: 'Nombre de la capa'
+            },
             {
                 header: 'Tipo', field: 'type',
                 description: 'Tipo de servicio de capa'
@@ -64,27 +64,54 @@ export class CapasMunicipioListComponent implements OnInit {
             },
             {
                 header: 'Acciones',
-                field: 'acciones',
+                field: 'id',
                 type: 'button',
                 buttons: [
+                    {
+                        type: 'icon',
+                        tooltip: 'Subir',
+                        text: 'Subir',
+                        icon: 'keyboard_arrow_up',
+                        disabled: (data) => this.isUpDisabled(data),
+                        click: (data) => this.editCapa(data)
+                    },
+                    {
+                        type: 'icon',
+                        tooltip: 'Bajar',
+                        text: 'Bajar',
+                        icon: 'keyboard_arrow_down',
+                        click: (data) => this.editCapa(data)
+                    },
                     {
                         type: 'icon',
                         tooltip: 'Editar',
                         color: 'primary',
                         text: 'Editar',
-                        iif: (data) => data.id_municipio,
                         icon: 'create',
-                        click: (data) => this.editRequisito(data)
+                        click: (data) => this.editCapa(data)
                     },
-                    //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
+                    {
+                        type: 'icon',
+                        tooltip: 'Eliminar',
+                        color: 'warn',
+                        text: 'Eliminar',
+                        icon: 'delete',
+                        click: (data) => this.editCapa(data)
+                    },
+
                 ],
             }
         ];
         this.getData();
     }
 
-    editRequisito(data) {
-        console.log("editRequisito", data)
+    editCapa(data) {
+        console.log("editCapa", data)
+    }
+
+    isUpDisabled(data): boolean {
+        console.log("isUpDisabled", data)
+        return (data.order <= 0 || data.order >= 1001)
     }
 
     getData() {

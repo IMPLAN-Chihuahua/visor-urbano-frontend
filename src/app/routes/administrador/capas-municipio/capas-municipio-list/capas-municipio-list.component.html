@@ -1,13 +1,12 @@
-<mtx-grid [headerTemplate]="headerTpl" [data]="list" nextPageLabel="Siguiente" noResultText="Sin datos"
-          [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false"
-          [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
-    <ng-template #statusTpl let-row let-index="index" let-col="colDef">
-        <select matNativeControl #mySelect (change)='getData()'
-                [disabled]="getData">
-            <option value="{{item.id}}" *ngFor="let item of getData; let i = index"
-                    [selected]="list[index].id_municipio === item.id ? true : false">{{item.nombre}}</option>
-        </select>
-    </ng-template>
+<mtx-grid [headerTemplate]="headerTpl"
+          [data]="list"
+          noResultText="Sin datos"
+          [columns]="columns"
+          [length]="total"
+          [loading]="isLoading"
+          [pageOnFront]="false"
+          [pageIndex]="query.page"
+          >
 </mtx-grid>
 
 <ng-template #headerTpl let-col>
