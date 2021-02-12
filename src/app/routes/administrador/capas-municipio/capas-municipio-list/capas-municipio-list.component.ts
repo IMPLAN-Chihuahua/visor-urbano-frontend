@@ -8,7 +8,7 @@ import {MapaService} from '../../../../services/mapa/mapa.service'
     styleUrls: ['./capas-municipio-list.component.scss']
 })
 export class CapasMunicipioListComponent implements OnInit {
-    @ViewChild('statusTpl', {static: true}) statusTpl: TemplateRef<any>;
+    @ViewChild('accionesTpl', {static: true}) accionesTpl: TemplateRef<any>;
 
     columns: MtxGridColumn[] = [];
     list = [];
@@ -66,13 +66,14 @@ export class CapasMunicipioListComponent implements OnInit {
                 header: 'Acciones',
                 field: 'id',
                 type: 'button',
+                cellTemplate: this.accionesTpl
+                /*
                 buttons: [
                     {
                         type: 'icon',
                         tooltip: 'Subir',
                         text: 'Subir',
                         icon: 'keyboard_arrow_up',
-                        disabled: (data) => this.isUpDisabled(data),
                         click: (data) => this.editCapa(data)
                     },
                     {
@@ -100,13 +101,23 @@ export class CapasMunicipioListComponent implements OnInit {
                     },
 
                 ],
+                */
             }
         ];
         this.getData();
     }
 
-    editCapa(data) {
-        console.log("editCapa", data)
+    subirCapa(val) {
+        console.log("subirCapa", val)
+    }
+    bajarCapa(val) {
+        console.log("bajarCapa", val)
+    }
+    editarCapa(val) {
+        console.log("editarCapa", val)
+    }
+    eliminarCapa(val) {
+        console.log("eliminarCapa", val)
     }
 
     isUpDisabled(data): boolean {
@@ -116,7 +127,7 @@ export class CapasMunicipioListComponent implements OnInit {
 
     getData() {
         console.log("get data")
-        this._mapaService.getCapasMunicipio(1).subscribe(
+        this._mapaService.getCapasMunicipio(93).subscribe(
             (capas: any) => {
                 console.log("capas", capas)
                 this.list = capas
