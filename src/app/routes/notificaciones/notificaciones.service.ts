@@ -19,12 +19,17 @@ export class NotificacionesService {
       }),
     };
    
-    return this.http.get(environment.SERVER_ORIGIN + `listadoResolucion?page=${page}`, httpOptions).pipe(
+    return this.http.get(environment.SERVER_ORIGIN + `listadoNotificaciones?page=${page}`, httpOptions).pipe(
       tap((respuesta: any) => {
         return respuesta;
       })
     );
   }
+
+
+  
+
+  
 
 }
 

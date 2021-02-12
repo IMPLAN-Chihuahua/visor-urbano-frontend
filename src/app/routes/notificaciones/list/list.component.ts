@@ -1,4 +1,5 @@
-import { Component, OnInit, TemplateRef, ViewChild } from "@angular/core";
+import { Component, OnInit, TemplateRef, ViewChild,EventEmitter, Input,     Inject,
+} from "@angular/core";
 import { MtxGridColumn } from "@ng-matero/extensions";
 import { PageEvent } from "@angular/material/paginator";
 import { NotificacionesService} from "../notificaciones.service";
@@ -17,8 +18,12 @@ export class ListComponent implements OnInit {
   datos: [];
   selectedRow;
   HighlightRow : Number;  
+ 
 
-
+   folio : String;
+   municipio : String;
+  
+  
     list = [];
     total = 0;
     index = 0;
@@ -69,20 +74,19 @@ export class ListComponent implements OnInit {
     };
 
  
-   /* verNotificacion(index): void {
-
-        const dialogRef = this.dialog.open(NotificacionesDialogComponent, {
-        
-        });
-        this._listado.getData(this.page).subscribe(
-            (res: any) => {
-
-             this.datos = res.data.data;
-             console.log( this.datos);
-
+ 
+        verNotificacion(row:any) {
+            console.log(row) 
+            this.folio = row[0].rowData.folio;
+            this.municipio = row[0].rowData.municipio;
+           
+            const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
             });
-        }*/
-            
+            dialogRef.componentInstance.folio = row[0].rowData.folio;
+            dialogRef.componentInstance.municipio = row[0].rowData.municipio;;
+
+
+       }
       
 
     
@@ -92,7 +96,7 @@ export class ListComponent implements OnInit {
             case 1:
                 return '<li class="text-success">Notificado</li>';
                 break;
-              case 2:
+              case 0:
                 return  '<li class="text-warning">Sin Notificar</li>';
                 break;
               default:
@@ -122,4 +126,5 @@ export class ListComponent implements OnInit {
             }
         );
     }
+
 }

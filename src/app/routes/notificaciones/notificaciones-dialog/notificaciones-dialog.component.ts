@@ -1,5 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit,Inject} from '@angular/core';
 import { MatDialog,MatDialogRef,MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { ListComponent } from '../list/list.component';
+
 
 
 @Component({
@@ -18,12 +20,15 @@ export class NotificacionesDialogComponent implements OnInit {
   };
   action:string;
   local_data:any;
+  public folio: string;
+  public municipio: string;
 
-  folio = '83-1/2021';
-  municipio ='Chapala';
+ 
 
-  constructor(public dialogRef: MatDialogRef<any>,) {
-
+  constructor(public dialogRef: MatDialogRef<any>,
+    public matDialogRef: MatDialogRef<NotificacionesDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) private _data: any) {
+     
    }
 
   ngOnInit(): void {
