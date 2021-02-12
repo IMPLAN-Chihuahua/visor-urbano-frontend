@@ -7,6 +7,7 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TokenService } from '@core/authentication/token.service';
 import { MatDialog } from '@angular/material/dialog';
+import { NotificacionesService } from '../../../services/notificaciones/notificaciones.service';
 
 @Component({
   selector: 'app-detalle',
@@ -15,7 +16,7 @@ import { MatDialog } from '@angular/material/dialog';
 })
 export class DetalleComponent implements OnInit {
   questions2: [];
-  folio ='' ;
+  folio = null ;
   id_tramite  ;
   curp  ;
   loading=true;
@@ -35,6 +36,7 @@ export class DetalleComponent implements OnInit {
     private route:ActivatedRoute,
     private _matDialog: MatDialog,
     private _token: TokenService,
+    private uploadFileService: NotificacionesService,
     private _route:Router) { 
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
@@ -46,6 +48,15 @@ export class DetalleComponent implements OnInit {
        this.getData();
       }
     
+      subirFiles(file){
+        console.log(file);
+        this.folio = 0;
+        this.uploadFileService.actualizarImagen(file, this.folio)
+        .then();
+      }
+
+
+      
       getData(){
           
         this._resumenService.getInfoTramite(this.folio).subscribe(

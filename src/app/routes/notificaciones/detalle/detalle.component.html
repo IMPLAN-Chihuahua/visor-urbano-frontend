@@ -187,19 +187,32 @@
                         </div>
                     </div>
                 </div>
+                
 
                 <div class="ventanilla mt-44" *ngIf="role>1" fxLayout="column" fxLayoutAlign="center center">
 
                     <textarea matInput cdkTextareaAutosize #autosize="cdkTextareaAutosize" cdkAutosizeMinRows="10"
                         cdkAutosizeMaxRows="60"></textarea>
+                        <div class="file w-300 mt-12" fxFlex="50">
+                        
+                            <div fxLayout="row">
+                                <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
+                                <label fxFlex="90%">
+                                    <input type="file" (change)="subirFiles($event.target.files[0])"
+                                    class="vu-file-upload"
+                                    data-max-size="2048"
+                                    accept=".pdf">
+                                </label>
+                            </div>
+                        </div>
 
                 </div>
             </div>
+            
             <div class="botones" fxLayout="row" *ngIf="!loading">
                 <div class="regresarbtn" style="cursor: pointer;" fxLayout="column"
-                    fxLayoutAlign.gt-xs="space-between center" fxFlex
-                    *ngIf="(role ==1 && cadena_firmada=='') || (role>1 && cartaResponsivaUp=='')">
-                    <a class="link" routerLink="/tramite/nuevo-tramite/{{folio64}}">Finalizar</a>
+                    fxLayoutAlign.gt-xs="space-between center" fxFlex>
+                    <a class="link" >Finalizar</a>
                 </div>
             </div>
         </div>
