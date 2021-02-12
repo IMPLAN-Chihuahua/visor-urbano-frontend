@@ -31,6 +31,7 @@ import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 import { MtxLoaderModule } from '@ng-matero/extensions';
 import { CapasMunicipioComponent } from './capas-municipio/capas-municipio.component';
 import { CapasMunicipioListComponent } from './capas-municipio/capas-municipio-list/capas-municipio-list.component';
+import { CapasMunicipioDialogComponent } from './capas-municipio/capas-municipio-dialog/capas-municipio-dialog.component';
 
 const routes = [
     {
@@ -82,6 +83,7 @@ const routes = [
         DialogUserRoleComponent,
         CapasMunicipioComponent,
         CapasMunicipioListComponent,
+        CapasMunicipioDialogComponent,
         
     ],
     imports     : [
