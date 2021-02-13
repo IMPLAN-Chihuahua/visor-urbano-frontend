@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { environment } from '@env/environment';
 import { EventEmitter } from 'events';
 import { ConsultaRequisitos } from 'app/models/administrador/consulta_requisito.models';
@@ -8,6 +8,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TokenService } from '@core/authentication/token.service';
 import { MatDialog } from '@angular/material/dialog';
 import { NotificacionesService } from '../../../services/notificaciones/notificaciones.service';
+import { FormBuilder } from '@angular/forms';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-detalle',
@@ -18,10 +20,12 @@ export class DetalleComponent implements OnInit {
   questions2: [];
   folio = null ;
   id_tramite  ;
+  comentarios: string;
   curp  ;
   loading=true;
   loadingCampos=true;
   campos_dinamicos: [];
+  campos_notificacione: [];
   consultaPDF = '';
   cadena='';
   cadena_firmada='';
@@ -31,18 +35,40 @@ export class DetalleComponent implements OnInit {
   folio64;
   cartaResponsiva='';
   cartaResponsivaUp='';
+  form;
+  @ViewChild('fondovalor') fondovalor:ElementRef;
   constructor(   private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
     private route:ActivatedRoute,
     private _matDialog: MatDialog,
     private _token: TokenService,
     private uploadFileService: NotificacionesService,
-    private _route:Router) { 
+    private _route:Router,
+    private formBuilder: FormBuilder) { 
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
     this.role = this._token.get().role;
+    this.form = formBuilder.group({
+      comentarios: ['']
+    
+    });
     }
 
+    guardaComentarios(){
+      console.log(this.infoTramite.id);
+      const valueInput = this.fondovalor.nativeElement.value
+      console.log(valueInput);
+      this.uploadFileService.actualizarSolventacion(valueInput,this.infoTramite.id)
+      .subscribe(resp=>{   
+        Swal.fire({
+          title: 'Exito!',
+          text: 'Actualizado Correctamente!',
+          icon: 'success',
+          confirmButtonText: 'Ok'
+      });
+      })
+     
+    }
 
     ngOnInit(): void {
        this.getData();
@@ -50,12 +76,20 @@ export class DetalleComponent implements OnInit {
     
       subirFiles(file){
         console.log(file);
-        this.folio = 0;
-        this.uploadFileService.actualizarImagen(file, this.folio)
+
+        this.uploadFileService.actualizarImagen(file,this.infoTramite.id)
         .then();
       }
 
 
+      submit() {
+        if (this.form.valid) {
+          console.log(this.form.value)
+        }
+        else{
+          alert("FILL ALL FIELDS")
+        }
+      }
       
       getData(){
           
@@ -85,7 +119,19 @@ export class DetalleComponent implements OnInit {
             this.loadingCampos=false;
           }
         );
+        this.uploadFileService.getNotificaciones().subscribe(
+          (res: any) => {
+            //////console.log(res);
+            this.campos_notificacione = JSON.parse(JSON.stringify(res.data));
+            ////console.log(this.campos_dinamicos)
+            this.loadingCampos=false;
+          },
+          error => {
+            this.loadingCampos=false;
+          }
+        );
        
+        
       }
 
     carta(){

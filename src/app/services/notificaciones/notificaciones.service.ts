@@ -2,16 +2,51 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { TokenService } from '@core/authentication/token.service';
 import { environment } from '@env/environment';
+import { SolventacionModel } from 'app/models/administrador/solventacion.models';
+import { Observable } from 'rxjs';
+import { ActivatedRoute } from '@angular/router';
 @Injectable({
   providedIn: 'root'
 })
 export class NotificacionesService {
 
-  constructor(private http: HttpClient, private _token: TokenService) { }
+  constructor(private http: HttpClient, private _token: TokenService,private activatedRoute: ActivatedRoute) { }
 
-  async actualizarImagen(archivo:File,id:number){
+
+  actualizarSolventacion(comentario:string,id){
+    console.log(id);
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    console.log(comentario);
+    const formData = new FormData();
+    formData.append("comentario", comentario);
+    return this.http.post<SolventacionModel[]>(environment.SERVER_ORIGIN +`solventacion/comentario/${id}`,formData,httpOptions);
+  } 
+
+  getNotificaciones(): Observable<any[]> { 
+    
+    if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
+      var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
+   
+    }else{
+      var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+   
+    } 
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getNotificaciones/${folio}`,httpOptions);
+    }
+  
+  async actualizarImagen(archivo:File,id){
+
     try {
-      const url  = environment.SERVER_ORIGIN +`municipios/${id}/image`;
+      const url  = environment.SERVER_ORIGIN +`solventacion/subir_archivo/${id}`;
       const formData = new FormData();
       formData.append('image',archivo);
       const httpOptions = {
