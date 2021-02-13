@@ -11,7 +11,8 @@ import Swal from 'sweetalert2';
 
 @Component({
   templateUrl: './revision.component.html',
-  styleUrls: ['./revision.component.scss', '../../ingresar-tramite/formulario-vu.scss']
+  styleUrls: ['./revision.component.scss', '../../ingresar-tramite/formulario-vu.scss'],
+  animations:fuseAnimations
 })
 export class RevisionComponent implements OnInit {
   folio ='' ;

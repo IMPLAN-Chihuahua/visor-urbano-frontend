@@ -202,9 +202,39 @@ mtx-grid {
         border-color: #54a14d !important;
     }
 }
+.mat-radio-outer-circle {
+    .mat-radio-checked.success & {
+        border-color: #54a14d !important;
+    }
+}
+.mat-radio-outer-circle {
+    .mat-radio-checked.danger & {
+        border-color: #ff0000 !important;
+    }
+}
+.mat-radio-outer-circle {
+    .mat-radio-checked.warning & {
+        border-color: #d47e2d !important;
+    }
+}
 
 .mat-radio-inner-circle {
     background-color: #54a14d !important;
+}
+.mat-radio-inner-circle {
+    .mat-radio-checked.danger & {
+        background-color: #ff0000 !important;
+    }
+}
+.mat-radio-inner-circle {
+    .mat-radio-checked.warning & {
+        background-color: #d47e2d !important;
+    }
+}
+.mat-radio-inner-circle {
+    .mat-radio-checked.success & {
+        background-color: #54a14d !important;
+    }
 }
 
 .mat-radio-ripple .mat-ripple-element {

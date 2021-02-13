@@ -153,10 +153,15 @@
 .radiobutton {
     margin-top: 70px;
     text-align: center;
+  //  margin: auto;
+   // display: block;
+}
+.mat-radio-label {
+    display: block !important;
 }
 
 .mat-radio-button~.mat-radio-button {
-    margin-left: 170px;
+ //   margin-left: 170px;
 }
 
 .firma {
@@ -172,6 +177,11 @@
     border-radius: 19px;
     opacity: 1;
     margin-left: 5%;
+}
+
+#resolucion{
+    min-height: 100%;
+    padding-bottom: 50px;
 }
 
 .firma-button {
@@ -240,4 +250,20 @@
     .iconA {
         padding-left: 5px!important;
     }
+}
+
+.text-resolucio{
+    width: 90%;
+    display: block;
+    margin: auto;
+    resize: none;
+    margin-top: 30px;
+    background: #F0F1F27E 0% 0% no-repeat padding-box;
+    border: 0.5px solid #EAEDEF;
+    border-radius: 7px;
+    opacity: 1;
+    font-family: "Red Hat Display", Bold !important;
+    font-size: 20px;
+    color: #56595A;
+    padding: 10px;
 }

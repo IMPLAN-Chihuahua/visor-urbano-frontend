@@ -19,15 +19,18 @@ import { ListComponent } from './list/list.component';
 import { RevisionComponent } from './revision/revision.component';
 import { ResumenTramiteComponent } from '../ingresar-tramite/tramite/shared/resumen-tramite/resumen-tramite.component';
 import { ResumenTramiteRevisionComponent } from './resumen/resumen-tramite-revision.component';
+import { SharedModule } from '../../shared/shared.module';
+import { DetalleComponent } from './detalle/detalle.component';
 
 
 const routes = [
   { path: '', component: TramitesComponent },
-  { path: 'revision/:folio', component: RevisionComponent }
+  { path: 'revision/:folio', component: RevisionComponent },
+  { path: 'detalle/:folio', component: DetalleComponent },
 ];
 
 @NgModule({
-  declarations: [TramitesComponent, ListComponent, RevisionComponent,ResumenTramiteRevisionComponent],
+  declarations: [TramitesComponent, ListComponent, RevisionComponent, DetalleComponent,],
   imports: [
         CommonModule,
         TranslateModule,
@@ -41,6 +44,7 @@ const routes = [
         MatInputModule,
         CommonModule,
         NgxCopilotModule,
+        SharedModule,
         ScrollToModule.forRoot(),
         RouterModule.forChild(routes)
   ]

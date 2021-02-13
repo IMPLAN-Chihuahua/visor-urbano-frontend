@@ -5,6 +5,7 @@ import { MtxGridColumn } from "@ng-matero/extensions";
 import { RolesService } from "app/services/administrador/roles/roles.service";
 import { PageEvent } from "@angular/material/paginator";
 import { MisTramitesService } from "../mis-tramites.service";
+import { TokenService } from '@core/authentication/token.service';
 
 @Component({
     selector: "tramites-list",
@@ -16,7 +17,7 @@ export class ListComponent implements OnInit {
     columnsRole: MtxGridColumn[] = [];
 
     @ViewChild("statusTpl", { static: true }) statusTpl: TemplateRef<any>;
-
+    role;
     list = [];
     total = 0;
     isLoading = true;
@@ -31,10 +32,27 @@ export class ListComponent implements OnInit {
     constructor(
         private _matDialog: MatDialog,
         private _listado: MisTramitesService,
-        private _formBuilder: FormBuilder
-    ) {}
+        private _formBuilder: FormBuilder,
+        private _token: TokenService,
+    ) {
+        this.role = this._token.get().role;
+    }
 
     ngOnInit(): void {
+        const MESES = [
+            "Enero",
+            "Febrero",
+            "Marzo",
+            "Abril",
+            "Mayo",
+            "Junio",
+            "Julio",
+            "Agosto",
+            "Septiembre",
+            "Octubre",
+            "Noviembre",
+            "Diciembre",
+          ];
         this.columns = [
             {
                 header: "Folio",
@@ -53,6 +71,14 @@ export class ListComponent implements OnInit {
                 field: "nombre_scian",
             },
             {
+                header: "Fecha de ingreso",
+                field: "fecha_inicio_tramite",
+                formatter:(item)=>{
+                      const f = new Date(item.fecha_inicio_tramite);
+                     return `${f.getDay()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                }
+            },
+            {
                 header: "Acciones",
                 pinned: "right",
                 field: "Acciones",
@@ -61,11 +87,17 @@ export class ListComponent implements OnInit {
         ];
         this.getData();
     }
-
+    btoaf(f){
+        return btoa(f);
+    }
     getNextPage(e: PageEvent) {
         this.page = e.pageIndex + 1;
         this.query.page = e.pageIndex;
         this.getData();
+    }
+
+    prueba(e){
+        console.log(e);
     }
 
     getData() {

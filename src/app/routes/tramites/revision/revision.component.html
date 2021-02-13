@@ -9,9 +9,11 @@
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
                 <span class="secondary-text">Trámites</span>
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
-                <span class="secondary-text">Nuevo Trámite</span>
+                <span class="secondary-text"> tramite</span>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text"> {{folio}} </span>
             </div>
-            <div class="h2 mt-16">Resumen</div>
+            <div class="h2 mt-16">Revision de documentos</div>
         </div>
     </div>
     <!-- / HEADER -->
@@ -20,7 +22,7 @@
     <div class="content p-24" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
 
 
-        <visor-resumen-revision *ngIf="folio!=''" [folio]="folio" [necesitaCadena]="true" ></visor-resumen-revision>
+        <visor-resumen-revision *ngIf="folio!=''" [folio]="folio" [necesitaCadena]="false" [role]="role" ></visor-resumen-revision>
 
         <div class="cuerpo">
             <div id="firmaElectronica" *ngIf="!loading">
