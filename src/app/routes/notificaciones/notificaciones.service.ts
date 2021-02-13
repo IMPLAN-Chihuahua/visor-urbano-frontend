@@ -27,7 +27,21 @@ export class NotificacionesService {
   }
 
 
-  
+  updateNotificacion(id: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+
+      return this.http.get<any>(environment.SERVER_ORIGIN +  `updateNotificacion/${id}`,httpOptions)
+          .pipe(
+            tap((token: any) => {
+              return token.data
+            }),
+          );
+  }
+
 
   
 

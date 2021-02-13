@@ -83,7 +83,8 @@ export class ListComponent implements OnInit {
             const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
             });
             dialogRef.componentInstance.folio = row[0].rowData.folio;
-            dialogRef.componentInstance.municipio = row[0].rowData.municipio;;
+            dialogRef.componentInstance.municipio = row[0].rowData.municipio;
+            dialogRef.componentInstance.id = row[0].rowData.id;
 
 
        }
