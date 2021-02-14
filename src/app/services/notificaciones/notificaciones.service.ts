@@ -26,7 +26,7 @@ export class NotificacionesService {
     return this.http.post<SolventacionModel[]>(environment.SERVER_ORIGIN +`solventacion/comentario/${id}`,formData,httpOptions);
   } 
 
-  getNotificaciones(): Observable<any[]> { 
+  getNotificaciones(id): Observable<any[]> { 
     
     if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
       var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
@@ -40,7 +40,7 @@ export class NotificacionesService {
           'Authorization': this._token.get().token,
         }),
       };
-      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getNotificaciones/${folio}`,httpOptions);
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${id}`,httpOptions);
     }
   
   async actualizarImagen(archivo:File,id){

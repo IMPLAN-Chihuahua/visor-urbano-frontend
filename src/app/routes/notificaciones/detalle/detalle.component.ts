@@ -36,7 +36,7 @@ export class DetalleComponent implements OnInit {
   cartaResponsiva='';
   cartaResponsivaUp='';
   form;
-  @ViewChild('fondovalor') fondovalor:ElementRef;
+  @ViewChild('fondovalor') fondovalor :ElementRef;
   constructor(   private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
     private route:ActivatedRoute,
@@ -119,7 +119,7 @@ export class DetalleComponent implements OnInit {
             this.loadingCampos=false;
           }
         );
-        this.uploadFileService.getNotificaciones().subscribe(
+        this.uploadFileService.getNotificaciones(this.infoTramite.id).subscribe(
           (res: any) => {
             //////console.log(res);
             this.campos_notificacione = JSON.parse(JSON.stringify(res.data));
@@ -130,8 +130,7 @@ export class DetalleComponent implements OnInit {
             this.loadingCampos=false;
           }
         );
-       
-        
+ 
       }
 
     carta(){
