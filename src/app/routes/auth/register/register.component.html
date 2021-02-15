@@ -63,8 +63,8 @@
                             <mat-label>Número de celular </mat-label>
                             <input matInput formControlName="celular">
                             <mat-icon class="secondary-text" matSuffix>
-                                <img *ngIf="hover3==true" src="assets/images/icons/ico_password_active.svg" />
-                                <img *ngIf="hover3==false" src="assets/images/icons/ico_password.svg" />
+                                <img *ngIf="hover3==true" src="assets/images/icons/ico_cel_active.svg" />
+                                <img *ngIf="hover3==false" src="assets/images/icons/ico_cel.svg" />
                             </mat-icon>
                             <mat-error>
                                 Número de celular es requerido
@@ -72,7 +72,17 @@
                         </mat-form-field>
 
                     </div>
-                    <div fxLayout="row" class="ocultar">
+                    <div fxLayout="row"  fxLayoutAlign="space-between">
+                        <mat-form-field fxLayout="column" appearance="outline" (focusin)="hover3=true" (focusout)="hover3=false">
+                            <mat-label>CURP</mat-label>
+                            <input matInput formControlName="curp">
+                            <mat-icon class="secondary-text" matSuffix>fingerprint</mat-icon>
+
+                            <mat-error>
+                                CURP es requerido
+                            </mat-error>
+                        </mat-form-field>
+
                         <mat-form-field appearance="outline" fxFlex="100" (focusin)="hover4=true" (focusout)="hover4=false">
                             <mat-label>Email</mat-label>
                             <input matInput formControlName="email">

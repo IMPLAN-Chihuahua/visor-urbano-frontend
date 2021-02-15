@@ -96,6 +96,7 @@ export class AuthService {
         apellido_p: datos.apellidoP,
         apellido_m: datos.apellidoM,
         celular: datos.celular,
+        curp: datos.curp,
         email: datos.email,
         password: datos.password
       }
