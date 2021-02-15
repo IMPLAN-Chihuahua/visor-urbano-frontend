@@ -110,7 +110,7 @@ export class DetalleComponent implements OnInit {
         );
         this._campoDinamico.getCamposDinamicos().subscribe(
           (res: any) => {
-            //////console.log(res);
+            console.log(res.data);
             this.campos_dinamicos = JSON.parse(JSON.stringify(res.data));
             ////console.log(this.campos_dinamicos)
             this.loadingCampos=false;
@@ -119,11 +119,14 @@ export class DetalleComponent implements OnInit {
             this.loadingCampos=false;
           }
         );
-        this.uploadFileService.getNotificaciones(this.infoTramite.id).subscribe(
+        this.uploadFileService.getNotificaciones().subscribe(
           (res: any) => {
-            //////console.log(res);
-            this.campos_notificacione = JSON.parse(JSON.stringify(res.data));
-            ////console.log(this.campos_dinamicos)
+            console.log();
+            var datos = res.data.data;
+            datos[0]["type"] = "input";
+            console.log(datos);
+            this.campos_notificacione = JSON.parse(JSON.stringify(datos));
+            console.log(this.campos_notificacione)
             this.loadingCampos=false;
           },
           error => {

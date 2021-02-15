@@ -22,9 +22,9 @@ export class IniciarTramiteGuard implements CanActivate, CanActivateChild, CanLo
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-    const user = this.settings.user;
+    const user     = this.settings.user;
     const formData = new FormData();
-    var folio = route.params.folio;
+    var folio      = route.params.folio;
     formData.append("folio", route.params.folio);
     const httpOptions = {
       headers: new HttpHeaders({
@@ -51,11 +51,15 @@ export class IniciarTramiteGuard implements CanActivate, CanActivateChild, CanLo
         let a;
         if (this.settings.user.rol > 1 && this.settings.user['id_municipio'] == this.id_municipio_tramite) {
           a = true;
+       
         } else {
-          if (this.settings.user.rol == 1 && this.f_user == ""){
+          
+          if (this.settings.user.rol == 1 && (this.f_user == null || this.f_user == "" )){
             a = true;
+        
           }else{
             a = false;
+           
           }
          
         }

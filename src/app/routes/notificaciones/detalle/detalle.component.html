@@ -29,7 +29,6 @@
                     {{ infoTramite.nombre_scian }}
                 </p>
             </div>
-
             <div class="clave" fxFlex="30%">
                 <p>
                     <!-- <mtx-loader [loading]="true" type="spinner" hasBackDrop="hasBackdrop"> -->
@@ -44,7 +43,6 @@
         </div>
         <div class="cuerpo">
             <div class="info">
-             
                 <div id="informacion-general" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
                         <img class="ico" src="assets/images/icons/ico-notificacion.svg" />
@@ -55,15 +53,31 @@
                     </div>
                     <div class="m-28">
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
-                            <ng-container *ngFor="let item of campos_dinamicos">
-                                <div [ngSwitch]="item.type" *ngIf="item.step == 3 && item.type != 'file'" fxFlex="33">
+                            <ng-container *ngFor="let item of campos_notificacione">
+                                <div [ngSwitch]="item.type"  fxFlex="33">
                                     <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
-                                        <p class="ellipsis" [matTooltip]="item.value">
-                                            <b>{{ item.description }}: </b>
+                                        <p class="ellipsis" >
+                                            <b>Folio: </b>
                                             <br>
-                                            <span class="font-weight-100">{{ item.value }}</span>
+                                            <span class="font-weight-100">{{ item.folio }}</span>
+                                        </p>
+                                        <p class="ellipsis" >
+                                            <b>Fecha: </b>
+                                            <br>
+                                            <span class="font-weight-100">{{ item.fecha }}</span>
+                                        </p>
+                                        <p class="ellipsis" >
+                                            <b>Mensaje: </b>
+                                            <br>
+                                            <span class="font-weight-100">{{ item.mensaje }}</span>
+                                        </p>
+                                        <p class="ellipsis" >
+                                            <b>municipio: </b>
+                                            <br>
+                                            <span class="font-weight-100">{{ item.municipio }}</span>
                                         </p>
                                     </div>
+                                    
                                     <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
                                         <p class="ellipsis">
                                             <b>{{ item.description }}: </b>
@@ -85,7 +99,6 @@
 
                     </div>
                 </div>
-
                 <div id="informacion-predio" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
                         <img class="ico" src="assets/images/icons/ico-predio.svg" />
@@ -139,7 +152,6 @@
                 </div>
             </div>
         </div>
-
         <div class="cuerpo">
             <div id="firmaElectronica" *ngIf="!loading">
                 <div class="informacion mt-28" fxLayout="row">
@@ -158,35 +170,35 @@
                         </div>
                     </div>
                 </div>
-              
-                <div class="ventanilla mt-44"  fxLayout="column" fxLayoutAlign="center center">
 
-                    <textarea matInput cdkTextareaAutosize #autosize="cdkTextareaAutosize" #fondovalor   evcdkAutosizeMinRows="10"
-                        cdkAutosizeMaxRows="60"></textarea>
-                        <div class="file w-300 mt-12" fxFlex="50">
-                        
-                            <div fxLayout="row">
-                                <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
-                                <label fxFlex="90%">
-                                    <input type="file" (change)="subirFiles($event.target.files[0])"
-                                    class="vu-file-upload"
-                                    data-max-size="2048"
-                                    accept=".pdf">
-                                </label>
-                            </div>
+                <div class="ventanilla mt-44" fxLayout="column" fxLayoutAlign="center center">
+
+                    <textarea class="textareaDV" matInput #fondovalor evcdkAutosizeMinRows="100"
+                        cdkAutosizeMaxRows="60">
+                        </textarea>
+
+                    <div class="file w-300 mt-12" fxFlex="50">
+
+                        <div fxLayout="row">
+                            <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
+                            <label fxFlex="90%">
+                                <input type="file" (change)="subirFiles($event.target.files[0])" class="vu-file-upload"
+                                    data-max-size="2048" accept=".pdf">
+                            </label>
                         </div>
-            </div>
-            
-            <div class="botones" fxLayout="row" >
-                <div class="regresarbtn" style="cursor: pointer;"  (click)="guardaComentarios()" fxLayout="column"
-                    fxLayoutAlign.gt-xs="space-between center" fxFlex>
-                    <a class="link" >Finalizar</a>
+                    </div>
                 </div>
-               
-            </div>
-  
-        </div>
-        <!-- / CONTENT -->
- 
 
-</div>
+                <div class="botones" fxLayout="row">
+                    <div class="regresarbtn" style="cursor: pointer;" (click)="guardaComentarios()" fxLayout="column"
+                        fxLayoutAlign.gt-xs="space-between center" fxFlex>
+                        <a class="link">Finalizar</a>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- / CONTENT -->
+
+
+        </div>

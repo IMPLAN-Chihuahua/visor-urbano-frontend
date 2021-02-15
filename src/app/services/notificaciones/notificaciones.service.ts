@@ -26,23 +26,20 @@ export class NotificacionesService {
     return this.http.post<SolventacionModel[]>(environment.SERVER_ORIGIN +`solventacion/comentario/${id}`,formData,httpOptions);
   } 
 
-  getNotificaciones(id): Observable<any[]> { 
-    
-    if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
-      var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
-   
-    }else{
-      var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-   
-    } 
+  getNotificaciones(): Observable<any[]> { 
+      if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
+         var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
+      }else{
+         var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+      } 
       const httpOptions = {
         headers: new HttpHeaders({
           'Authorization': this._token.get().token,
         }),
       };
-      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${id}`,httpOptions);
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${folio}`,httpOptions);
     }
-  
+
   async actualizarImagen(archivo:File,id){
 
     try {
