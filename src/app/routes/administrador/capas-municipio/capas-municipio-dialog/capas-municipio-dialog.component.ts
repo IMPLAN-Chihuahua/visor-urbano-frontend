@@ -40,6 +40,8 @@ export class CapasMunicipioDialogComponent implements OnInit {
             attribution: [this.modelCapa.attribution, Validators.required],
             visible: [this.modelCapa.visible],
             url: [this.modelCapa.url, Validators.required],
+            layers: [this.modelCapa.layers, Validators.required],
+            projection: [this.modelCapa.projection, Validators.required],
 
         });
     }
