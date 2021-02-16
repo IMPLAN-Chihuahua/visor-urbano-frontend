@@ -20,6 +20,7 @@ import { FirmarComponent } from './shared/firmar/firmar.component';
 import { ResumenTramiteComponent } from './shared/resumen-tramite/resumen-tramite.component';
 import { ResumenGuard } from './resumen/resumen.guard';
 import { IniciarTramiteGuard } from './iniciar-tramite/iniciar-tramite.guard';
+import { SharedModule } from '../../../shared/shared.module';
 
 
 const routes: Routes = [
@@ -34,7 +35,7 @@ const routes: Routes = [
 
 @NgModule({
 
-  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent, ResumenTramiteComponent],
+  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent, ],
   imports: [
     CommonModule,
     TranslateModule,
@@ -48,6 +49,7 @@ const routes: Routes = [
         MatFormFieldModule,
         MatIconModule,
         MatInputModule,
+        SharedModule,
     RouterModule.forChild(routes)
   ]
 })

@@ -330,7 +330,7 @@
             <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
             </div>
-            <div class="m-28" style="min-height: 400px;" *ngIf="!loadingCampos">
+            <div class="m-28" *ngIf="!loadingCampos">
                 <div fxLayout="row wrap" fxLayoutAlign="space-between">
                     <ng-container *ngFor="let item of campos_dinamicos">
                         <div [ngSwitch]="item.type" *ngIf="item.step == 4 && item.type != 'file'" fxFlex="33">
@@ -401,6 +401,7 @@
                 </div>
             </div>
         </div>
+
         <!-- <div id="comentarios">
 
             <div class="informacion" fxLayout="row">

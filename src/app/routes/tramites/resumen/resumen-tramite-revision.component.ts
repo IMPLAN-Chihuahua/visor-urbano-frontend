@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { environment } from '@env/environment';
+import { fuseAnimations } from '@fuse/animations';
 import { ConsultaRequisitos } from 'app/models/administrador/consulta_requisito.models';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { ResumenService } from 'app/services/tramite/resumen.service';
@@ -7,12 +8,14 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 @Component({
   selector: 'visor-resumen-revision',
   templateUrl: './resumen-tramite-revision.component.html',
-  styleUrls: ['./resumen-tramite-revision.component.scss']
+  styleUrls: ['./resumen-tramite-revision.component.scss','../../ingresar-tramite/formulario-vu.scss'],
+  animations:fuseAnimations
 })
 export class ResumenTramiteRevisionComponent implements OnInit {
   campos_dinamicos: [];
   @Input() folio :string ;
   @Input() necesitaCadena :boolean =false ;
+  @Input() role :number =0 ;
   @Output() cadenaAfirmar = new EventEmitter(); 
   @Output() loadingOff = new EventEmitter(); 
   id_tramite  ;
