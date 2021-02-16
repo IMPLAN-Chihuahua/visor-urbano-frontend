@@ -14,4 +14,5 @@ export class CapaMapa {
     editable: boolean;
     type_geom: string;
     projection: string;
+    version: string;
 }

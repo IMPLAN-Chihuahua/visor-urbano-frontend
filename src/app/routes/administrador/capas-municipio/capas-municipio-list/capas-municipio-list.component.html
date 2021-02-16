@@ -14,19 +14,19 @@
 </ng-template>
 
 <ng-template #accionesTpl let-row let-index="index">
-    <button mat-icon-button aria-label="Subir" [disabled]="row.order <= 2 || row.order >= 1000"
+    <button mat-icon-button aria-label="Subir" [disabled]="row.order <= 2 || row.order >= 1000 || !row.editable"
             (click)="subirCapa(row.id)">
         <mat-icon>keyboard_arrow_up</mat-icon>
     </button>
-    <button mat-icon-button aria-label="Bajar" [disabled]="row.order <= 1 || row.order >= 999"
+    <button mat-icon-button aria-label="Bajar" [disabled]="row.order <= 1 || row.order >= 999 || !row.editable"
             (click)="bajarCapa(row.id)">
         <mat-icon>keyboard_arrow_down</mat-icon>
     </button>
-    <button mat-icon-button aria-label="Editar" color="primary" [disabled]="row.order <= 1 || row.order >= 1000"
+    <button mat-icon-button aria-label="Editar" color="primary" [disabled]="row.order <= 1 || row.order >= 1000 || !row.editable"
             (click)="editarCapa(row.id)">
         <mat-icon>create</mat-icon>
     </button>
-    <button mat-icon-button aria-label="Eliminar" color="warn" [disabled]="row.order <= 1 || row.order >= 1000"
+    <button mat-icon-button aria-label="Eliminar" color="warn" [disabled]="row.order <= 1 || row.order >= 1000 || !row.editable"
     (click)="eliminarCapa(row.id)">
         <mat-icon>delete</mat-icon>
     </button>
