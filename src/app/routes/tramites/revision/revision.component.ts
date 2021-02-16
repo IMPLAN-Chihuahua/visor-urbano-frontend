@@ -69,10 +69,11 @@ export class RevisionComponent implements OnInit {
                     this.dataResolucion = r.data.resolucion;
                     this.dataSolventacion = r.data.solventacion;
                     this.resolucionRevisores = r.data.resolucion_revisores;
+
                     this.modelRequsito.resolucion =
-                        r.data.resolucion[0].resolucion_text ?? "";
+                       r.data.resolucion.length > 0 ?  r.data.resolucion[0].resolucion_text  :'';
                     this.modelRequsito.status_resolucion =
-                        r.data.resolucion[0].resolucion_status.toString() ?? "";
+                      r.data.resolucion.length ? r.data.resolucion[0].resolucion_status.toString() : "";
                     resolve("Resolved");
                 });
         });
