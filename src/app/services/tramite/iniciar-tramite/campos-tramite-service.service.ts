@@ -62,7 +62,14 @@ export class CamposTramiteServiceService {
   }
     
   getCamposDinamicos(): Observable<any[]> { 
+    
+  if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
+    var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
+ 
+  }else{
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+ 
+  } 
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
