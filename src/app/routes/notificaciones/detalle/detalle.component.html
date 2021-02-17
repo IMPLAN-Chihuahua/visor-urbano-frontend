@@ -16,7 +16,6 @@
         </div>
     </div>
     <!-- / HEADER -->
-
     <!-- CONTENT -->
     <div class="content p-24" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
         <div class="cabeza row" fxLayout="row" fxLayoutAlign="center center" fxLayout.gt-xs="row">
@@ -78,20 +77,8 @@
                                         </p>
                                     </div>
                                     
-                                    <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
-                                        <p class="ellipsis">
-                                            <b>{{ item.description }}: </b>
-                                            <br>
-                                            <span class="font-weight-100"> {{radioOption(item)}} </span>
-                                        </p>
-                                    </div>
-                                    <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
-                                        <p class="ellipsis">
-                                            <b>{{ item.description }}: </b>
-                                            <br>
-                                            <span class="font-weight-100"> {{radioOption(item)}} </span>
-                                        </p>
-                                    </div>
+                                   
+                                   
                                 </div>
                             </ng-container>
                         </div>
@@ -118,20 +105,7 @@
                                             <span class="font-weight-100">{{ item.value }}</span>
                                         </p>
                                     </div>
-                                    <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
-                                        <p class="ellipsis">
-                                            <b>{{ item.description }}: </b>
-                                            <br>
-                                            <span class="font-weight-100"> {{radioOption(item)}} </span>
-                                        </p>
-                                    </div>
-                                    <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
-                                        <p class="ellipsis">
-                                            <b>{{ item.description }}: </b>
-                                            <br>
-                                            <span class="font-weight-100"> {{radioOption(item)}} </span>
-                                        </p>
-                                    </div>
+                                    
                                 </div>
                             </ng-container>
                         </div>
