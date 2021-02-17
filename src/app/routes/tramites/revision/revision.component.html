@@ -118,7 +118,7 @@
                                 </label>
                             </div>
                         </div>
-                        <button mat-raised-button class="button-visor-confirm" *ngIf="!(dataRevision.status_actual!=3 && role !=4) || (role==4 && dataRevision.status_actual==1)" (click)="enviar()" fxFlex="30">
+                        <button mat-raised-button class="button-visor-confirm" *ngIf="(dataRevision.status_actual==3 || dataRevision.status_actual==null && role !=4) || (role==4 && dataRevision.status_actual==1)" (click)="enviar()" fxFlex="30">
                             Guardar
                         </button>
                     </div>

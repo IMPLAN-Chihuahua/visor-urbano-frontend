@@ -1,4 +1,9 @@
 <div class="contentTable">
+    <div class="example-header" *ngIf="role>1">
+        <mat-form-field>
+            <input matInput (keyup)="getData($event.target.value)" placeholder="Folio">
+        </mat-form-field>
+    </div>
     <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos" [columns]="columns"
         [length]="total" [loading]="isLoading" (page)="getNextPage($event)" [pageIndex]="query.page"  (cellSelectionChange)="prueba($event)"
         [pageSizeOptions]="[20]" pageSize="20">
@@ -40,8 +45,14 @@
             <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}" matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null">
                  <mat-icon>assignment_return</mat-icon> 
             </button>
-            <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}" *ngIf="row.enviado_revisores" matTooltip="Elaborar resolución">
+            <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}" *ngIf="row.enviado_revisores && row.aprobado_director==0" matTooltip="Elaborar resolución">
                 <mat-icon><img src="assets/icons/visor/ico-resolution.svg" /></mat-icon>
+            </button>
+            <button mat-icon-button color="primary" routerLink="revision/{{btoaf(row.folio)}}" *ngIf="row.aprobado_director==1 && row.pdf_licencia==''" matTooltip="Emitir licencia">
+                <mat-icon>contact_mail</mat-icon>
+            </button>
+            <button mat-icon-button color="primary" routerLink="revision/{{btoaf(row.folio)}}" *ngIf="row.pdf_licencia==''" matTooltip="Ver licencia">
+                <mat-icon>assignment_turned_in</mat-icon>
             </button>
         </div>
 

@@ -41,7 +41,7 @@ export class RequisitosListComponent implements OnInit {
     },
     ///{ header: 'Fundamento', field: 'fundamento', },
     { header: 'Tipo campo', field: 'type', formatter: (data) => this.getType(data.type) },
-    { header: 'Opciones', field: 'opciones', formatter: (data) => this.getOpciones(data.opciones), width: '250px' },
+    { header: 'Opciones', field: 'opciones', formatter: (data) => this.getOpciones(data), width: '250px' },
     { header: 'Cuándo se requiere', field: 'requerido', formatter: (data) => this.getRequeridoF(data.requerido) },
     { header: 'Condición(es) para requerir', field: 'condicion_visible',formatter:(data)=> this.getCondicion(data), width: '320px' },
     { header: 'Relacionado a', field: 'step', formatter: (data) => this.getStepF(data.step) },
@@ -140,6 +140,10 @@ export class RequisitosListComponent implements OnInit {
   }
 
   getOpciones(data) {
+    if(data.type=='input' || data.type=='file'){
+      return '';
+    }
+    data = data.opciones;
     const arrayDeCadenas = data.split('|');
     if (arrayDeCadenas.length > 1) {
       let li = '';
@@ -286,7 +290,7 @@ export class RequisitosListComponent implements OnInit {
     document.querySelector(`.header`).scrollIntoView();
     this._requisitos.getRequisitos(this.page).subscribe(
       (res: any) => {
-       // console.log(res);
+      //  console.log(res);
         this.total = res.total;
         this.list = res.data;
         this.isLoading = false;

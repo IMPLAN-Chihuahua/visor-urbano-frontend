@@ -75,6 +75,8 @@ export class RevisionComponent implements OnInit {
                     this.modelRequsito.status_resolucion =
                       r.data.resolucion.length ? r.data.resolucion[0].resolucion_status.toString() : "";
                     resolve("Resolved");
+                }).catch(e=>{
+                  // console.log(e);
                 });
         });
     }
@@ -90,9 +92,6 @@ export class RevisionComponent implements OnInit {
             ],
         });
         this.loadingForm = false;
-    }
-    subirArchivo(){
-
     }
 
     enviar() {

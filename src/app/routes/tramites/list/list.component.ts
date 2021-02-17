@@ -18,6 +18,7 @@ export class ListComponent implements OnInit {
 
     @ViewChild("statusTpl", { static: true }) statusTpl: TemplateRef<any>;
     role;
+    filtro ='';
     list = [];
     total = 0;
     isLoading = true;
@@ -74,9 +75,15 @@ export class ListComponent implements OnInit {
                 header: "Fecha de ingreso",
                 field: "fecha_inicio_tramite",
                 formatter:(item)=>{
-                      const f = new Date(item.fecha_inicio_tramite);
+                    
+                      const f = new Date(this.role > 2 ? item.fecha_inicio_tramite: item.created_at);
                      return `${f.getDay()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
                 }
+            },
+            {
+                header: "status",
+                field: "status_actual",
+                formatter:item=>this.getStatus(item.status_actual)
             },
             {
                 header: "Acciones",
@@ -96,13 +103,34 @@ export class ListComponent implements OnInit {
         this.getData();
     }
 
+    getStatus(item){
+        switch (item) {
+
+            case 1:
+                return '<li class="text-success">Aprobado</li>';
+                break;
+              case 2:
+                return  '<li class="text-danger">Desechado</li>';
+                break;
+              case 3:
+                return  '<li class="text-warning">En solventacion</li>';
+                break;
+              default:
+                break;
+        }
+    }
+
     prueba(e){
         console.log(e);
     }
 
-    getData() {
+
+    getData(event='') {
+        this.filtro = event;
+        if(event =='' || event.length>3){
         this.isLoading = true;
-        this._listado.getData(this.page).subscribe(
+
+        this._listado.getData(this.page,this.filtro).subscribe(
             (res: any) => {
                 console.log(res);
                 this.total = res.total;
@@ -114,5 +142,6 @@ export class ListComponent implements OnInit {
                 console.log(error);
             }
         );
+    }
     }
 }

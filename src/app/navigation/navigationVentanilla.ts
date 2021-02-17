@@ -16,6 +16,14 @@ export const navigationVentanilla: FuseNavigation[] = [
                 typeIcon : 'custom',
             },
             {
+                id       : 'notificaciones',
+                title    : 'Notificaciones',
+                type     : 'item',
+                url      : '/notificaciones/list',
+                icon     : 'email',
+                typeIcon : '',
+            },
+            {
                 id       : 'mapa',
                 title    : 'Mapa',
                 type     : 'item',

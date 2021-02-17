@@ -10,7 +10,8 @@ import Swal from 'sweetalert2';
 
 @Component({
   templateUrl: './detalle.component.html',
-  styleUrls: ['./detalle.component.scss', '../../ingresar-tramite/formulario-vu.scss']
+  styleUrls: ['./detalle.component.scss', '../../ingresar-tramite/formulario-vu.scss'],
+  animations: fuseAnimations,
 })
 export class DetalleComponent implements OnInit {
   folio ='' ;
