@@ -158,18 +158,18 @@ export class TramiteComponent implements OnInit {
 
         switch (event.type) {
           case HttpEventType.Sent:
-            console.log('Request has been made!');
+          
             break;
           case HttpEventType.ResponseHeader:
-            console.log('Response header has been received!');
+          
             break;
           case HttpEventType.UploadProgress:
             this.progress = Math.round(event.loaded * 1000 / event.total);
-            console.log(this.progress, '......', event.total);
+          
             this.mostrarbar = argument;
             break;
           case HttpEventType.Response:
-            console.log('User successfully created!', event.body);
+           
             setTimeout(() => {
               this.progress = 0;
               this.mostrarbar = null;
@@ -292,7 +292,7 @@ export class TramiteComponent implements OnInit {
               );
             },
             error => {
-              console.log(error.error.error);
+            
               Swal.fire({
                 title: 'Error!',
                 text: error.error.error,
@@ -338,8 +338,10 @@ export class TramiteComponent implements OnInit {
     } else {
       baseForm = this.fb.group({});
     }
+   
     this.questions2.forEach((field: any) => {
       var disabled = false;
+     
       if (step == field.step) {
         if (field.tipo_tramite == "consulta" || field.tipo_tramite == "consulta_requisitos") {
           disabled = true;
@@ -347,18 +349,20 @@ export class TramiteComponent implements OnInit {
           disabled = false;
         }
         if (field.type == "file") {
-          console.log(field.value, 'file');
+            
           if (field.value == null) {
+            console.log('Entra Aqui',field.id);
             baseForm.addControl(field.name, new FormControl('', [Validators.required]));
           } else {
             baseForm.addControl(field.name, new FormControl('', null));
           }
 
         } else {
+          
           if (field.type == "input" && field.description_rec == '|+|') {
-            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ]*$')]));
+            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
           } else {
-            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ]*$')));
+            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')));
           }
         }
       }
