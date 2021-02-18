@@ -24,21 +24,21 @@ export class TramiteComponent implements OnInit {
   filterForm_step2: FormGroup;
   filterForm_step3: FormGroup;
   filterForm_step4: FormGroup;
-  step_actual     = null;
-  step1_visible   = false;
-  step2_visible   = false;
-  step3_visible   = false;
-  step4_visible   = false;
-  loading         = true;
+  step_actual = null;
+  step1_visible = false;
+  step2_visible = false;
+  step3_visible = false;
+  step4_visible = false;
+  loading = true;
   step1_completed = true;
   step2_completed = true;
   step3_completed = true;
   step4_completed = true;
-  isExpanded1     = true;
-  isExpanded2     = false;
-  isExpanded3     = false;
-  isExpanded4     = false;
-  formCompleted   = false;
+  isExpanded1 = true;
+  isExpanded2 = false;
+  isExpanded3 = false;
+  isExpanded4 = false;
+  formCompleted = false;
   step1_propietarios = false;
   folio = '';
   filterFields: any[];
@@ -66,7 +66,7 @@ export class TramiteComponent implements OnInit {
     this.filterForm_step4 = this.fb4.group({
       test: [null]
     });
-    this.filterForm       = this.fb.group({
+    this.filterForm = this.fb.group({
       test: [null]
     });
     this._campoDinamico.getCamposDinamicos().subscribe(
@@ -158,18 +158,18 @@ export class TramiteComponent implements OnInit {
 
         switch (event.type) {
           case HttpEventType.Sent:
-          
+
             break;
           case HttpEventType.ResponseHeader:
-          
+
             break;
           case HttpEventType.UploadProgress:
             this.progress = Math.round(event.loaded * 1000 / event.total);
-          
+
             this.mostrarbar = argument;
             break;
           case HttpEventType.Response:
-           
+
             setTimeout(() => {
               this.progress = 0;
               this.mostrarbar = null;
@@ -240,6 +240,7 @@ export class TramiteComponent implements OnInit {
     return formData;
   }
 
+
   Submit(step, event): void {
 
     event.preventDefault();
@@ -249,6 +250,8 @@ export class TramiteComponent implements OnInit {
     if (step == 1) {
       filter_form = this.filterForm.value;
       valido = this.filterForm.valid;
+      const propOwn = Object.getOwnPropertyNames(this.filterForm.value);
+    
       if (this.step1_propietarios) {
         valido = true;
       }
@@ -256,7 +259,21 @@ export class TramiteComponent implements OnInit {
     }
     if (step == 2) {
       filter_form = this.filterForm_step2.value;
+      const propOwn = Object.getOwnPropertyNames(this.filterForm_step2.value);
       valido = this.filterForm_step2.valid;
+      console.log( propOwn.length,valido);
+      if (!valido && propOwn.length == 1) {
+      console.log("entro aqui");
+        for (var prop in this.filterForm_step2.value) {
+          if (this.filterForm_step2.value[prop] == '') {
+           
+          }else{
+            console.log(this.filterForm_step2.value[prop]);
+            valido = true;
+          }
+        
+        }
+      }
       this.step_actual = 2;
     }
     if (step == 3) {
@@ -271,10 +288,13 @@ export class TramiteComponent implements OnInit {
     }
 
     this.submitted = true;
+   
     if (valido) {
+      console.log(filter_form);
       this.validateAll(filter_form).then((arrayValidated) => {
         var json_arr = JSON.stringify(arrayValidated);
         const formData = new FormData();
+        console.log('test');
         this._campoDinamico.uploadData(this.getFormData(arrayValidated)).pipe()
           .subscribe(
             result => {
@@ -292,7 +312,7 @@ export class TramiteComponent implements OnInit {
               );
             },
             error => {
-            
+
               Swal.fire({
                 title: 'Error!',
                 text: error.error.error,
@@ -319,14 +339,16 @@ export class TramiteComponent implements OnInit {
       Object.keys(filter_form).forEach((key, index) => {
 
         if (this.imageContainer[key]) {
-
           allValues[key] = null;
           delete allValues[key];
-
         }
+      
         if (Object.keys(allValues).length - 1 == index) {
-
+         
           resolve(allValues)
+        }else{
+      
+          resolve(true)
         }
       });
     })
@@ -338,10 +360,10 @@ export class TramiteComponent implements OnInit {
     } else {
       baseForm = this.fb.group({});
     }
-   
+
     this.questions2.forEach((field: any) => {
       var disabled = false;
-     
+
       if (step == field.step) {
         if (field.tipo_tramite == "consulta" || field.tipo_tramite == "consulta_requisitos") {
           disabled = true;
@@ -349,16 +371,16 @@ export class TramiteComponent implements OnInit {
           disabled = false;
         }
         if (field.type == "file") {
-            
+
           if (field.value == null) {
-            console.log('Entra Aqui',field.id);
+            console.log('Entra Aqui', field.id);
             baseForm.addControl(field.name, new FormControl('', [Validators.required]));
           } else {
             baseForm.addControl(field.name, new FormControl('', null));
           }
 
         } else {
-          
+
           if (field.type == "input" && field.description_rec == '|+|') {
             baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
           } else {
