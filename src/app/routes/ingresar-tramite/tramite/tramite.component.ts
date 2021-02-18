@@ -8,6 +8,7 @@ import { catchError, map } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ResumenService } from 'app/services/tramite/resumen.service';
 import { environment } from '@env/environment';
+import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 @Component({
 
   selector: 'app-tramite',
@@ -56,7 +57,8 @@ export class TramiteComponent implements OnInit {
     private cd: ChangeDetectorRef,
     private route2: Router,
     private _resumenService: ResumenService,
-    private activatedRoute: ActivatedRoute) {
+    private activatedRoute: ActivatedRoute,
+    private splash: FuseSplashScreenService) {
     this.filterForm_step2 = this.fb.group({
       test: [null]
     });
@@ -242,7 +244,7 @@ export class TramiteComponent implements OnInit {
 
 
   Submit(step, event): void {
-
+    this.splash.show();
     event.preventDefault();
     var filter_form = null;
     var valido = false
@@ -290,6 +292,7 @@ export class TramiteComponent implements OnInit {
     this.submitted = true;
    
     if (valido) {
+
       console.log(filter_form);
       this.validateAll(filter_form).then((arrayValidated) => {
         var json_arr = JSON.stringify(arrayValidated);
@@ -298,6 +301,7 @@ export class TramiteComponent implements OnInit {
         this._campoDinamico.uploadData(this.getFormData(arrayValidated)).pipe()
           .subscribe(
             result => {
+              this.splash.hide();
               // this.isExpanded2     = true;
               this.extandex(this.step_actual);
               Swal.fire({
@@ -323,6 +327,7 @@ export class TramiteComponent implements OnInit {
           );
       });
     } else {
+      this.splash.hide();
       Swal.fire({
         title: 'Error!',
         text: 'No se puede dejar este campo en blanco',
