@@ -6,7 +6,7 @@ import { takeUntil } from 'rxjs/operators';
 import { FuseConfigService } from '@fuse/services/config.service';
 import { fuseAnimations } from '@fuse/animations';
 import { User } from 'app/models/user';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@core/authentication/auth.service';
 import { TokenService } from '@core/authentication/token.service';
 import { SettingsService } from '@core/settings.service';
@@ -36,7 +36,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
     hover4:boolean = false;
     hover5:boolean = false;
     hover6:boolean = false;
-
+    routeAnterior='';
 
 
     // Private
@@ -52,6 +52,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
         private router: Router,
         private _snackBar: MatSnackBar,
         public dialog: MatDialog,
+        private routerA: ActivatedRoute,
     ) {
         // Configure the layout
         this._fuseConfigService.config = {
@@ -100,6 +101,11 @@ export class RegisterComponent implements OnInit, OnDestroy {
             .subscribe(() => {
                 this.registerForm.get('passwordConfirm').updateValueAndValidity();
             });
+
+            this.routerA.queryParams.subscribe(e=>{
+                this.routeAnterior= e.p;
+                 console.log(this.routeAnterior);
+                })
     }
 
     /**
@@ -123,7 +129,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
                 icon: 'success',
                 confirmButtonText: 'Ok'
             });
-            this.router.navigateByUrl('/login');
+            this.router.navigateByUrl(`/login${this.routeAnterior !='' ? '?p='+this.routeAnterior :  ''}`);
         }, e => {
             this._splash.hide();
             this._snackBar.open('Correo existente', 'Cerrar', { duration: 5000 });

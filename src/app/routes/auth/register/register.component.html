@@ -139,7 +139,11 @@
 
 
 
-            <div class="register" fxLayout="column" fxLayoutAlign="center center">
+            <div class="register" fxLayout="column" fxLayoutAlign="center center" *ngIf="routeAnterior">
+                <span class="text">¿Ya tienes una cuenta registrada?</span>
+                <a class="link" [routerLink]="'/login'"  [queryParams]="{p: routeAnterior}">Inicia Sesion</a>
+            </div>
+            <div class="register" fxLayout="column" fxLayoutAlign="center center" *ngIf="!routeAnterior">
                 <span class="text">¿Ya tienes una cuenta registrada?</span>
                 <a class="link" [routerLink]="'/login'">Inicia Sesion</a>
             </div>
