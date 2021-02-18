@@ -5,6 +5,8 @@ import { PageEvent } from "@angular/material/paginator";
 import { NotificacionesService} from "../notificaciones.service";
 import { MatDialog } from "@angular/material/dialog";
 import { NotificacionesDialogComponent } from '../notificaciones-dialog/notificaciones-dialog.component';
+import { Router } from '@angular/router';
+
 
 
 @Component({
@@ -20,9 +22,9 @@ export class ListComponent implements OnInit {
   HighlightRow : Number;  
  
 
-   folio : String;
-   municipio : String;
-  
+   folio : string;
+   municipio : string;
+   estado : Number;  
   
     list = [];
     total = 0;
@@ -39,6 +41,7 @@ export class ListComponent implements OnInit {
 
     constructor(
         public _listado: NotificacionesService,
+        private router: Router,
         public dialog: MatDialog,
 
     ) {}
@@ -73,24 +76,25 @@ export class ListComponent implements OnInit {
         this.getData();
     };
 
- 
- 
         verNotificacion(row:any) {
             console.log(row) 
             this.folio = row[0].rowData.folio;
             this.municipio = row[0].rowData.municipio;
-           
-            const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
-            });
-            dialogRef.componentInstance.folio = row[0].rowData.folio;
-            dialogRef.componentInstance.municipio = row[0].rowData.municipio;
-            dialogRef.componentInstance.id = row[0].rowData.id;
+            this.estado = row[0].rowData.estado;
 
-
-       }
-      
-
+            if(this.estado == 1){
+                this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}`]);
+            }else{
+                const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
+                });
+                dialogRef.componentInstance.folio = row[0].rowData.folio;
+                dialogRef.componentInstance.municipio = row[0].rowData.municipio;
+                dialogRef.componentInstance.id = row[0].rowData.id;
     
+            }
+            
+       }
+        
     getEstado(data) {
         switch (data) {
 
