@@ -92,6 +92,13 @@
         page-break-inside: avoid;
         break-inside: avoid;
     }
+     
+    .notificacion{
+       width: 250px;
+       text-align: center;
+        
+     }
+
 }
 
 .file img {
@@ -103,6 +110,8 @@
     padding-left: 5px;
     color: #2680EB;
 }
+
+
 
 .doc {
     background: #FAFAFA 0% 0% no-repeat padding-box;

@@ -11,6 +11,7 @@ import { NotificacionesService } from '../../../services/notificaciones/notifica
 import { FormBuilder } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser'; 
+import { ListComponent } from '.././list/list.component';
  
 
 @Component({
@@ -42,8 +43,11 @@ export class DetalleComponent implements OnInit {
   cartaResponsivaUp='';
   form;
   id_notificacion;
-  url = 'http://localhost/sistema-de-roles-/public/consulta_requisitos/requisitos/MS0xLzIwMjE=/MQ==';
-  pdfFilePath = "https://vadimdez.github.io/ng2-pdf-viewer/assets/pdf-test.pdf";
+  url;
+  tipo;
+  id ;
+
+
   @ViewChild('fondovalor') fondovalor :ElementRef;
   constructor(   private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -54,8 +58,11 @@ export class DetalleComponent implements OnInit {
     private _route:Router,
     private formBuilder: FormBuilder,
     private sanitizer: DomSanitizer) { 
+ 
     this.folio64 = this.route.snapshot.params.folio;
+    //this.id = this.list.id;
     this.folio = atob(this.route.snapshot.params.folio);
+    
     this.role = this._token.get().role;
     this.form = formBuilder.group({
       comentarios: ['']
@@ -149,6 +156,7 @@ export class DetalleComponent implements OnInit {
             console.log(datos);
             this.campos_notificacione = JSON.parse(JSON.stringify(datos));
             console.log(this.campos_notificacione)
+            this.tipo = datos[0].tipo;
             this.loadingCampos=false;
           },
           error => {

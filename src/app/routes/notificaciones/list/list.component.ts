@@ -22,6 +22,7 @@ export class ListComponent implements OnInit {
 
    folio : String;
    municipio : String;
+   id : Number;
   
   
     list = [];
@@ -79,6 +80,10 @@ export class ListComponent implements OnInit {
             console.log(row) 
             this.folio = row[0].rowData.folio;
             this.municipio = row[0].rowData.municipio;
+            this.id =  row[0].rowData.id;
+            console.log( "ooooooooo");
+
+            console.log( this.id);
            
             const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
             });

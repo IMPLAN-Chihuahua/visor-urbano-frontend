@@ -5,6 +5,8 @@ import { environment } from '@env/environment';
 import { SolventacionModel } from 'app/models/administrador/solventacion.models';
 import { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
+import { tap } from 'rxjs/operators';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -40,6 +42,10 @@ export class NotificacionesService {
       };
       return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${btoa(id)}`,httpOptions);
     }
+
+
+  
+  
 
   async actualizarImagen(archivo:File,id){
 

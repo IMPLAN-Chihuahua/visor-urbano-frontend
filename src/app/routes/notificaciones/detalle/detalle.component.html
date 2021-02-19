@@ -53,24 +53,24 @@
                     <div class="m-28">
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
                             <ng-container *ngFor="let item of campos_notificacione">
-                                <div [ngSwitch]="item.type"  fxFlex="33">
-                                    <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
-                                        <p class="ellipsis" >
+                                <div [ngSwitch]="item.type"  fxLayout="row wrap" fxLayoutAlign="space-between">
+                                    <div class="arch" fxLayout="row" *ngSwitchCase="'input'"  style="display: inline-block">
+                                        <p class="ellipsis notificacion" fxFlex="25">
                                             <b>Folio: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.folio }}</span>
                                         </p>
-                                        <p class="ellipsis" >
+                                        <p class="ellipsis notificacion"  fxFlex="25" >
                                             <b>Fecha: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.fecha }}</span>
                                         </p>
-                                        <p class="ellipsis" >
+                                        <p class="ellipsis notificacion" fxFlex="25">
                                             <b>Mensaje: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.mensaje }}</span>
                                         </p>
-                                        <p class="ellipsis" >
+                                        <p class="ellipsis notificacion " fxFlex="25">
                                             <b>municipio: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.municipio }}</span>
@@ -137,7 +137,7 @@
                 </div>
             </div>
         </div>
-        <div class="cuerpo">
+        <div class="cuerpo" *ngIf="tipo != 1" >
             <div id="firmaElectronica" *ngIf="!loading">
                 <div class="informacion mt-28" fxLayout="row">
                     <img class="icon" src="assets/images/icons/ico-comments.svg" />
