@@ -41,6 +41,7 @@ export class DetalleComponent implements OnInit {
   cartaResponsiva='';
   cartaResponsivaUp='';
   form;
+  id_notificacion;
   url = 'http://localhost/sistema-de-roles-/public/consulta_requisitos/requisitos/MS0xLzIwMjE=/MQ==';
   pdfFilePath = "https://vadimdez.github.io/ng2-pdf-viewer/assets/pdf-test.pdf";
   @ViewChild('fondovalor') fondovalor :ElementRef;
@@ -53,13 +54,14 @@ export class DetalleComponent implements OnInit {
     private _route:Router,
     private formBuilder: FormBuilder,
     private sanitizer: DomSanitizer) { 
-    this.url = 'http://localhost/sistema-de-roles-/public/consulta_requisitos/requisitos/MS0xLzIwMjE=/MQ==';
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
     this.role = this._token.get().role;
     this.form = formBuilder.group({
       comentarios: ['']
     });
+    this.id_notificacion = atob(this.route.url['_value'][3].path);
+    console.log( this.id_notificacion);
     }
     guardaComentarios(){
       console.log(this.infoTramite.id);
@@ -80,6 +82,7 @@ export class DetalleComponent implements OnInit {
     ngOnInit(): void {
      
        this.getData();
+ 
       }
     
       subirFiles(file){
@@ -135,7 +138,10 @@ export class DetalleComponent implements OnInit {
             this.loadingCampos=false;
           }
         );
-        this.uploadFileService.getNotificaciones().subscribe(
+
+
+        console.log(this.id_notificacion);
+        this.uploadFileService.getNotificaciones(this.id_notificacion).subscribe(
           (res: any) => {
             console.log();
             var datos = res.data.data;

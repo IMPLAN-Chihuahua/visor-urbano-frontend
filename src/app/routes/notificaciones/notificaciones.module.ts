@@ -32,7 +32,7 @@ const routes = [
   }, 
    //   path     : 'notificaciones/detalle/:id/:type',
   {
-    path :'notificaciones/detalle/:folio',
+    path :'notificaciones/detalle/:folio/:id',
       component: DetalleComponent
   },
 ]
