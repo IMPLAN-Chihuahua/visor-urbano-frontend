@@ -41,7 +41,7 @@ export class IniciarTramiteComponent implements OnInit {
   folioValidado(id){
     this.tramiteService.actualizarUsuario(id)
     .subscribe(resp=>{   
-   
+      this.route2.navigate([`tramite/nuevo-tramite/${btoa(this.folio)}`])
     
     })
   }
@@ -66,7 +66,9 @@ export class IniciarTramiteComponent implements OnInit {
           //   });
           this.id = res.data[0].id;
           this.folioValidado(this.id);
-          this.route2.navigate([`tramite/nuevo-tramite/${btoa(this.folio)}`])
+
+          
+          
         console.log(res.data[0].id);
         }else{
          
