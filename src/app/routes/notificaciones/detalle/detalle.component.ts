@@ -10,6 +10,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { NotificacionesService } from '../../../services/notificaciones/notificaciones.service';
 import { FormBuilder } from '@angular/forms';
 import Swal from 'sweetalert2';
+import { DomSanitizer } from '@angular/platform-browser'; 
+ 
 
 @Component({
   selector: 'app-detalle',
@@ -18,6 +20,7 @@ import Swal from 'sweetalert2';
 })
 export class DetalleComponent implements OnInit {
   questions2: [];
+  safeUrl: any;
   folio = null ;
   id_tramite  ;
   comentarios: string;
@@ -27,6 +30,7 @@ export class DetalleComponent implements OnInit {
   campos_dinamicos: [];
   campos_notificacione: [];
   consultaPDF = '';
+  consultaPDFs = '';
   cadena='';
   cadena_firmada='';
   infoTramite:ConsultaRequisitos;
@@ -36,6 +40,7 @@ export class DetalleComponent implements OnInit {
   cartaResponsiva='';
   cartaResponsivaUp='';
   form;
+  url;
   @ViewChild('fondovalor') fondovalor :ElementRef;
   constructor(   private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -44,7 +49,9 @@ export class DetalleComponent implements OnInit {
     private _token: TokenService,
     private uploadFileService: NotificacionesService,
     private _route:Router,
-    private formBuilder: FormBuilder) { 
+    private formBuilder: FormBuilder,
+    private sanitizer: DomSanitizer) { 
+    this.url = 'http://localhost/sistema-de-roles-/public/consulta_requisitos/requisitos/MS0xLzIwMjE=/MQ==';
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
     this.role = this._token.get().role;
@@ -71,6 +78,7 @@ export class DetalleComponent implements OnInit {
     }
 
     ngOnInit(): void {
+      console.log(this._route.url);
        this.getData();
       }
     
@@ -100,8 +108,12 @@ export class DetalleComponent implements OnInit {
             this.infoTramite = r.data.info;
             this.id_tramite = r.data.info.id;
             ////console.log(this.infoTramite)
+          
             this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
+            this.consultaPDFs = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
+            this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.consultaPDFs); 
             this.loading = false;
+            console.log(this.consultaPDF);
           //  this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.carta_responsiva || 0});
         //    this.generateCadena();
           },e=>{
