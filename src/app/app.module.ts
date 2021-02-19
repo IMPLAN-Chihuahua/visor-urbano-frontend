@@ -22,7 +22,7 @@ import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
 import { RolesGuard } from './core/authentication/roles.guard';
 import { DefaultInterceptor } from './core/interceptors/default.interceptor';
-
+import  {  PdfViewerModule  }  from  'ng2-pdf-viewer';
 import { AngularOpenlayersModule } from 'ngx-openlayers';
 import { MapaModule } from './routes/mapa/mapa.module';
 import { AuthModule } from './routes/auth/auth.module';
@@ -94,6 +94,7 @@ const appRoutes: Routes = [
         MaterialExtensionsModule,
         ScrollToModule.forRoot(),
         NotificacionesModule,
+        PdfViewerModule
     ],
     bootstrap: [
         AppComponent

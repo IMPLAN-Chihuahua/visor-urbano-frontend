@@ -11,6 +11,19 @@
     float: left;
     font: normal normal bold 15px/15px Red Hat Display;
 }
+.paper{
+
+        margin:4px, 4px; 
+        padding:4px; 
+        background-color: green; 
+        width: 500px; 
+        height: 110px; 
+        overflow-x: hidden; 
+        overflow-y: auto; 
+        text-align:justify; 
+    
+}
+
 
 .cuerpo {
     background: #ffffff 0% 0% no-repeat padding-box;

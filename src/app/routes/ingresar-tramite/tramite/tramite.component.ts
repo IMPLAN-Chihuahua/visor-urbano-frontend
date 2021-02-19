@@ -149,7 +149,6 @@ export class TramiteComponent implements OnInit {
     this.route2.navigate([`tramite/resumen/${folio}`])
   }
   uploadFile(file, argument) {
-
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     const formData = new FormData();
     formData.append("file", file);
@@ -242,13 +241,11 @@ export class TramiteComponent implements OnInit {
     return formData;
   }
 
-
   Submit(step, event): void {
     this.splash.show();
     event.preventDefault();
     var filter_form = null;
     var valido = false
-
     if (step == 1) {
       filter_form = this.filterForm.value;
       valido = this.filterForm.valid;
@@ -268,12 +265,10 @@ export class TramiteComponent implements OnInit {
       console.log("entro aqui");
         for (var prop in this.filterForm_step2.value) {
           if (this.filterForm_step2.value[prop] == '') {
-           
           }else{
             console.log(this.filterForm_step2.value[prop]);
             valido = true;
-          }
-        
+          }   
         }
       }
       this.step_actual = 2;
@@ -293,11 +288,9 @@ export class TramiteComponent implements OnInit {
    
     if (valido) {
 
-      console.log(filter_form);
       this.validateAll(filter_form).then((arrayValidated) => {
         var json_arr = JSON.stringify(arrayValidated);
         const formData = new FormData();
-        console.log('test');
         this._campoDinamico.uploadData(this.getFormData(arrayValidated)).pipe()
           .subscribe(
             result => {

@@ -116,13 +116,23 @@
             </div>
         </div>
         <div class="cuerpo">
-            <div id="firmaElectronica" *ngIf="!loading">
+            <div *ngIf="loader_pdf">
+                <mat-progress-bar  mode="query"></mat-progress-bar>
+                <mat-progress-bar mode="query"></mat-progress-bar>
+            </div>
+            <div id="firmaElectronica" >
                 <div class="firmaDiv">
-                 {{safeUrl}}
                     <div id="paper">
-                        <embed
-                            src="safeUrl"
-                            style="width: 400px; height: 500px; margin-left: 28%;" type="application/pdf">
+                        <!--<embed
+                            src="url"
+                            style="width: 400px; height: 500px; margin-left: 28%;" type="application/pdf">-->
+                            <pdf-viewer [src]="consultaPDF" 
+                            [page]="'3'"
+            [original-size]="true"
+            [show-all]="true"
+            [stick-to-page]="true"
+            [show-borders]="true"
+            (page-rendered)="pageRendered($event)"></pdf-viewer>
                     </div>
                 </div>
             </div>
@@ -177,3 +187,4 @@
 
 
         </div>
+       
