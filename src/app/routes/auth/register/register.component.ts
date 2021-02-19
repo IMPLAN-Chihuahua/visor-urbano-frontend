@@ -89,6 +89,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
             apellidoP: ['', Validators.required],
             apellidoM: ['',],
             celular: ['', [Validators.required, Validators.minLength(6)]],
+            curp: ['', [Validators.required, Validators.minLength(18)]],
             email: ['', [Validators.required, Validators.email]],
             password: ['', Validators.required, Validators.minLength(6)],
             passwordConfirm: ['', [Validators.required, confirmPasswordValidator]]
