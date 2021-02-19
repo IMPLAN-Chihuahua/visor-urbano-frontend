@@ -62,6 +62,11 @@
                                                     </label>
 
                                                 </div>
+                                                <div class="progress form-group"
+                                                    *ngIf="progress > 0 && mostrarbar ==  item.name">
+                                                    <mat-progress-bar mode="buffer"></mat-progress-bar>
+                                                </div>
+                                             
                                                 <div class="doc" *ngIf="item.value">
                                                     <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
@@ -86,6 +91,10 @@
                                                         formControlName="{{item.name}}"
                                                         (change)="fileChangeEvent($event,item.name,i)" multiple>
                                                 </label>
+                                                <div class="progress form-group"
+                                                    *ngIf="progress > 0 && mostrarbar ==  item.name">
+                                                    <mat-progress-bar mode="buffer"></mat-progress-bar>
+                                                </div>
                                                 <div class="doc" *ngIf="item.value">
                                                     <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
@@ -251,7 +260,6 @@
                                 <ng-container *ngFor="let item of questions2; let i = index">
                                     <div [ngSwitch]="item.type" *ngIf="item.step==3" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
-
                                         <div *ngSwitchCase="'file'" class="vu">
                                             <div class="file">
                                                 <span class=ellipsis
@@ -268,7 +276,9 @@
                                                     </label>
 
                                                 </div>
+                                               
                                                 <div class="doc" *ngIf="item.value">
+                                                    
                                                     <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
                                                         <span>Ver archivo</span></a>

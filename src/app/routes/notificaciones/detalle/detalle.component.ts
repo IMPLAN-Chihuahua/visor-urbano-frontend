@@ -26,6 +26,7 @@ export class DetalleComponent implements OnInit {
   comentarios: string;
   curp  ;
   loading=true;
+  loader_pdf=true;
   loadingCampos=true;
   campos_dinamicos: [];
   campos_notificacione: [];
@@ -40,7 +41,8 @@ export class DetalleComponent implements OnInit {
   cartaResponsiva='';
   cartaResponsivaUp='';
   form;
-  url;
+  url = 'http://localhost/sistema-de-roles-/public/consulta_requisitos/requisitos/MS0xLzIwMjE=/MQ==';
+  pdfFilePath = "https://vadimdez.github.io/ng2-pdf-viewer/assets/pdf-test.pdf";
   @ViewChild('fondovalor') fondovalor :ElementRef;
   constructor(   private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -57,10 +59,8 @@ export class DetalleComponent implements OnInit {
     this.role = this._token.get().role;
     this.form = formBuilder.group({
       comentarios: ['']
-    
     });
     }
-
     guardaComentarios(){
       console.log(this.infoTramite.id);
       const valueInput = this.fondovalor.nativeElement.value
@@ -78,7 +78,7 @@ export class DetalleComponent implements OnInit {
     }
 
     ngOnInit(): void {
-      console.log(this._route.url);
+     
        this.getData();
       }
     
@@ -90,6 +90,10 @@ export class DetalleComponent implements OnInit {
       }
 
 
+      pageRendered(e: CustomEvent) {
+        this.loader_pdf = false;
+        console.log('(page-rendered)', e);
+      }
       submit() {
         if (this.form.valid) {
           console.log(this.form.value)
