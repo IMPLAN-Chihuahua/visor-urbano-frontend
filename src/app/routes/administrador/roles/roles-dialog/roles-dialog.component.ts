@@ -56,6 +56,7 @@ export class RolesDialogComponent implements OnInit {
             icon: 'success',
             confirmButtonText: 'Ok'
         });
+        this.matDialogRef.close()
       })
     }else{
 
@@ -67,7 +68,9 @@ export class RolesDialogComponent implements OnInit {
             icon: 'success',
             confirmButtonText: 'Ok'
         });
+        this.matDialogRef.close()
       })
     } 
+
   }
 }

@@ -14,32 +14,32 @@ import Swal from 'sweetalert2';
   animations: fuseAnimations,
 })
 export class DetalleComponent implements OnInit {
-  folio ='' ;
-  id_tramite  ;
-  curp  ;
-  loading=true;
-  loadingCampos=true;
+  folio = '';
+  id_tramite;
+  curp;
+  loading = true;
+  loadingCampos = true;
   consultaPDF = '';
-  cadena='';
-  cadena_firmada='';
+  cadena = '';
+  cadena_firmada = '';
   dialogRef;
   role;
   folio64;
-  cartaResponsiva='';
-  cartaResponsivaUp='';
+  cartaResponsiva = '';
+  cartaResponsivaUp = '';
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
-    private route:ActivatedRoute,
+    private route: ActivatedRoute,
     private _matDialog: MatDialog,
     private _token: TokenService,
-    private _route:Router
+    private _route: Router
   ) {
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
     this.role = this._token.get().role;
-    
-    }
-    
+
+  }
+
   ngOnInit(): void {
   }
 

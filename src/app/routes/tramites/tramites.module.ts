@@ -3,7 +3,7 @@ import { RouterModule } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
 import { FuseSharedModule } from '@fuse/shared.module';
-import { NgxCopilotModule } from  'ngx-copilot';
+import { NgxCopilotModule } from 'ngx-copilot';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MtxGridModule } from '@ng-matero/extensions/data-grid';
 import { MatButtonModule } from '@angular/material/button';
@@ -21,6 +21,8 @@ import { ResumenTramiteComponent } from '../ingresar-tramite/tramite/shared/resu
 import { ResumenTramiteRevisionComponent } from './resumen/resumen-tramite-revision.component';
 import { SharedModule } from '../../shared/shared.module';
 import { DetalleComponent } from './detalle/detalle.component';
+import { OrdenPagoComponent } from './orden-pago/orden-pago.component';
+import { EmitirLicenciaComponent } from './emitir-licencia/emitir-licencia.component';
 
 
 const routes = [
@@ -30,23 +32,22 @@ const routes = [
 ];
 
 @NgModule({
-  declarations: [TramitesComponent, ListComponent, RevisionComponent, DetalleComponent,],
+  declarations: [TramitesComponent, ListComponent, RevisionComponent, DetalleComponent, OrdenPagoComponent, EmitirLicenciaComponent,],
   imports: [
-        CommonModule,
-        TranslateModule,
-        FuseSharedModule,
-        MtxGridModule,
-        NgxDatatableModule,
-        MatButtonModule,
-        MatCheckboxModule,
-        MatFormFieldModule,
-        MatIconModule,
-        MatInputModule,
-        CommonModule,
-        NgxCopilotModule,
-        SharedModule,
-        ScrollToModule.forRoot(),
-        RouterModule.forChild(routes)
+    CommonModule,
+    TranslateModule,
+    FuseSharedModule,
+    MtxGridModule,
+    NgxDatatableModule,
+    MatButtonModule,
+    MatCheckboxModule,
+    MatFormFieldModule,
+    MatIconModule,
+    MatInputModule,
+    NgxCopilotModule,
+    SharedModule,
+    ScrollToModule.forRoot(),
+    RouterModule.forChild(routes)
   ]
 })
 export class TramitesModule { }

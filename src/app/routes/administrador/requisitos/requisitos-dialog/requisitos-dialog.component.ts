@@ -350,6 +350,7 @@ export class RequisitosDialogComponent implements OnInit {
                 data.condicion_visible = "";
                 let condicionPersonalizados="&&";
                 let condicionText = "";
+                let contadorCondicion = 0;
                 if(form.todasCondiciones=="false"){
                   condicionPersonalizados="||";
                 }
@@ -360,6 +361,7 @@ export class RequisitosDialogComponent implements OnInit {
                   );
                   }else{
                     condicionText += `(/superficie_propiedad ${form.propiedad_condicion} ${form.propiedad_metros}) ${condicionPersonalizados} `;
+                    contadorCondicion++;
                   }
                 }
                 if(form.actividad_condicion!='0'){
@@ -368,16 +370,19 @@ export class RequisitosDialogComponent implements OnInit {
                       "Agregar metros a la condición de la actividad"
                   );
                   }else{
-                    condicionText += `(/superficie ${form.actividad_condicion} ${form.actividad_metros}) ${condicionPersonalizados} `;
+                    condicionText += `(/superficie_actividad ${form.actividad_condicion} ${form.actividad_metros}) ${condicionPersonalizados} `;
+                    contadorCondicion++;
                   }
                 }
                 if(form.caracter_solicitante_condicion !='0'){
                   let caracterText="( ",leng=form.caracter_solicitante_condicion.length;
                   if(leng==1){
-                    condicionText += `(/caracter == '${form.caracter_solicitante_condicion}' ) ${condicionPersonalizados} `;
+                    condicionText += `(/caracter_solicitante == '${form.caracter_solicitante_condicion}' ) ${condicionPersonalizados} `;
+                    contadorCondicion++;
                   }else if(leng>1){
                     for (let i = 0; i < leng; i++) {
-                      caracterText += (leng == i+1) ? `/caracter == '${form.caracter_solicitante_condicion[i]}' ) ${condicionPersonalizados} ` :  ` /caracter == '${form.caracter_solicitante_condicion[i]}' ||`;
+                      caracterText += (leng == i+1) ? `/caracter_solicitante == '${form.caracter_solicitante_condicion[i]}' ) ${condicionPersonalizados} ` :  ` /caracter_solicitante == '${form.caracter_solicitante_condicion[i]}' ||`;
+                      contadorCondicion++;
                     }
                     condicionText += caracterText;
                   }
@@ -386,13 +391,18 @@ export class RequisitosDialogComponent implements OnInit {
                   let tipoPersonaText="( ",leng=form.tipo_persona_condicion.length;
                   if(leng==1){
                     condicionText = `(/tipo_persona_condicion == '${form.tipo_persona_condicion}' ) `;
+                    contadorCondicion++;
                   }else if(leng>1){
                     for (let i = 0; i < leng; i++) {
                       tipoPersonaText += (leng == i+1) ? ` /tipo_persona == '${form.tipo_persona_condicion[i]}' ) ` :  ` /tipo_persona == '${form.caracter_solicitante_condicion[i]}' ||`;
+                      contadorCondicion++;
                     }
                     condicionText += tipoPersonaText;
                   }
                   
+                }
+                if(contadorCondicion == 1){
+                  condicionText = condicionText.replace(condicionPersonalizados,'');
                 }
                 data.condicion_visible = btoa(condicionText);
                 if(this.girosSeleccionados.length){

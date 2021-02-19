@@ -104,6 +104,7 @@ export class LoginComponent implements OnInit {
             this.cargando = false;
             this.token.set({ token, uid, username, role, expiration });
             let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
+            window.location.href = url;
             this.router.navigateByUrl(url);
             this._splash.hide();
         }, e => {
