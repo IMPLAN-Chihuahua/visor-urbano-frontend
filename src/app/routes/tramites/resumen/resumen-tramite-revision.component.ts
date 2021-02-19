@@ -43,11 +43,9 @@ export class ResumenTramiteRevisionComponent implements OnInit {
           
     this._resumenService.getInfoTramite(this.folio).subscribe(
       (r:any)=>{
-        ////console.log(this.folio);
-        //console.log(r);
+       
         this.infoTramite = r.data.info;
         this.id_tramite = r.data.info.id;
-        ////console.log(this.infoTramite)
         this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
         this.loading = false;
         this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.carta_responsiva || 0});

@@ -22,9 +22,10 @@ export class ListComponent implements OnInit {
   HighlightRow : Number;  
  
 
-   folio : string;
-   municipio : string;
-   estado : Number;  
+   folio : String;
+   municipio : String;
+   id : Number;
+  
   
     list = [];
     total = 0;
@@ -80,7 +81,20 @@ export class ListComponent implements OnInit {
             console.log(row) 
             this.folio = row[0].rowData.folio;
             this.municipio = row[0].rowData.municipio;
-            this.estado = row[0].rowData.estado;
+            this.id =  row[0].rowData.id;
+            console.log( "ooooooooo");
+
+            console.log( this.id);
+           
+            const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
+            });
+            dialogRef.componentInstance.folio = row[0].rowData.folio;
+            dialogRef.componentInstance.municipio = row[0].rowData.municipio;
+            dialogRef.componentInstance.id = row[0].rowData.id;
+
+
+       }
+      
 
             if(this.estado == 1){
                 this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}`]);

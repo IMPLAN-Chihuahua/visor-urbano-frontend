@@ -16,7 +16,7 @@ import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MtxGridModule } from '@ng-matero/extensions/data-grid';
 import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 
-
+import { PdfViewerModule } from 'ng2-pdf-viewer';
 
 import { MatListModule } from '@angular/material/list';
 import { MaterialModule } from '../../material.module';
@@ -32,7 +32,7 @@ const routes = [
   }, 
    //   path     : 'notificaciones/detalle/:id/:type',
   {
-    path :'notificaciones/detalle/:folio',
+    path :'notificaciones/detalle/:folio/:id',
       component: DetalleComponent
   },
 ]
@@ -58,7 +58,7 @@ const routes = [
     MaterialModule,
     MatListModule,
     ScrollToModule.forRoot(),
-  
+    PdfViewerModule
 
   ],
   exports: [

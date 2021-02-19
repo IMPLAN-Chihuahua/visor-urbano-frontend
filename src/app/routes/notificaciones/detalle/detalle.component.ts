@@ -10,6 +10,9 @@ import { MatDialog } from '@angular/material/dialog';
 import { NotificacionesService } from '../../../services/notificaciones/notificaciones.service';
 import { FormBuilder } from '@angular/forms';
 import Swal from 'sweetalert2';
+import { DomSanitizer } from '@angular/platform-browser'; 
+import { ListComponent } from '.././list/list.component';
+ 
 
 @Component({
   selector: 'app-detalle',
@@ -18,15 +21,18 @@ import Swal from 'sweetalert2';
 })
 export class DetalleComponent implements OnInit {
   questions2: [];
+  safeUrl: any;
   folio = null ;
   id_tramite  ;
   comentarios: string;
   curp  ;
   loading=true;
+  loader_pdf=true;
   loadingCampos=true;
   campos_dinamicos: [];
   campos_notificacione: [];
   consultaPDF = '';
+  consultaPDFs = '';
   cadena='';
   cadena_firmada='';
   infoTramite:ConsultaRequisitos;
@@ -36,6 +42,12 @@ export class DetalleComponent implements OnInit {
   cartaResponsiva='';
   cartaResponsivaUp='';
   form;
+  id_notificacion;
+  url;
+  tipo;
+  id ;
+
+
   @ViewChild('fondovalor') fondovalor :ElementRef;
   constructor(   private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -44,16 +56,20 @@ export class DetalleComponent implements OnInit {
     private _token: TokenService,
     private uploadFileService: NotificacionesService,
     private _route:Router,
-    private formBuilder: FormBuilder) { 
+    private formBuilder: FormBuilder,
+    private sanitizer: DomSanitizer) { 
+ 
     this.folio64 = this.route.snapshot.params.folio;
+    //this.id = this.list.id;
     this.folio = atob(this.route.snapshot.params.folio);
+    
     this.role = this._token.get().role;
     this.form = formBuilder.group({
       comentarios: ['']
-    
     });
+    this.id_notificacion = atob(this.route.url['_value'][3].path);
+    console.log( this.id_notificacion);
     }
-
     guardaComentarios(){
       console.log(this.infoTramite.id);
       const valueInput = this.fondovalor.nativeElement.value
@@ -71,7 +87,9 @@ export class DetalleComponent implements OnInit {
     }
 
     ngOnInit(): void {
+     
        this.getData();
+ 
       }
     
       subirFiles(file){
@@ -82,6 +100,10 @@ export class DetalleComponent implements OnInit {
       }
 
 
+      pageRendered(e: CustomEvent) {
+        this.loader_pdf = false;
+        console.log('(page-rendered)', e);
+      }
       submit() {
         if (this.form.valid) {
           console.log(this.form.value)
@@ -100,8 +122,12 @@ export class DetalleComponent implements OnInit {
             this.infoTramite = r.data.info;
             this.id_tramite = r.data.info.id;
             ////console.log(this.infoTramite)
+          
             this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
+            this.consultaPDFs = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
+            this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.consultaPDFs); 
             this.loading = false;
+            console.log(this.consultaPDF);
           //  this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.carta_responsiva || 0});
         //    this.generateCadena();
           },e=>{
@@ -119,7 +145,10 @@ export class DetalleComponent implements OnInit {
             this.loadingCampos=false;
           }
         );
-        this.uploadFileService.getNotificaciones().subscribe(
+
+
+        console.log(this.id_notificacion);
+        this.uploadFileService.getNotificaciones(this.id_notificacion).subscribe(
           (res: any) => {
             console.log();
             var datos = res.data.data;
@@ -127,6 +156,7 @@ export class DetalleComponent implements OnInit {
             console.log(datos);
             this.campos_notificacione = JSON.parse(JSON.stringify(datos));
             console.log(this.campos_notificacione)
+            this.tipo = datos[0].tipo;
             this.loadingCampos=false;
           },
           error => {

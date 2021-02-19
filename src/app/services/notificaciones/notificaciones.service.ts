@@ -5,6 +5,8 @@ import { environment } from '@env/environment';
 import { SolventacionModel } from 'app/models/administrador/solventacion.models';
 import { Observable } from 'rxjs';
 import { ActivatedRoute } from '@angular/router';
+import { tap } from 'rxjs/operators';
+
 @Injectable({
   providedIn: 'root'
 })
@@ -26,19 +28,24 @@ export class NotificacionesService {
     return this.http.post<SolventacionModel[]>(environment.SERVER_ORIGIN +`solventacion/comentario/${id}`,formData,httpOptions);
   } 
 
-  getNotificaciones(): Observable<any[]> { 
+  getNotificaciones(id): Observable<any[]> { 
       if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
          var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
       }else{
          var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
       } 
+      console.log(id);
       const httpOptions = {
         headers: new HttpHeaders({
           'Authorization': this._token.get().token,
         }),
       };
-      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${folio}`,httpOptions);
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${btoa(id)}`,httpOptions);
     }
+
+
+  
+  
 
   async actualizarImagen(archivo:File,id){
 
