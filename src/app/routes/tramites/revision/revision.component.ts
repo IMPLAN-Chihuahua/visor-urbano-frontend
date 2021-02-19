@@ -96,7 +96,7 @@ export class RevisionComponent implements OnInit {
 
   enviar() {
     if (this.formRevision.valid) {
-      if(this.urlArchivo=''){
+      if(this.urlArchivo==''){
         Swal.fire({
           title: 'Upps!',
           text: 'Adjuntar archivo!',

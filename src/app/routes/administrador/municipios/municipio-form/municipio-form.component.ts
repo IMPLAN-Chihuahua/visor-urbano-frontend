@@ -49,8 +49,8 @@ export class MunicipioFormComponent implements OnInit {
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
     .subscribe(resp=>{   
       Swal.fire({
-        title: 'Exito!',
-        text: 'Actualizado Correctamente!',
+        title: '¡Éxito!',
+        text: '¡Actualizado correctamente!',
         icon: 'success',
         confirmButtonText: 'Ok'
     });

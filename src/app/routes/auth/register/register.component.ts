@@ -125,7 +125,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
         this._auth.registro(this.user).subscribe((e: any) => {
             this._splash.hide();
             Swal.fire({
-                title: 'Exito!',
+                title: '¡Éxito!',
                 text: 'Cuenta creda con exito!',
                 icon: 'success',
                 confirmButtonText: 'Ok'

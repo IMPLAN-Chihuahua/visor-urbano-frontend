@@ -56,7 +56,7 @@ export class IniciarTramiteComponent implements OnInit {
       this.splash.hide();
       if (res.data.length>0) {
           // Swal.fire({
-          //     title: 'Exito!',
+          //     title: '¡Éxito!',
           //     text: 'Continuar con el tramite!',
           //     icon: 'success',
           //     confirmButtonText: 'Ok'

@@ -96,7 +96,7 @@ export class UsuariosListComponent implements OnInit {
         this._user.setMunicipio(Number(id_municipio),id)
         .subscribe(resp=>{   
           Swal.fire({
-              title: 'Exito!',
+              title: '¡Éxito!',
               text: 'Asiganado Correctamente!',
               icon: 'success',
               confirmButtonText: 'Ok'

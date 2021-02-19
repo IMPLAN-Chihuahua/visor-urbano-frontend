@@ -45,7 +45,7 @@ export class DialogUserRoleComponent implements OnInit {
       this._role.setRole(id,this._data.user)
       .subscribe(resp=>{   
         Swal.fire({
-            title: 'Exito!',
+            title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
@@ -55,7 +55,7 @@ export class DialogUserRoleComponent implements OnInit {
         this._role.delRole(idr)
         .subscribe(resp=>{   
           Swal.fire({
-              title: 'Exito!',
+              title: '¡Éxito!',
               text: 'Eliminado Correctamente!',
               icon: 'error',
               confirmButtonText: 'Ok'
@@ -71,7 +71,7 @@ export class DialogUserRoleComponent implements OnInit {
       this._role.setSubRole(id)
       .subscribe(resp=>{   
         Swal.fire({
-            title: 'Exito!',
+            title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
@@ -81,7 +81,7 @@ export class DialogUserRoleComponent implements OnInit {
         this._role.delSubRole()
         .subscribe(resp=>{   
           Swal.fire({
-              title: 'Exito!',
+              title: '¡Éxito!',
               text: 'Eliminado Correctamente!',
               icon: 'error',
               confirmButtonText: 'Ok'

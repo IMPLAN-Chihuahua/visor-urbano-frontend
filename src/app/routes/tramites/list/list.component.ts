@@ -77,9 +77,8 @@ export class ListComponent implements OnInit {
                 header: "Fecha de ingreso",
                 field: "fecha_inicio_tramite",
                 formatter: (item) => {
-
                     const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
-                    return `${f.getDay()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                    return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
                 }
             },
             {

@@ -491,7 +491,7 @@ export class RequisitosDialogComponent implements OnInit {
         if (this.action == "edit") {
             this.requisitoService.storeRequisitos(form).subscribe((resp) => {
                 Swal.fire({
-                    title: "Exito!",
+                    title: "¡Éxito!",
                     text: "Guardado Correctamente!",
                     icon: "success",
                     confirmButtonText: "Ok",
@@ -500,7 +500,7 @@ export class RequisitosDialogComponent implements OnInit {
         } else {
             this.requisitoService.storeRequisitos(form).subscribe((resp) => {
                 Swal.fire({
-                    title: "Exito!",
+                    title: "¡Éxito!",
                     text: "Guardado Correctamente!",
                     icon: "success",
                     confirmButtonText: "Ok",

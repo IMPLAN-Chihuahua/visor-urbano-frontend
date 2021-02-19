@@ -77,8 +77,8 @@ export class DetalleComponent implements OnInit {
       this.uploadFileService.actualizarSolventacion(valueInput,this.infoTramite.id)
       .subscribe(resp=>{   
         Swal.fire({
-          title: 'Exito!',
-          text: 'Actualizado Correctamente!',
+          title: '¡Éxito!',
+          text: '¡Actualizado correctamente!',
           icon: 'success',
           confirmButtonText: 'Ok'
       });

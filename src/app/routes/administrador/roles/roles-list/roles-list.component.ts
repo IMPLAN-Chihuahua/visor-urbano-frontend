@@ -141,7 +141,7 @@ export class RolesListComponent implements OnInit {
     this._roles.deleteRoles(role).subscribe(
       (res: any) => {
         Swal.fire({
-          title: 'Exito!',
+          title: '¡Éxito!',
           text: 'Eliminado Correctamente!',
           icon: 'warning',
           confirmButtonText: 'Ok'

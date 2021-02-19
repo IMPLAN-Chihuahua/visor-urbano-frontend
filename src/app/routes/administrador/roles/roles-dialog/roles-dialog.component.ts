@@ -51,7 +51,7 @@ export class RolesDialogComponent implements OnInit {
         this.roleService.storeRoles(this.roleForm.value)
         .subscribe(resp=>{   
         Swal.fire({
-            title: 'Exito!',
+            title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
@@ -63,7 +63,7 @@ export class RolesDialogComponent implements OnInit {
       this.roleService.storeRoles(this.roleForm.value)
       .subscribe(resp=>{   
         Swal.fire({
-            title: 'Exito!',
+            title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'

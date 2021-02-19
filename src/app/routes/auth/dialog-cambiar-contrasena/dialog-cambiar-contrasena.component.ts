@@ -62,8 +62,8 @@ export class DialogCambiarContrasenaComponent implements OnInit {
        // this.successMsg = result;
 
        Swal.fire({
-          title: 'Exito!',
-          text: 'Contraseña cambiada con exito!',
+          title: '¡Éxito!',
+          text: 'Contraseña cambiada con ¡Éxito!',
           icon: 'success',
           confirmButtonText: 'Ok'
         });

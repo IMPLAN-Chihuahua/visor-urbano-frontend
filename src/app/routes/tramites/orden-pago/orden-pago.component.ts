@@ -64,7 +64,7 @@ export class OrdenPagoComponent implements OnInit {
 
       Swal.close();
       Swal.fire({
-        title: 'Exito!',
+        title: '¡Éxito!',
         text: 'Licencia emitida!',
         icon: 'success',
         confirmButtonText: 'Ok'

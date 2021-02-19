@@ -74,7 +74,7 @@ export class RecuperarComponent implements OnInit {
 
         this.successMsg = result;
         Swal.fire({
-          title: 'Exito!',
+          title: '¡Éxito!',
           text: 'Correo enviado checa su inbox!',
           icon: 'success',
           confirmButtonText: 'Ok'

@@ -25,9 +25,7 @@ export class RevisionService {
     return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/upload_file/${btoa(folio)}`, formData ,{
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
-      }),
-      observe: 'events',
-      reportProgress: true
+      })
     });  
   }
   uploadDataRevision(folio,data){
