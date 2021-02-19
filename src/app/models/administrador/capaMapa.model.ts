@@ -12,7 +12,7 @@ export class CapaMapa {
     owner: number;
     municipality: any;
     editable: boolean;
-    type_geom: string;
     projection: string;
     version: string;
+    order: number;
 }

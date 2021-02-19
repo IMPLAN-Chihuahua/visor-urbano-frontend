@@ -36,13 +36,14 @@ export class CapasMunicipioDialogComponent implements OnInit {
             value: [this.modelCapa.value, Validators.required],
             label: [this.modelCapa.label, Validators.required],
             type: [this.modelCapa.type, Validators.required],
-            version: [this.modelCapa.version],
-            attribution: [this.modelCapa.attribution, Validators.required],
-            visible: [this.modelCapa.visible],
             url: [this.modelCapa.url, Validators.required],
-            layers: [this.modelCapa.layers, Validators.required],
-            projection: [this.modelCapa.projection, Validators.required],
-
+            order: [this.modelCapa.order, Validators.required],
+            attribution: [this.modelCapa.attribution, Validators.required],
+            version: [this.modelCapa.version],
+            visible: [this.modelCapa.visible],
+            layers: [this.modelCapa.layers],
+            projection: [this.modelCapa.projection],
+            format: [this.modelCapa.format],
         });
     }
 
