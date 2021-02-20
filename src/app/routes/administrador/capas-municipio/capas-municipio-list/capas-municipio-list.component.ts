@@ -1,6 +1,7 @@
 import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {MtxGridColumn} from "@ng-matero/extensions";
 import {MapaService} from '../../../../services/mapa/mapa.service'
+import {LocalStorageService} from "@shared/services/storage.service";
 
 @Component({
     selector: 'app-capas-municipio-list',
@@ -23,7 +24,9 @@ export class CapasMunicipioListComponent implements OnInit {
     };
     dialogRef;
 
-    constructor(private _mapaService: MapaService) {
+    constructor(private _mapaService: MapaService,
+                private _store: LocalStorageService,
+    ) {
     }
 
     ngOnInit(): void {
@@ -110,12 +113,15 @@ export class CapasMunicipioListComponent implements OnInit {
     subirCapa(val) {
         console.log("subirCapa", val)
     }
+
     bajarCapa(val) {
         console.log("bajarCapa", val)
     }
+
     editarCapa(val) {
         console.log("editarCapa", val)
     }
+
     eliminarCapa(val) {
         console.log("eliminarCapa", val)
     }
@@ -126,8 +132,9 @@ export class CapasMunicipioListComponent implements OnInit {
     }
 
     getData() {
+        let user = this._store.get('usr')
         console.log("get data")
-        this._mapaService.getCapasMunicipio(93).subscribe(
+        this._mapaService.getCapasMunicipio(user.id_municipio).subscribe(
             (capas: any) => {
                 console.log("capas", capas)
                 this.list = capas
