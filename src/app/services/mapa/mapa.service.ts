@@ -1,64 +1,88 @@
 import {Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders} from '@angular/common/http';
-import { CapaMapa } from 'app/models/mapa/CapaMapa';
-import { MapaBase } from 'app/models/mapa/MapaBase';
-import { Municipio } from 'app/models/mapa/Muinicipio';
-import { environment } from '@env/environment';
-import { map } from 'rxjs/operators';
+import {CapaMapa} from 'app/models/mapa/CapaMapa';
+import {MapaBase} from 'app/models/mapa/MapaBase';
+import {Municipio} from 'app/models/mapa/Muinicipio';
+import {environment} from '@env/environment';
+import {map} from 'rxjs/operators';
 
 
 @Injectable({
-  providedIn: 'root'
+    providedIn: 'root'
 })
 export class MapaService {
-  municipioActual : {
-    id:string,
-    nombre:string,
-  };
-  constructor(private httpClient: HttpClient) {
-  }
+    municipioActual: {
+        id: string,
+        nombre: string,
+    };
 
-  // tslint:disable-next-line:typedef
-  getMapasBase() {
-    return this.httpClient.get<MapaBase[]>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/mapas-base/`);
-  }
-  // tslint:disable-next-line:typedef
-  getMunicipios() {
-    return this.httpClient.get<Municipio[]>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/municipios/`);
-  }
-  getGeomMunicipio(value: number): any {
-    return this.httpClient.get(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/municipios-geom/${value}/`);
-  }
-  getCapasMunicipio(value: number): any {
-    return this.httpClient.get<CapaMapa[]>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/?municipality=${value}`);
-  }
-  getWFSFeature(url: string): any {
-    const headers = new HttpHeaders();
-    headers.append('Access-Control-Allow-Origin', '*');
-    return this.httpClient.get(url);
-  }
-  getGoogleMapsGeo(url: string): any {
-    return this.httpClient.get(url);
-  }
-  getRequisitosMunicipio(municipio){
-    return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}campos_public/campo_requisito_tramite/${municipio}`);
-  }
+    constructor(private httpClient: HttpClient) {
+    }
 
-  guardarRegistroTramite(data){
-      return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/`,
-          data,
-          {headers:{'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
-  }
+    // tslint:disable-next-line:typedef
+    getMapasBase() {
+        return this.httpClient.get<MapaBase[]>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/mapas-base/`);
+    }
 
-  consultaRequisitos(data){
-    return this.httpClient.post<any>(`${environment.SERVER_ORIGIN}consulta_requisitos/requisitos`,data,{headers:{'Content-Type': 'application/json'}});
-  }
+    // tslint:disable-next-line:typedef
+    getMunicipios() {
+        return this.httpClient.get<Municipio[]>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/municipios/`);
+    }
 
-  getGirosMunicipio(municipio){
-    return  this.httpClient.get<any>(`${environment.SERVER_ORIGIN}giros_public/getEncendidos?municipio_id=${municipio}`).pipe(
-      map(data=>{
-      return data.data;
-    })
-    );
-  }
+    getGeomMunicipio(value: number): any {
+        return this.httpClient.get(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/municipios-geom/${value}/`);
+    }
+
+    getCapasMunicipio(value: number): any {
+        return this.httpClient.get<CapaMapa[]>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/?municipality=${value}`);
+    }
+
+    getWFSFeature(url: string): any {
+        const headers = new HttpHeaders();
+        headers.append('Access-Control-Allow-Origin', '*');
+        return this.httpClient.get(url);
+    }
+
+    getGoogleMapsGeo(url: string): any {
+        return this.httpClient.get(url);
+    }
+
+    getRequisitosMunicipio(municipio) {
+        return this.httpClient.get<any>(`${environment.SERVER_ORIGIN}campos_public/campo_requisito_tramite/${municipio}`);
+    }
+
+    guardarRegistroTramite(data) {
+        return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/`,
+            data,
+            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+    }
+
+    agregarCapaMunicipio(data) {
+        return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/`,
+            data,
+            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+    }
+
+    actualizarCapaMunicipio(data) {
+        return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/${data.id}/`,
+            data,
+            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+    }
+
+    eliminarCapaMunicipio(id) {
+        return this.httpClient.delete<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/${id}/`,
+            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+    }
+
+    consultaRequisitos(data) {
+        return this.httpClient.post<any>(`${environment.SERVER_ORIGIN}consulta_requisitos/requisitos`, data, {headers: {'Content-Type': 'application/json'}});
+    }
+
+    getGirosMunicipio(municipio) {
+        return this.httpClient.get<any>(`${environment.SERVER_ORIGIN}giros_public/getEncendidos?municipio_id=${municipio}`).pipe(
+            map(data => {
+                return data.data;
+            })
+        );
+    }
 }
