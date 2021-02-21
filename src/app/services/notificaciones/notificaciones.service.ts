@@ -34,13 +34,12 @@ export class NotificacionesService {
       }else{
          var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
       } 
-      console.log(id);
       const httpOptions = {
         headers: new HttpHeaders({
           'Authorization': this._token.get().token,
         }),
       };
-      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${btoa(id)}`,httpOptions);
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${id}`,httpOptions);
     }
 
 

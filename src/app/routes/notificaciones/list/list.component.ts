@@ -1,3 +1,4 @@
+
 import { Component, OnInit, TemplateRef, ViewChild,EventEmitter, Input,     Inject,
 } from "@angular/core";
 import { MtxGridColumn } from "@ng-matero/extensions";
@@ -20,12 +21,11 @@ export class ListComponent implements OnInit {
   datos: [];
   selectedRow;
   HighlightRow : Number;  
- 
 
-   folio : String;
-   municipio : String;
+   folio : string;
+   municipio : string;
    id : Number;
-  
+   estado : Number;
   
     list = [];
     total = 0;
@@ -77,26 +77,18 @@ export class ListComponent implements OnInit {
         this.getData();
     };
 
-        verNotificacion(row:any) {
+       /* verNotificacion(row:any) {
             console.log(row) 
             this.folio = row[0].rowData.folio;
             this.municipio = row[0].rowData.municipio;
             this.id =  row[0].rowData.id;
+            this.estado = row[0].rowData.estado;
             console.log( "ooooooooo");
 
-            console.log( this.id);
-           
-            const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
-            });
-            dialogRef.componentInstance.folio = row[0].rowData.folio;
-            dialogRef.componentInstance.municipio = row[0].rowData.municipio;
-            dialogRef.componentInstance.id = row[0].rowData.id;
+            console.log( this.estado);
 
-
-       }
       
-
-            if(this.estado == 1){
+       if(this.estado == 1){
                 this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}`]);
             }else{
                 const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
@@ -107,7 +99,32 @@ export class ListComponent implements OnInit {
     
             }
             
-       }
+       }*/
+
+       verNotificacion(row:any) {
+        console.log(row) 
+        this.folio = row[0].rowData.folio;
+        this.municipio = row[0].rowData.municipio;
+        this.estado = row[0].rowData.estado;
+        this.id =  row[0].rowData.id;
+        var n = this.id.toString();
+        //console.log("aqui");
+        //console.log(this.estado == 1);
+
+        if(this.estado == 1){
+            this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(n)}`]);
+        }else{
+            const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
+            });
+            dialogRef.componentInstance.folio = row[0].rowData.folio;
+            dialogRef.componentInstance.municipio = row[0].rowData.municipio;
+            dialogRef.componentInstance.id = row[0].rowData.id;
+
+        }
+        
+   }
+
+
         
     getEstado(data) {
         switch (data) {
@@ -147,3 +164,4 @@ export class ListComponent implements OnInit {
     }
 
 }
+
