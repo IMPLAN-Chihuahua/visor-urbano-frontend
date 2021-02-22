@@ -58,6 +58,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
     guardar(): void {
         let datosCapa = this.capaForm.value
         let user = this._store.get('usr')
+        datosCapa.owner = 1
         console.log("user", user)
 
         datosCapa.municipality = [user.id_municipio]
@@ -67,7 +68,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
             datosCapa.projection = "xyz"
             datosCapa.format = "xyz"
             datosCapa.version = "1.0"
-            datosCapa.owner = 1
         }
 
         console.log("_store", this._store)

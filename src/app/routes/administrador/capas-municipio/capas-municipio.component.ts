@@ -1,7 +1,9 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {MatDialog} from "@angular/material/dialog";
 import {FormGroup} from "@angular/forms";
 import {CapasMunicipioDialogComponent} from "./capas-municipio-dialog/capas-municipio-dialog.component";
+import {RequisitosListComponent} from "../requisitos/requisitos-list/requisitos-list.component";
+import {CapasMunicipioListComponent} from "./capas-municipio-list/capas-municipio-list.component";
 
 @Component({
     selector: 'app-capas-municipio',
@@ -9,6 +11,7 @@ import {CapasMunicipioDialogComponent} from "./capas-municipio-dialog/capas-muni
     styleUrls: ['./capas-municipio.component.scss']
 })
 export class CapasMunicipioComponent implements OnInit {
+    @ViewChild(CapasMunicipioListComponent) list: CapasMunicipioListComponent;
     dialogRef;
 
     constructor(
@@ -30,7 +33,7 @@ export class CapasMunicipioComponent implements OnInit {
         });
         this.dialogRef.afterClosed()
             .subscribe((response: FormGroup) => {
-                //this.getData();
+                this.list.getData();
             });
     }
 

@@ -79,22 +79,23 @@ export class CapasMunicipioListComponent implements OnInit {
 
     subirCapa(data) {
         console.log("subirCapa", data)
-        data.order = data.order + 1
-        this.editarCapa(data)
+        data.order = data.order - 1
+        this.actualizarCapa(data)
     }
 
     bajarCapa(data) {
         console.log("bajarCapa", data)
-        data.order = data.order - 1
-        this.editarCapa(data)
+        data.order = data.order + 1
+        this.actualizarCapa(data)
     }
 
-    editarCapa(data) {
+    actualizarCapa(data) {
         console.log("editarCapa", data)
-        this._mapaService.actualizarCapaMunicipio(data).subscribe(response => {
-            // recargar capas
+        this._mapaService.actualizarCapaMunicipio(data).subscribe()
+        setTimeout(() => {
+            console.log("eliminarCapaMunicipio")
             this.getData()
-        })
+        }, 1000)
     }
 
     eliminarCapa(id) {

@@ -64,7 +64,7 @@ export class MapaService {
     }
 
     actualizarCapaMunicipio(data) {
-        return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/${data.id}/`,
+        return this.httpClient.put<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/${data.id}/`,
             data,
             {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
     }
