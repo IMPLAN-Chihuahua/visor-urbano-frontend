@@ -10,6 +10,8 @@ import {LocalStorageService} from "@shared/services/storage.service";
 })
 export class CapasMunicipioListComponent implements OnInit {
     @ViewChild('accionesTpl', {static: true}) accionesTpl: TemplateRef<any>;
+    
+    public action: string;
 
     columns: MtxGridColumn[] = [];
     list = [];
@@ -70,60 +72,36 @@ export class CapasMunicipioListComponent implements OnInit {
                 field: 'id',
                 type: 'button',
                 cellTemplate: this.accionesTpl
-                /*
-                buttons: [
-                    {
-                        type: 'icon',
-                        tooltip: 'Subir',
-                        text: 'Subir',
-                        icon: 'keyboard_arrow_up',
-                        click: (data) => this.editCapa(data)
-                    },
-                    {
-                        type: 'icon',
-                        tooltip: 'Bajar',
-                        text: 'Bajar',
-                        icon: 'keyboard_arrow_down',
-                        click: (data) => this.editCapa(data)
-                    },
-                    {
-                        type: 'icon',
-                        tooltip: 'Editar',
-                        color: 'primary',
-                        text: 'Editar',
-                        icon: 'create',
-                        click: (data) => this.editCapa(data)
-                    },
-                    {
-                        type: 'icon',
-                        tooltip: 'Eliminar',
-                        color: 'warn',
-                        text: 'Eliminar',
-                        icon: 'delete',
-                        click: (data) => this.editCapa(data)
-                    },
-
-                ],
-                */
             }
         ];
         this.getData();
     }
 
-    subirCapa(val) {
-        console.log("subirCapa", val)
+    subirCapa(data) {
+        console.log("subirCapa", data)
+        data.order = data.order +1
+        this.editarCapa(data)
     }
 
-    bajarCapa(val) {
-        console.log("bajarCapa", val)
+    bajarCapa(data) {
+        console.log("bajarCapa", data)
+        data.order = data.order -1
+        this.editarCapa(data)
     }
 
-    editarCapa(val) {
-        console.log("editarCapa", val)
+    editarCapa(data) {
+        console.log("editarCapa", data)
+        this._mapaService.actualizarCapaMunicipio(data).subscribe(response => {
+            // recargar capas
+        this.getData()
+        })
     }
 
     eliminarCapa(val) {
         console.log("eliminarCapa", val)
+        this._mapaService.eliminarCapaMunicipio(val).subscribe(response => {
+        this.getData()
+        })
     }
 
     isUpDisabled(data): boolean {
@@ -133,7 +111,8 @@ export class CapasMunicipioListComponent implements OnInit {
 
     getData() {
         let user = this._store.get('usr')
-        console.log("get data")
+        console.log("user", user)
+        console.log("user id", user.id_municipio)
         this._mapaService.getCapasMunicipio(user.id_municipio).subscribe(
             (capas: any) => {
                 console.log("capas", capas)
@@ -143,7 +122,7 @@ export class CapasMunicipioListComponent implements OnInit {
             },
             (error) => {
                 this.isLoading = false;
-                //  console.log(error);
+                // console.log(error);
             }
         )
     }
