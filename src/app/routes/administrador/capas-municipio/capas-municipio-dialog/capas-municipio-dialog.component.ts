@@ -1,4 +1,4 @@
-import {Component, Inject, OnInit} from '@angular/core';
+import {Component, Inject, OnInit, Output, EventEmitter} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {RolesService} from 'app/services/administrador/roles/roles.service';
@@ -12,6 +12,7 @@ import {MapaService} from "../../../../services/mapa/mapa.service";
     styleUrls: ['./capas-municipio-dialog.component.scss']
 })
 export class CapasMunicipioDialogComponent implements OnInit {
+    @Output() capasMunicipioChange = new EventEmitter();
 
     public modelCapa: CapaMapa = new CapaMapa();
     public capaForm: FormGroup;
@@ -30,14 +31,12 @@ export class CapasMunicipioDialogComponent implements OnInit {
         this.action = _data.action
     }
 
-    ngOnInit()
-        :
-        void {
+    ngOnInit() {
         this.dialogTitle = this._data.dialogTitle || '';
-        if (this._data.action == 'new'
-        ) {
+        if (this._data.action == 'new') {
+            // algo
         } else {
-            this.modelCapa = this._data.role;
+            //this.modelCapa = this._data.role;
         }
         this.capaForm = this.fb.group({
             id: [this.modelCapa.id],
@@ -80,7 +79,18 @@ export class CapasMunicipioDialogComponent implements OnInit {
         console.log("datosCapa", datosCapa)
         this._mapaService.agregarCapaMunicipio(datosCapa).subscribe(response => {
             console.log("agregarCapaMunicipio", response)
+            // output mandar getData()
+            this.capasMunicipioChange.emit(this.getCapasMunicipioList())
         })
+    }
+
+    async getCapasMunicipioList() {
+        let user = this._store.get('usr')
+        console.log("user", user)
+        console.log("user id", user.id_municipio)
+        const listaCapas = await this._mapaService.getCapasMunicipio(user.id_municipio)
+        console.log("listaCapas", listaCapas)
+        return listaCapas
     }
 
     capaMunicipioClear(event) {
