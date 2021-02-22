@@ -11,6 +11,7 @@ import { RevisionService } from "./services/revision.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { RevisionM } from "./revision.models";
 import { finalize } from "rxjs/operators";
+import { FuseSplashScreenService } from '../../../../@fuse/services/splash-screen.service';
 
 @Component({
   templateUrl: "./revision.component.html",
@@ -49,7 +50,8 @@ export class RevisionComponent implements OnInit {
     private _token: TokenService,
     private _route: Router,
     private _revision: RevisionService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private _splash: FuseSplashScreenService
   ) {
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
@@ -105,6 +107,7 @@ export class RevisionComponent implements OnInit {
         })
         return 
       }
+      this._splash.show();
       let data: {
         resolucion,
         status_resolucion,
@@ -112,9 +115,22 @@ export class RevisionComponent implements OnInit {
       } = this.formRevision.value;
       data.archivo_url = this.urlArchivo;
       this._revision.uploadDataRevision(this.folio, this.formRevision.value).subscribe(r => {
+        this._splash.hide();
         Swal.fire({
           title: 'Finalizado!',
+          text:'Resolución guardada.',
           icon: 'success',
+          confirmButtonText: 'Continuar'
+        }).then(e=>{
+          console.log(e)
+          this._route.navigate(['/tramites']);
+        })
+      },e=>{
+        this._splash.hide();
+        Swal.fire({
+          title: '¡Algo a ocurrido!',
+          text:'Intentar más tarde o contactar al soporte',
+          icon: 'error',
           confirmButtonText: 'Continuar'
         })
       })
