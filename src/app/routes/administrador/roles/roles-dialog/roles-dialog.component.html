@@ -34,13 +34,13 @@
 
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
 
-        <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="matDialogRef.close(roleForm)" [disabled]="roleForm.invalid" aria-label="SAVE">
+        <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="saveRole()" [disabled]="roleForm.invalid" aria-label="SAVE" [ngStyle]="btnCss">
             Agregar
         </button>
-        <button *ngIf="action !== 'new'" mat-button class="save-button" (click)="matDialogRef.close(roleForm)" [disabled]="roleForm.invalid" aria-label="SAVE">
+        <button *ngIf="action !== 'new'" mat-button class="save-button" (click)="saveRole()" [disabled]="roleForm.invalid" aria-label="SAVE" [ngStyle]="btnCss">
             Editar
         </button>
-        <button  mat-button class="save-button" (click)="matDialogRef.close()"  aria-label="cancelar">
+        <button  mat-button class="save-button" (click)="matDialogRef.close()"  aria-label="cancelar" [ngStyle]="btnCssCancel">
             Cancelar
         </button>
     </div>

@@ -36,4 +36,15 @@ export class ResumenService {
     };
     return this.http.post(environment.SERVER_ORIGIN + `licencias_giro/ingresoTramiteContinuar/${btoa(folio)}`,{} ,httpOptions);  
    }
+
+   public noFirmaElectronica(folio) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post(environment.SERVER_ORIGIN + `licencias_giro/noFirmaElectronica/${btoa(folio)}`,{} ,httpOptions);  
+   }
+
+   
 }

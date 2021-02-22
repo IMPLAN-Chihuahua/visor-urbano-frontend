@@ -19,7 +19,7 @@
             <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
         </div>
         <mat-accordion>
-            <mat-expansion-panel  [expanded]="isExpanded1" *ngIf="step1_visible">
+            <mat-expansion-panel [expanded]="isExpanded1" *ngIf="step1_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico_predio.svg">
@@ -33,7 +33,7 @@
                         <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
-                                    <div *ngIf="['nombre_dueno_negocio','nombre_dueno_negocio_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)"
+                                    <div *ngIf="['nombre_dueno_negocio','razon_social_dueno_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)"
                                         fxFlex="100">
                                         <H2>{{ item.description }}</H2>
                                     </div>
@@ -62,8 +62,13 @@
                                                     </label>
 
                                                 </div>
+                                                <div class="progress form-group"
+                                                    *ngIf="progress > 0 && mostrarbar ==  item.name">
+                                                    <mat-progress-bar mode="buffer"></mat-progress-bar>
+                                                </div>
+                                             
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
                                                         <span>Ver archivo</span></a>
                                                 </div>
@@ -86,10 +91,14 @@
                                                         formControlName="{{item.name}}"
                                                         (change)="fileChangeEvent($event,item.name,i)" multiple>
                                                 </label>
+                                                <div class="progress form-group"
+                                                    *ngIf="progress > 0 && mostrarbar ==  item.name">
+                                                    <mat-progress-bar mode="buffer"></mat-progress-bar>
+                                                </div>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
-                                                        <span>Archivo {{item.description}}</span></a>
+                                                        <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
                                             <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)"
@@ -126,16 +135,16 @@
                                 </ng-container>
                             </div>
                             <br>
-                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                            <button mat-raised-button type="submit" color="primary">Continuar</button>
                         </form>
                     </div>
                 </div>
             </mat-expansion-panel>
-            <mat-expansion-panel  [expanded]="isExpanded2"  *ngIf="step2_visible">
+            <mat-expansion-panel [expanded]="isExpanded2" *ngIf="step2_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico-predio.svg">
-                        <h3> Información del proprietario</h3>
+                        <h3> Información del propietario</h3>
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
@@ -145,6 +154,9 @@
                         <form [formGroup]="filterForm_step2" class="filter-form w-100-p" (ngSubmit)="Submit(2,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of questions2; let i = index">
+                                    <div *ngIf="['nombre_propietario','razon_social'].includes(item.name)" fxFlex="100">
+                                        <H2>{{ item.description }}</H2>
+                                    </div>
                                     <div [ngSwitch]="item.type" *ngIf="item.step==2" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
                                         <div *ngSwitchCase="'file'" class="vu" fxFlex="100">
@@ -161,13 +173,14 @@
                                                             (change)="fileChangeEvent($event,item.name,i)">
                                                     </label>
                                                 </div>
-                                                <div  class="progress form-group" *ngIf="progress > 0 && mostrarbar ==  item.name" >
+                                                <div class="progress form-group"
+                                                    *ngIf="progress > 0 && mostrarbar ==  item.name">
                                                     <mat-progress-bar mode="buffer"></mat-progress-bar>
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
-                                                        <span>Archivo {{item.description}}</span></a>
+                                                        <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
 
@@ -179,6 +192,7 @@
                                             </div>
 
                                         </div>
+
                                         <div *ngSwitchCase="'input'" class="vu">
                                             <mat-form-field appearance="outline">
                                                 <mat-label>{{item.description}}</mat-label>
@@ -225,12 +239,12 @@
                                     </div>
                                 </ng-container>
                             </div>
-                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                            <button mat-raised-button type="submit" color="primary">Continuar</button>
                         </form>
                     </div>
                 </div>
             </mat-expansion-panel>
-            <mat-expansion-panel   [expanded]="isExpanded3"  *ngIf="step3_visible">
+            <mat-expansion-panel [expanded]="isExpanded3" *ngIf="step3_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico-establecimiento.svg">
@@ -246,7 +260,6 @@
                                 <ng-container *ngFor="let item of questions2; let i = index">
                                     <div [ngSwitch]="item.type" *ngIf="item.step==3" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
-
                                         <div *ngSwitchCase="'file'" class="vu">
                                             <div class="file">
                                                 <span class=ellipsis
@@ -263,10 +276,12 @@
                                                     </label>
 
                                                 </div>
+                                               
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img
+                                                    
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
-                                                        <span>Archivo {{item.description}}</span></a>
+                                                        <span>Ver archivo</span></a>
                                                 </div>
                                                 <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)"
                                                     class="alert">
@@ -320,9 +335,9 @@
                                                         (change)="fileChangeEvent($event,item.name,i)" multiple>
                                                 </label>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
-                                                        <span>Archivo item.description</span></a>
+                                                        <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -340,13 +355,13 @@
                                     </div>
                                 </ng-container>
                             </div>
-                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                            <button mat-raised-button type="submit" color="primary">Continuar</button>
 
                         </form>
                     </div>
                 </div>
             </mat-expansion-panel>
-            <mat-expansion-panel  [expanded]="isExpanded4"  *ngIf="step4_visible">
+            <mat-expansion-panel [expanded]="isExpanded4" *ngIf="step4_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico-establecimiento.svg">
@@ -377,9 +392,9 @@
                                                     </label>
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
-                                                        <span>Archivo {{item.description}}</span></a>
+                                                        <span>Ver archivo</span></a>
                                                 </div>
                                                 <div *ngIf="filterForm_step4.controls[item.name].invalid && (filterForm_step4.controls[item.name].dirty || filterForm_step4.controls[item.name].touched || submitted)"
                                                     class="alert">
@@ -387,11 +402,7 @@
                                                         Seleccione Archivo {{item.description}}
                                                     </div>
                                                 </div>
-
                                             </div>
-
-
-
                                         </div>
                                         <div *ngSwitchCase="'input'" class="vu">
                                             <mat-form-field appearance="outline">
@@ -411,9 +422,9 @@
                                                         (change)="fileChangeEvent($event,item.name,i)" multiple>
                                                 </label>
                                                 <div class="doc" *ngIf="item.value">
-                                                    <a href="{{item.value}}"><img
+                                                    <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
-                                                        <span>Archivo item.description</span></a>
+                                                        <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
                                         </div>
@@ -443,18 +454,15 @@
                                     </div>
                                 </ng-container>
                             </div>
-
-                            <button mat-raised-button type="submit" color="primary">Validar Campo</button>
+                            <button mat-raised-button type="submit" color="primary">Continuar</button>
                         </form>
                     </div>
                 </div>
             </mat-expansion-panel>
         </mat-accordion>
-       
-        <div class="terms"  *ngIf="formCompleted" fxLayout="row" fxLayoutAlign="center center">
+        <div class="terms" *ngIf="formCompleted" fxLayout="row" fxLayoutAlign="center center">
             <button type="button" mat-button class="button-visor-confirm" (click)="verResumen()">Continuar</button>
         </div>
-
     </div>
     <!-- / CONTENT -->
 </div>

@@ -8,10 +8,8 @@
     (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
 </app-map-sidebar>
 
-<app-map-info [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [predioCoords]="predioCoords"
-              [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio"
-              [municipio]="municipio" [actividadesEconomicas]="actividadesEconomicas"
-              (nuevoPoligonoID)="setNuevoPoligonoID($event)"></app-map-info>
+<app-map-info *ngIf="barraIOpen" [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT" [predioCoords]="predioCoords" [camposDiamicosMunicipio]="camposDiamicosMunicipio" [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio"
+    [actividadesEconomicas]="actividadesEconomicas" (nuevoPoligonoID)="setNuevoPoligonoID($event)"></app-map-info>
 
 <div class="capas" @animate [@slideInRightTwo]="panelHerramientas" fxLayout="row" *ngIf="municipio.id > 0">
     <div class="left" fxFlex="20%" fxLayoutAlign="center" (click)="panelHerramientas=!panelHerramientas">
@@ -19,10 +17,7 @@
         <mat-icon *ngIf="panelHerramientas">keyboard_arrow_right</mat-icon>
     </div>
     <div class="herramientas p-16" fxFlex="100%">
-        <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva"
-                   (dibujoAnalisisComercial)="dibujarAnalisis($event)"
-                   [mapaInteraccion]="aolInteraction" [sourceMediciones]="sourceMediciones"
-                   (mapaInteraccionSeleccionado)="setMapaInteraccion($event)"></app-capas>
+        <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva" (dibujoAnalisisComercial)="dibujarAnalisis($event)" [mapaInteraccion]="aolInteraction" [sourceMediciones]="sourceMediciones" (mapaInteraccionSeleccionado)="setMapaInteraccion($event)"></app-capas>
     </div>
 </div>
 
@@ -376,8 +371,7 @@
                         <div *ngIf="info.datos.features.length > 0">
                             <div *ngIf="info.datos.features.length == 1">
                                 <p *ngIf="info.datos.features[0].id != ''"><b>{{ showNombreCapa(info.datos.features[0].id) }}</b></p>
-                                <table mat-table [dataSource]="dataTableKeyValue(info.datos.features[0].properties)"
-                                       style="width: 100%;">
+                                <table mat-table [dataSource]="dataTableKeyValue(info.datos.features[0].properties)" style="width: 100%;">
                                     <ng-container matColumnDef="clave" sticky>
                                         <th mat-header-cell *matHeaderCellDef> Clave</th>
                                         <td mat-cell *matCellDef="let element"> {{element.clave}} </td>
@@ -392,8 +386,7 @@
                             </div>
                             <div *ngIf="info.datos.features.length > 1">
                                 <mat-accordion multi="false">
-                                    <mat-expansion-panel multiple="false" hideToggle
-                                                         *ngFor="let feature of info.datos.features">
+                                    <mat-expansion-panel multiple="false" hideToggle *ngFor="let feature of info.datos.features">
                                         <mat-expansion-panel-header class="green-30-bg">
                                             <mat-panel-title class="white-50">
                                                 <b *ngIf="feature.id != ''">{{ showNombreCapa(feature.id) }}</b>
@@ -401,8 +394,7 @@
                                             </mat-panel-title>
                                         </mat-expansion-panel-header>
                                         <div>
-                                            <table mat-table [dataSource]="dataTableKeyValue(feature.properties)"
-                                                   style="width: 100%;">
+                                            <table mat-table [dataSource]="dataTableKeyValue(feature.properties)" style="width: 100%;">
                                                 <ng-container matColumnDef="clave" sticky>
                                                     <th mat-header-cell *matHeaderCellDef> Clave</th>
                                                     <td mat-cell *matCellDef="let element"> {{element.clave}} </td>

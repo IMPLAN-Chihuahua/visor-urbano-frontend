@@ -1,6 +1,6 @@
 <div class="dialog-content-wrapper">
-    <mat-toolbar matDialogTitle class="mat-accent m-0">
-        <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
+    <mat-toolbar matDialogTitle class="mat-accent m-0" [ngStyle]="btnCss">
+        <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center" >
             <span class="title dialog-title">{{dialogTitle}}</span>
             <button mat-icon-button (click)="matDialogRef.close()" aria-label="Close dialog">
                 <mat-icon>close</mat-icon>
@@ -49,11 +49,11 @@
                 </mat-form-field>
             </div>
 
-            <div fxLayout="row" fxLayoutAlign="start start">
-                <mat-form-field appearance="outline" fxFlex>
+            <div fxLayout="row" fxLayoutAlign="start start" >
+                <mat-form-field appearance="outline" fxFlex >
                     <mat-label>Correo</mat-label>
                     <mat-icon matSuffix class="secondary-text">email</mat-icon>
-                    <input name="email" type="email" formControlName="email" matInput type="email" required>
+                    <input [readonly]="action == 'edit'" name="email"  type="email" formControlName="email" matInput type="email" required>
                 </mat-form-field>
             </div>
 
@@ -92,11 +92,11 @@
             Eliminar
         </button> -->
 
-        <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="matDialogRef.close(userForm)" [disabled]="userForm.invalid" aria-label="SAVE">
+        <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="saveUser()" [disabled]="userForm.invalid" aria-label="SAVE" [ngStyle]="btnCss">
             Agregar
         </button>
 
-        <button *ngIf="action === 'edit'" mat-button class="save-button" (click)="matDialogRef.close(['save',userForm])" [disabled]="userForm.invalid" aria-label="SAVE">
+        <button *ngIf="action !== 'new'"mat-button class="save-button" (click)="saveUser()" [disabled]="userForm.invalid" aria-label="SAVE" [ngStyle]="btnCss">
             Editar
         </button>
 

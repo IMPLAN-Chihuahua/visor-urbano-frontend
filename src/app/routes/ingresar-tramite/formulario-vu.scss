@@ -57,8 +57,17 @@ mat-radio-button {
 
 /* checkbox */
 
- ::ng-deep .mat-radio-checked .mat-radio-label-content {
-    color: #65C65D;
+
+ ::ng-deep .mat-radio-checked .mat-radio-label-content.success {
+    color: #65C65D !important;
+    width: 100%;
+}
+ ::ng-deep .mat-radio-checked .mat-radio-label-content.warning {
+    color: #d47e2d !important;
+    width: 100%;
+}
+ ::ng-deep .mat-radio-checked .mat-radio-label-content.danger {
+    color: #f01c1c !important;
     width: 100%;
 }
 
@@ -66,9 +75,17 @@ mat-radio-button {
     font-weight: bold;
 }
 
-mat-radio-button:checked {
+mat-radio-button.success:checked {
     padding-top: 5px;
     color: #65C65D;
+}
+mat-radio-button.warning:checked {
+    padding-top: 5px;
+    color: #d47e2d !important;
+}
+mat-radio-button.danger:checked {
+    padding-top: 5px;
+    color: #f01c1c !important;
 }
 
 .example-radio-group {
@@ -86,13 +103,23 @@ mat-radio-button:checked {
     padding-right: 0! important;
     margin-bottom: 0!important;
     cursor: pointer;
-    height: 100%;
+    // height: 100%;
     border: 1px solid#E3E3E3;
     border-radius: 4px;
     width: 100%;
     font-size: 12px;
     white-space: pre-wrap;
     //color: transparent !important;
+}
+.doc{
+    img{
+        padding:5px
+    }
+    span{
+        padding: 5px;
+        vertical-align: -webkit-baseline-middle;
+        margin: auto;
+    }
 }
 
 .file {

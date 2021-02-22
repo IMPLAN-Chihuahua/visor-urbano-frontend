@@ -59,6 +59,9 @@ export class InfoComponent implements OnInit {
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
+            // console.log(this.datosPredio);
+            // console.log(this.datosPredio.cuerpos_agua==="");
+            // console.log(this.datosPredio.cuerpos_agua ? "con info":"sin info");
     }
 
     cancelarTramite() {
@@ -184,7 +187,7 @@ export class InfoComponent implements OnInit {
             case 'carta_poder':
                 this.dataEnvioPredio['caracter'] = 'Carta poder';
                 if (this.datosDinamicosActual['carta_poder_rad'].value == 'persona_fisica') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -192,7 +195,7 @@ export class InfoComponent implements OnInit {
             case 'propietario':
                 this.dataEnvioPredio['caracter'] = 'Propietario';
                 if (this.datosDinamicosActual['propietario_rad'].value == 'propietario_i') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -200,7 +203,7 @@ export class InfoComponent implements OnInit {
             case 'arrendatario':
                 this.dataEnvioPredio['caracter'] = 'Arrendatario';
                 if (this.datosDinamicosActual['arrendatario_rad'].value == 'arrendatario_i') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -219,10 +222,10 @@ export class InfoComponent implements OnInit {
         } else {
             this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = false;
         }
-        this.dataEnvioPredio['restricciones']['escuelas'] = !!this.datosPredio.escuelas;
-        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = !!this.datosPredio.edificios_gobierno;
-        this.dataEnvioPredio['restricciones']['centros_salud'] = !!this.datosPredio.edificios_gobierno;
-        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = !!this.datosPredio.cuerpos_agua;
+        this.dataEnvioPredio['restricciones']['escuelas'] =  Object.entries(this.datosPredio.escuelas).length > 0 ? true: false;
+        this.dataEnvioPredio['restricciones']['edificios_gobierno'] =Object.entries(this.datosPredio.edificios_gobierno).length > 0 ? true: false; 
+        this.dataEnvioPredio['restricciones']['centros_salud'] =Object.entries(this.datosPredio.centros_salud).length > 0 ? true: false;
+        this.dataEnvioPredio['restricciones']['cuerpos_agua'] =Object.entries(this.datosPredio.cuerpos_agua).length > 0 ? true: false; 
         //console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {

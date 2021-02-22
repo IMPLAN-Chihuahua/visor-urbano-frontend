@@ -61,7 +61,11 @@
             </form>
 
 
-            <div class="register" fxLayout="column" fxLayoutAlign="center center">
+            <div class="register" fxLayout="column" fxLayoutAlign="center center" *ngIf="routeAnterior">
+                <span class="text">¿Aún no tienes cuenta?</span>
+                <a class="link" [routerLink]="'/register'" [queryParams]="{p: routeAnterior}">Crear una cuenta</a>
+            </div>
+            <div class="register" fxLayout="column" fxLayoutAlign="center center" *ngIf="!routeAnterior">
                 <span class="text">¿Aún no tienes cuenta?</span>
                 <a class="link" [routerLink]="'/register'">Crear una cuenta</a>
             </div>

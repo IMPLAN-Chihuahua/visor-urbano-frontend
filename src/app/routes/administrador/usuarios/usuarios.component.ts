@@ -38,7 +38,7 @@ export class UsuariosComponent implements OnInit {
 
       this.dialogRef.afterClosed()
           .subscribe((response: FormGroup) => {
-
+            
           });
   }
 

@@ -15,6 +15,15 @@ export class RolesDialogComponent implements OnInit {
   public roleForm   :FormGroup;
   public action     :string;
   public dialogTitle:string;
+   btnCss = {
+    'background-color': '#70CE68',
+     'color': 'white' 
+  };
+  btnCssCancel = {
+    'background-color': 'red',
+     'color': 'white' 
+  };
+
   
   constructor(public matDialogRef: MatDialogRef<RolesDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
@@ -42,23 +51,26 @@ export class RolesDialogComponent implements OnInit {
         this.roleService.storeRoles(this.roleForm.value)
         .subscribe(resp=>{   
         Swal.fire({
-            title: 'Exito!',
+            title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });
+        this.matDialogRef.close()
       })
     }else{
 
       this.roleService.storeRoles(this.roleForm.value)
       .subscribe(resp=>{   
         Swal.fire({
-            title: 'Exito!',
+            title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });
+        this.matDialogRef.close()
       })
     } 
+
   }
 }

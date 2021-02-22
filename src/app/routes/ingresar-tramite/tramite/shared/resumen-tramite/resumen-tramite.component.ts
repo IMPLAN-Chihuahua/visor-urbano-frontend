@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { environment } from '@env/environment';
+import { fuseAnimations } from '@fuse/animations';
 import { ConsultaRequisitos } from 'app/models/administrador/consulta_requisito.models';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { ResumenService } from 'app/services/tramite/resumen.service';
@@ -7,7 +8,8 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 @Component({
   selector: 'visor-resumen-tramite',
   templateUrl: './resumen-tramite.component.html',
-  styleUrls: ['./resumen-tramite.component.scss']
+  styleUrls: ['./resumen-tramite.component.scss'],
+  animations:fuseAnimations
 })
 export class ResumenTramiteComponent implements OnInit {
   campos_dinamicos: [];

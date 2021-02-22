@@ -15,6 +15,14 @@ export const navigationUser: FuseNavigation[] = [
                 icon     : 'tramites',
                 typeIcon : 'custom',
             },
+            {
+                id       : 'notificaciones',
+                title    : 'Notificaciones',
+                type     : 'item',
+                url      : '/notificaciones/list',
+                icon     : 'email',
+                typeIcon : '',
+            },
         ]
     }
 ];

@@ -41,7 +41,7 @@ export class RequisitosListComponent implements OnInit {
     },
     ///{ header: 'Fundamento', field: 'fundamento', },
     { header: 'Tipo campo', field: 'type', formatter: (data) => this.getType(data.type) },
-    { header: 'Opciones', field: 'opciones', formatter: (data) => this.getOpciones(data.opciones), width: '250px' },
+    { header: 'Opciones', field: 'opciones', formatter: (data) => this.getOpciones(data), width: '250px' },
     { header: 'Cuándo se requiere', field: 'requerido', formatter: (data) => this.getRequeridoF(data.requerido) },
     { header: 'Condición(es) para requerir', field: 'condicion_visible',formatter:(data)=> this.getCondicion(data), width: '320px' },
     { header: 'Relacionado a', field: 'step', formatter: (data) => this.getStepF(data.step) },
@@ -140,6 +140,10 @@ export class RequisitosListComponent implements OnInit {
   }
 
   getOpciones(data) {
+    if(data.type=='input' || data.type=='file'){
+      return '';
+    }
+    data = data.opciones;
     const arrayDeCadenas = data.split('|');
     if (arrayDeCadenas.length > 1) {
       let li = '';
@@ -227,13 +231,13 @@ export class RequisitosListComponent implements OnInit {
           const element = arrayCondicion[i];
           let arrayElement = element.split('==');
           if(arrayElement[0].includes('propietario_rad')){
-            textCondicion += `Pro pietario es ${arrayElement[1].includes('propietario_i') ? 'Fisica' : 'Moral'} ${i+1 == arrayCondicion.length ? '':'o '}`;
+            textCondicion += `Pro pietario es ${arrayElement[1].includes('propietario_i') ? 'Fiísca' : 'Moral'} ${i+1 == arrayCondicion.length ? '':'o '}`;
           }
           if(arrayElement[0].includes('arrendatario_rad')){
-            textCondicion += `${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fisica'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+            textCondicion += `${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fiísca'} ${i+1 == arrayCondicion.length ? '':' o '}`;
           }
           if(arrayElement[0].includes('carta_poder_rad')){
-            textCondicion += `${arrayElement[1].includes('persona_fisica') ? 'Fisica' : 'Moral'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+            textCondicion += `${arrayElement[1].includes('persona_fisica') ? 'Fiísca' : 'Moral'} ${i+1 == arrayCondicion.length ? '':' o '}`;
           }
         }
         return textCondicion;
@@ -241,13 +245,13 @@ export class RequisitosListComponent implements OnInit {
         let textCondicion = "Cuando ";
         let arrayElement = condicion_visible.split('==');
           if(arrayElement[0].includes('propietario_rad')){
-            textCondicion += `Propietario es ${arrayElement[1].includes('propietario_i') ? 'Fisica' : 'Moral'}`;
+            textCondicion += `Propietario es ${arrayElement[1].includes('propietario_i') ? 'Fiísca' : 'Moral'}`;
           }
           if(arrayElement[0].includes('arrendatario_rad')){
-            textCondicion += `Arrendatario es ${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fisica'} `;
+            textCondicion += `Arrendatario es ${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fiísca'} `;
           }
           if(arrayElement[0].includes('carta_poder_rad')){
-            textCondicion += `Carta poder es ${arrayElement[1].includes('persona_fisica') ? 'Fisica' : 'Moral'}`;
+            textCondicion += `Carta poder es ${arrayElement[1].includes('persona_fisica') ? 'Fiísca' : 'Moral'}`;
           }
           return textCondicion;
       }
@@ -286,7 +290,7 @@ export class RequisitosListComponent implements OnInit {
     document.querySelector(`.header`).scrollIntoView();
     this._requisitos.getRequisitos(this.page).subscribe(
       (res: any) => {
-       // console.log(res);
+      //  console.log(res);
         this.total = res.total;
         this.list = res.data;
         this.isLoading = false;

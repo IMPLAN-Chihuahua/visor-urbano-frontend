@@ -95,17 +95,28 @@ export class DefaultInterceptor implements HttpInterceptor {
         console.log(this.router);
         //let rou: any = this.routeActive;
         //this.router.navigate([url],{queryParams:{p:btoa(route._routerState.url)}});
-       // setTimeout(() => window.location.href = `/login?p=${btoa(this.router.routerState.snapshot.url)}`);
+        setTimeout(() => window.location.href = `/login?p=${btoa(this.router.routerState.snapshot.url)}`);
         break;
       case 403:
+        Swal.fire({
+          title:'No tienes permiso',
+          text:'',
+          icon:'error',
+          confirmButtonText:'Muy bien'
+        });
+        this.goto(`/tramites`);
+        break;
       case 404:
+      case 405:
+
+        break
       case 500:
        // this.goto(`/sessions/${error.status}`);
         break;
       default:
         if (error instanceof HttpErrorResponse) {
-          console.error('ERROR', error);
-        //  this.toastr.error(error.error.msg || `${error.status} ${error.statusText}`);
+          // console.error('ERROR', error);
+          // this.toastr.error(error.error.msg || `${error.status} ${error.statusText}`);
         }
         break;
     }

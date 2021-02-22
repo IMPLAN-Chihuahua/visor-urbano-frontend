@@ -61,9 +61,9 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
     console.log(route);
     console.log(this.token.get());
     const res = this.checkJWT(this.token.get<any>(), 1000);
-  //  const exp = this.checkExpiration(this.token.get<any>(), 1000);
+    const exp = this.checkExpiration(this.token.get<any>(), 1000);
   // if (!res || !exp) {
-  if (!res) {
+  if (!res || !exp) {
   this.gotoLogin(LOGIN_URL,route);
     }
     return res;

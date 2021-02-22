@@ -30,7 +30,8 @@ export class ResumenComponent implements OnInit {
   dialogRef;
   role;
   folio64;
-  cartaResponsiva;
+  cartaResponsiva='';
+  cartaResponsivaUp='';
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -59,7 +60,7 @@ export class ResumenComponent implements OnInit {
     formData.append("carta", "true");
     this._resumenService.uploadCarta(formData,this.folio).subscribe((r:any)=>{
    //   console.log(r);
-      this.cartaResponsiva = r.data;
+      this.cartaResponsivaUp = r.data;
     },e=>{
       console.error(e);
     });
@@ -89,6 +90,32 @@ export class ResumenComponent implements OnInit {
     this.curp = event.curp;
     this.cadena = event.cadena;
   }
+
+  noTengoFirma(){
+ this._resumenService.noFirmaElectronica(this.folio).subscribe((r:any)=>{
+  console.log(r);
+  Swal.fire({
+    title:'Muy bien!',
+    text:'Continuar',
+    icon:'success',
+    allowOutsideClick:false,
+    showLoaderOnConfirm:true,
+    confirmButtonText:'Ok!'
+  }).then((result) => {
+    /* Read more about isConfirmed, isDenied below */
+    if (result.isConfirmed) {
+      this._route.navigate(['/tramites']);
+    }
+  });
+  if(r.data.acuse_no_firma !=false){
+    window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}`,'_blank');
+  }
+
+},e=>{console.error(e);})
+}
+    
+
+  
 
   continuar(){
     this._resumenService.tramiteContinuar(this.folio).subscribe((r:any)=>{
@@ -122,8 +149,9 @@ export class ResumenComponent implements OnInit {
     if(event.cadenaFirmada!=0){
       this.cadena_firmada = event.cadenaFirmada;
     }
-    if(event.carta_responsiva!=0){
-      this.cartaResponsiva = event.carta_responsiva;
+    if(event.cartaResponsiva!=0){
+      console.log(event);
+      this.cartaResponsivaUp = event.carta_responsiva;
     }
   }
 
