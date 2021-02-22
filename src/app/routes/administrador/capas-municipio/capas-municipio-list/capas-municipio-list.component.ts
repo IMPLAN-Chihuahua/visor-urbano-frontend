@@ -2,6 +2,8 @@ import {Component, OnInit, TemplateRef, ViewChild} from '@angular/core';
 import {MtxGridColumn} from "@ng-matero/extensions";
 import {MapaService} from '../../../../services/mapa/mapa.service'
 import {LocalStorageService} from "@shared/services/storage.service";
+import {CapasMunicipioDialogComponent} from "../capas-municipio-dialog/capas-municipio-dialog.component";
+import {MatDialog} from "@angular/material/dialog";
 
 @Component({
     selector: 'app-capas-municipio-list',
@@ -27,6 +29,7 @@ export class CapasMunicipioListComponent implements OnInit {
     dialogRef;
 
     constructor(private _mapaService: MapaService,
+                private _matDialog: MatDialog,
                 private _store: LocalStorageService,
     ) {
     }
@@ -89,13 +92,27 @@ export class CapasMunicipioListComponent implements OnInit {
         this.actualizarCapa(data)
     }
 
+    editarCapa(data) {
+        this.dialogRef = this._matDialog.open(CapasMunicipioDialogComponent, {
+            data: {
+                data,
+                action: 'edit'
+            }
+        });
+
+        this.dialogRef.afterClosed().subscribe(e => {
+            this.getData()
+        })
+
+    }
+
     actualizarCapa(data) {
         console.log("editarCapa", data)
         this._mapaService.actualizarCapaMunicipio(data).subscribe()
         setTimeout(() => {
-            console.log("eliminarCapaMunicipio")
+            console.log("actualizarCapaMunicipio")
             this.getData()
-        }, 1000)
+        }, 2000)
     }
 
     eliminarCapa(id) {
