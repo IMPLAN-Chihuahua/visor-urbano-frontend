@@ -8,8 +8,8 @@ import { UserAdmin } from '../../../../models/administrador/useradmin';
 
 
 @Component({
-  templateUrl: './dialog-user.component.html',
-  styleUrls: ['./dialog-user.component.scss']
+    templateUrl: './dialog-user.component.html',
+    styleUrls: ['./dialog-user.component.scss']
 })
 export class DialogUserComponent implements OnInit {
   
