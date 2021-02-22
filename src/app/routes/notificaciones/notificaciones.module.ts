@@ -25,6 +25,7 @@ import { NotificacionesComponent } from './notificaciones.component';
 import { NotificacionesDialogComponent } from './notificaciones-dialog/notificaciones-dialog.component';
 
 import { DetalleComponent } from './detalle/detalle.component';
+import { SafePipe } from './detalle/safe.pipe';
 
 const routes = [
   {
@@ -41,7 +42,8 @@ const routes = [
   ListComponent,
   NotificacionesComponent,
   NotificacionesDialogComponent,
-  DetalleComponent],
+  DetalleComponent,
+  SafePipe],
   imports: [
     RouterModule.forChild(routes),
     CommonModule,

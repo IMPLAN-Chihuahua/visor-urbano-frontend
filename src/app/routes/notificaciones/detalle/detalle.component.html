@@ -123,16 +123,9 @@
             <div id="firmaElectronica" >
                 <div class="firmaDiv">
                     <div id="paper">
-                        <!--<embed
-                            src="url"
-                            style="width: 400px; height: 500px; margin-left: 28%;" type="application/pdf">-->
-                            <pdf-viewer [src]="consultaPDF" 
-                            [page]="'3'"
-            [original-size]="true"
-            [show-all]="true"
-            [stick-to-page]="true"
-            [show-borders]="true"
-            (page-rendered)="pageRendered($event)"></pdf-viewer>
+                        <embed
+                            [src]="consultaPDF | safe" class="w-100-p"
+                            style=" height: 750px; " type="application/pdf">
                     </div>
                 </div>
             </div>

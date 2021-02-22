@@ -160,7 +160,7 @@ export class DetalleComponent implements OnInit {
             console.log(this.campos_notificacione)
             this.tipo = datos[0].tipo;
             this.consultaPDF = res.data.data[0].pdf;
-          
+            this.loader_pdf = false;
             this.loadingCampos=false;
           },
           error => {
