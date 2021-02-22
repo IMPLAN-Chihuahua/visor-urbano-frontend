@@ -25,7 +25,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
                 private fb: FormBuilder,
                 private roleService: RolesService,
                 private _store: LocalStorageService,
-                private apivujService: MapaService,
+                private _mapaService: MapaService,
     ) {
         this.action = _data.action
     }
@@ -78,7 +78,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
         this.matDialogRef.close(this.capaForm)
 
         console.log("datosCapa", datosCapa)
-        this.apivujService.agregarCapaMunicipio(datosCapa).subscribe(response => {
+        this._mapaService.agregarCapaMunicipio(datosCapa).subscribe(response => {
             console.log("agregarCapaMunicipio", response)
         })
     }
