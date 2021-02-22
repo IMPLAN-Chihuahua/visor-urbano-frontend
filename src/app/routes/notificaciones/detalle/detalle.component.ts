@@ -71,10 +71,10 @@ export class DetalleComponent implements OnInit {
     console.log( this.id_notificacion);
     }
     guardaComentarios(){
-      console.log(this.infoTramite.id);
+    
       const valueInput = this.fondovalor.nativeElement.value
       console.log(valueInput);
-      this.uploadFileService.actualizarSolventacion(valueInput,this.infoTramite.id)
+      this.uploadFileService.actualizarSolventacion(valueInput,this.id_tramite)
       .subscribe(resp=>{   
         Swal.fire({
           title: '¡Éxito!',
@@ -93,9 +93,7 @@ export class DetalleComponent implements OnInit {
       }
     
       subirFiles(file){
-        console.log(file);
-
-        this.uploadFileService.actualizarImagen(file,this.infoTramite.id)
+        this.uploadFileService.actualizarImagen(file,this.id_tramite)
         .then();
       }
 
@@ -120,8 +118,8 @@ export class DetalleComponent implements OnInit {
             ////console.log(this.folio);
             //console.log(r);
             this.infoTramite = r.data.info;
-            this.id_tramite = r.data.info.id;
-
+            this.id_tramite = r.data.info.id_tramite;
+           
             ////console.log(this.infoTramite)
           
          //   this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
@@ -149,15 +147,15 @@ export class DetalleComponent implements OnInit {
         );
 
 
-        console.log(this.id_notificacion);
+     
         this.uploadFileService.getNotificaciones(this.id_notificacion).subscribe(
           (res: any) => {
             
             var datos = res.data.data;
             datos[0]["type"] = "input";
-            console.log(datos);
+        
             this.campos_notificacione = JSON.parse(JSON.stringify(datos));
-            console.log(this.campos_notificacione)
+
             this.tipo = datos[0].tipo;
             this.consultaPDF = res.data.data[0].pdf;
             this.loader_pdf = false;
