@@ -36,7 +36,7 @@
                     </div>
 
                     <div class="firmabtn" fxLayout="column" fxLayoutAlign="space-evenly center" *ngIf="cadena_firmada==''">
-                        <button mat-raised-button class="button-visor-cancel" fxFlex="100">
+                        <button mat-raised-button (click)="noTengoFirma()" class="button-visor-cancel" fxFlex="100">
                             No tengo firma electrónica
                         </button>
                         <button (click)="openFirma()" mat-raised-button class="button-visor-confirm" fxFlex="100">
