@@ -121,10 +121,12 @@ export class DetalleComponent implements OnInit {
             //console.log(r);
             this.infoTramite = r.data.info;
             this.id_tramite = r.data.info.id;
+
             ////console.log(this.infoTramite)
           
-            this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
-            this.consultaPDFs = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
+         //   this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
+          //  this.consultaPDFs = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
+           // this.consultaPDF ='http://localhost/sistema-de-roles-/public/licencias_giro_file/1/Useful-Debate- Vocabulary_visor2021-02-22-18-04-14.PDF';
             this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.consultaPDFs); 
             this.loading = false;
             console.log(this.consultaPDF);
@@ -150,13 +152,15 @@ export class DetalleComponent implements OnInit {
         console.log(this.id_notificacion);
         this.uploadFileService.getNotificaciones(this.id_notificacion).subscribe(
           (res: any) => {
-            console.log();
+            
             var datos = res.data.data;
             datos[0]["type"] = "input";
             console.log(datos);
             this.campos_notificacione = JSON.parse(JSON.stringify(datos));
             console.log(this.campos_notificacione)
             this.tipo = datos[0].tipo;
+            this.consultaPDF = res.data.data[0].pdf;
+          
             this.loadingCampos=false;
           },
           error => {
