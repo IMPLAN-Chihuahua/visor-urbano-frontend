@@ -4,6 +4,7 @@ import { TokenService } from '@core/authentication/token.service';
 import { environment } from '@env/environment';
 import { tap } from 'rxjs/operators';
 import { UserMunicipio } from '../../../models/administrador/usermunicipio';
+import { UserAdmin} from '../../../models/administrador/userAdmin';
 
 @Injectable({
   providedIn: 'root'
@@ -25,6 +26,26 @@ export class UseradminService {
       })
     );
   }
+
+  storeUsers(model:UserAdmin) {
+    if (model.id) {
+      const httpOptions = {
+          headers: new HttpHeaders({
+            'Authorization': this._token.get().token,
+          }),
+      };
+      return this.http.put<UserAdmin[]>(environment.SERVER_ORIGIN +`usuarios/${model.id}`,model,httpOptions);
+    }else{ 
+      delete model.id;  
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return this.http.post<UserAdmin[]>(environment.SERVER_ORIGIN +`usuarios`,model,httpOptions);
+    }
+  }
+
 
   getMunicipios() {
     const httpOptions = {
