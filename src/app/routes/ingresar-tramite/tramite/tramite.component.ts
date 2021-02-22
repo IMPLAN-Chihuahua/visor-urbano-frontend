@@ -262,7 +262,7 @@ export class TramiteComponent implements OnInit {
       valido = this.filterForm_step2.valid;
       console.log( propOwn.length,valido);
       if (!valido && propOwn.length == 1) {
-      console.log("entro aqui");
+      
         for (var prop in this.filterForm_step2.value) {
           if (this.filterForm_step2.value[prop] == '') {
           }else{
@@ -275,6 +275,7 @@ export class TramiteComponent implements OnInit {
     }
     if (step == 3) {
       filter_form = this.filterForm_step3.value;
+     
       valido = this.filterForm_step3.valid;
       this.step_actual = 3;
     }
@@ -341,11 +342,12 @@ export class TramiteComponent implements OnInit {
           delete allValues[key];
         }
       
-        if (Object.keys(allValues).length - 1 == index) {
+        console.log(Object.keys(allValues).length );
+        if (Object.keys(allValues).length >0) {
          
           resolve(allValues)
         }else{
-      
+           
           resolve(true)
         }
       });
