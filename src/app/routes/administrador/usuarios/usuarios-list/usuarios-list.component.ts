@@ -44,7 +44,7 @@ export class UsuariosListComponent implements OnInit {
         header: 'Nombre',
         field: 'Nombre',
         width:'500px',
-        formatter: (data: any) => `<a href="${data.html_url}" target="_blank">${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}</a>`
+        formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
       },
       { header: 'Email', field: 'email',  width:'250px'},
       { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
