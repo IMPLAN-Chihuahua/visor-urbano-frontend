@@ -91,33 +91,48 @@ export class ResumenComponent implements OnInit {
     this.cadena = event.cadena;
   }
 
-  noTengoFirma(){
- this._resumenService.noFirmaElectronica(this.folio).subscribe((r:any)=>{
-  console.log(r);
-  Swal.fire({
-    title:'Muy bien!',
-    text:'Continuar',
-    icon:'success',
-    allowOutsideClick:false,
-    showLoaderOnConfirm:true,
-    confirmButtonText:'Ok!'
-  }).then((result) => {
-    /* Read more about isConfirmed, isDenied below */
-    if (result.isConfirmed) {
-      this._route.navigate(['/tramites']);
-    }
-  });
-  if(r.data.acuse_no_firma !=false){
-    window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}`,'_blank');
-  }
+noTengoFirma(){
+    this._resumenService.noFirmaElectronica(this.folio).subscribe((r:any)=>{
+      console.log(r);
+      Swal.fire({
+        title:'Muy bien!',
+        text:'Continuar',
+        icon:'success',
+        allowOutsideClick:false,
+        showLoaderOnConfirm:true,
+        confirmButtonText:'Ok!'
+      }).then((result) => {
+        // Read more about isConfirmed, isDenied below 
+        if (result.isConfirmed) {
+          this._route.navigate(['/tramites']);
+        }
+      });
+      if(r.data.acuse_no_firma !=false){
+        window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}`,'_blank');
+      }
 
-},e=>{console.error(e);})
+    },e=>{console.error(e);})
+}
+
+
+swalFirma(){
+  Swal.fire({
+        title: '<strong>Seleccionaste la opción de "no tengo firma electrónica"</strong>',
+        icon: 'info',
+        showCancelButton: true,
+        focusConfirm: false,
+        confirmButtonText:
+          'Confirmar',
+        cancelButtonText:
+          'Cancelar',
+      }).then((result)=> {
+        if (result['isConfirmed']){
+          this.noTengoFirma(); 
+        }    
+  })
 }
     
-
-  
-
-  continuar(){
+continuar(){
     this._resumenService.tramiteContinuar(this.folio).subscribe((r:any)=>{
       console.log(r);
       Swal.fire({
