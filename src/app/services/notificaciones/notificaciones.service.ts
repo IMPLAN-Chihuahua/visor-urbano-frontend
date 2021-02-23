@@ -46,12 +46,16 @@ export class NotificacionesService {
   
   
 
-  async actualizarImagen(archivo:File,id){
+  async actualizarImagen(archivo,id){
 
     try {
       const url  = environment.SERVER_ORIGIN +`solventacion/subir_archivo/${id}`;
       const formData = new FormData();
-      formData.append('image',archivo);
+      for(var i=0; i<archivo.length; i++){
+      
+        formData.append('image[]',archivo[i]);
+      }
+      
       const httpOptions = {
         headers: new HttpHeaders({
           'Authorization': this._token.get().token,
