@@ -63,6 +63,12 @@ export class MapaService {
             {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
     }
 
+    getWMSCapabilities(url) {
+        // @ts-ignore
+        return this.httpClient.get<any>(url,{responseType: 'text'})
+        //return this.httpClient.get<any>(url)
+    }
+
     actualizarCapaMunicipio(data) {
         return this.httpClient.put<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/${data.id}/`,
             data,

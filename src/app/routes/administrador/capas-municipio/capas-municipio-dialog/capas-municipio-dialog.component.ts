@@ -6,6 +6,8 @@ import {CapaMapa} from '../../../../models/administrador/capaMapa.model';
 import Swal from 'sweetalert2';
 import {LocalStorageService} from "@shared/services/storage.service";
 import {MapaService} from "../../../../services/mapa/mapa.service";
+import * as xml2js from 'xml2js';
+
 
 @Component({
     templateUrl: './capas-municipio-dialog.component.html',
@@ -18,7 +20,11 @@ export class CapasMunicipioDialogComponent implements OnInit {
     public action: string;
     public dialogTitle: string;
 
-    formTipoWMS: boolean = false
+    formTipoWMS: boolean = false;
+    wmsLayers: string[] = [];
+    wmsFormats: string[] = [];
+    wmsLayerProjections: string[] = [];
+    selectedLayer: object = {};
 
     constructor(public matDialogRef: MatDialogRef<CapasMunicipioDialogComponent>,
                 @Inject(MAT_DIALOG_DATA) private _data: any,
@@ -38,6 +44,58 @@ export class CapasMunicipioDialogComponent implements OnInit {
         }
 
         this.capaForm = this.createCapaForm('xyz');
+    }
+
+    layerChanged(data) {
+        console.log(data)
+    }
+
+    urlChanged(url) {
+        if (this.formTipoWMS) {
+            console.log(url)
+            const regex = new RegExp('https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)');
+
+            if (url.match(regex) && (url.endsWith('wms') || url.endsWith('ows') || url.endsWith('?'))) {
+                if (!url.endsWith('?')) {
+                    url = url + '?'
+                }
+
+                let jsonRoot;
+
+                this.capaForm.value.version === '1.3.0' ? jsonRoot = 'WMS_Capabilities' : jsonRoot = 'WMT_MS_Capabilities'
+
+                const wmsURl = url + `service=wms&version=${this.capaForm.value.version}&request=GetCapabilities`
+
+                this._mapaService.getWMSCapabilities(wmsURl).subscribe(response => {
+                    /* console.log(typeof response);
+                    const parser = new DOMParser();
+                    // @ts-ignore
+                    const xmlDoc = parser.parseFromString(response,"text/xml");
+                    console.log("xmlDoc", xmlDoc) */
+                    const xml2jsparser = new xml2js.Parser();
+                    xml2jsparser.parseStringPromise(response).then(result => {
+                        this.wmsLayers = result[jsonRoot].Capability[0].Layer[0].Layer
+                        this.wmsFormats = result[jsonRoot].Capability[0].Request[0].GetMap[0].Format
+                        console.log("result[jsonRoot].", result[jsonRoot])
+                        console.log("wmsLayers", result)
+                        console.log("wmsLayers", this.wmsLayers)
+                        //console.log("wmsFormats", this.wmsFormats)
+                    }).catch(function (err) {
+                        // Failed err
+                        this.wmsLayers = []
+                        this.wmsFormats = []
+                        this.wmsProjections = []
+                        this.selectedLayer = {}
+                    });
+                })
+            } else {
+                // limpiar campos wms
+                this.wmsLayers = []
+                this.wmsFormats = []
+                this.wmsLayerProjections = []
+                this.selectedLayer = {}
+            }
+        }
     }
 
     createCapaForm(type): FormGroup {

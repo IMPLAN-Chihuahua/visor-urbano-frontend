@@ -44,6 +44,7 @@
         "@swimlane/ngx-dnd": "8.1.2",
         "@turf/turf": "5.1.6",
         "@types/prismjs": "1.16.1",
+        "@types/xml2js": "0.4.8",
         "angular-calendar": "0.28.16",
         "angular-in-memory-web-api": "0.11.0",
         "animate.css": "4.1.1",
@@ -68,9 +69,11 @@
         "proj4": "2.6.2",
         "rxjs": "6.6.0",
         "sweetalert2": "10.8.1",
+        "timers": "0.1.1",
         "to-regex": "3.0.2",
         "tslib": "2.0.0",
         "web-animations-js": "2.3.2",
+        "xml2js": "0.4.23",
         "zone.js": "0.10.3"
     },
     "devDependencies": {
