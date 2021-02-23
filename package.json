@@ -55,6 +55,7 @@
         "lodash": "4.17.19",
         "moment": "2.27.0",
         "ng2-charts": "2.3.2",
+        "ng2-pdf-viewer": "6.4.0",
         "ng2-scroll-to-el": "1.2.1",
         "ngrx-store-freeze": "0.2.4",
         "ngx-color-picker": "9.1.0",
