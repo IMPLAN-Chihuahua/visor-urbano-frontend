@@ -53,6 +53,8 @@ export class GiroListComponent implements OnInit {
   }
   applyFilter(e: any){
       this.query.filter = e;
+      this.page = 0;
+      this.query.page = 0
       this.getAll();
   }
   sort(e: any) {

@@ -104,6 +104,10 @@ export class LoginComponent implements OnInit {
             this.cargando = false;
             this.token.set({ token, uid, username, role, expiration });
             let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
+            if(e.user.role_id==6){
+               url =  '/administrador/capas-municipio';
+            }
+            
             window.location.href = url;
             this.router.navigateByUrl(url);
             this._splash.hide();

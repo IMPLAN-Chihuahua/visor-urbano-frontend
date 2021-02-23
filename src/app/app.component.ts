@@ -18,6 +18,7 @@ import { locale as navigationTurkish } from 'app/navigation/i18n/tr';
 import { navigationRevisor } from 'app/navigation/navigationRevisor';
 import { navigationVentanilla } from 'app/navigation/navigationVentanilla';
 import { navigationUser } from 'app/navigation/navigationUser';
+import { navigationTec } from 'app/navigation/navigationTec';
 import { TokenService } from './core/authentication/token.service';
 
 @Component({
@@ -86,6 +87,11 @@ export class AppComponent implements OnInit, OnDestroy
             case 5:
                 this._fuseNavigationService.register('director-nav',navigation);
                 this._fuseNavigationService.setCurrentNavigation('director-nav');
+                
+                break;
+            case 6:
+                this._fuseNavigationService.register('tec-nav',navigationTec);
+                this._fuseNavigationService.setCurrentNavigation('tec-nav');
                 
                 break;
             default:
