@@ -25,37 +25,41 @@
 
         <visor-resumen-revision *ngIf="folio!=''" [folio]="folio" [necesitaCadena]="false" [role]="role">
         </visor-resumen-revision>
-<!-- Resoluciones atras  -->
+        <!-- Resoluciones atras  -->
         <div class="cuerpo" *ngIf="role==4">
-            <div id="resoluciones_dependencias" class="mt-24" *ngIf="dataSolventacion.length>0" style="margin: auto; display: block;">
+            <div id="resoluciones_dependencias" class="mt-24" *ngIf="dataSolventacion.length>0"
+                style="margin: auto; display: block;">
 
                 <div class="informacion" fxLayout="row">
                     <!-- <img class="icon" src="assets/icons/visor/ico_help.svg" /> -->
-                   <div class="font-size-40 m-12">
-                       <mat-icon [inline]="true"  color="green" >history</mat-icon>
-                   </div>
+                    <div class="font-size-40 m-12">
+                        <mat-icon [inline]="true" color="green">history</mat-icon>
+                    </div>
                     <h3> Historial de resoluciones </h3>
                 </div>
 
-               <div class="p-24">
-                <mat-list>
-                    <mat-list-item *ngFor="let resolucionR of resolucionRevisores">
-                      <mat-icon matListIcon>person</mat-icon>
-                      <h3 matLine> {{resolucionR.rolename}} revisor</h3>
-                      <p matLine>
-                        <span> Resolución: {{resolucionR.resolucion_text}} </span>
-                      </p>
-                    </mat-list-item>
-                  </mat-list>
-               </div>
+                <div class="p-24">
+                    <mat-list>
+                        <mat-list-item *ngFor="let resolucionR of resolucionRevisores">
+                            <mat-icon matListIcon>person</mat-icon>
+                            <h3 matLine> {{resolucionR.rolename}} revisor</h3>
+                            <p matLine>
+                                <span matBadge="4" matBadgeOverlap="false"> Resolución estatus:
+                                    {{resolucionR.resolucion_status}} </span>
+                                <span> Resolución: {{resolucionR.resolucion_text}} </span>
+                            </p>
+                        </mat-list-item>
+                    </mat-list>
+                </div>
 
             </div>
         </div>
-<!-- Solventaciones  -->
+        <!-- Solventaciones  -->
         <div class="cuerpo">
 
 
-            <div id="solventacion" class="mt-24" *ngIf="dataSolventacion.length>0" style="margin: auto; display: block;">
+            <div id="solventacion" class="mt-24" *ngIf="dataSolventacion.length>0"
+                style="margin: auto; display: block;">
 
                 <div class="informacion" fxLayout="row">
                     <img class="icon" src="assets/icons/visor/ico_help.svg" />
@@ -64,15 +68,22 @@
                 <div class="p-24">
                     <mat-list>
                         <mat-list-item *ngFor="let resolucionR of dataSolventacion">
-                          <mat-icon matListIcon>person</mat-icon>
-                          <h3 matLine> {{resolucionR.rolename}} revisor</h3>
-                          <p matLine>
-                            <span> Archivos ciudadano: {{resolucionR.archivos}} </span>
-                          </p>
+                            <div>
+
+                                <h3 matLine>
+                                    <mat-icon matListIcon>person</mat-icon> {{resolucionR.rolename}} revisor
+                                </h3>
+                                <p matLine>
+                                    <span *ngIf="resolucionR.archivos"> Archivos ciudadano: <a
+                                            href="{{resolucionR.archivos}}" target="_blank"
+                                            rel="noopener noreferrer">Ver </a> </span>
+                                    <span *ngIf="!resolucionR.archivos"> Aun sin solventar </span>
+                                </p>
+                            </div>
                         </mat-list-item>
-                      </mat-list>
-                   </div>
-    
+                    </mat-list>
+                </div>
+
             </div>
         </div>
         <div class="cuerpo">
@@ -109,16 +120,23 @@
                     </div>
                     <div fxLayout="column" fxLayoutAlign="center center">
                         <div class="file w-300 mt-24">
-                            <span class="ellipsis" *ngIf="formRevision.controls['status_resolucion'].value=='1' && role==4">Adjuntar Orden de pago</span>
-                            <span class="ellipsis" *ngIf="(formRevision.controls['status_resolucion'].value!='1' && role== 4) || role!=4">Adjuntar resolución</span>
+                            <span class="ellipsis"
+                                *ngIf="formRevision.controls['status_resolucion'].value=='1' && role==4">Adjuntar Orden
+                                de pago</span>
+                            <span class="ellipsis"
+                                *ngIf="(formRevision.controls['status_resolucion'].value!='1' && role== 4) || role!=4">Adjuntar
+                                resolución</span>
                             <div fxLayout="row">
                                 <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
                                 <label fxFlex="90%">
-                                    <input type="file" class="vu-file-upload" (change)="uploadFile($event)" data-max-size="2048" accept=".pdf">
+                                    <input type="file" class="vu-file-upload" (change)="uploadFile($event)"
+                                        data-max-size="2048" accept=".pdf">
                                 </label>
                             </div>
                         </div>
-                        <button mat-raised-button class="button-visor-confirm" *ngIf="(dataRevision.status_actual==3 || dataRevision.status_actual==null && role !=4) || (role==4 && dataRevision.status_actual==1)" (click)="enviar()" fxFlex="30">
+                        <button mat-raised-button class="button-visor-confirm"
+                            *ngIf="(dataRevision.status_actual==3 || dataRevision.status_actual==null && role !=4) || (role==4 && dataRevision.status_actual==1)"
+                            (click)="enviar()" fxFlex="30">
                             Guardar
                         </button>
                     </div>

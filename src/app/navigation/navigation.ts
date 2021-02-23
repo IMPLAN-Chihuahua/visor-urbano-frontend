@@ -69,6 +69,12 @@ export const navigation: FuseNavigation[] = [
                         type : 'item',
                         url  : '/administrador/giros'
                     },
+                    {
+                        id   : 'capas-municipio',
+                        title: 'Capas municipio',
+                        type : 'item',
+                        url  : '/administrador/capas-municipio'
+                    },
                    /* {
                         id   : 'municipios',
                         title: 'Municipios',
