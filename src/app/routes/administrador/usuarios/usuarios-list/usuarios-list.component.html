@@ -1,3 +1,13 @@
+<form name="buscarUsuarioForm" >
+                <div class="example-header">
+                    <mat-form-field>
+                    <input matInput placeholder="Filtro">
+                    </mat-form-field>
+                    <button mat-raised-button color="accent"  class="submit-button" (click)="buscar()">
+                        buscar
+                    </button>
+                </div>
+</form>
 <mtx-grid [data]="list"
           noResultText="Sin datos"
           [columns]="columns"

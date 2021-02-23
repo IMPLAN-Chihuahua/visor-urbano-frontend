@@ -71,7 +71,11 @@ export class UsuariosListComponent implements OnInit {
     }
   
   }
-
+  buscar(){
+   console.log("hola");
+    
+  }
+   
   getNextPage(e: PageEvent) {
     console.log(e);
     this.page = e.pageIndex + 1;
