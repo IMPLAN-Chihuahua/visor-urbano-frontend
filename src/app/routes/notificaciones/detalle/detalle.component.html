@@ -115,7 +115,7 @@
                 </div>
             </div>
         </div>
-        <div class="cuerpo">
+        <div class="cuerpo" *ngIf="consultaPDF != null">
             <div *ngIf="loader_pdf">
                 <mat-progress-bar  mode="query"></mat-progress-bar>
                 <mat-progress-bar mode="query"></mat-progress-bar>
