@@ -42,15 +42,20 @@ body {
     font-size: 12px;
 }
 
+.mat-progress-bar-buffer {
+    //  background-color: #F5F5F5 !important;
+}
+
 .button-visor-confirm {
     max-width: 100% !important;
-    height: 40px !important;
+    width: 250px !important;
+    min-height: 50px !important;
     background: #70CE68 0% 0% no-repeat padding-box !important;
     box-shadow: 0px 10px 20px #90969514 !important;
-    border-radius: 20px !important;
+    border-radius: 25px !important;
     opacity: 1 !important;
     text-align: center !important;
-    font: normal normal bold 16px/21px Red Hat Display;
+    // font: normal normal bold 16px/21px Red Hat Display;
     letter-spacing: 0.4px !important;
     color: #FFFFFF !important;
     opacity: 1 !important;
@@ -77,10 +82,11 @@ body {
 .button-visor-confirm[disabled] {
     cursor: no-drop;
     max-width: 100% !important;
-    height: 40px !important;
+    width: 250px !important;
+    min-height: 50px !important;
     background: #546353 0% 0% no-repeat padding-box !important;
     box-shadow: 0px 10px 20px #90969514 !important;
-    border-radius: 20px !important;
+    border-radius: 25px !important;
     opacity: 1 !important;
     text-align: center !important;
     font: normal normal bold 16px/21px Red Hat Display;
@@ -94,11 +100,12 @@ body {
 
 .button-visor-download {
     max-width: 100% !important;
-    height: 40px !important;
+    width: 250px !important;
+    min-height: 50px !important;
     color: #5B9468 !important;
     background: #ADD6A9 0% 0% no-repeat padding-box !important;
     box-shadow: 0px 10px 20px #90969514;
-    border-radius: 20px !important;
+    border-radius: 25px !important;
     opacity: 1 !important;
     text-align: center !important;
     letter-spacing: 0.4px !important;
@@ -111,11 +118,12 @@ body {
 
 .button-visor-cancel {
     max-width: 100% !important;
-    height: 40px !important;
+    width: 250px !important;
+    min-height: 50px !important;
     color: #FFFFFF;
     background: #C0C3C2 0% 0% no-repeat padding-box !important;
     box-shadow: 0px 10px 20px #90969514 !important;
-    border-radius: 20px !important;
+    border-radius: 25px !important;
     opacity: 1 !important;
     text-align: center !important;
     letter-spacing: 0.4px !important;
@@ -128,10 +136,11 @@ body {
 
 .button-visor-new {
     max-width: 100% !important;
-    height: 40px !important;
+    width: 250px !important;
+    min-height: 50px !important;
     color: #FFFFFF;
     background: #3EA5FD 0% 0% no-repeat padding-box !important;
-    border-radius: 20px !important;
+    border-radius: 25px !important;
     opacity: 1 !important;
     text-align: center !important;
     letter-spacing: 0.4px !important;
@@ -143,16 +152,31 @@ body {
     }
 }
 
-.mtx-grid-main {
-    border-radius: 25px 25px 0px 0px;
-    -webkit-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
-    -moz-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+mtx-grid {
     box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+    border-radius: 25px 25px 0px 0px;
+    mat-footer-row,
+    mat-header-row,
+    mat-row,
+    td.mat-cell,
+    td.mat-footer-cell,
+    th.mat-header-cell {
+        border-bottom-color: rgba(0, 0, 0, .12) !important;
+    }
+    th.mat-header-cell,
+    td.mat-cell,
+    td.mat-footer-cell {
+        // padding: 0;
+        border-bottom-width: 1px !important;
+        border-bottom-style: solid !important;
+    }
 }
 
-.mtx-grid-main .mat-header-cell {
-    font-weight: bold !important;
-    color: black !important;
+.mtx-grid-main {
+    border-radius: 25px 25px 0px 0px;
+    // -webkit-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+    // -moz-box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
+    // box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
 }
 
 .example-radio-group {
@@ -178,9 +202,39 @@ body {
         border-color: #54a14d !important;
     }
 }
+.mat-radio-outer-circle {
+    .mat-radio-checked.success & {
+        border-color: #54a14d !important;
+    }
+}
+.mat-radio-outer-circle {
+    .mat-radio-checked.danger & {
+        border-color: #ff0000 !important;
+    }
+}
+.mat-radio-outer-circle {
+    .mat-radio-checked.warning & {
+        border-color: #d47e2d !important;
+    }
+}
 
 .mat-radio-inner-circle {
     background-color: #54a14d !important;
+}
+.mat-radio-inner-circle {
+    .mat-radio-checked.danger & {
+        background-color: #ff0000 !important;
+    }
+}
+.mat-radio-inner-circle {
+    .mat-radio-checked.warning & {
+        background-color: #d47e2d !important;
+    }
+}
+.mat-radio-inner-circle {
+    .mat-radio-checked.success & {
+        background-color: #54a14d !important;
+    }
 }
 
 .mat-radio-ripple .mat-ripple-element {

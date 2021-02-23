@@ -14,9 +14,9 @@ export class IniciarTramiteComponent implements OnInit {
 
   constructor( public dialog: MatDialog,private tramiteService: IniciarTramiteService,
      private route2: Router, private route:ActivatedRoute,private splash: FuseSplashScreenService) {
-       console.log(route);
+      
       let folio2 = this.route.snapshot.params.folio;
-      console.log(folio2);
+      
       if(folio2){
        this.folio = atob(folio2);
       }else{
@@ -41,20 +41,22 @@ export class IniciarTramiteComponent implements OnInit {
   folioValidado(id){
     this.tramiteService.actualizarUsuario(id)
     .subscribe(resp=>{   
-   
+      this.route2.navigate([`tramite/nuevo-tramite/${btoa(this.folio)}`])
+    
     })
   }
   validarFolio(){
 
-    console.log(this.folio);
+  
     let request = this.tramiteService.existeFolio(this.folio);
     this.splash.show();
     request.subscribe((res: any) => {
 
+     
       this.splash.hide();
       if (res.data.length>0) {
           // Swal.fire({
-          //     title: 'Exito!',
+          //     title: '¡Éxito!',
           //     text: 'Continuar con el tramite!',
           //     icon: 'success',
           //     confirmButtonText: 'Ok'
@@ -64,7 +66,9 @@ export class IniciarTramiteComponent implements OnInit {
           //   });
           this.id = res.data[0].id;
           this.folioValidado(this.id);
-          this.route2.navigate([`tramite/nuevo-tramite/${btoa(this.folio)}`])
+
+          
+          
         console.log(res.data[0].id);
         }else{
          

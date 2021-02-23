@@ -26,20 +26,31 @@ export const navigation: FuseNavigation[] = [
                 title    : 'Mapa',
                 type     : 'item',
                 icon     : 'map',
+                typeIcon : '',
                 url      : '/mapa',
+                externalUrl:true
+            },
+            {
+                id       : 'tramite',
+                title    : 'Tramites',
+                type     : 'item',
+                url      : '/tramites',
+                icon     : 'tramites',
+                typeIcon : 'custom',
             },
             {
                 id       : 'administrador',
                 title    : 'Administrador',
                 type     : 'collapsable',
-                icon     : 'build',
+                icon     : 'admin',
+                typeIcon : 'custom',
                 children : [
-                 /*   {
+                    {
                         id   : 'usuarios',
                         title: 'Usuarios',
                         type : 'item',
                         url  : '/administrador/usuarios'
-                    },*/
+                    },
                     {
                         id   : 'requisitos',
                         title: 'Requisitos',
@@ -57,6 +68,12 @@ export const navigation: FuseNavigation[] = [
                         title: 'Giros',
                         type : 'item',
                         url  : '/administrador/giros'
+                    },
+                    {
+                        id   : 'capas-municipio',
+                        title: 'Capas municipio',
+                        type : 'item',
+                        url  : '/administrador/capas-municipio'
                     },
                    /* {
                         id   : 'municipios',

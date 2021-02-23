@@ -22,10 +22,11 @@ import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
 import { RolesGuard } from './core/authentication/roles.guard';
 import { DefaultInterceptor } from './core/interceptors/default.interceptor';
-
+import  {  PdfViewerModule  }  from  'ng2-pdf-viewer';
 import { AngularOpenlayersModule } from 'ngx-openlayers';
 import { MapaModule } from './routes/mapa/mapa.module';
 import { AuthModule } from './routes/auth/auth.module';
+import { NotificacionesModule } from './routes/notificaciones/notificaciones.module';
 
 const routerOptions: ExtraOptions = {
     anchorScrolling: "enabled",
@@ -44,27 +45,13 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard],
     },
+    { 
+        path: 'tramites', 
+        loadChildren: () => import('./routes/tramites/tramites.module').then(m => m.TramitesModule),
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard], 
+    },
 
-    /*
-        {
-            path      : 'sample',
-            loadChildren: () => import('./main/sample/sample.module').then(m => m.SampleModule),
-            canActivate: [AuthGuard],
-            canActivateChild: [AuthGuard],
-        },
-        {
-            path      : 'tablas',
-            loadChildren: () => import('./main/tablas/tablas.module').then(m => m.TablasModule),
-        }, 
-    
-        {
-            path      : 'auth',
-            loadChildren: () => import('./routes/auth/auth.module').then(m => m.AuthModule)
-        },
-      /*  {
-            path      : 'mapa',
-            loadChildren: () => import('./routes/mapa/mapa.module').then(m => m.MapaModule)
-        },*/
     {
         path: '**',
         redirectTo: '',
@@ -106,6 +93,8 @@ const appRoutes: Routes = [
         //extensions
         MaterialExtensionsModule,
         ScrollToModule.forRoot(),
+        NotificacionesModule,
+        PdfViewerModule
     ],
     bootstrap: [
         AppComponent

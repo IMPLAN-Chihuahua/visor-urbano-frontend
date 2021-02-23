@@ -11,6 +11,7 @@ export interface User {
   avatar?: string;
   rol?: number,
   rol_name?:string
+  id_municipio?:number
 }
 
 @Injectable({

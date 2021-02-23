@@ -25,7 +25,6 @@ import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {MatChipInputEvent} from "@angular/material/chips";
 import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
-import {Location} from '@angular/common'
 
 
 @Component({
@@ -37,6 +36,8 @@ import {Location} from '@angular/common'
 export class MapaViewComponent implements OnInit {
     active: boolean;
     nombre: string;
+    popUp: ol.Overlay;
+
     private mediaSub: Subscription;
 
     constructor(
@@ -47,7 +48,7 @@ export class MapaViewComponent implements OnInit {
         private _bottomSheet: MatBottomSheet,
         private _requisitos: RequisitosService,
         private mapaService: MapaService,
-        private location: Location,
+        private elementRef: ElementRef
     ) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             // console.log(res.mqAlias, 'Alias');
@@ -63,6 +64,7 @@ export class MapaViewComponent implements OnInit {
 
     @ViewChild('barraLateral', {static: true}) barraLateral: ElementRef;
     @ViewChild('formularioDinamico') formularioDinamico: ElementRef;
+    @ViewChild('popUps') popUps: ElementRef;
     @ViewChild(InfoComponent) infoComponent: InfoComponent;
     @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
     errorFormulario = false;
@@ -94,7 +96,6 @@ export class MapaViewComponent implements OnInit {
     prediocoord: any;
     direccionInput: boolean = true;
     capasMunicipio: Observable<CapaMapa[]>;
-    capasWMS: CapaWMS[] = [];
     construccionCoords = [];
     datosPredio: any = {
         localidad: {},
@@ -138,7 +139,22 @@ export class MapaViewComponent implements OnInit {
     separatorKeysCodes: number[] = [ENTER, COMMA];
     girosCtrl = new FormControl();
     girosDisponibles: Object[];
+    nuevoPoligonoID: number;
 
+    sketch: any;
+    helpTooltipElement: any;
+    helpTooltip: any;
+    measureTooltipElement: any;
+    measureTooltip: any;
+    continuePolygonMsg: string = 'Click para continuar dibujando el polígono';
+    continueLineMsg: string = 'Click para continuar dibujando la línea';
+
+    drawMedicion: ol.interaction.Draw;
+    capaMediciones: ol.layer.Vector;
+    sourceMediciones: ol.source.Vector;
+    dibujosMediciones: any[];
+    medicionesDistancia: any[] = [];
+    medicionesArea: any[] = [];
 
     @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
     @ViewChild('aolview') aolview: any;
@@ -146,6 +162,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('dialogActividades') dialogActividades: any;
     @ViewChild('aolfeatureMunicipio') aolfeatureMunicipio: any;
     @ViewChild('limiteEstatal') limiteEstatal: any;
+    @ViewChild('mediciones') mediciones: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
     @ViewChild('dibujoPredio') dibujoPredio: any;
     @ViewChild('dibujoComercial') dibujoComercial: any;
@@ -192,6 +209,27 @@ export class MapaViewComponent implements OnInit {
                         this.municipioUnselected();
                 }
             });
+            this.sourceMediciones = new ol.source.Vector();
+            this.capaMediciones = new ol.layer.Vector({
+                source: this.sourceMediciones,
+                zIndex: 20,
+                style: new ol.style.Style({
+                    fill: new ol.style.Fill({
+                        color: 'rgba(255, 255, 255, 0.2)',
+                    }),
+                    stroke: new ol.style.Stroke({
+                        color: '#7edd76',
+                        width: 2,
+                    }),
+                    image: new ol.style.Circle({
+                        radius: 7,
+                        fill: new ol.style.Fill({
+                            color: '#7edd76',
+                        }),
+                    }),
+                }),
+            });
+            this.aolmap.instance.addLayer(this.capaMediciones)
         }, 300)
 
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
@@ -249,9 +287,58 @@ export class MapaViewComponent implements OnInit {
         );
     }
 
+    pointerMoveHandler(evt) {
+        if (evt.dragging) {
+            return;
+        }
+        /** @type {string} */
+        let helpMsg = 'Click para empezar a dibujar';
+
+        if (this.aolInteraction === 'seleccionar_predio') {
+            helpMsg = 'Click sobre un predio para seleccionarlo';
+        }
+
+        if (this.aolInteraction === 'obtener_info') {
+            helpMsg = 'Click sobre algún objeto para obtener su información';
+        }
+
+        if (this.aolInteraction === 'dibujar_predio') {
+            helpMsg = 'Click para empezar a dibujar';
+            if (this.predioCoords.length > 0) {
+                helpMsg = 'Click para seguir a dibujando';
+            }
+        }
+
+
+        if (this.sketch) {
+            var geom = this.sketch.getGeometry();
+            if (geom instanceof ol.geom.Polygon) {
+                helpMsg = this.continuePolygonMsg;
+            } else if (geom instanceof ol.geom.LineString) {
+                helpMsg = this.continueLineMsg;
+            }
+        }
+
+        this.helpTooltipElement.innerHTML = helpMsg;
+        this.helpTooltip.setPosition(evt.coordinate);
+
+        this.helpTooltipElement.classList.remove('hidden');
+    };
+
     quitarPopupInfo(): void {
         this.WMSInfo = {mostrar: false, contenido: []};
     }
+
+    showNombreCapa(data) {
+        return data.split(".")[0]
+    }
+
+    dataTableKeyValue(data) {
+        return Object.entries(data).map(val => {
+            return {clave: val[0], valor: String(val[1])}
+        })
+    }
+
 
     displayFn(municipio: Municipio): string {
         if (municipio) {
@@ -264,7 +351,12 @@ export class MapaViewComponent implements OnInit {
     herramientaSeleccionada(event): void {
         this.herramientaActiva = event
         console.log(event)
+    }
 
+    setNuevoPoligonoID(id): void {
+        this.nuevoPoligonoID = id
+        this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
+        console.log("setNuevoPoligonoID", this.nuevoPoligonoID)
     }
 
     private _filterGiro(value: any) {
@@ -365,10 +457,170 @@ export class MapaViewComponent implements OnInit {
         this.aolInteraction = tipo;
     }
 
+    createMeasureTooltip() {
+        if (this.measureTooltipElement) {
+            this.measureTooltipElement.parentNode.removeChild(this.measureTooltipElement);
+        }
+        this.measureTooltipElement = document.createElement('div');
+        this.measureTooltipElement.className = 'ol-tooltip-medir ol-tooltip-medir-measure';
+        this.measureTooltip = new ol.Overlay({
+            element: this.measureTooltipElement,
+            offset: [0, -15],
+            positioning: 'bottom-center',
+        });
+        this.aolmap.instance.addOverlay(this.measureTooltip);
+    }
+
+    createHelpTooltip() {
+        if (this.helpTooltipElement) {
+            this.helpTooltipElement.parentNode.removeChild(this.helpTooltipElement);
+        }
+        this.helpTooltipElement = document.createElement('div');
+        this.helpTooltipElement.className = 'ol-tooltip-medir hidden';
+        this.helpTooltip = new ol.Overlay({
+            element: this.helpTooltipElement,
+            offset: [15, 0],
+            positioning: 'center-left',
+        });
+        this.aolmap.instance.addOverlay(this.helpTooltip);
+    }
+
+    formatArea(polygon) {
+        let area = ol.Sphere.getArea(polygon, {projection: ol.proj.get('EPSG:4326')});
+        ;
+        let output;
+        if (area > 1000) {
+            output = Math.round((area / 1000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
+        } else {
+            output = Math.round(area * 100) / 100 + ' ' + 'm<sup>2</sup>';
+        }
+        return output;
+    };
+
+    formatLength(line) {
+        let length = ol.Sphere.getLength(line, {projection: ol.proj.get('EPSG:4326')});
+        let output;
+        if (length > 1000) {
+            output = Math.round((length / 1000) * 100) / 100 + ' ' + 'km';
+        } else {
+            output = Math.round(length * 100) / 100 + ' ' + 'm';
+        }
+        return output;
+    };
+
+    quitarOverlays() {
+        this.capaMediciones.getSource().clear()
+        this.aolmap.instance.getOverlays().getArray().slice(0).forEach(overlay => {
+            this.aolmap.instance.removeOverlay(overlay);
+        })
+    }
+
     setMapaInteraccion(event) {
-        if (this.aolInteraction !== event)
-            this.aolInteraction = event
-        console.log("interacción", this.aolInteraction)
+        console.log("event", event)
+        this.aolmap.instance.removeInteraction(this.drawMedicion);
+        this.aolInteraction = event
+
+        if (this.aolInteraction === 'seleccionar_predio') {
+            this.quitarOverlays()
+        }
+        if (this.aolInteraction === 'dibujar_predio') {
+            this.quitarOverlays()
+        }
+
+        if (this.aolInteraction === 'limpiar_medicion') {
+            this.quitarOverlays()
+            this.aolInteraction = 'seleccionar_predio'
+        }
+
+
+        if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
+            this.aolmap.instance.on('pointermove', (evt) => {
+                this.pointerMoveHandler(evt);
+            })
+
+            console.log("interacción", this.aolInteraction)
+
+            let tipo
+            if (this.aolInteraction === 'medir_distancia')
+                tipo = 'LineString'
+            if (this.aolInteraction === 'medir_area')
+                tipo = 'Polygon'
+
+            this.drawMedicion = new ol.interaction.Draw({
+                source: this.sourceMediciones,
+                type: tipo,
+                style: new ol.style.Style({
+                    fill: new ol.style.Fill({
+                        color: 'rgba(255, 255, 255, 0.2)',
+                    }),
+                    stroke: new ol.style.Stroke({
+                        color: 'rgba(0, 0, 0, 0.5)',
+                        lineDash: [10, 10],
+                        width: 2,
+                    }),
+                    image: new ol.style.Circle({
+                        radius: 5,
+                        stroke: new ol.style.Stroke({
+                            color: 'rgba(0, 0, 0, 0.7)',
+                        }),
+                        fill: new ol.style.Fill({
+                            color: 'rgba(255, 255, 255, 0.2)',
+                        }),
+                    }),
+                }),
+            });
+            this.aolmap.instance.addInteraction(this.drawMedicion);
+
+            this.createMeasureTooltip();
+            this.createHelpTooltip();
+
+            let listener;
+            this.drawMedicion.on('drawstart', (e) => {
+                // set sketch
+                this.sketch = e.feature;
+
+                /** @type {import("../src/ol/coordinate.js").Coordinate|undefined} */
+                let tooltipCoord = e.coordinate;
+
+                listener = this.sketch.getGeometry().on('change', (evt) => {
+                    let geom = evt.target;
+                    let output;
+                    if (this.aolInteraction === 'medir_area') {
+                        output = this.formatArea(geom);
+                        try {
+                            tooltipCoord = geom.getInteriorPoint().getCoordinates();
+                        } catch {
+                            tooltipCoord = geom.getLastCoordinate();
+                        }
+                    }
+                    if (this.aolInteraction === 'medir_distancia') {
+                        output = this.formatLength(geom);
+                        tooltipCoord = geom.getLastCoordinate();
+                    }
+                    this.measureTooltipElement.innerHTML = output;
+                    this.measureTooltip.setPosition(tooltipCoord);
+                });
+            });
+
+            this.drawMedicion.on('drawend', () => {
+                console.log(this.sourceMediciones.getFeatures().length)
+                if (this.sketch) {
+                    console.log("drawend", this.sketch.getGeometry().getCoordinates())
+                    this.measureTooltipElement.className = 'ol-tooltip-medir ol-tooltip-medir-static';
+                    this.measureTooltip.setOffset([0, -7]);
+                    // unset sketch
+                    this.sketch = null;
+                    // unset tooltip so that a new one can be created
+                    this.measureTooltipElement = null;
+                    this.createMeasureTooltip();
+                    ol.Observable.unByKey(listener);
+                }
+            })
+
+
+        }
+
+
     }
 
     dibujoCaja = ol.interaction.Draw.createBox()
@@ -460,23 +712,25 @@ export class MapaViewComponent implements OnInit {
     }
 
     ubicar_domicilio(domicilio) {
-        this.apivujService.getGoogleMapsGeo(
-            `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
-        ).subscribe(res_domicilio => {
-            if (res_domicilio.results.length > 0) {
-                const viewport = res_domicilio.results[0].geometry.viewport;
-                this.busquedaDomicilioCoords = [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]
-                const punto = turf.point(this.busquedaDomicilioCoords)
-                const municipio = turf.polygon([this.municipioCoords])
-                if (turf.booleanWithin(punto, municipio)) {
-                    const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
-                    this.aolview.instance.fit(extent, {duration: 1000})
-                } else {
-                    this.busquedaDomicilioCoords = [];
-                    //console.log("no está dentro del municipio");
+        if (domicilio.length > 6) {
+            this.apivujService.getGoogleMapsGeo(
+                `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+            ).subscribe(res_domicilio => {
+                if (res_domicilio.results.length > 0) {
+                    const viewport = res_domicilio.results[0].geometry.viewport;
+                    this.busquedaDomicilioCoords = [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]
+                    const punto = turf.point(this.busquedaDomicilioCoords)
+                    const municipio = turf.polygon([this.municipioCoords])
+                    if (turf.booleanWithin(punto, municipio)) {
+                        const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
+                        this.aolview.instance.fit(extent, {duration: 1000})
+                    } else {
+                        this.busquedaDomicilioCoords = [];
+                        //console.log("no está dentro del municipio");
+                    }
                 }
-            }
-        });
+            });
+        }
     }
 
     onClickOverMap(event: any): void {
@@ -498,11 +752,23 @@ export class MapaViewComponent implements OnInit {
                 this.WMSInfo = {mostrar: false, contenido: []};
                 console.log("click obtener info")
                 console.log(this.SourceWMS)
+                this.WMSInfo.mostrar = true
+                console.log(this.popUps);
+                let urlsInfo = []
+                this.popUp = new ol.Overlay({
+                    element: this.popUps.nativeElement,
+                    position: event.coordinate,
+                    autoPan: true,
+                    autoPanAnimation: {
+                        source: event.coordinate
+                    }
+                });
+                let d = this.popUp.setPosition(clickCoord4326);
+                this.aolmap.instance.addOverlay(this.popUp);
+                console.log(d);
+                let idt = ol.Map;
+                console.log(idt);
                 if (this.SourceWMS.length) {
-                    this.WMSInfo.mostrar = true
-
-                    let urlsInfo = []
-
                     this.SourceWMS.forEach(source => {
                         const layersName = source.instance.getParams().LAYERS.split(":")
                         let nombreCapa
@@ -518,6 +784,7 @@ export class MapaViewComponent implements OnInit {
                             this.apivujService.getWFSFeature(url[1]).subscribe(response => {
                                 console.log("datosCapa", response)
                                 if (response.numberReturned > 0) {
+                                    // filtrar solo vectores
                                     this.WMSInfo.contenido.push({nombre: url[0], datos: response})
                                 }
                                 console.log("this.WMSInfo", this.WMSInfo)
@@ -531,6 +798,7 @@ export class MapaViewComponent implements OnInit {
                 console.log("click limpiar_medicion")
                 this.aolInteraction = 'seleccionar_predio'
             }
+
 
             if (this.municipio.id > 0 && this.aolInteraction === 'seleccionar_predio' && this.mapZoom >= 18) {
                 this.actividaddSeleccionada = '';
@@ -901,8 +1169,6 @@ export class MapaViewComponent implements OnInit {
 
         console.log("polyPredioWKT32613", polyPredioWKT32613)
 
-        // falta lo del mini mapa al dibujar, hay que crear una capa temporal o algo asi
-        //this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=777&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
 
         this.getDatosEscuelas(polyPredioWKT32613)
         this.getDatosCentrosSalud(polyPredioWKT32613)
@@ -930,17 +1196,19 @@ export class MapaViewComponent implements OnInit {
         });
 
         setTimeout(() => {
-            this.aolview.instance.fit(turf.bbox(turf.buffer(polygon, 10, {units: 'meters'})), {
+            const bbox = turf.bbox(turf.buffer(polygon, 10, {units: 'meters'}))
+            this.aolview.instance.fit(bbox, {
                 duration: 500,
                 padding: [0, 0, 0, 300]
             });
+            console.log("this.datosPredio", this.datosPredio)
+            console.log("this.datosPredio", this.nuevoPoligonoID)
+            this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
-            console.log("this.datosPredio", this.datosPredio)
         }, 500);
     }
-
 
     private _filter(nombre: string): Municipio[] {
         const filterValue = nombre.toLowerCase();
@@ -953,6 +1221,3 @@ export class MapaViewComponent implements OnInit {
         return this.mapasBase.filter(option => option.label.toLowerCase().indexOf(filterValue) === 0);
     }
 }
-
-
-

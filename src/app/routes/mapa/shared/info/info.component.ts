@@ -1,15 +1,15 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { FormGroup, Validators, FormBuilder, FormControl } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
-import { environment } from '@env/environment';
-import { fuseAnimations } from '@fuse/animations';
-import { MapaService } from 'app/services/mapa/mapa.service';
-import { Observable } from 'rxjs';
-import { map, startWith } from 'rxjs/operators';
-import { DatosPredio } from '../../../../models/mapa/DatosPredio';
-import { DialogSuccessComponent } from '../../dialog-success/dialog-success.component';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {FormGroup, Validators, FormBuilder, FormControl} from '@angular/forms';
+import {MatDialog} from '@angular/material/dialog';
+import {environment} from '@env/environment';
+import {fuseAnimations} from '@fuse/animations';
+import {MapaService} from 'app/services/mapa/mapa.service';
+import {Observable} from 'rxjs';
+import {map, startWith} from 'rxjs/operators';
+import {DatosPredio} from '../../../../models/mapa/DatosPredio';
+import {DialogSuccessComponent} from '../../dialog-success/dialog-success.component';
 import * as turf from '@turf/turf';
-import { Router } from '@angular/router';
+import {Router} from '@angular/router';
 
 @Component({
     selector: 'app-map-info',
@@ -28,6 +28,7 @@ export class InfoComponent implements OnInit {
     @Input('camposDiamicosMunicipio') camposDiamicosMunicipio: any;
     @Input('actividadesEconomicas') actividadesEconomicas: any;
     @Output() barra = new EventEmitter<boolean>();
+    @Output() nuevoPoligonoID = new EventEmitter<number>();
 
     //
 
@@ -49,15 +50,20 @@ export class InfoComponent implements OnInit {
 
     // Constructor
     constructor(private apivujService: MapaService,
-        private _formBuilder: FormBuilder,
-        private dialog: MatDialog,
-        private route: Router) { }
+                private _formBuilder: FormBuilder,
+                private dialog: MatDialog,
+                private route: Router) {
+    }
 
     ngOnInit(): void {
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
+            // console.log(this.datosPredio);
+            // console.log(this.datosPredio.cuerpos_agua==="");
+            // console.log(this.datosPredio.cuerpos_agua ? "con info":"sin info");
     }
+
     cancelarTramite() {
         this.barraIOpen = false;
         //this.tramiteList.nativeElement.style.cssText = 'display:none';
@@ -70,7 +76,15 @@ export class InfoComponent implements OnInit {
 
     iniciarTramite(): void {
         this.pasoT = 2;
+        this.guardarPoligono().subscribe(response => {
+            console.log("guardarPoligono response", response)
+            console.log("guardarPoligono response id", response.id)
+            let id = btoa(response.id)
+            console.log("id", id)
+            this.nuevoPoligonoID.emit(response.id)
+        })
         this.createFromPredio();
+
     }
 
     openSuccessDialog(folio): void {
@@ -91,18 +105,16 @@ export class InfoComponent implements OnInit {
         this.actividadSelected = v.codigo;
         this.actividaddSeleccionada = v.SCIAN;
         this.predioForm.get('nombre').errors
-      }
+    }
 
-    guardarPoligono(folio = ''): void {
+    guardarPoligono(folio = ''): Observable<any> {
         const data = {
-            folio: folio === '' ? folio : 0,
-            geom: { "type": "Polygon", "coordinates": [this.predioCoords] },
+            folio: folio,
+            geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
             area: turf.area(turf.polygon([this.predioCoords]))
         }
         area: turf.area(turf.polygon([this.predioCoords]))
-        this.apivujService.guardarRegistroTramite(data).subscribe(response => {
-            console.log(response)
-        })
+        return this.apivujService.guardarRegistroTramite(data)
     }
 
     createFromPredio() {
@@ -116,33 +128,33 @@ export class InfoComponent implements OnInit {
         });
         //console.log(this.predioForm);
     }
-    
-campoDinamicoFunction(e) {
-    if (e.campo_afectado != '') {
-        if (e.campo_afectado.includes(',')) {
-            let arrayAfectado = e.campo_afectado.split(',');
-            for (let index = 0; index < arrayAfectado.length; index++) {
-                const element = arrayAfectado[index];
-                if (e.value == this.datosDinamicosActual[element].condicion_visible) {
-                    this.datosDinamicosActual[element].visible = true;
+
+    campoDinamicoFunction(e) {
+        if (e.campo_afectado != '') {
+            if (e.campo_afectado.includes(',')) {
+                let arrayAfectado = e.campo_afectado.split(',');
+                for (let index = 0; index < arrayAfectado.length; index++) {
+                    const element = arrayAfectado[index];
+                    if (e.value == this.datosDinamicosActual[element].condicion_visible) {
+                        this.datosDinamicosActual[element].visible = true;
+                    } else {
+                        this.datosDinamicosActual[element].visible = false;
+                        this.datosDinamicosActual[element].value = null;
+                    }
+                }
+            } else {
+                if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
+
+                    this.datosDinamicosActual[e.campo_afectado].visible = true;
                 } else {
-                    this.datosDinamicosActual[element].visible = false;
-                    this.datosDinamicosActual[element].value = null;
+                    this.datosDinamicosActual[e.campo_afectado].visible = false;
+                    this.datosDinamicosActual[e.campo_afectado].value = null;
+
                 }
             }
-        } else {
-            if (e.value == this.datosDinamicosActual[e.campo_afectado].condicion_visible) {
-  
-                this.datosDinamicosActual[e.campo_afectado].visible = true;
-            } else {
-                this.datosDinamicosActual[e.campo_afectado].visible = false;
-                this.datosDinamicosActual[e.campo_afectado].value = null;
-  
-            }
+
         }
-  
     }
-  }
 
     consultarRequisitos() {
         //console.log(this.predioForm,typeof this.actividadSelected);
@@ -175,7 +187,7 @@ campoDinamicoFunction(e) {
             case 'carta_poder':
                 this.dataEnvioPredio['caracter'] = 'Carta poder';
                 if (this.datosDinamicosActual['carta_poder_rad'].value == 'persona_fisica') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -183,7 +195,7 @@ campoDinamicoFunction(e) {
             case 'propietario':
                 this.dataEnvioPredio['caracter'] = 'Propietario';
                 if (this.datosDinamicosActual['propietario_rad'].value == 'propietario_i') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -191,7 +203,7 @@ campoDinamicoFunction(e) {
             case 'arrendatario':
                 this.dataEnvioPredio['caracter'] = 'Arrendatario';
                 if (this.datosDinamicosActual['arrendatario_rad'].value == 'arrendatario_i') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fisica';
+                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -210,10 +222,10 @@ campoDinamicoFunction(e) {
         } else {
             this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = false;
         }
-        this.dataEnvioPredio['restricciones']['escuelas'] = typeof this.datosPredio.escuelas != 'undefined';
-        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = typeof this.datosPredio.edificios_gobierno != 'undefined';
-        this.dataEnvioPredio['restricciones']['centros_salud'] = typeof this.datosPredio.edificios_gobierno != 'undefined';
-        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = typeof this.datosPredio.cuerpos_agua != 'undefined';
+        this.dataEnvioPredio['restricciones']['escuelas'] =  Object.entries(this.datosPredio.escuelas).length > 0 ? true: false;
+        this.dataEnvioPredio['restricciones']['edificios_gobierno'] =Object.entries(this.datosPredio.edificios_gobierno).length > 0 ? true: false; 
+        this.dataEnvioPredio['restricciones']['centros_salud'] =Object.entries(this.datosPredio.centros_salud).length > 0 ? true: false;
+        this.dataEnvioPredio['restricciones']['cuerpos_agua'] =Object.entries(this.datosPredio.cuerpos_agua).length > 0 ? true: false; 
         //console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
@@ -245,8 +257,9 @@ campoDinamicoFunction(e) {
             console.log(x);
             this.cancelarTramite();
             this.openSuccessDialog(x.data.folio);
-            this.guardarPoligono(x.data.folio);
+
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
+
         });
         //  console.log(JSON.stringify(this.dataEnvioPredio));
 

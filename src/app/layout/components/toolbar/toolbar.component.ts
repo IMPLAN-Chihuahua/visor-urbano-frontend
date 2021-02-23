@@ -9,6 +9,12 @@ import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
 
 import { navigation } from 'app/navigation/navigation';
 import { LocalStorageService } from '@shared/services/storage.service';
+import { TokenService } from '@core/authentication/token.service';
+import { SettingsService } from '@core/settings.service';
+import { MatDialog } from '@angular/material/dialog';
+import { DialogCambiarContrasenaComponent} from 'app/routes/auth/dialog-cambiar-contrasena/dialog-cambiar-contrasena.component';
+
+import Swal from 'sweetalert2';
 
 @Component({
     selector     : 'toolbar',
@@ -43,6 +49,10 @@ export class ToolbarComponent implements OnInit, OnDestroy
         private _fuseSidebarService: FuseSidebarService,
         private _translateService: TranslateService,
         private _store: LocalStorageService,
+        private token: TokenService,
+        private settings: SettingsService,
+        public dialog: MatDialog,
+
     )
     {
         this.user = this._store.get('usr');
@@ -122,6 +132,19 @@ export class ToolbarComponent implements OnInit, OnDestroy
         this.selectedLanguage = _.find(this.languages, {id: this._translateService.currentLang});
     }
 
+    cerrar(){
+        // Swal.fire({
+        //     title:'Sesión expirada',
+        //     text:'Ingresa usuario',
+        //     icon:'info',
+        //     confirmButtonText:'Muy bien'
+        //   });
+        
+        this.token.clear();
+        this.settings.removeUser();
+        setTimeout(() => window.location.href = `/login`,1000);
+    }
+
     /**
      * On destroy
      */
@@ -169,5 +192,10 @@ export class ToolbarComponent implements OnInit, OnDestroy
 
         // Use the selected language for translations
         this._translateService.use(lang.id);
+    }
+    openDialogContrasena(){
+        this.dialog.open(DialogCambiarContrasenaComponent,{
+     
+        });
     }
 }

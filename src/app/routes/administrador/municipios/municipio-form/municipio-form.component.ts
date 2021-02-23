@@ -49,12 +49,11 @@ export class MunicipioFormComponent implements OnInit {
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
     .subscribe(resp=>{   
       Swal.fire({
-        title: 'Exito!',
-        text: 'Actualizado Correctamente!',
+        title: '¡Éxito!',
+        text: '¡Actualizado correctamente!',
         icon: 'success',
         confirmButtonText: 'Ok'
     });
-
     })
   }
 
@@ -63,17 +62,15 @@ export class MunicipioFormComponent implements OnInit {
      this.uploadFileService.actualizarImagen(this.imagenSubir,this.list['id'])
      .then();
   }
-
   getMunicipio(): void {
     let request = this.municipioService.getMunicipio();
- 
     request.subscribe((res: any) => {
       console.log(res.data);
       this.list          = res.data;
       this.municipioForm = this._formBuilder.group({
         nombre          :[this.list['nombre'],Validators.required],
         director        :[ this.list['director'],Validators.required],
-        direccion        :[ this.list['direccion'],Validators.required],
+        direccion       :[ this.list['direccion'],Validators.required],
         telefono        :[ this.list['telefono'],Validators.required],
         id              :[ this.list['id'],Validators.required],
         dias_solventar  :[ this.list['dias_solventar'],Validators.required],

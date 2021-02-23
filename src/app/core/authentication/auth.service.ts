@@ -7,6 +7,9 @@ import { tap } from 'rxjs/operators';
 
 import { User } from '../../models/user';
 import { environment } from '@env/environment';
+import { TokenService } from '@core/authentication/token.service';
+
+
 
 const TOKEN_KEY = 'jwt';
 
@@ -16,7 +19,7 @@ const TOKEN_KEY = 'jwt';
 export class AuthService {
 
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private _token: TokenService) {}
 
   login(email: string, password: string) {
     const httpOptions = {
@@ -48,6 +51,23 @@ export class AuthService {
           );
   }
 
+  cambiarContrasena(currentPassword: string, passwordConfirm: string ) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+      console.log(currentPassword,passwordConfirm,httpOptions);
+
+      return this.http.post<any>(environment.SERVER_ORIGIN + 'cambiarContrasena', {currentPassword: currentPassword, passwordConfirm: passwordConfirm},httpOptions)
+          .pipe(
+            tap((token: any) => {
+              return token.data
+            }),
+          );
+  }
+
+
  
   resetPassword(data) {
     const httpOptions = {
@@ -76,6 +96,7 @@ export class AuthService {
         apellido_p: datos.apellidoP,
         apellido_m: datos.apellidoM,
         celular: datos.celular,
+        curp: datos.curp,
         email: datos.email,
         password: datos.password
       }

@@ -9,6 +9,11 @@ import Swal from 'sweetalert2';
   styleUrls: ['./dialog-user-role.component.scss']
 })
 export class DialogUserRoleComponent implements OnInit {
+ titulo = {
+    'background-color': '#70CE68',
+     'color': 'white' 
+  };
+
   constructor( private _role:UserroleService,
     public matDialogRef: MatDialogRef<DialogUserRoleComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any) {    
@@ -45,7 +50,7 @@ export class DialogUserRoleComponent implements OnInit {
       this._role.setRole(id,this._data.user)
       .subscribe(resp=>{   
         Swal.fire({
-            title: 'Exito!',
+            title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
@@ -55,7 +60,7 @@ export class DialogUserRoleComponent implements OnInit {
         this._role.delRole(idr)
         .subscribe(resp=>{   
           Swal.fire({
-              title: 'Exito!',
+              title: '¡Éxito!',
               text: 'Eliminado Correctamente!',
               icon: 'error',
               confirmButtonText: 'Ok'
@@ -71,7 +76,7 @@ export class DialogUserRoleComponent implements OnInit {
       this._role.setSubRole(id)
       .subscribe(resp=>{   
         Swal.fire({
-            title: 'Exito!',
+            title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
@@ -81,7 +86,7 @@ export class DialogUserRoleComponent implements OnInit {
         this._role.delSubRole()
         .subscribe(resp=>{   
           Swal.fire({
-              title: 'Exito!',
+              title: '¡Éxito!',
               text: 'Eliminado Correctamente!',
               icon: 'error',
               confirmButtonText: 'Ok'
@@ -98,7 +103,7 @@ export class DialogUserRoleComponent implements OnInit {
       (res: any) => {
         this.total =res.total;
         this.list = res.data;
-        console.log(this._data.user.roles);
+        let popped =  this.list.pop();
         this.roles_id= this._data.user.roles;
 
         if (Array.isArray( this.roles_id) &&  this.roles_id.length) {
