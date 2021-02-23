@@ -12,12 +12,14 @@ import { FormBuilder } from '@angular/forms';
 import Swal from 'sweetalert2';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ListComponent } from '.././list/list.component';
+import { fuseAnimations } from '@fuse/animations';
 
 
 @Component({
   selector: 'app-detalle',
   templateUrl: './detalle.component.html',
-  styleUrls: ['./detalle.component.scss']
+  styleUrls: ['./detalle.component.scss'],
+  animations   : fuseAnimations
 })
 export class DetalleComponent implements OnInit {
   questions2: [];

@@ -42,6 +42,8 @@
         </div>
         <div class="cuerpo">
             <div class="info">
+          
+
                 <div id="informacion-general" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
                         <img class="ico" src="assets/images/icons/ico-notificacion.svg" />
@@ -53,32 +55,45 @@
                     <div class="m-28">
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
                             <ng-container *ngFor="let item of campos_notificacione">
-                                <div [ngSwitch]="item.type"  fxLayout="row wrap" fxLayoutAlign="space-between">
-                                    <div class="arch" fxLayout="row" *ngSwitchCase="'input'"  style="display: inline-block">
-                                        <p class="ellipsis notificacion" fxFlex="25">
+                                <div  fxFlex="33">
+                                    <div class="arch" style="display: inline-block">
+                                        <p class="ellipsis" [matTooltip]="item.value">
                                             <b>Folio: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.folio }}</span>
                                         </p>
-                                        <p class="ellipsis notificacion"  fxFlex="25" >
+                                    </div>
+                                    
+                                </div>
+                                <div  fxFlex="33">
+                                    <div class="arch" style="display: inline-block">
+                                        <p class="ellipsis" [matTooltip]="item.value">
                                             <b>Fecha: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.fecha }}</span>
                                         </p>
-                                        <p class="ellipsis notificacion" fxFlex="25">
-                                            <b>Mensaje: </b>
-                                            <br>
-                                            <span class="font-weight-100">{{ item.mensaje }}</span>
-                                        </p>
-                                        <p class="ellipsis notificacion " fxFlex="25">
-                                            <b>municipio: </b>
+                                    </div>
+                                    
+                                </div>
+                                <div  fxFlex="33">
+                                    <div class="arch" style="display: inline-block">
+                                        <p class="ellipsis" [matTooltip]="item.value">
+                                            <b>Municipio: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.municipio }}</span>
                                         </p>
                                     </div>
                                     
-                                   
-                                   
+                                </div>
+                                <div  fxFlex="33">
+                                    <div class="arch" style="display: inline-block">
+                                        <p class="ellipsis" [matTooltip]="item.value">
+                                            <b>Mensaje: </b>
+                                            <br>
+                                            <span class="font-weight-100">{{ item.mensaje }}</span>
+                                        </p>
+                                    </div>
+                                    
                                 </div>
                             </ng-container>
                         </div>
@@ -86,6 +101,7 @@
 
                     </div>
                 </div>
+
                 <div id="informacion-predio" *ngIf="!loadingCampos">
                     <div class="informacion" fxLayout="row">
                         <img class="ico" src="assets/images/icons/ico-predio.svg" />
