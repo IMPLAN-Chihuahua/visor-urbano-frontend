@@ -48,6 +48,7 @@ export class DetalleComponent implements OnInit {
   id ;
 
 
+
   @ViewChild('fondovalor') fondovalor :ElementRef;
   constructor(   private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -82,7 +83,10 @@ export class DetalleComponent implements OnInit {
           icon: 'success',
           confirmButtonText: 'Ok'
       });
+        this._route.navigate(['/tramites']);
       })
+
+
      
     }
 
