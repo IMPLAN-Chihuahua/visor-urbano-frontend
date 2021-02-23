@@ -29,7 +29,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
         this.action = _data.action;
 
         if (this.action === 'edit') {
-            console.log(this._data)
+            console.log("editrr", this._data)
             this.dialogTitle = 'Editar capa';
             this.capaMapa = _data.data;
         } else {
@@ -41,7 +41,12 @@ export class CapasMunicipioDialogComponent implements OnInit {
     }
 
     createCapaForm(type): FormGroup {
-        this.capaMapa.type = type
+        if (!this.capaMapa.type.length) {
+            this.capaMapa.type = type
+        }
+        if (this.capaMapa.type === 'wms') {
+            this.formTipoWMS = true
+        }
         return this._formBuilder.group({
             id: [this.capaMapa.id],
             value: [this.capaMapa.value, [Validators.required, Validators.pattern('^[a-zA-Z]+$')]],
@@ -72,8 +77,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
         let datosCapa = this.capaForm.value
         let user = this._store.get('usr')
         datosCapa.owner = 1
-        console.log("user", user)
-
         datosCapa.municipality = [user.id_municipio]
 
         if (datosCapa.type === 'xyz') {
@@ -82,18 +85,10 @@ export class CapasMunicipioDialogComponent implements OnInit {
             datosCapa.format = "xyz"
             datosCapa.version = "1.0"
         }
-
-        console.log("_store", this._store)
-        console.log("_data", this._data)
-
-        console.log("user", user)
         this.matDialogRef.close(this.capaForm)
 
-        console.log("datosCapa", datosCapa)
         this._mapaService.agregarCapaMunicipio(datosCapa).subscribe(response => {
-            console.log("agregarCapaMunicipio", response)
             setTimeout(() => {
-                console.log("actualizarCapaMunicipio")
                 Swal.fire({
                     title: 'Exito!',
                     text: 'Guardado Correctamente!',
@@ -101,7 +96,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
                     confirmButtonText: 'Ok'
                 });
             }, 1000)
-
         })
     }
 
@@ -109,7 +103,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
         let datosCapa = this.capaForm.value
         let user = this._store.get('usr')
         datosCapa.owner = 1
-        console.log("user", user)
 
         datosCapa.municipality = [user.id_municipio]
 
@@ -120,15 +113,9 @@ export class CapasMunicipioDialogComponent implements OnInit {
             datosCapa.version = "1.0"
         }
 
-        console.log("_store", this._store)
-        console.log("_data", this._data)
-
-        console.log("user", user)
         this.matDialogRef.close(this.capaForm)
 
-        console.log("datosCapa", datosCapa)
         this._mapaService.actualizarCapaMunicipio(datosCapa).subscribe(response => {
-            console.log("actualizarCapaMunicipio", response)
             Swal.fire({
                 title: 'Exito!',
                 text: 'Guardado Correctamente!',
@@ -139,7 +126,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
     }
 
     capaMunicipioClear(event) {
-        console.log(event)
         event.value === 'wms' ? this.formTipoWMS = true : this.formTipoWMS = false
         this.capaForm = this.createCapaForm(event.value);
     }

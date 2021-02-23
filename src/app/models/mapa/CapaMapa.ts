@@ -6,7 +6,7 @@ export interface CapaMapa {
     url: string;
     layers: string;
     visible: boolean;
-    attribution: string;
+    attributions: string;
     opacity: number;
     format: string;
     owner: number;

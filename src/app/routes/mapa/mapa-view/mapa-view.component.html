@@ -175,38 +175,23 @@
 
 
         <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index" [opacity]="capa.opacity">
-            <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url" [params]="{
-                                FORMAT: capa.format,
-                                LAYERS: capa.layers,
-                                SRS: capa.projection,
-                                CRS: capa.projection,
-                                VERSION: capa.version,
-                                TILED: true
+            <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url"  [projection]="capa.projection"
+                                [params]="{
+                                    FORMAT: capa.format,
+                                    LAYERS: capa.layers,
+                                    SRS: capa.projection,
+                                    CRS: capa.projection,
+                                    VERSION: capa.version,
+                                    TILED: true
                                 }" #SourceWMS>
-                <!-- <aol-overlay *ngIf="WMSInfo.mostrar" #popupOverlay [autoPan]="true">
-
-                    <aol-content>
-                        <div #popupInfo class="ol-popup">
-                            <a (click)="quitarPopupInfo()" #popupCloser class="ol-popup-closer"></a>
-                            <div id="popup-info-content">
-                                <p [innerText]="clickCoord4326"></p>
-                                <div *ngFor="let info of WMSInfo.contenido">
-                                    <div>{{ info.nombre }} {{ info }}</div>
-                                    <hr>
-                                </div>
-                            </div>
-                        </div>
-                    </aol-content>
-                </aol-overlay> -->
             </aol-source-tilewms>
+
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16" [url]="capa.url"></aol-source-xyz>
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url"></aol-source-xyz>
 
-
         </aol-layer-tile>
 
-
-        <aol-layer-vector zIndex="13">
+        <aol-layer-vector zIndex="20">
             <aol-source-vector>
                 <aol-feature #aolfeatureMunicipio>
                     <aol-geometry-polygon>
