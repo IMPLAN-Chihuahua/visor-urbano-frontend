@@ -1,4 +1,5 @@
-<form name="buscarUsuarioForm" >
+
+<form name="buscarUsuarioForm"  *ngIf="role == 5">
                 <div class="example-header">
                     <mat-form-field>
                     <input matInput placeholder="Filtro" [formControl]="filter">

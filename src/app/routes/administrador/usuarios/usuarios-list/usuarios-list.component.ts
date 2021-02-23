@@ -31,6 +31,7 @@ export class UsuariosListComponent implements OnInit {
     order: 'desc',
     page: 0,
   };
+  role = null;
   dialogRef;
   constructor(
     private _user:UseradminService,
@@ -39,6 +40,8 @@ export class UsuariosListComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
+
+    this.role =this.token.get().role;
 
     this.columns = [
       {
