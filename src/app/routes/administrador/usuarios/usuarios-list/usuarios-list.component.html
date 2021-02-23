@@ -1,7 +1,7 @@
 <form name="buscarUsuarioForm" >
                 <div class="example-header">
                     <mat-form-field>
-                    <input matInput placeholder="Filtro">
+                    <input matInput placeholder="Filtro" [formControl]="filter">
                     </mat-form-field>
                     <button mat-raised-button color="accent"  class="submit-button" (click)="buscar()">
                         buscar
