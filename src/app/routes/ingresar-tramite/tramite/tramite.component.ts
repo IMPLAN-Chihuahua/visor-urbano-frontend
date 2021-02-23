@@ -341,13 +341,10 @@ export class TramiteComponent implements OnInit {
           allValues[key] = null;
           delete allValues[key];
         }
-      
-        console.log(Object.keys(allValues).length );
+
         if (Object.keys(allValues).length >0) {
-         
           resolve(allValues)
         }else{
-           
           resolve(true)
         }
       });

@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators} from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { UserAdmin } from 'app/models/administrador/userAdmin';
+import { UserAdmin } from 'app/models/administrador/useradmin';
 
 import { UseradminService } from 'app/services/administrador/usuarios/useradmin.service';
 import Swal from 'sweetalert2';

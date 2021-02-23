@@ -160,7 +160,7 @@
                         <div fxLayout="row">
                             <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
                             <label fxFlex="90%">
-                                <input type="file" (change)="subirFiles($event.target.files[0])" class="vu-file-upload"
+                                <input type="file" (change)="subirFiles($event.target.files)" name="images[]"  multiple="multiple" class="vu-file-upload"
                                     data-max-size="2048" accept=".pdf">
                             </label>
                         </div>

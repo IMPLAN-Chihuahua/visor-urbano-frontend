@@ -4,7 +4,7 @@ import { TokenService } from '@core/authentication/token.service';
 import { environment } from '@env/environment';
 import { tap } from 'rxjs/operators';
 import { UserMunicipio } from '../../../models/administrador/usermunicipio';
-import { UserAdmin} from '../../../models/administrador/userAdmin';
+import { UserAdmin} from '../../../models/administrador/useradmin';
 
 @Injectable({
   providedIn: 'root'
@@ -72,5 +72,4 @@ export class UseradminService {
     };
     return this.http.put<UserMunicipio[]>(environment.SERVER_ORIGIN +`usuarios/${id}/municipio`,this.data,httpOptions);
 }
-
 }
