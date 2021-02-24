@@ -22,33 +22,36 @@ import { fuseAnimations } from '@fuse/animations';
   animations   : fuseAnimations
 })
 export class DetalleComponent implements OnInit {
-  questions2: [];
-  safeUrl: any;
-  folio = null;
-  id_tramite;
-  comentarios: string;
-  curp;
-  loading = true;
-  loader_pdf = true;
-  loadingCampos = true;
-  campos_dinamicos: [];
-  campos_notificacione: [];
-  consultaPDF = '';
-  consultaPDFs = '';
-  cadena = '';
-  cadena_firmada = '';
-  infoTramite: ConsultaRequisitos;
-  dialogRef;
-  role;
-  folio64;
-  cartaResponsiva = '';
-  cartaResponsivaUp = '';
   form;
   id_notificacion;
   url;
   tipo;
   id;
+  dialogRef;
+  role;
+  folio64;
 
+  questions2 : [];
+  safeUrl    : any;
+  folio      = null;
+  id_tramite;
+  comentarios: string;
+  curp;
+  loading       = true;
+  loader_pdf    = true;
+  loadingCampos = true;
+  campos_dinamicos: [];
+  campos_notificacione: [];
+  consultaPDF    = '';
+  consultaPDFs   = '';
+  cadena         = '';
+  cadena_firmada = '';
+  infoTramite: ConsultaRequisitos;
+  cartaResponsiva   = '';
+  cartaResponsivaUp = '';
+  files = null;
+  progressFiles = false;
+  
 
   @ViewChild('fondovalor') fondovalor: ElementRef;
   constructor(private _campoDinamico: CamposTramiteServiceService,
@@ -62,7 +65,6 @@ export class DetalleComponent implements OnInit {
     private sanitizer: DomSanitizer) {
 
     this.folio64 = this.route.snapshot.params.folio;
-    //this.id = this.list.id;
     this.folio = atob(this.route.snapshot.params.folio);
 
     this.role = this._token.get().role;
@@ -70,7 +72,7 @@ export class DetalleComponent implements OnInit {
       comentarios: ['']
     });
     this.id_notificacion = atob(this.route.url['_value'][3].path);
-    console.log(this.id_notificacion);
+ 
   }
   guardaComentarios() {
 
@@ -88,12 +90,63 @@ export class DetalleComponent implements OnInit {
   }
   ngOnInit(): void {
     this.getData();
-
   }
+  deleteFiles(position){
+   
+    var  archivos =this.files;
+    const index = archivos.indexOf(position);
+    if (index > -1) {
+      archivos.splice(index, 1);
+    }
+    var rutaArchivos = "";
+    var interation = -1;
+    archivos.forEach(element => {
+      interation++;     
+      if(interation != position){
+       
+        if(rutaArchivos == ''){
+          rutaArchivos = element;
+        }else{
+          rutaArchivos = rutaArchivos +'|'+element;
+        }
+      }
+      
+    });
+  
+   this.UpdateFiles(rutaArchivos,this.id_tramite);
+  //  console.log(archivos[position]);
+  }
+  getFiles(id_tramite){
 
+    this.uploadFileService.getFiles(id_tramite).subscribe(
+      (r: any) => {
+       var  archivos =r.data.archivos;
+        var res = archivos.split("|");
+        this.files =res;
+      }, e => {
+        console.error(e);
+      }
+    );
+  }
+  UpdateFiles(file,id_tramite){
+    this.progressFiles = true;
+    this.uploadFileService.updateFiles(file,id_tramite).subscribe(
+      (r: any) => {
+        this.getFiles(id_tramite);
+        this.progressFiles = false;
+      }, e => {
+     
+      }
+    );
+  }
   subirFiles(file) {
+    this.progressFiles = true;
     this.uploadFileService.actualizarImagen(file, this.id_tramite)
       .then();
+      setTimeout(()=>{                           //<<<---using ()=> syntax
+       this.getFiles(this.id_tramite);
+       this.progressFiles = false;
+   }, 3000);
   }
   pageRendered(e: CustomEvent) {
     this.loader_pdf = false;
@@ -115,7 +168,7 @@ export class DetalleComponent implements OnInit {
         this.id_tramite = r.data.info.id_tramite;
         this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.consultaPDFs);
         this.loading = false;
-        console.log(this.consultaPDF);
+        this.getFiles(this.id_tramite);
       }, e => {
         console.error(e);
       }
@@ -130,9 +183,6 @@ export class DetalleComponent implements OnInit {
         this.loadingCampos = false;
       }
     );
-
-
-
     this.uploadFileService.getNotificaciones(this.id_notificacion).subscribe(
       (res: any) => {
         var datos        = res.data.data;
@@ -147,6 +197,8 @@ export class DetalleComponent implements OnInit {
         this.loadingCampos = false;
       }
     );
+
+   
   }
   carta() {
     window.open(`${environment.SERVER_ORIGIN}cartaResponsiva/${btoa(this.folio)}`, '_blank');

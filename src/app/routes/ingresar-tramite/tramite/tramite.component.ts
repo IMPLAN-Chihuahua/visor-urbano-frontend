@@ -17,38 +17,39 @@ import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 })
 
 export class TramiteComponent implements OnInit {
-  progress: number = 0;
-  mostrarbar: string = null;
+ 
   @ViewChild('img') imagen;
-  env = environment.SERVER_ORIGIN;
-  filterForm: FormGroup;
-  filterForm_step2: FormGroup;
-  filterForm_step3: FormGroup;
-  filterForm_step4: FormGroup;
-  step_actual = null;
-  step1_visible = false;
-  step2_visible = false;
-  step3_visible = false;
-  step4_visible = false;
-  loading = true;
-  step1_completed = true;
-  step2_completed = true;
-  step3_completed = true;
-  step4_completed = true;
-  isExpanded1 = true;
-  isExpanded2 = false;
-  isExpanded3 = false;
-  isExpanded4 = false;
-  formCompleted = false;
-  step1_propietarios = false;
-  folio = '';
-  filterFields: any[];
-  questions2: [];
-  submitted = false;
-  imageContainer = [];
-  imageChangedEvent: any = {};
-  croppedImage: any = {};
-  campos: string[] = [];
+  progress: number     = 0;
+  mostrarbar: string   = null;
+  env                  = environment.SERVER_ORIGIN;
+  filterForm:            FormGroup;
+  filterForm_step2:      FormGroup;
+  filterForm_step3:      FormGroup;
+  filterForm_step4:      FormGroup;
+  step_actual          = null;
+  step1_visible        = false;
+  step2_visible        = false;
+  step3_visible        = false;
+  step4_visible        = false;
+  loading              = true;
+  step1_completed      = true;
+  step2_completed      = true;
+  step3_completed      = true;
+  step4_completed      = true;
+  isExpanded1          = true;
+  isExpanded2          = false;
+  isExpanded3          = false;
+  isExpanded4          = false;
+  formCompleted        = false;
+  step1_propietarios   = false;
+  folio                = '';
+  filterFields         : any[];
+  camposDinamicos      : [];
+  submitted            = false;
+  imageContainer       = [];
+  imageChangedEvent:any= {};
+  croppedImage: any    = {};
+  campos: string[]     = [];
   camposFile: string[] = [];
   constructor(private HttpClient: HttpClient,
     private fb: FormBuilder,
@@ -74,27 +75,27 @@ export class TramiteComponent implements OnInit {
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
 
-        this.questions2 = JSON.parse(JSON.stringify(res.data));
+        this.camposDinamicos = JSON.parse(JSON.stringify(res.data));
         res.data.forEach(element => {
           if (element.step == 1) {
-            this.step1_visible = true;
+            this.step1_visible   = true;
             this.step1_completed = false;
           }
           if (element.step == 2) {
-            this.step2_visible = true;
+            this.step2_visible   = true;
             this.step2_completed = false;
           }
           if (element.step == 3) {
-            this.step3_visible = true;
+            this.step3_visible   = true;
             this.step3_completed = false;
           }
           if (element.step == 4) {
-            this.step4_visible = true;
+            this.step4_visible   = true;
             this.step4_completed = false;
           }
         });
-        this.folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-        this.filterForm = this.generateFilterForm(1);
+        this.folio            = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+        this.filterForm       = this.generateFilterForm(1);
         this.filterForm_step2 = this.generateFilterForm(2);
         this.filterForm_step4 = this.generateFilterForm(4);
         this.filterForm_step3 = this.generateFilterForm(3);
@@ -116,16 +117,16 @@ export class TramiteComponent implements OnInit {
        if(event.target.files.length > 0) 
         {
           console.log(event.target.files[0].name);
-          this.questions2[index].imgUrl = "assets/images/icons/ico_cel.svg";
+          this.camposDinamicos[index].imgUrl = "assets/images/icons/ico_cel.svg";
             
         }else{
-          this.questions2[index].imgUrl = "assets/images/icons/ico_upload.svg";       
+          this.camposDinamicos[index].imgUrl = "assets/images/icons/ico_upload.svg";       
         }
       }
   */
   fileChangeEvent(event, keyName): void {
     var numero_files = event.target.files.length;
-    this.submitted = false;
+    this.submitted   = false;
     for (var i = 0; i < numero_files; i++) {
       if (event.target.files[i].size > 5242880) {
         Swal.fire({
@@ -159,20 +160,18 @@ export class TramiteComponent implements OnInit {
 
         switch (event.type) {
           case HttpEventType.Sent:
-
             break;
           case HttpEventType.ResponseHeader:
 
             break;
           case HttpEventType.UploadProgress:
-            this.progress = Math.round(event.loaded * 1000 / event.total);
-
+            this.progress   = Math.round(event.loaded * 1000 / event.total);
             this.mostrarbar = argument;
             break;
           case HttpEventType.Response:
 
             setTimeout(() => {
-              this.progress = 0;
+              this.progress   = 0;
               this.mostrarbar = null;
             }, 1500);
 
@@ -245,10 +244,10 @@ export class TramiteComponent implements OnInit {
     this.splash.show();
     event.preventDefault();
     var filter_form = null;
-    var valido = false
+    var valido      = false
     if (step == 1) {
-      filter_form = this.filterForm.value;
-      valido = this.filterForm.valid;
+      filter_form   = this.filterForm.value;
+      valido        =  this.filterForm.valid;
       const propOwn = Object.getOwnPropertyNames(this.filterForm.value);
     
       if (this.step1_propietarios) {
@@ -257,10 +256,10 @@ export class TramiteComponent implements OnInit {
       this.step_actual = 1;
     }
     if (step == 2) {
-      filter_form = this.filterForm_step2.value;
+      filter_form   = this.filterForm_step2.value;
       const propOwn = Object.getOwnPropertyNames(this.filterForm_step2.value);
-      valido = this.filterForm_step2.valid;
-      console.log( propOwn.length,valido);
+      valido        = this.filterForm_step2.valid;
+     
       if (!valido && propOwn.length == 1) {
       
         for (var prop in this.filterForm_step2.value) {
@@ -274,14 +273,13 @@ export class TramiteComponent implements OnInit {
       this.step_actual = 2;
     }
     if (step == 3) {
-      filter_form = this.filterForm_step3.value;
-     
-      valido = this.filterForm_step3.valid;
+      filter_form      = this.filterForm_step3.value;
+      valido           = this.filterForm_step3.valid;
       this.step_actual = 3;
     }
     if (step == 4) {
-      filter_form = this.filterForm_step4.value;
-      valido = this.filterForm_step4.valid;
+      filter_form      = this.filterForm_step4.value;
+      valido           = this.filterForm_step4.valid;
       this.step_actual = 4;
     }
 
@@ -290,7 +288,7 @@ export class TramiteComponent implements OnInit {
     if (valido) {
 
       this.validateAll(filter_form).then((arrayValidated) => {
-        var json_arr = JSON.stringify(arrayValidated);
+        var json_arr   = JSON.stringify(arrayValidated);
         const formData = new FormData();
         this._campoDinamico.uploadData(this.getFormData(arrayValidated)).pipe()
           .subscribe(
@@ -358,7 +356,7 @@ export class TramiteComponent implements OnInit {
       baseForm = this.fb.group({});
     }
 
-    this.questions2.forEach((field: any) => {
+    this.camposDinamicos.forEach((field: any) => {
       var disabled = false;
 
       if (step == field.step) {
@@ -420,7 +418,7 @@ export class TramiteComponent implements OnInit {
   getCamposDinamicos() {
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        this.questions2 = res.data;
+        this.camposDinamicos = res.data;
       },
       error => {
       }

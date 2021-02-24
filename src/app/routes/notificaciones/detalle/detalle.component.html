@@ -55,19 +55,15 @@
                     <div class="m-28">
                         <div fxLayout="row wrap" fxLayoutAlign="space-between">
                             <ng-container *ngFor="let item of campos_notificacione">
-                                <div  fxFlex="33">
-                                    <div class="arch" style="display: inline-block">
-                                        <p class="ellipsis" [matTooltip]="item.value">
+                                <div [ngSwitch]="item.type" fxLayout="row wrap" fxLayoutAlign="space-between">
+                                    <div class="arch" fxLayout="row" *ngSwitchCase="'input'"
+                                        style="display: inline-block">
+                                        <p class="ellipsis notificacion" fxFlex="25">
                                             <b>Folio: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.folio }}</span>
                                         </p>
-                                    </div>
-                                    
-                                </div>
-                                <div  fxFlex="33">
-                                    <div class="arch" style="display: inline-block">
-                                        <p class="ellipsis" [matTooltip]="item.value">
+                                        <p class="ellipsis notificacion" fxFlex="25">
                                             <b>Fecha: </b>
                                             <br>
                                             <span class="font-weight-100">{{ item.fecha }}</span>
@@ -93,7 +89,9 @@
                                             <span class="font-weight-100">{{ item.mensaje }}</span>
                                         </p>
                                     </div>
-                                    
+
+
+
                                 </div>
                             </ng-container>
                         </div>
@@ -121,7 +119,7 @@
                                             <span class="font-weight-100">{{ item.value }}</span>
                                         </p>
                                     </div>
-                                    
+
                                 </div>
                             </ng-container>
                         </div>
@@ -133,20 +131,19 @@
         </div>
         <div class="cuerpo" *ngIf="consultaPDF != null">
             <div *ngIf="loader_pdf">
-                <mat-progress-bar  mode="query"></mat-progress-bar>
+                <mat-progress-bar mode="query"></mat-progress-bar>
                 <mat-progress-bar mode="query"></mat-progress-bar>
             </div>
-            <div id="firmaElectronica" >
+            <div id="firmaElectronica">
                 <div class="firmaDiv">
                     <div id="paper">
-                        <embed
-                            [src]="consultaPDF | safe" class="w-100-p"
-                            style=" height: 750px; " type="application/pdf">
+                        <embed [src]="consultaPDF | safe" class="w-100-p" style=" height: 750px; "
+                            type="application/pdf">
                     </div>
                 </div>
             </div>
         </div>
-        <div class="cuerpo" *ngIf="tipo != 1" >
+        <div class="cuerpo" *ngIf="tipo != 1">
             <div id="firmaElectronica" *ngIf="!loading">
                 <div class="informacion mt-28" fxLayout="row">
                     <img class="icon" src="assets/images/icons/ico-comments.svg" />
@@ -166,33 +163,35 @@
                 </div>
 
                 <div class="ventanilla mt-44" fxLayout="column" fxLayoutAlign="center center">
-
                     <textarea class="textareaDV" matInput #fondovalor evcdkAutosizeMinRows="100"
                         cdkAutosizeMaxRows="60"></textarea>
-
                     <div class="file w-300 mt-12" fxFlex="50">
-
                         <div fxLayout="row">
                             <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
                             <label fxFlex="90%">
-                                <input type="file" (change)="subirFiles($event.target.files)" name="images[]"  multiple="multiple" class="vu-file-upload"
-                                    data-max-size="2048" accept=".pdf">
+                                <input type="file" (change)="subirFiles($event.target.files)" name="images[]"
+                                    multiple="multiple" class="vu-file-upload" data-max-size="2048" accept=".pdf">
                             </label>
                         </div>
                     </div>
+                    <div>
+                        <mat-progress-bar   *ngIf="progressFiles" mode="indeterminate"></mat-progress-bar>
+                        <mat-selection-list #shoes>
+                            <mat-list-item *ngFor="let item of files ; let i = index">
+                                Archivo {{i+1}}
+                                <a style="cursor: pointer;" (click)="deleteFiles(i)">
+                                    <mat-icon style="color: red;" mat-list-icon>delete</mat-icon>
+                                </a>
+                            </mat-list-item>
+                        </mat-selection-list>
+                    </div>
                 </div>
-
                 <div class="botones" fxLayout="row">
                     <div class="regresarbtn" style="cursor: pointer;" (click)="guardaComentarios()" fxLayout="column"
                         fxLayoutAlign.gt-xs="space-between center" fxFlex>
                         <a class="link">Finalizar</a>
                     </div>
-
                 </div>
-
             </div>
             <!-- / CONTENT -->
-
-
         </div>
-       

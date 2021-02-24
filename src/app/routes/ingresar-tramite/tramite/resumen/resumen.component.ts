@@ -18,20 +18,21 @@ import Swal from 'sweetalert2';
   animations:fuseAnimations
 })
 export class ResumenComponent implements OnInit {
-  questions2: [];
-  folio ='' ;
+
   id_tramite  ;
-  curp  ;
-  loading=true;
-  loadingCampos=true;
-  consultaPDF = '';
-  cadena='';
-  cadena_firmada='';
+  curp;
   dialogRef;
   role;
   folio64;
-  cartaResponsiva='';
-  cartaResponsivaUp='';
+  questions2 : [];
+  folio             = '' ;
+  cartaResponsiva   ='';
+  cartaResponsivaUp ='';
+  cadena            ='';
+  cadena_firmada    ='';
+  loading           = true;
+  loadingCampos     = true;
+  consultaPDF       = '';
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -41,8 +42,8 @@ export class ResumenComponent implements OnInit {
     private _route:Router
   ) {
     this.folio64 = this.route.snapshot.params.folio;
-    this.folio = atob(this.route.snapshot.params.folio);
-    this.role = this._token.get().role;
+    this.folio   = atob(this.route.snapshot.params.folio);
+    this.role    = this._token.get().role;
     
     }
 
@@ -87,7 +88,7 @@ export class ResumenComponent implements OnInit {
   }
 
   cadenaAfirmar(event){
-    this.curp = event.curp;
+    this.curp   = event.curp;
     this.cadena = event.cadena;
   }
 
@@ -160,12 +161,13 @@ continuar(){
 
   loadingOff(event){
     this.id_tramite = event.id_tramite;
-    this.loading = event.loading;
+    this.loading    = event.loading;
+    
     if(event.cadenaFirmada!=0){
       this.cadena_firmada = event.cadenaFirmada;
     }
     if(event.cartaResponsiva!=0){
-      console.log(event);
+    
       this.cartaResponsivaUp = event.carta_responsiva;
     }
   }

@@ -22,7 +22,7 @@ export class NotificacionesService {
         'Authorization': this._token.get().token,
       }),
     };
-    console.log(comentario);
+
     const formData = new FormData();
     formData.append("comentario", comentario);
     return this.http.post<SolventacionModel[]>(environment.SERVER_ORIGIN +`solventacion/comentario/${id}`,formData,httpOptions);
@@ -41,9 +41,26 @@ export class NotificacionesService {
       };
       return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${id}`,httpOptions);
     }
-
-
   
+    getFiles(id): Observable<any[]> { 
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getFilesSolventacion/${id}`,httpOptions);
+    }
+     updateFiles(file,id): Observable<any[]> { 
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      const formData = new FormData();
+      formData.append("ruta", file);
+      return this.http.post<any[]>(environment.SERVER_ORIGIN +`solventacion/updateFilesSolventacion/${id}`,formData,httpOptions);
+
+    }
   
 
   async actualizarImagen(archivo,id){
