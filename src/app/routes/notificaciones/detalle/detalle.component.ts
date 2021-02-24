@@ -98,16 +98,26 @@ export class DetalleComponent implements OnInit {
     if (index > -1) {
       archivos.splice(index, 1);
     }
+    var rutaArchivos = "";
     var interation = -1;
     archivos.forEach(element => {
-      interation++;
-      console.log(element,interation);
-
+      interation++;     
+      if(interation != position){
+       
+        if(rutaArchivos == ''){
+          rutaArchivos = element;
+        }else{
+          rutaArchivos = rutaArchivos +'|'+element;
+        }
+      }
+      
     });
+  
+   this.UpdateFiles(rutaArchivos,this.id_tramite);
   //  console.log(archivos[position]);
   }
   getFiles(id_tramite){
-  
+
     this.uploadFileService.getFiles(id_tramite).subscribe(
       (r: any) => {
        var  archivos =r.data.archivos;
@@ -115,6 +125,17 @@ export class DetalleComponent implements OnInit {
         this.files =res;
       }, e => {
         console.error(e);
+      }
+    );
+  }
+  UpdateFiles(file,id_tramite){
+    this.progressFiles = true;
+    this.uploadFileService.updateFiles(file,id_tramite).subscribe(
+      (r: any) => {
+        this.getFiles(id_tramite);
+        this.progressFiles = false;
+      }, e => {
+     
       }
     );
   }
