@@ -85,7 +85,7 @@
                 <mat-icon>assignment_return</mat-icon>
             </button>
             <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
-                *ngIf="row.enviado_revisores && row.aprobado_director==null" matTooltip="Elaborar resolución">
+                *ngIf="row.enviado_revisores && (row.aprobado_director==0 || row.aprobado_director==null)" matTooltip="Elaborar resolución">
                 <mat-icon><img src="assets/icons/visor/ico-resolution.svg" /></mat-icon>
             </button>
             <button mat-icon-button color="accent" (click)="ordenDialog(row)"
