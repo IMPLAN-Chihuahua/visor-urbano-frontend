@@ -6,11 +6,6 @@
                 <mat-icon>close</mat-icon>
             </button>
         </mat-toolbar-row>
-
-        <mat-toolbar-row class="toolbar-bottom py-16" fxLayout="column" fxLayoutAlign="center center">
-            <img src="assets/images/avatars/profile.jpg" class="avatar user-avatar huge m-0" [alt]="user.name" />
-            <div class="user-name mt-8">{{user.name}} </div>
-        </mat-toolbar-row>
     </mat-toolbar>
 
     <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
@@ -59,9 +54,9 @@
 
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>rfc</mat-label>
+                    <mat-label>RFC</mat-label>
                     <mat-icon matSuffix class="secondary-text">domain</mat-icon>
-                    <input name="rfc" formControlName="rfc" matInput required>
+                    <input name="rfc" formControlName="rfc" matInput>
                 </mat-form-field>
             </div>
 

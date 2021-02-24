@@ -194,6 +194,11 @@ export class ListComponent implements OnInit {
                         },
                     },
                     {
+                        header: "Municipio",
+                        field: "municipio",
+                        // formatter: item => this.getStatus(item.status_actual)
+                    },
+                    {
                         header: "SCIAN",
                         field: "nombre_scian",
                     },
@@ -205,11 +210,7 @@ export class ListComponent implements OnInit {
                             return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
                         }
                     },
-                    {
-                        header: "Municipio",
-                        field: "municipio",
-                        // formatter: item => this.getStatus(item.status_actual)
-                    },
+                    
                     {
                         header: "Acciones",
                         pinned: "right",

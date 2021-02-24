@@ -134,30 +134,41 @@ swalFirma(){
 }
     
 continuar(){
-    this._resumenService.tramiteContinuar(this.folio).subscribe((r:any)=>{
-      console.log(r);
-      Swal.fire({
-        title:'Muy bien!',
-        text:'Continuar',
-        icon:'success',
-        allowOutsideClick:false,
-        showLoaderOnConfirm:true,
-        confirmButtonText:'Ok!'
-      }).then((result) => {
-        /* Read more about isConfirmed, isDenied below */
-        if (result.isConfirmed) {
-          this._route.navigate(['/tramites']);
-        }
-      });
+  this._resumenService.tramiteContinuar(this.folio).subscribe((r:any)=>{
+    console.log(r);
+    let text,apertura = '',acuse ='';
+       
       if(r.data.apertura_provisional_url !=false){
         window.open(`${environment.SERVER_ORIGIN}${r.data.apertura_provisional_url}`,'_blank');
+        apertura = `${environment.SERVER_ORIGIN}${r.data.apertura_provisional_url}`;
       }
       if(r.data.acuse_firma_electronica_url){
+        text =`<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones. 
+        ${apertura!='' ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="'+apertura+'">AQUÍ.</a>':''} Para descargar el acuse de recibo da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}">AQUÍ.</a>.</div>`;
         window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}`,'_blank');
       }
+    Swal.fire({
+      title:'Solicitud concluida',
+      html:text,
+      width:'40%',
+      heightAuto:true,
+      icon:'success',
+      allowOutsideClick:false,
+      showLoaderOnConfirm:true,
+      confirmButtonText:'Aceptar',
+      confirmButtonColor:'#7EDE75'
 
-    },e=>{console.error(e);})
-  }
+    }).then((result) => {
+      /* Read more about isConfirmed, isDenied below */
+      if (result.isConfirmed) {
+        this._route.navigate(['/tramites']);
+      }
+    });
+   
+
+  },e=>{console.error(e);})
+}
+
 
   loadingOff(event){
     this.id_tramite = event.id_tramite;
