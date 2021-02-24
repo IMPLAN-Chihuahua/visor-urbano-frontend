@@ -176,6 +176,7 @@
 
         <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index" [opacity]="capa.opacity">
             <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url"  [projection]="capa.projection"
+                                [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
                                 [params]="{
                                     FORMAT: capa.format,
                                     LAYERS: capa.layers,
@@ -186,8 +187,8 @@
                                 }" #SourceWMS>
             </aol-source-tilewms>
 
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16" [url]="capa.url"></aol-source-xyz>
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16" [url]="capa.url" [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"></aol-source-xyz>
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url" [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"></aol-source-xyz>
 
         </aol-layer-tile>
 

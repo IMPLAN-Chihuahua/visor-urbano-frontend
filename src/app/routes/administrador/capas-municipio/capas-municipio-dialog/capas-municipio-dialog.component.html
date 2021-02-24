@@ -14,16 +14,16 @@
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Tipo de servicio</mat-label>
                     <mat-select name="type" formControlName="type" required
-                                (selectionChange)="capaMunicipioClear($event)">
+                                (selectionChange)="typeLayerChanged($event)">
                         <mat-option value="wms">WMS</mat-option>
                         <mat-option value="xyz">XYZ/TMS</mat-option>
                     </mat-select>
                 </mat-form-field>
             </div>
-            <div *ngIf="this.formTipoWMS" fxLayout="row" fxLayoutAlign="start start">
+            <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>versión</mat-label>
-                    <mat-select name="version" formControlName="version" required>
+                    <mat-select name="version" formControlName="version" required (ngModelChange)="wmsVersionChanged()">
                         <mat-option value="1.1.1">1.1.1</mat-option>
                         <mat-option value="1.3.0">1.3.0</mat-option>
                     </mat-select>
@@ -95,17 +95,17 @@
                 </mat-form-field>
             </div>
             -->
-            <div *ngIf="this.formTipoWMS" fxLayout="row" fxLayoutAlign="start start">
+            <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Capa</mat-label>
                     <mat-select name="layers" formControlName="layers" required>
-                        <mat-option *ngFor="let capa of this.wmsLayers" [value]="capa.Name[0]" (onSelectionChange)="layerChanged($event)">
+                        <mat-option *ngFor="let capa of this.wmsLayers; let idx=index" [value]="capa.Name[0]" (onSelectionChange)="layerChanged($event)">
                             {{capa.Title[0]}}
                         </mat-option>
                     </mat-select>
                 </mat-form-field>
             </div>
-            <div *ngIf="this.formTipoWMS" fxLayout="row" fxLayoutAlign="start start">
+            <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Formato</mat-label>
                     <mat-select name="format" formControlName="format" required>
@@ -115,7 +115,7 @@
                     </mat-select>
                 </mat-form-field>
             </div>
-            <div *ngIf="this.formTipoWMS" fxLayout="row" fxLayoutAlign="start start">
+            <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Proyección</mat-label>
                     <mat-select name="projection" formControlName="projection" required>

@@ -50,50 +50,57 @@ export class CapasMunicipioDialogComponent implements OnInit {
         console.log(data)
     }
 
-    urlChanged(url) {
-        if (this.formTipoWMS) {
-            console.log(url)
-            const regex = new RegExp('https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)');
+    wmsVersionChanged() {
+        console.log("wmsVersionChanged")
+        this.capaForm.patchValue({
+            url: undefined,
+            layers: undefined,
+            format: undefined,
+            projection: undefined,
+        })
+    }
 
-            if (url.match(regex) && (url.endsWith('wms') || url.endsWith('ows') || url.endsWith('?'))) {
-                if (!url.endsWith('?')) {
-                    url = url + '?'
+    urlChanged(e) {
+        if (this.capaForm.value.url) {
+            let url = this.capaForm.value.url
+            if (this.capaForm.value.type === 'wms') {
+
+                const regex = new RegExp('https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)');
+
+                if (this.capaForm.value.url.match(regex) && (url.endsWith('wms') || url.endsWith('ows') || url.endsWith('?'))) {
+                    if (!url.endsWith('?')) {
+                        url = url + '?'
+                    }
+
+                    let jsonRoot;
+
+                    this.capaForm.value.version === '1.3.0' ? jsonRoot = 'WMS_Capabilities' : jsonRoot = 'WMT_MS_Capabilities'
+
+                    const wmsURl = url + `service=wms&version=${this.capaForm.value.version}&request=GetCapabilities`
+
+                    this._mapaService.getWMSCapabilities(wmsURl).subscribe(response => {
+                        const xml2jsparser = new xml2js.Parser();
+                        xml2jsparser.parseStringPromise(response).then(result => {
+                            this.wmsLayers = result[jsonRoot].Capability[0].Layer[0].Layer
+                            this.wmsFormats = result[jsonRoot].Capability[0].Request[0].GetMap[0].Format
+                            console.log("result[jsonRoot].", result[jsonRoot])
+                            console.log("wmsLayers", result)
+                            console.log("wmsLayers", this.wmsLayers)
+                            //console.log("wmsFormats", this.wmsFormats)
+                        }).catch(function (err) {
+                            // Failed err
+                            this.wmsLayers = []
+                            this.wmsFormats = []
+                            this.wmsProjections = []
+                            this.selectedLayer = {}
+                        });
+                    })
+                } else {
+                    this.wmsLayers = []
+                    this.wmsFormats = []
+                    this.wmsLayerProjections = []
+                    this.selectedLayer = {}
                 }
-
-                let jsonRoot;
-
-                this.capaForm.value.version === '1.3.0' ? jsonRoot = 'WMS_Capabilities' : jsonRoot = 'WMT_MS_Capabilities'
-
-                const wmsURl = url + `service=wms&version=${this.capaForm.value.version}&request=GetCapabilities`
-
-                this._mapaService.getWMSCapabilities(wmsURl).subscribe(response => {
-                    /* console.log(typeof response);
-                    const parser = new DOMParser();
-                    // @ts-ignore
-                    const xmlDoc = parser.parseFromString(response,"text/xml");
-                    console.log("xmlDoc", xmlDoc) */
-                    const xml2jsparser = new xml2js.Parser();
-                    xml2jsparser.parseStringPromise(response).then(result => {
-                        this.wmsLayers = result[jsonRoot].Capability[0].Layer[0].Layer
-                        this.wmsFormats = result[jsonRoot].Capability[0].Request[0].GetMap[0].Format
-                        console.log("result[jsonRoot].", result[jsonRoot])
-                        console.log("wmsLayers", result)
-                        console.log("wmsLayers", this.wmsLayers)
-                        //console.log("wmsFormats", this.wmsFormats)
-                    }).catch(function (err) {
-                        // Failed err
-                        this.wmsLayers = []
-                        this.wmsFormats = []
-                        this.wmsProjections = []
-                        this.selectedLayer = {}
-                    });
-                })
-            } else {
-                // limpiar campos wms
-                this.wmsLayers = []
-                this.wmsFormats = []
-                this.wmsLayerProjections = []
-                this.selectedLayer = {}
             }
         }
     }
@@ -102,9 +109,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
         if (!this.capaMapa.type.length) {
             this.capaMapa.type = type
         }
-        if (this.capaMapa.type === 'wms') {
-            this.formTipoWMS = true
-        }
+
         return this._formBuilder.group({
             id: [this.capaMapa.id],
             value: [this.capaMapa.value, [Validators.required, Validators.pattern('^[a-zA-Z]+$')]],
@@ -183,9 +188,16 @@ export class CapasMunicipioDialogComponent implements OnInit {
         })
     }
 
-    capaMunicipioClear(event) {
-        event.value === 'wms' ? this.formTipoWMS = true : this.formTipoWMS = false
-        this.capaForm = this.createCapaForm(event.value);
+    typeLayerChanged(event) {
+        //event.value === 'wms' ? this.formTipoWMS = true : this.formTipoWMS = false
+        // this.capaForm = this.createCapaForm(event.value);
+        console.log("capaMunicipioChanged", event)
+        this.capaForm.patchValue({
+            url: undefined,
+            layers: undefined,
+            format: undefined,
+            projection: undefined,
+        })
     }
 
     saveRole() {
