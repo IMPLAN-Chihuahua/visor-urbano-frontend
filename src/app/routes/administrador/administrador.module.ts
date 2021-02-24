@@ -32,6 +32,7 @@ import { MtxLoaderModule } from '@ng-matero/extensions';
 import { CapasMunicipioComponent } from './capas-municipio/capas-municipio.component';
 import { CapasMunicipioListComponent } from './capas-municipio/capas-municipio-list/capas-municipio-list.component';
 import { CapasMunicipioDialogComponent } from './capas-municipio/capas-municipio-dialog/capas-municipio-dialog.component';
+import {NgSelectModule} from "@ng-select/ng-select";
 
 const routes = [
     {
@@ -86,10 +87,10 @@ const routes = [
         CapasMunicipioDialogComponent,
         
     ],
-    imports     : [
+    imports: [
         RouterModule.forChild(routes),
         TranslateModule,
-        FuseSharedModule,    
+        FuseSharedModule,
         FuseSharedModule,
         MtxGridModule,
         MtxLoaderModule,
@@ -102,6 +103,7 @@ const routes = [
         CommonModule,
         NgxCopilotModule,
         ScrollToModule.forRoot(),
+        NgSelectModule,
     ],
     exports     : [
         UsuariosComponent

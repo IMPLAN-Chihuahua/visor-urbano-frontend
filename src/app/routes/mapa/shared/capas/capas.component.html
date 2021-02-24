@@ -33,10 +33,17 @@
                             {{ capa.label }}
                         </mat-panel-title>
                     </mat-expansion-panel-header>
-                    <img *ngIf="capa.url.endsWith('?')" alt="Leyenda WMS"
-                         src="{{ capa.url }}service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
-                    <img *ngIf="!capa.url.endsWith('?')" alt="Leyenda WMS"
-                         src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION=1.1.1&FORMAT=image/png&LAYER={{ capa.layers }}">
+
+                    <mat-card style="padding: 0; box-shadow: none;" cdk-scrollable>
+
+                        <img *ngIf="capa.url.endsWith('?')" alt="Leyenda WMS" style="max-width: initial;"
+                             src="{{ capa.url }}service=wms&request=GetLegendGraphic&VERSION={{ capa.version }}&FORMAT=image/png&LAYER={{ capa.layers }}">
+                        <img *ngIf="!capa.url.endsWith('?')" alt="Leyenda WMS" style="max-width: initial;"
+                             src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION={{ capa.version }}&FORMAT=image/png&LAYER={{ capa.layers }}">
+
+                    </mat-card>
+
+
                 </mat-expansion-panel>
             </mat-accordion>
         </mat-tab>
@@ -71,16 +78,37 @@
 </div>
 
 <div *ngIf="herramientaActiva === 'herramientas-seleccion'">
-    <mat-button-toggle-group vertical class="full-width" [(ngModel)]="mapaInteraccion" (change)="updateMapaInteraccion(mapaInteraccion)">
+    <mat-button-toggle-group vertical class="full-width" [(ngModel)]="mapaInteraccion"
+                             (change)="updateMapaInteraccion(mapaInteraccion)">
         <!-- ocultar por ahora -->
-        <mat-button-toggle [value]="'seleccionar_predio'"><mat-icon style="margin-right: 10px;">location_on</mat-icon>Seleccionar predio</mat-button-toggle>
-        <mat-button-toggle [value]="'dibujar_predio'"><mat-icon style="margin-right: 10px;">edit_location</mat-icon>Dibujar predio</mat-button-toggle>
+        <mat-button-toggle [value]="'seleccionar_predio'">
+            <mat-icon style="margin-right: 10px;">location_on</mat-icon>
+            Seleccionar predio
+        </mat-button-toggle>
+        <mat-button-toggle [value]="'dibujar_predio'">
+            <mat-icon style="margin-right: 10px;">edit_location</mat-icon>
+            Dibujar predio
+        </mat-button-toggle>
         <!-- ocultar por ahora -->
-        <mat-button-toggle [value]="'medir_distancia'"><mat-icon style="margin-right: 10px;" svgIcon="ruler"></mat-icon>Medir distancia (lineal)</mat-button-toggle>
-        <mat-button-toggle [value]="'medir_area'"><mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>Medir área (polígono)</mat-button-toggle>
-        <mat-button-toggle [value]="'obtener_info'"><mat-icon style="margin-right: 10px;">info</mat-icon>Info de objeto espacial</mat-button-toggle>
+        <mat-button-toggle [value]="'medir_distancia'">
+            <mat-icon style="margin-right: 10px;" svgIcon="ruler"></mat-icon>
+            Medir distancia (lineal)
+        </mat-button-toggle>
+        <mat-button-toggle [value]="'medir_area'">
+            <mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>
+            Medir área (polígono)
+        </mat-button-toggle>
+        <mat-button-toggle [value]="'obtener_info'">
+            <mat-icon style="margin-right: 10px;">info</mat-icon>
+            Info de objeto espacial
+        </mat-button-toggle>
         <!-- <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button *ngIf="sourceMediciones.getFeatures().length > 0" (click)="updateMapaInteraccion('limpiar_medicion')"><mat-icon style="margin-right: 10px;">clear</mat-icon>Limpiar mediciones</button> -->
-        <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button *ngIf="mapaInteraccion == 'obtener_info' || sourceMediciones.getFeatures().length > 0" (click)="updateMapaInteraccion('seleccionar_predio')"><mat-icon style="margin-right: 10px;">cancel</mat-icon>Limpiar</button>
+        <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button
+                *ngIf="mapaInteraccion == 'obtener_info' || sourceMediciones.getFeatures().length > 0"
+                (click)="updateMapaInteraccion('seleccionar_predio')">
+            <mat-icon style="margin-right: 10px;">cancel</mat-icon>
+            Limpiar
+        </button>
     </mat-button-toggle-group>
 
 </div>
