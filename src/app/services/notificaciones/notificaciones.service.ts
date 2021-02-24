@@ -41,9 +41,15 @@ export class NotificacionesService {
       };
       return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getNotificacion/${id}`,httpOptions);
     }
-
-
   
+    getFiles(id): Observable<any[]> { 
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`solventacion/getFilesSolventacion/${id}`,httpOptions);
+    }
   
 
   async actualizarImagen(archivo,id){
