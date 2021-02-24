@@ -62,7 +62,7 @@ export class EmitirLicenciaComponent implements OnInit {
       Swal.close();
       Swal.fire({
         title: '¡Éxito!',
-        text: 'Licencia emitida!',
+        text: '¡Licencia emitida!',
         icon: 'success',
         confirmButtonText: 'Ok'
       });

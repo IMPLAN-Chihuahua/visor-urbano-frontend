@@ -64,6 +64,11 @@ export class ListComponent implements OnInit {
             {
                 header: "Mensaje",
                 field: "mensaje",
+                formatter: (data) => {
+                    let estado = data.estado;
+                    let mensaje = data.mensaje;
+                    return `${estado == 1 ? mensaje.slice(0,100) : 'Para ver el contenido da clic aquí'}`;
+                }, 
             },
             {   
                 width: "150px",
@@ -133,7 +138,7 @@ export class ListComponent implements OnInit {
                 return '<li class="text-success">Notificado</li>';
                 break;
               case 0:
-                return  '<li class="text-warning">Sin Notificar</li>';
+                return  '<li class="text-warning">Sin notificar</li>';
                 break;
               default:
                 break;
