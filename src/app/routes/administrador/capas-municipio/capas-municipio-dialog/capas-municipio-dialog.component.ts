@@ -21,7 +21,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
     public dialogTitle: string;
 
     formTipoWMS: boolean = false;
-    wmsLayers: string[] = [];
+    wmsLayers: any[] = [];
     wmsFormats: string[] = [];
     wmsLayerProjections: string[] = [];
     selectedLayer: object = {};
@@ -46,8 +46,21 @@ export class CapasMunicipioDialogComponent implements OnInit {
         this.capaForm = this.createCapaForm('xyz');
     }
 
-    layerChanged(data) {
-        console.log(data)
+    layerChanged(idx) {
+        console.log(idx)
+        console.log(this.wmsLayers[idx])
+        if (this.capaForm.value.type === 'wms') {
+            console.log("[idx]", idx)
+            console.log("this.wmsLayers[idx]", this.wmsLayers[idx])
+            if (this.capaForm.value.version === '1.1.1') {
+                this.wmsLayerProjections = this.wmsLayers[idx].SRS
+            }
+            if (this.capaForm.value.version === '1.3.0') {
+                this.wmsLayerProjections = this.wmsLayers[idx].CRS
+            }
+        } else {
+            this.wmsLayerProjections = []
+        }
     }
 
     wmsVersionChanged() {

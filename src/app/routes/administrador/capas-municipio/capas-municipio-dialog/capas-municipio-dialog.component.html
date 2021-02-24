@@ -99,7 +99,7 @@
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Capa</mat-label>
                     <mat-select name="layers" formControlName="layers" required>
-                        <mat-option *ngFor="let capa of this.wmsLayers; let idx=index" [value]="capa.Name[0]" (onSelectionChange)="layerChanged($event)">
+                        <mat-option *ngFor="let capa of this.wmsLayers; let idx=index" [value]="capa.Name[0]" (onSelectionChange)="layerChanged(idx)">
                             {{capa.Title[0]}}
                         </mat-option>
                     </mat-select>
