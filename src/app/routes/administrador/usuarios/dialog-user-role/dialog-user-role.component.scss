@@ -23,3 +23,12 @@ mat-dialog-container {
         flex-direction: column;
     }
 }
+
+::ng-deep .p-24{
+    overflow-y: hidden !important;
+  
+}
+
+::ng-deep .mat-checkbox{
+    text-transform: capitalize;
+}
