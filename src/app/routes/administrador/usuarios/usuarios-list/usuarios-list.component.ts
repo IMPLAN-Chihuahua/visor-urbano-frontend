@@ -1,5 +1,5 @@
 import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
@@ -16,9 +16,10 @@ import Swal from 'sweetalert2';
 })
 export class UsuariosListComponent implements OnInit {
   @ViewChild('statusTpl', { static: true }) statusTpl: TemplateRef<any>;
-
+  filter = new FormControl('');  
   columns: MtxGridColumn[] = [];
   updateUser=false;
+
   list = [];
   municipio = [];
   total = 0;
@@ -30,6 +31,7 @@ export class UsuariosListComponent implements OnInit {
     order: 'desc',
     page: 0,
   };
+  role = null;
   dialogRef;
   constructor(
     private _user:UseradminService,
@@ -38,6 +40,8 @@ export class UsuariosListComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
+
+    this.role =this.token.get().role;
 
     this.columns = [
       {
@@ -71,7 +75,12 @@ export class UsuariosListComponent implements OnInit {
     }
   
   }
-
+  buscar(){
+   console.log(this.filter.value);
+   this.getData();
+    
+  }
+   
   getNextPage(e: PageEvent) {
     console.log(e);
     this.page = e.pageIndex + 1;
@@ -110,7 +119,7 @@ export class UsuariosListComponent implements OnInit {
 
   getData() {
     this.isLoading = true;
-    this._user.getUsers(this.page).subscribe(
+    this._user.getUsers(this.page,this.filter.value).subscribe(
       (res: any) => {
       console.log(res);
       this.total =res.total;

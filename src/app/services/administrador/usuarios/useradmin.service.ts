@@ -12,15 +12,14 @@ import { UserAdmin} from '../../../models/administrador/useradmin';
 export class UseradminService {
 
   constructor(private http: HttpClient, private _token: TokenService) { }
-
   data ={};
-  getUsers(page: number) {
+  getUsers(page: number,filter:string) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get(environment.SERVER_ORIGIN + `usuarios?page=${page}`, httpOptions).pipe(
+    return this.http.get(environment.SERVER_ORIGIN + `usuarios?page=${page}&filter=${filter}`, httpOptions).pipe(
       tap((respuesta: any) => {
         return respuesta;
       })
