@@ -33,7 +33,7 @@ const routes = [
   }, 
    //   path     : 'notificaciones/detalle/:id/:type',
   {
-    path :'notificaciones/detalle/:folio/:id',
+      path :'notificaciones/detalle/:folio/:id',
       component: DetalleComponent
   },
 ]
@@ -54,7 +54,6 @@ const routes = [
     MtxGridModule,
     NgxCopilotModule,
     NgxDatatableModule,
-
     BrowserAnimationsModule,
     FlexLayoutModule,
     MaterialModule,
@@ -69,7 +68,6 @@ const routes = [
     MatButtonModule,
     MatIconModule,
     MatGridListModule,
-
     BrowserAnimationsModule,
     FlexLayoutModule,
   ]
