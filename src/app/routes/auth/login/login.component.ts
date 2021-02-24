@@ -99,7 +99,8 @@ export class LoginComponent implements OnInit {
                 avatar: '/assets/images/default.png',
                 rol: e.user.role_id,
                 rol_name: e.user.role_name,
-                id_municipio: e.user.id_municipio
+                id_municipio: e.user.id_municipio,
+                image_municipio: e.user.image_municipio ??  ''
             });
             this.cargando = false;
             this.token.set({ token, uid, username, role, expiration });

@@ -12,6 +12,7 @@ export interface User {
   rol?: number,
   rol_name?:string
   id_municipio?:number
+  image_municipio?:string
 }
 
 @Injectable({

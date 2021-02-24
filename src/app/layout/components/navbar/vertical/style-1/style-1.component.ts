@@ -8,6 +8,7 @@ import { FuseNavigationService } from '@fuse/components/navigation/navigation.se
 import { FusePerfectScrollbarDirective } from '@fuse/directives/fuse-perfect-scrollbar/fuse-perfect-scrollbar.directive';
 import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
 import { LocalStorageService } from '@shared/services/storage.service';
+import { SettingsService } from '@core/settings.service';
 
 @Component({
     selector     : 'navbar-vertical-style-1',
@@ -20,6 +21,7 @@ export class NavbarVerticalStyle1Component implements OnInit, OnDestroy
     fuseConfig: any;
     navigation: any;
     user:any;
+    img_muni= '';
     // Private
     private _fusePerfectScrollbar: FusePerfectScrollbarDirective;
     private _unsubscribeAll: Subject<any>;
@@ -37,7 +39,8 @@ export class NavbarVerticalStyle1Component implements OnInit, OnDestroy
         private _fuseNavigationService: FuseNavigationService,
         private _fuseSidebarService: FuseSidebarService,
         private _router: Router,
-        private _store:LocalStorageService
+        private _store:LocalStorageService,
+        private _settings: SettingsService,
     )
     {
         // Set the private defaults
@@ -92,6 +95,7 @@ export class NavbarVerticalStyle1Component implements OnInit, OnDestroy
      */
     ngOnInit(): void
     {
+        
         this._router.events
             .pipe(
                 filter((event) => event instanceof NavigationEnd),
@@ -107,7 +111,7 @@ export class NavbarVerticalStyle1Component implements OnInit, OnDestroy
 
         this.user = this._store.get('usr');
         //console.log(this.user);
-
+        this.img_muni = this.user.image_municipio;
         // Subscribe to the config changes
         this._fuseConfigService.config
             .pipe(takeUntil(this._unsubscribeAll))
