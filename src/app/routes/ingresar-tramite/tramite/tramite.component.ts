@@ -297,8 +297,8 @@ export class TramiteComponent implements OnInit {
               // this.isExpanded2     = true;
               this.extandex(this.step_actual);
               Swal.fire({
-                title: 'Cambios Realizados!',
-                text: 'Se guardo correctamente',
+                title: 'Sección completada',
+                text: 'La información se guardó correctamente',
                 icon: 'success',
                 confirmButtonText: 'Ok'
               }).then(

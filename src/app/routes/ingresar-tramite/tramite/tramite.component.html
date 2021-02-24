@@ -64,7 +64,7 @@
                                                 </div>
                                                 <div class="progress form-group"
                                                     *ngIf="progress > 0 && mostrarbar ==  item.name">
-                                                    <mat-progress-bar mode="buffer"></mat-progress-bar>
+                                                    <mat-progress-bar mode="query"></mat-progress-bar>
                                                 </div>
                                              
                                                 <div class="doc" *ngIf="item.value">
@@ -76,7 +76,7 @@
                                             <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)"
                                                 class="alert">
                                                 <div *ngIf="filterForm.controls[item.name].errors.required">
-                                                    Seleccione Archivo {{item.description}}
+                                                    Seleccione archivo {{item.description}}
                                                 </div>
                                             </div>
                                         </div>
@@ -104,7 +104,7 @@
                                             <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)"
                                                 class="alert">
                                                 <div *ngIf="filterForm.controls[item.name].errors.required">
-                                                    Seleccione Archivo {{item.description}}
+                                                    Seleccione archivo {{item.description}}
                                                 </div>
                                             </div>
                                         </div>
@@ -135,7 +135,7 @@
                                 </ng-container>
                             </div>
                             <br>
-                            <button mat-raised-button type="submit" color="primary">Continuar</button>
+                            <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
                         </form>
                     </div>
                 </div>
@@ -175,7 +175,7 @@
                                                 </div>
                                                 <div class="progress form-group"
                                                     *ngIf="progress > 0 && mostrarbar ==  item.name">
-                                                    <mat-progress-bar mode="buffer"></mat-progress-bar>
+                                                    <mat-progress-bar mode="query"></mat-progress-bar>
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
                                                     <a href="{{env}}{{item.value}}" target="_blank"><img
@@ -187,7 +187,7 @@
                                             <div *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted)"
                                                 class="alert">
                                                 <div *ngIf="filterForm_step2.controls[item.name].errors.required">
-                                                    Seleccione Archivo {{item.description}}
+                                                    Seleccione archivo {{item.description}}
                                                 </div>
                                             </div>
 
@@ -239,7 +239,7 @@
                                     </div>
                                 </ng-container>
                             </div>
-                            <button mat-raised-button type="submit" color="primary">Continuar</button>
+                            <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
                         </form>
                     </div>
                 </div>
@@ -286,7 +286,7 @@
                                                 <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)"
                                                     class="alert">
                                                     <div *ngIf="filterForm_step3.controls[item.name].errors.required">
-                                                        Seleccione Archivo {{item.description}}
+                                                        Seleccione archivo {{item.description}}
                                                     </div>
                                                 </div>
                                             </div>
@@ -355,7 +355,7 @@
                                     </div>
                                 </ng-container>
                             </div>
-                            <button mat-raised-button type="submit" color="primary">Continuar</button>
+                            <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
 
                         </form>
                     </div>
@@ -399,7 +399,7 @@
                                                 <div *ngIf="filterForm_step4.controls[item.name].invalid && (filterForm_step4.controls[item.name].dirty || filterForm_step4.controls[item.name].touched || submitted)"
                                                     class="alert">
                                                     <div *ngIf="filterForm_step4.controls[item.name].errors.required">
-                                                        Seleccione Archivo {{item.description}}
+                                                        Seleccione archivo {{item.description}}
                                                     </div>
                                                 </div>
                                             </div>
