@@ -77,9 +77,7 @@ export class UsuariosListComponent implements OnInit {
   }
   buscar(){
    console.log(this.filter.value);
-   this.getData().then(r=>{
-       console.log(r);
-   });
+   this.getData();
     
   }
    
@@ -119,37 +117,24 @@ export class UsuariosListComponent implements OnInit {
 
 
 
-  async getData() {
+  getData() {
     this.isLoading = true;
-    let data ;
-   await  this._user.getUsers(this.page,this.filter.value).subscribe(
+    this._user.getUsers(this.page,this.filter.value).subscribe(
       (res: any) => {
       console.log(res);
       this.total =res.total;
       this.list = res.data;
       this.isLoading = false;
-      data = res;
       },
       error => {
         this.isLoading = false;
         console.log(error);
       }
     );
-    return data;
   }
 
 
   setRoleUser(user){
-
-       if(user.roles[0].id == 5){
-        Swal.fire({
-            title:'Upss...',
-            text: 'No se puede cambiar el rol a un admin',
-            icon: 'warning',
-            confirmButtonText: 'Ok'
-        });
-           return
-       }
         this.dialogRef = this._matDialog.open(DialogUserRoleComponent, {
           panelClass: 'contact-form-dialog',
           data      : {

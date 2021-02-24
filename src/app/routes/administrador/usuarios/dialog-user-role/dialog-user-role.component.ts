@@ -2,6 +2,8 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
 import Swal from 'sweetalert2';
+import { DOCUMENT } from '@angular/common';
+
 
 @Component({
   selector: 'app-dialog-user-role',
@@ -16,6 +18,7 @@ export class DialogUserRoleComponent implements OnInit {
 
   constructor( private _role:UserroleService,
     public matDialogRef: MatDialogRef<DialogUserRoleComponent>,
+    @Inject(DOCUMENT) private _document: Document,
     @Inject(MAT_DIALOG_DATA) private _data: any) {    
   }
   public dialogTitle:string;
@@ -54,8 +57,15 @@ export class DialogUserRoleComponent implements OnInit {
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
+          }).then((result) => {
+            // Read more about isConfirmed, isDenied below 
+            if (result.isConfirmed) {
+              this._document.defaultView.location.reload();
+            }
         });
+          
       })
+     
     }else{
         this._role.delRole(idr)
         .subscribe(resp=>{   
@@ -82,6 +92,7 @@ export class DialogUserRoleComponent implements OnInit {
             confirmButtonText: 'Ok'
         });
       })
+
     }else{
         this._role.delSubRole()
         .subscribe(resp=>{   
@@ -103,17 +114,22 @@ export class DialogUserRoleComponent implements OnInit {
       (res: any) => {
         this.total =res.total;
         this.list = res.data;
-        let popped =  this.list.pop();
+        this.list =  this.list.filter(role => role.name != 'admin');
         this.roles_id= this._data.user.roles;
 
         if (Array.isArray( this.roles_id) &&  this.roles_id.length) {
-          this.selected = 1;
-          console.log('vacios');
+          this.roles_id.forEach(element => {
+            this.selected = element.id-1;
+            if(element.id > 5){
+              this.selected = element.id-2;
+            }
+        });
         }else{
           this.roles_id.forEach(element => {
             this.selected = element.id;
         });
         }
+        console.log( this.selected)
         this.isLoading = false;
       },
       error => {
