@@ -1,13 +1,37 @@
 <div class="contentTable">
-    <div class="example-header" *ngIf="role>1">
-        <mat-form-field>
-            <input matInput (keyup)="getData($event.target.value)" placeholder="Folio">
-        </mat-form-field>
-    </div>
-    <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos" [columns]="columns"
-        [length]="total" [loading]="isLoading" (page)="getNextPage($event)" [pageIndex]="query.page"
-        [pageSizeOptions]="[20]" pageSize="20">
-    </mtx-grid>
+    
+    <mat-tab-group mat-stretch-tabs (selectedTabChange)="onClick($event)">
+        <mat-tab label="Mis tramites" class="m-24"  >
+            <div class="pt-24" *ngIf="tabs==1">
+                <div class="example-header" *ngIf="role>1">
+                    <mat-form-field>
+                        <input matInput (keyup)="getData($event.target.value)" placeholder="Folio">
+                    </mat-form-field>
+                </div>
+                <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
+                    [columns]="columns" [length]="total" [loading]="isLoading" (page)="getNextPage($event)"
+                    [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+                </mtx-grid>
+            </div>
+        </mat-tab>
+        <mat-tab label="En revisiones" *ngIf="role==4" >
+            <div class="pt-24" *ngIf="tabs==2">
+                <div class="example-header" *ngIf="role>1" >
+                    <mat-form-field>
+                        <input matInput (keyup)="getData($event.target.value)" placeholder="Folio">
+                    </mat-form-field>
+                </div>
+                <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
+                    [columns]="columns" [length]="total" [loading]="isLoading" (page)="getNextPage($event)"
+                    [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+                </mtx-grid>
+            </div>
+
+        </mat-tab>
+        <!-- <mat-tab label="3.Prevenciones">  </mat-tab> -->
+    </mat-tab-group>
+    <br>
+
 
     <ng-template #statusTpl let-row let-index="index" let-col="colDef">
         <!-- <button mat-raised-button class="button-visor-new" routerLink="revision/{{btoaf(row.folio)}}" style="width: 60px !important; height: 40px !important;" fxFlex="100">

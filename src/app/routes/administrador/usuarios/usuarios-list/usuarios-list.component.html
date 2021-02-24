@@ -1,3 +1,14 @@
+
+<form name="buscarUsuarioForm"  *ngIf="role == 4">
+                <div class="example-header">
+                    <mat-form-field>
+                    <input matInput placeholder="Buscar correo electrónico" type="email" [formControl]="filter">
+                    </mat-form-field>
+                    <button mat-raised-button color="accent"  class="submit-button" (click)="buscar()">
+                        Buscar
+                    </button>
+                </div>
+</form>
 <mtx-grid [data]="list"
           noResultText="Sin datos"
           [columns]="columns"
@@ -11,6 +22,7 @@
     <ng-template #statusTpl let-row let-index="index" let-col="colDef">
         <select matNativeControl #mySelect (change)='onOptionsSelected(mySelect.value,list[index].id)'
                 [disabled]="tipoRole">
+                <option value="0">Sin municipio</option>
             <option value="{{item.id}}" *ngFor="let item of municipio; let i = index"
                     [selected]="list[index].id_municipio === item.id ? true : false">{{item.nombre}}</option>
         </select>

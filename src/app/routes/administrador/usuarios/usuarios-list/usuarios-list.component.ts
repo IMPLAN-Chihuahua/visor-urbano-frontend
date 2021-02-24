@@ -1,5 +1,5 @@
 import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
@@ -16,9 +16,10 @@ import Swal from 'sweetalert2';
 })
 export class UsuariosListComponent implements OnInit {
   @ViewChild('statusTpl', { static: true }) statusTpl: TemplateRef<any>;
-
+  filter = new FormControl('');  
   columns: MtxGridColumn[] = [];
   updateUser=false;
+
   list = [];
   municipio = [];
   total = 0;
@@ -30,6 +31,7 @@ export class UsuariosListComponent implements OnInit {
     order: 'desc',
     page: 0,
   };
+  role = null;
   dialogRef;
   constructor(
     private _user:UseradminService,
@@ -38,6 +40,8 @@ export class UsuariosListComponent implements OnInit {
     ) { }
 
   ngOnInit(): void {
+
+    this.role =this.token.get().role;
 
     this.columns = [
       {
@@ -71,7 +75,14 @@ export class UsuariosListComponent implements OnInit {
     }
   
   }
-
+  buscar(){
+   console.log(this.filter.value);
+   this.getData().then(r=>{
+       console.log(r);
+   });
+    
+  }
+   
   getNextPage(e: PageEvent) {
     console.log(e);
     this.page = e.pageIndex + 1;
@@ -108,24 +119,37 @@ export class UsuariosListComponent implements OnInit {
 
 
 
-  getData() {
+  async getData() {
     this.isLoading = true;
-    this._user.getUsers(this.page).subscribe(
+    let data ;
+   await  this._user.getUsers(this.page,this.filter.value).subscribe(
       (res: any) => {
       console.log(res);
       this.total =res.total;
       this.list = res.data;
       this.isLoading = false;
+      data = res;
       },
       error => {
         this.isLoading = false;
         console.log(error);
       }
     );
+    return data;
   }
 
 
   setRoleUser(user){
+
+       if(user.roles[0].id == 5){
+        Swal.fire({
+            title:'Upss...',
+            text: 'No se puede cambiar el rol a un admin',
+            icon: 'warning',
+            confirmButtonText: 'Ok'
+        });
+           return
+       }
         this.dialogRef = this._matDialog.open(DialogUserRoleComponent, {
           panelClass: 'contact-form-dialog',
           data      : {
