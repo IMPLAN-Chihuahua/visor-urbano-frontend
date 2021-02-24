@@ -32,7 +32,7 @@
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
-                                <ng-container *ngFor="let item of questions2; let i = index">
+                                <ng-container *ngFor="let item of camposDinamicos; let i = index">
                                     <div *ngIf="['nombre_dueno_negocio','razon_social_dueno_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)"
                                         fxFlex="100">
                                         <H2>{{ item.description }}</H2>
@@ -153,7 +153,7 @@
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step2" class="filter-form w-100-p" (ngSubmit)="Submit(2,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
-                                <ng-container *ngFor="let item of questions2; let i = index">
+                                <ng-container *ngFor="let item of camposDinamicos; let i = index">
                                     <div *ngIf="['nombre_propietario','razon_social'].includes(item.name)" fxFlex="100">
                                         <H2>{{ item.description }}</H2>
                                     </div>
@@ -257,7 +257,7 @@
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step3" class="filter-form w-100-p" (ngSubmit)="Submit(3,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
-                                <ng-container *ngFor="let item of questions2; let i = index">
+                                <ng-container *ngFor="let item of camposDinamicos; let i = index">
                                     <div [ngSwitch]="item.type" *ngIf="item.step==3" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
                                         <div *ngSwitchCase="'file'" class="vu">
@@ -374,7 +374,7 @@
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step4" class="filter-form w-100-p" (ngSubmit)="Submit(4,$event)">
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
-                                <ng-container *ngFor="let item of questions2; let i = index">
+                                <ng-container *ngFor="let item of camposDinamicos; let i = index">
                                     <div [ngSwitch]="item.type" *ngIf="item.step==4" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
 
