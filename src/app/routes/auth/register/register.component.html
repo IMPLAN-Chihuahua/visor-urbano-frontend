@@ -24,7 +24,7 @@
 
                         <mat-form-field appearance="outline" class="ingresar" (focusin)="hover=true" (focusout)="hover=false">
                             <mat-label>Nombre</mat-label>
-                            <input matInput formControlName="nombre"  ng-required="true">
+                            <input matInput formControlName="nombre"  >
                             <mat-icon class="secondary-text" matSuffix>
                                 <img *ngIf="hover==true" src="assets/images/icons/ico_person_active.svg" />
                                 <img *ngIf="hover==false" src="assets/images/icons/ico_person.svg" />
@@ -139,7 +139,7 @@
                         <a (click)="openDialogAvisos()"> aviso de privacidad</a>
                     </div>
 
-                    <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="registro()"  [disabled]="!this.registerForm.valid || !this.confirmed.checked">
+                    <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="registro()" [disabled]="registerForm.invalid || !confirmed.checked">
                     Crear mi cuenta
                 </button>
 

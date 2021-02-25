@@ -88,12 +88,13 @@ export class RegisterComponent implements OnInit, OnDestroy {
         this.registerForm = this._formBuilder.group({
             nombre: ['', Validators.required],
             apellidoP: ['', Validators.required],
-            apellidoM: ['', Validators.required],
+            apellidoM: [''],
             celular: ['', [Validators.required, Validators.minLength(10)]],
             curp: ['', [Validators.required, Validators.minLength(18)]],
             email: ['', [Validators.required, Validators.email]],
-            password: ['', Validators.required, Validators.minLength(6)],
+            password: ['', [Validators.required, Validators.minLength(6)]],
             passwordConfirm: ['', [Validators.required, confirmPasswordValidator]]
+            
         });
     
 
@@ -123,6 +124,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
     registro() {
         this.user = this.registerForm.value;
         console.log(this.user);
+        console.log(this.registerForm);
         this._splash.show();
         this._auth.registro(this.user).subscribe((e: any) => {
             this._splash.hide();
