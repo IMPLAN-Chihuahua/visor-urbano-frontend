@@ -37,6 +37,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
     hover5:boolean = false;
     hover6:boolean = false;
     routeAnterior='';
+    disabled = false;
 
 
     // Private
@@ -87,13 +88,14 @@ export class RegisterComponent implements OnInit, OnDestroy {
         this.registerForm = this._formBuilder.group({
             nombre: ['', Validators.required],
             apellidoP: ['', Validators.required],
-            apellidoM: ['',],
-            celular: ['', [Validators.required, Validators.minLength(6)]],
+            apellidoM: ['', Validators.required],
+            celular: ['', [Validators.required, Validators.minLength(10)]],
             curp: ['', [Validators.required, Validators.minLength(18)]],
             email: ['', [Validators.required, Validators.email]],
             password: ['', Validators.required, Validators.minLength(6)],
             passwordConfirm: ['', [Validators.required, confirmPasswordValidator]]
         });
+    
 
         // Update the validity of the 'passwordConfirm' field
         // when the 'password' field changes
@@ -141,6 +143,8 @@ export class RegisterComponent implements OnInit, OnDestroy {
     openDialogAvisos(){
         this.dialog.open(DialogAvisosPrivacidadComponent);
       }
+
+    
 }
 
 /**
