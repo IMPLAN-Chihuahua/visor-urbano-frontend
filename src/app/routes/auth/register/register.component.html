@@ -139,7 +139,7 @@
                         <a (click)="openDialogAvisos()"> aviso de privacidad</a>
                     </div>
 
-                    <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="registro()" [disabled]="!registerForm.valid" [disabled]="!confirmed.checked">
+                    <button mat-raised-button color="accent" class="submit-button" aria-label="CREATE AN ACCOUNT" (click)="registro()"  [disabled]="!this.registerForm.valid || !this.confirmed.checked">
                     Crear mi cuenta
                 </button>
 
