@@ -375,9 +375,19 @@ export class TramiteComponent implements OnInit {
           }
 
         } else {
-
+             
+          var required = Validators.required;           
           if (field.type == "input" && field.description_rec == '|+|') {
-            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
+            
+            var maximo_char =999999999;
+            var minimo_char = 0;
+          
+            if (field.name.indexOf('cp_') > -1)
+            {
+              maximo_char = 5;
+              minimo_char = 5;
+            }
+            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'),Validators.maxLength(maximo_char),,Validators.minLength(minimo_char)]));
           } else {
             baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')));
           }
