@@ -6,6 +6,8 @@ import { AuthService } from '../../../core/authentication/auth.service';
 import { throwError } from 'rxjs';
 import {ActivatedRoute} from '@angular/router';
 import { Router } from '@angular/router';
+import Swal from 'sweetalert2';
+
 
 
 
@@ -75,12 +77,19 @@ export class ChangePasswordComponent implements OnInit {
   onSubmit(){
     this.authService.resetPassword(this.changePasswordForm.value).subscribe(
       result => {
-       // this.successMsg = result;
+        Swal.fire({
+          title: '¡Éxito!',
+          text: 'Contraseña recuperada con ¡Éxito!',
+          icon: 'success',
+          confirmButtonText: 'Ok'
+        });
+        this.router.navigateByUrl('/login');
 
-        alert('Password has been updated');
-        this.router.navigateByUrl('/auth/login');
+        //this.router.navigateByUrl('/login');
 
       },
+
+      
       error => {
        this.errors = error.error.message;
 
