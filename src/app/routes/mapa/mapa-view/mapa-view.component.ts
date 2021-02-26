@@ -1,3 +1,4 @@
+
 import {Component, ElementRef, Input, OnInit, ViewChild, ViewChildren, QueryList} from '@angular/core';
 import {FormControl} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
@@ -1221,3 +1222,4 @@ export class MapaViewComponent implements OnInit {
         return this.mapasBase.filter(option => option.label.toLowerCase().indexOf(filterValue) === 0);
     }
 }
+
