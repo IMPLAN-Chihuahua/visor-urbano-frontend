@@ -85,6 +85,11 @@ export class DetalleComponent implements OnInit {
           text: '¡Actualizado correctamente!',
           icon: 'success',
           confirmButtonText: 'Ok'
+        }).then((result) => {
+          // Read more about isConfirmed, isDenied below 
+          if (result.isConfirmed) {
+            this._route.navigate(['/tramites']);
+          }
         });
       })
   }
