@@ -117,8 +117,7 @@ export class RevisionComponent implements OnInit {
       this._revision.uploadDataRevision(this.folio, this.formRevision.value).subscribe(r => {
         this._splash.hide();
         Swal.fire({
-          title: 'Finalizado!',
-          text:'Resolución guardada.',
+          title: 'Resolución guardada',
           icon: 'success',
           confirmButtonText: 'Continuar'
         }).then(e=>{

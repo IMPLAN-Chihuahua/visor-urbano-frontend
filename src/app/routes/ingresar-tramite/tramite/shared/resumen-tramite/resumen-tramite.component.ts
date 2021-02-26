@@ -100,7 +100,8 @@ export class ResumenTramiteComponent implements OnInit {
         
         }
         this.curp = curp_persona.toUpperCase();
-        this.cadena=`Nombre|=|${nombre_persona.toUpperCase()} |+|Tramite|=|${this.folio}|+|Actividad|=|${this.infoTramite.codigo_scian}|+|RFC|=|SDASDADSA|+|CURP|=|${curp_persona.toUpperCase()}` ;
+        const fechaC = new Date();
+        this.cadena=`Nombre|=|${nombre_persona.toUpperCase()} |+|Tramite|=|${this.folio}|+|Actividad|=|${this.infoTramite.codigo_scian}|+|RFC|=|SDASDADSA|+|CURP|=|${curp_persona.toUpperCase()}|+|FECHA|=|${fechaC.getDate()}-${fechaC.getMonth()}-${fechaC.getFullYear()} ${fechaC.getHours()}:${fechaC.getMinutes()}`;
         this.cadenaAfirmar.emit({
           cadena:this.cadena,
           curp:this.curp

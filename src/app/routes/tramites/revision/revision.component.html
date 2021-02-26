@@ -23,8 +23,10 @@
     <div class="content p-24" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
 
 
-        <visor-resumen-revision *ngIf="folio!=''" [folio]="folio" [necesitaCadena]="false" [role]="role">
-        </visor-resumen-revision>
+        <!-- <visor-resumen-revision *ngIf="folio!=''" [folio]="folio" [necesitaCadena]="false" [role]="role">
+        </visor-resumen-revision> -->
+        <visor-resumen-tramite *ngIf="folio!=''" [folio]="folio" [necesitaCadena]="false"></visor-resumen-tramite>
+
         <!-- Resoluciones atras  -->
         <div class="cuerpo" *ngIf="role==4">
             <div id="resoluciones_dependencias" class="mt-24" *ngIf="dataSolventacion.length>0"

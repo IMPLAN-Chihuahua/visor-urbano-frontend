@@ -41,7 +41,7 @@ export class DetalleComponent implements OnInit {
   loader_pdf    = true;
   loadingCampos = true;
   campos_dinamicos: [];
-  campos_notificacione: [];
+  campos_notificacione: any[];
   consultaPDF    = '';
   consultaPDFs   = '';
   cadena         = '';
