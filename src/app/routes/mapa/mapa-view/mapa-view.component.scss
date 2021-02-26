@@ -175,13 +175,11 @@ mat-label.truncate-text {
 .capas {
     max-height: 530px;
     max-width: 400px;
-    min-width: 400px;
     position: fixed;
     z-index: 5;
     background-color: #7EDD76;
-    right: 7px;
+    right: 4px;
     top: 200px;
-    z-index: 2;
     border-radius: 25px;
     display: flex;
     flex-direction: row;
@@ -195,7 +193,7 @@ mat-label.truncate-text {
         display: block;
         text-align: center;*/
         /* width: 25% !important; */
-        width: 40px;
+        width: 43px;
         height: 100%;
         padding: 0;
         margin-right: 4px;
@@ -213,7 +211,7 @@ mat-label.truncate-text {
     .capas-content {
         width: 75%;
         height: 100%;
-        //padding: 15px;
+
     }
 }
 
