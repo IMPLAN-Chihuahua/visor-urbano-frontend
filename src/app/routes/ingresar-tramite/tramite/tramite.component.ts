@@ -394,7 +394,7 @@ export class TramiteComponent implements OnInit {
                 minimo_char = 12;
               }
               if (field.name.indexOf('correo') > -1) {
-                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.email]));
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [,Validators.required,Validators.email]));
               }else{
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'),Validators.maxLength(maximo_char),Validators.minLength(minimo_char)]));
               }
