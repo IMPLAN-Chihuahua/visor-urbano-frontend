@@ -498,8 +498,8 @@ export class TramiteComponent implements OnInit {
                 minimo_char = 5;
               }
               if (field.name.indexOf('curp') > -1) {
-                  maximo_char = 14;
-                  minimo_char = 14;
+                  maximo_char = 18;
+                  minimo_char = 18;
               }
               if (field.name.indexOf('rfc') > -1) {
                 maximo_char = 13;
