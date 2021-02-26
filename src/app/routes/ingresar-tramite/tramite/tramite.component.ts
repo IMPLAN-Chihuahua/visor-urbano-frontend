@@ -51,6 +51,11 @@ export class TramiteComponent implements OnInit {
   croppedImage: any    = {};
   campos: string[]     = [];
   camposFile: string[] = [];
+  camposLabel = [];
+  camposLabel2 = [];
+  camposLabel3 = [];
+  camposLabel4 = [];
+  mensaje = '';
   constructor(private HttpClient: HttpClient,
     private fb: FormBuilder,
     private fb4: FormBuilder,
@@ -240,14 +245,93 @@ export class TramiteComponent implements OnInit {
     return formData;
   }
 
+  
+  getErrosForm(form){
+    this.mensaje = '';
+    for (let property1 in form) {
+          if(!form[property1].valid){
+            
+            if(form[property1].errors.required != undefined){
+              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ this.camposLabel[property1] + ' es requerido</li>';
+            }else{
+              console.log(form[property1].errors);
+              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel[property1] + ' no cumple con la longitud legal</li>';
+              }
+              if(form[property1].errors.email != undefined   ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel[property1] + ' no es valido</li>';
+              }
+            }
+          }
+      }   
+  }
+  getErrosForm2(form){
+    this.mensaje = '';
+    for (let property1 in form) {
+          if(!form[property1].valid){
+            
+            if(form[property1].errors.required != undefined){
+              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ this.camposLabel2[property1] + ' es requerido</li>';
+            }else{
+              console.log(form[property1].errors);
+              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel2[property1] + ' no cumple con la longitud legal</li>';
+              }
+              if(form[property1].errors.email != undefined   ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel2[property1] + ' no es valido</li>';
+              }
+            }
+          }
+      }   
+  }
+  getErrosForm3(form){
+    this.mensaje = '';
+    for (let property1 in form) {
+          if(!form[property1].valid){
+            
+            if(form[property1].errors.required != undefined){
+              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ this.camposLabel3[property1] + ' es requerido</li>';
+            }else{
+              console.log(form[property1].errors);
+              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel3[property1] + ' no cumple con la longitud legal</li>';
+              }
+              if(form[property1].errors.email != undefined   ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel3[property1] + ' no es valido</li>';
+              }
+            }
+          }
+      }   
+  }
+  getErrosForm4(form){
+    this.mensaje = '';
+    for (let property1 in form) {
+          if(!form[property1].valid){
+  
+            if(form[property1].errors.required != undefined){
+              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ this.camposLabel4[property1] + ' es requerido</li>';
+            }else{
+              console.log(form[property1].errors);
+              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel4[property1] + ' no cumple con la longitud legal</li>';
+              }
+              if(form[property1].errors.email != undefined   ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel4[property1] + ' no es valido</li>';
+              }
+            }
+          }
+      }   
+  }
   Submit(step, event): void {
     this.splash.show();
     event.preventDefault();
     var filter_form = null;
     var valido      = false
     if (step == 1) {
+      
       filter_form   = this.filterForm.value;
       valido        =  this.filterForm.valid;
+      this.getErrosForm(this.filterForm.controls);
       const propOwn = Object.getOwnPropertyNames(this.filterForm.value);
     
       if (this.step1_propietarios) {
@@ -257,11 +341,15 @@ export class TramiteComponent implements OnInit {
     }
     if (step == 2) {
       filter_form   = this.filterForm_step2.value;
+      console.log(this.filterForm_step2);
       const propOwn = Object.getOwnPropertyNames(this.filterForm_step2.value);
       valido        = this.filterForm_step2.valid;
      
+     
+      this.getErrosForm(this.filterForm_step2.controls);
+     
       if (!valido && propOwn.length == 1) {
-      
+         console.log('entra');        
         for (var prop in this.filterForm_step2.value) {
           if (this.filterForm_step2.value[prop] == '') {
           }else{
@@ -274,11 +362,14 @@ export class TramiteComponent implements OnInit {
     }
     if (step == 3) {
       filter_form      = this.filterForm_step3.value;
+      this.getErrosForm(this.filterForm_step3.controls);
+    
       valido           = this.filterForm_step3.valid;
       this.step_actual = 3;
     }
     if (step == 4) {
       filter_form      = this.filterForm_step4.value;
+      this.getErrosForm(this.filterForm_step4.controls);
       valido           = this.filterForm_step4.valid;
       this.step_actual = 4;
     }
@@ -322,7 +413,10 @@ export class TramiteComponent implements OnInit {
       this.splash.hide();
       Swal.fire({
         title: 'Error!',
-        text: 'No se puede dejar este campo en blanco',
+       // html:'<ul style="">'+this.mensaje+'</ul>',
+     
+        /**/
+      html:'<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">'+this.mensaje+'</ul>',
         icon: 'error',
         confirmButtonText: 'Ok'
       });
@@ -355,10 +449,23 @@ export class TramiteComponent implements OnInit {
     } else {
       baseForm = this.fb.group({});
     }
+   
 
     this.camposDinamicos.forEach((field: any) => {
       var disabled = false;
-
+      if (step == 2) {
+          this.camposLabel2[field.name] = field.description;
+      }
+      if (step == 3) {
+        this.camposLabel3[field.name] = field.description;
+    }
+    if (step == 4) {
+      this.camposLabel4[field.name] = field.description;
+    }
+    if (step == 1) {
+      this.camposLabel[field.name] = field.description;
+    }
+     
       if (step == field.step) {
         if (field.tipo_tramite == "consulta" || field.tipo_tramite == "consulta_requisitos") {
           disabled = true;
@@ -368,15 +475,16 @@ export class TramiteComponent implements OnInit {
         if (field.type == "file") {
 
           if (field.value == null) {
-            console.log('Entra Aqui', field.id);
+          
             baseForm.addControl(field.name, new FormControl('', [Validators.required]));
           } else {
             baseForm.addControl(field.name, new FormControl('', null));
           }
 
         } else {
-             
-          var required   = Validators.required;           
+      
+          var required   = Validators.required;     
+
           if (field.type == "input" && field.description_rec == '|+|') {
             var maximo_char = 999999999;
             var minimo_char = 0;
@@ -462,18 +570,15 @@ export class TramiteComponent implements OnInit {
     this.isExpanded4 = max4;
   }
 
-
   validarIngreso() {
     const formData = new FormData();
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     formData.append("folio", folio);
     this._campoDinamico.validarIngreso(formData).subscribe(
       (res: any) => {
-
         if (res['step_uno'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1) {
           this.formCompleted = true;
         }
-
         this.extandex(res['step_actual']);
       },
       error => {
