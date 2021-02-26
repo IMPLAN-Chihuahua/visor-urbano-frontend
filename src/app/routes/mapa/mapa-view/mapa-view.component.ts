@@ -351,6 +351,12 @@ export class MapaViewComponent implements OnInit {
     herramientaSeleccionada(event): void {
         this.herramientaActiva = event
         console.log(event)
+        if (this.herramientaActiva === 'analisis-comercial' && this.mapZoom < 15) {
+            this.mapZoom = 15
+        }
+        if (this.herramientaActiva === 'herramientas-seleccion' && this.mapZoom < 18) {
+            this.mapZoom = 18
+        }
     }
 
     setNuevoPoligonoID(id): void {
