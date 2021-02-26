@@ -1,4 +1,3 @@
-
 import {Component, ElementRef, Input, OnInit, ViewChild, ViewChildren, QueryList} from '@angular/core';
 import {FormControl} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
@@ -198,7 +197,7 @@ export class MapaViewComponent implements OnInit {
                             if (mun.properties.id !== this.municipio.id) {
                                 this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
                                 this.municipioId = mun.properties.id
-                                this.municipioSelected()
+                                this.municipioSelected(false)
                             }
                         }
                     });
@@ -242,7 +241,7 @@ export class MapaViewComponent implements OnInit {
                     this.idActualIngresado = this.idActualIngresado.replace(/-/g, " ")
                     let i = FuseUtils.filterArrayByString(this.municipios, this.idActualIngresado);
                     this.municipio = i[0];
-                    this.municipioSelected();
+                    this.municipioSelected(true);
                 }
             },
             error => {
@@ -352,6 +351,12 @@ export class MapaViewComponent implements OnInit {
     herramientaSeleccionada(event): void {
         this.herramientaActiva = event
         console.log(event)
+        if (this.herramientaActiva === 'analisis-comercial' && this.mapZoom < 15) {
+            this.mapZoom = 15
+        }
+        if (this.herramientaActiva === 'herramientas-seleccion' && this.mapZoom < 18) {
+            this.mapZoom = 18
+        }
     }
 
     setNuevoPoligonoID(id): void {
@@ -488,7 +493,6 @@ export class MapaViewComponent implements OnInit {
 
     formatArea(polygon) {
         let area = ol.Sphere.getArea(polygon, {projection: ol.proj.get('EPSG:4326')});
-        ;
         let output;
         if (area > 1000) {
             output = Math.round((area / 1000) * 100) / 100 + ' ' + 'km<sup>2</sup>';
@@ -645,8 +649,7 @@ export class MapaViewComponent implements OnInit {
         this.limpiarMapa()
     }
 
-    municipioSelected(): void {
-
+    municipioSelected(pan): void {
         this.limpiarMapa()
 
         this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
@@ -668,13 +671,13 @@ export class MapaViewComponent implements OnInit {
 
         this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
-                let ajustar: boolean = true
-                this.municipioCoords.length > 0 ? ajustar = false : ajustar = true
+                console.log("response", response)
+                console.log("pan", pan)
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
-                if (ajustar) {
+                if (pan) {
                     const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
                     setTimeout(() => {
                         this.aolview.instance.fit(extent, {duration: 500});
@@ -887,7 +890,7 @@ export class MapaViewComponent implements OnInit {
                         nombre: response.features[0].properties.nombre
                     }
                     this.municipioId = response.features[0].properties.id
-                    this.municipioSelected()
+                    this.municipioSelected(true)
                 }
             });
         }
@@ -1029,14 +1032,6 @@ export class MapaViewComponent implements OnInit {
         console.log("medirDistanciaTerminado", event)
     }
 
-    medirAreaTerminado(event): void {
-        console.log("medirAreaTerminado", event)
-    }
-
-    medirDistanciaIniciado(event): void {
-        console.log("medirDistanciaIniciado", event)
-    }
-
     medirAreaIniciado(event): void {
         console.log("medirAreaIniciado", event)
     }
@@ -1049,14 +1044,15 @@ export class MapaViewComponent implements OnInit {
         const denuebaseurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=`
         const municipiosbaseurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&outputFormat=application/json&cql_filter=`
 
-        if (this.aolInteraction === 'dibujar_analisis_rectangulo' || this.aolInteraction === 'dibujar_analisis_poligono') {
+        if (this.aolInteraction === 'dibujar_analisis_caja' || this.aolInteraction === 'dibujar_analisis_poligono') {
             const dibujoCoordenadas = event.feature.getGeometry().getCoordinates()
             const extent = event.feature.getGeometry().getExtent()
-            const area = event.feature.getGeometry().getArea()
+            const area = (event.feature.getGeometry().transform('EPSG:4326', 'EPSG:3857').getArea() / 1000).toFixed(2) + ' km';
             const dibujoCoordenadas32613 = [];
             dibujoCoordenadas[0].forEach(val => {
                 dibujoCoordenadas32613.push(proj4('EPSG:4326', 'EPSG:32613', val));
             });
+
             const poligono32613 = 'POLYGON (' +
                 [dibujoCoordenadas32613].map((ring) => {
                     return '(' + ring.map((p) => {
@@ -1082,21 +1078,6 @@ export class MapaViewComponent implements OnInit {
                         });
                     }, 300);
                 })
-
-                this.apivujService.getWFSFeature(municipiosbaseurl + `INTERSECTS(geom, ${poligono32613})`).subscribe(munres => {
-                    let municipios = []
-                    munres.features.forEach(mun => municipios.push(mun.properties.nombre))
-                    let municipios64 = btoa(municipios.join("|"))
-                    setTimeout(() => {
-                        this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
-                        const minimapaurl = `${environment.SERVER_ORIGIN_GEO_SERVER}/wms?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:denue&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles&cql_filter=INCLUDE;INCLUDE;${cqlFilter}&BBOX=${extent[1]},${extent[0]},${extent[3]},${extent[2]}`
-                        // console.log(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`);
-                        this.router.navigate([]).then(result => {
-                            window.open(`${environment.SERVER_ORIGIN}comercial/${btoa(wfsurl)}/${btoa(minimapaurl)}/${municipios64}/${btoa(area)}/${btoa(this.nombresGirosSeleccionados.join("|"))}`, '_blank');
-                        });
-                        //window.open();
-                    }, 300);
-                })
             }, error => {
                 // nada
             });
@@ -1108,7 +1089,7 @@ export class MapaViewComponent implements OnInit {
             const centro4326 = proj4('EPSG:4326', 'EPSG:32613', circulo.getCenter())
             circulo.transform('EPSG:4326', 'EPSG:3857');
             const radio = circulo.getRadius()
-            const area = (3.1416 * (radio) * (radio)).toFixed(2);
+            const area = ((3.1416 * (radio) * (radio)) / 1000).toFixed(2) + ' km';
             let poligonocirculo32613 = []
             poligonocirculo.getCoordinates()[0].forEach(val => {
                 poligonocirculo32613.push(proj4('EPSG:4326', 'EPSG:32613', val))
