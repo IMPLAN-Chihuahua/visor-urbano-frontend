@@ -54,6 +54,4 @@ export class SidebarComponent implements OnInit {
         this.herramientaActivaSeleccionada.emit(value);
         console.log("value", value)
     }
-
-
 }
