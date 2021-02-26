@@ -30,7 +30,7 @@
                 {{ option.nombre }}
             </mat-option>
         </mat-autocomplete>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white; cursor: pointer;" matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
             <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg" />
         </mat-icon>
 
@@ -39,7 +39,7 @@
 <div class="search-wrapper2" *ngIf="!direccionInput" @animate [@slideInLeft]="direccionInput">
     <div class="search2" fxLayout="row" fxLayoutAlign="start center">
         <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'" [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)" />
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white" (click)="ubicar_domicilio(buscar_domicilio)">
+        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white; cursor: pointer;" matTooltip="Ingresa el domicilio" (click)="ubicar_domicilio(buscar_domicilio)" >
             <img class="" src="./assets/icons/visor/Ico_busqueda.svg" />
         </mat-icon>
     </div>
