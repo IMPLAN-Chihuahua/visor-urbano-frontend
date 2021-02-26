@@ -248,7 +248,10 @@ export class TramiteComponent implements OnInit {
   
   getErrosForm(form){
     this.mensaje = '';
+    console.log(form);
     for (let property1 in form) {
+      console.log(form[property1].status);
+      if(form[property1].status != 'DISABLED'){
           if(!form[property1].valid){
             
             if(form[property1].errors.required != undefined){
@@ -263,6 +266,7 @@ export class TramiteComponent implements OnInit {
               }
             }
           }
+        }
       }   
   }
   getErrosForm2(form){
@@ -331,11 +335,12 @@ export class TramiteComponent implements OnInit {
       
       filter_form   = this.filterForm.value;
       valido        =  this.filterForm.valid;
+      
       this.getErrosForm(this.filterForm.controls);
       const propOwn = Object.getOwnPropertyNames(this.filterForm.value);
     
       if (this.step1_propietarios) {
-        valido = true;
+         valido = true;
       }
       this.step_actual = 1;
     }
@@ -412,12 +417,12 @@ export class TramiteComponent implements OnInit {
     } else {
       this.splash.hide();
       Swal.fire({
-        title: 'Error!',
+        title: 'Ups!',
        // html:'<ul style="">'+this.mensaje+'</ul>',
      
         /**/
       html:'<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">'+this.mensaje+'</ul>',
-        icon: 'error',
+        icon: 'warning',
         confirmButtonText: 'Ok'
       });
 
@@ -449,14 +454,13 @@ export class TramiteComponent implements OnInit {
     } else {
       baseForm = this.fb.group({});
     }
-   
-
+  
     this.camposDinamicos.forEach((field: any) => {
       var disabled = false;
-      if (step == 2) {
+    if (step == 2) {
           this.camposLabel2[field.name] = field.description;
-      }
-      if (step == 3) {
+    }
+    if (step == 3) {
         this.camposLabel3[field.name] = field.description;
     }
     if (step == 4) {
