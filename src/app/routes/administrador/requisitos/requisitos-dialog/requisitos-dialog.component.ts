@@ -136,7 +136,6 @@ export class RequisitosDialogComponent implements OnInit {
             step: [this.modelRequsito.step, Validators.required],
             description_rec: [
                 this.modelRequsito.description_rec,
-                Validators.required,
             ],
             check_dependencia: [false],
             propiedad_condicion: [this.propiedad_condicion || '0'],
@@ -272,9 +271,19 @@ export class RequisitosDialogComponent implements OnInit {
     
     //    console.log(this.requisitoForm);
         let form = this.requisitoForm.value;
+        this.errors = [];
+         console.log(form);
+         if(!form.description)this.errors.push( "Se debe agregar el título del requisito o información a requerir");
+         if(!form.type)this.errors.push("Se debe seleccionar el documento o información a requerir");
+         if(!form.step)this.errors.push("Se debe seleccionar el requisito relacionado");
+         if(!form.tipo_tramite)this.errors.push("Se debe seleccionar requisito o información en dónde se solicitará");
+         if(!form.requerido)this.errors.push("Se debe seleccionar Cuándo se requiere");
+
+         if(this.errors.length == 0){
+        
         //let idn = typeof this._data.requisito.id == 'undefined'  ?  0:this._data.requisito.id;
         let data = {
-            
+   
             name: "",
             type: "",
             description: "",
@@ -295,9 +304,8 @@ export class RequisitosDialogComponent implements OnInit {
         if(this._data.action == "edit"){
             data['id'] = this._data.requisito.id;
         }
-        this.errors = [];
-        if(!form.description)this.errors.push( "Se debe agregar el título del requisito o información a requerir");
-        if(!form.type)this.errors.push( "Se debe seleccionar el documento o información a requerir");
+     
+   
         // if(!form.description_rec)this.errors.push( "Se debe agregar la descripción del requisito");
         if (form.type == "select" || form.type == "opciones") {
             if (form.opciones.length > 2) {
@@ -328,6 +336,10 @@ export class RequisitosDialogComponent implements OnInit {
                 50
             );
             return;
+        }
+    
+        if(form.description_rec == null){
+          form.description_rec = '';
         }
         
         data.name = FuseUtils.getCleanedString(form.description).replace(/ /gi,"")+"visor"+`${new Date().getHours()}`;
@@ -431,6 +443,8 @@ export class RequisitosDialogComponent implements OnInit {
           console.log(data);
             this.saveRequisito(data);
         }
+      
+      }
     }
 
     get opciones() {

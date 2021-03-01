@@ -10,7 +10,6 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 import { environment } from '@env/environment';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 @Component({
-
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
   styleUrls: ['./tramite.component.scss', '../formulario-vu.scss']
@@ -167,7 +166,6 @@ export class TramiteComponent implements OnInit {
           case HttpEventType.Sent:
             break;
           case HttpEventType.ResponseHeader:
-
             break;
           case HttpEventType.UploadProgress:
             this.progress   = Math.round(event.loaded * 1000 / event.total);
@@ -179,8 +177,6 @@ export class TramiteComponent implements OnInit {
               this.progress   = 0;
               this.mostrarbar = null;
             }, 1500);
-
-
         }
       }),
       catchError((error: HttpErrorResponse) => {
@@ -208,14 +204,12 @@ export class TramiteComponent implements OnInit {
     this.getCamposDinamicos();
   }
   buildFormData(formData, data, parentKey) {
-
     if (data && typeof data === 'object' && !(data instanceof Date) && !(data instanceof File)) {
       Object.keys(data).forEach(key => {
         this.buildFormData(formData, data[key], parentKey ? `${parentKey}[${key}]` : key);
       });
     } else {
       const value = data == null ? '' : data;
-
       formData.append(parentKey, value);
     }
   }
@@ -229,7 +223,6 @@ export class TramiteComponent implements OnInit {
     if (object[key] != null) {
       formData.append(key, object[key]);
     }
-
     return formData;
   }, new FormData());
 
@@ -246,86 +239,28 @@ export class TramiteComponent implements OnInit {
   }
 
   
-  getErrosForm(form){
+  getErrosForm(form,camposLabel){
     this.mensaje = '';
-    console.log(form);
     for (let property1 in form) {
-      console.log(form[property1].status);
       if(form[property1].status != 'DISABLED'){
           if(!form[property1].valid){
             
             if(form[property1].errors.required != undefined){
-              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ this.camposLabel[property1] + ' es requerido</li>';
+              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ camposLabel[property1] + ' es requerido</li>';
             }else{
-              console.log(form[property1].errors);
+          
               if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel[property1] + ' no cumple con la longitud legal</li>';
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' no cumple con la longitud legal</li>';
               }
               if(form[property1].errors.email != undefined   ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel[property1] + ' no es valido</li>';
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' no es valido</li>';
               }
             }
           }
         }
       }   
   }
-  getErrosForm2(form){
-    this.mensaje = '';
-    for (let property1 in form) {
-          if(!form[property1].valid){
-            
-            if(form[property1].errors.required != undefined){
-              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ this.camposLabel2[property1] + ' es requerido</li>';
-            }else{
-              console.log(form[property1].errors);
-              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel2[property1] + ' no cumple con la longitud legal</li>';
-              }
-              if(form[property1].errors.email != undefined   ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel2[property1] + ' no es valido</li>';
-              }
-            }
-          }
-      }   
-  }
-  getErrosForm3(form){
-    this.mensaje = '';
-    for (let property1 in form) {
-          if(!form[property1].valid){
-            
-            if(form[property1].errors.required != undefined){
-              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ this.camposLabel3[property1] + ' es requerido</li>';
-            }else{
-              console.log(form[property1].errors);
-              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel3[property1] + ' no cumple con la longitud legal</li>';
-              }
-              if(form[property1].errors.email != undefined   ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel3[property1] + ' no es valido</li>';
-              }
-            }
-          }
-      }   
-  }
-  getErrosForm4(form){
-    this.mensaje = '';
-    for (let property1 in form) {
-          if(!form[property1].valid){
-  
-            if(form[property1].errors.required != undefined){
-              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ this.camposLabel4[property1] + ' es requerido</li>';
-            }else{
-              console.log(form[property1].errors);
-              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel4[property1] + ' no cumple con la longitud legal</li>';
-              }
-              if(form[property1].errors.email != undefined   ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ this.camposLabel4[property1] + ' no es valido</li>';
-              }
-            }
-          }
-      }   
-  }
+
   Submit(step, event): void {
     this.splash.show();
     event.preventDefault();
@@ -335,8 +270,7 @@ export class TramiteComponent implements OnInit {
       
       filter_form   = this.filterForm.value;
       valido        =  this.filterForm.valid;
-      
-      this.getErrosForm(this.filterForm.controls);
+      this.getErrosForm(this.filterForm.controls,this.camposLabel);
       const propOwn = Object.getOwnPropertyNames(this.filterForm.value);
     
       if (this.step1_propietarios) {
@@ -346,19 +280,17 @@ export class TramiteComponent implements OnInit {
     }
     if (step == 2) {
       filter_form   = this.filterForm_step2.value;
-      console.log(this.filterForm_step2);
+   
       const propOwn = Object.getOwnPropertyNames(this.filterForm_step2.value);
       valido        = this.filterForm_step2.valid;
      
      
-      this.getErrosForm(this.filterForm_step2.controls);
+      this.getErrosForm(this.filterForm_step2.controls,this.camposLabel2);
      
       if (!valido && propOwn.length == 1) {
-         console.log('entra');        
         for (var prop in this.filterForm_step2.value) {
           if (this.filterForm_step2.value[prop] == '') {
           }else{
-            console.log(this.filterForm_step2.value[prop]);
             valido = true;
           }   
         }
@@ -367,14 +299,14 @@ export class TramiteComponent implements OnInit {
     }
     if (step == 3) {
       filter_form      = this.filterForm_step3.value;
-      this.getErrosForm(this.filterForm_step3.controls);
+      this.getErrosForm(this.filterForm_step3.controls,this.camposLabel3);
     
       valido           = this.filterForm_step3.valid;
       this.step_actual = 3;
     }
     if (step == 4) {
       filter_form      = this.filterForm_step4.value;
-      this.getErrosForm(this.filterForm_step4.controls);
+      this.getErrosForm(this.filterForm_step4.controls,this.camposLabel4);
       valido           = this.filterForm_step4.valid;
       this.step_actual = 4;
     }
@@ -490,8 +422,8 @@ export class TramiteComponent implements OnInit {
           var required   = Validators.required;     
 
           if (field.type == "input" && field.description_rec == '|+|') {
-            var maximo_char = 999999999;
-            var minimo_char = 0;
+              var maximo_char = 999999999;
+              var minimo_char = 0;
         
               if (field.name.indexOf('cp_') > -1){
                 maximo_char = 5;

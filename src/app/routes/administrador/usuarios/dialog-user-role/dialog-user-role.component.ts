@@ -60,7 +60,9 @@ export class DialogUserRoleComponent implements OnInit {
           }).then((result) => {
             // Read more about isConfirmed, isDenied below 
             if (result.isConfirmed) {
-              this._document.defaultView.location.reload();
+            //  this._document.defaultView.location.reload();
+            
+            this.matDialogRef.close('!');
             }
         });
           
