@@ -83,7 +83,7 @@
                             <mat-icon class="secondary-text" matSuffix>fingerprint</mat-icon>
 
                             <mat-error *ngIf="registerForm.get('curp').hasError('required')">
-                                CURP requerido 
+                                CURP es requerido 
                             </mat-error>
                             <mat-error *ngIf="registerForm.get('curp').hasError('maxlength')">
                                 
@@ -92,17 +92,17 @@
                         </mat-form-field>
 
                         <mat-form-field appearance="outline" fxFlex="100" (focusin)="hover4=true" (focusout)="hover4=false">
-                            <mat-label>Email</mat-label>
+                            <mat-label>Correo electrónico</mat-label>
                             <input matInput formControlName="email">
                             <mat-icon class="secondary-text" matSuffix>
                                 <img *ngIf="hover4==true" src="assets/images/icons/ico_mail_active.svg" />
                                 <img *ngIf="hover4==false" src="assets/images/icons/ico_mail.svg" />
                             </mat-icon>
                             <mat-error *ngIf="registerForm.get('email').hasError('required')">
-                                Email is required
+                               Correo electrónico es requerido
                             </mat-error>
                             <mat-error *ngIf="registerForm.get('email').hasError('email')">
-                                Please enter a valid email address
+                               Ingresa un correo electrónico valido
                             </mat-error>
                         </mat-form-field>
 
