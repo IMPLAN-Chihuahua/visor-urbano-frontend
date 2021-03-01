@@ -144,6 +144,7 @@ export class UsuariosListComponent implements OnInit {
       });
       this.dialogRef.afterClosed()
           .subscribe(response => {
+            this.getData();
               if ( !response )
               {
                   return;
