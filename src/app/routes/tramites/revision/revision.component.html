@@ -58,34 +58,72 @@
         </div>
         <!-- Solventaciones  -->
         <div class="cuerpo">
-
-
-            <div id="solventacion" class="mt-24" *ngIf="dataSolventacion.length>0"
-                style="margin: auto; display: block;">
-
+        
+            <div id="solventacion" class="mt-24" *ngIf="dataSolventacion.length>0" style="margin: auto; display: block;">
+        
                 <div class="informacion" fxLayout="row">
                     <img class="icon" src="assets/icons/visor/ico_help.svg" />
-                    <h3>Solventaciónes </h3>
+                    <h3>Requerimientos </h3>
                 </div>
                 <div class="p-24">
-                    <mat-list>
-                        <mat-list-item *ngFor="let resolucionR of dataSolventacion">
-                            <div>
-
-                                <h3 matLine>
-                                    <mat-icon matListIcon>person</mat-icon> {{resolucionR.rolename}} revisor
-                                </h3>
-                                <p matLine>
-                                    <span *ngIf="resolucionR.archivos"> Archivos ciudadano: <a
-                                            href="{{resolucionR.archivos}}" target="_blank"
-                                            rel="noopener noreferrer">Ver </a> </span>
-                                    <span *ngIf="!resolucionR.archivos"> Aun sin solventar </span>
-                                </p>
-                            </div>
-                        </mat-list-item>
-                    </mat-list>
+                    <table mat-table #table id="tableSolv" [dataSource]="dataSolventacion">
+                        <ng-container matColumnDef="column">
+                            <th mat-header-cell *matHeaderCellDef> Usuario </th>
+                            <td mat-cell *matCellDef="let row"> {{row.rolename}} Revisor</td>
+                        </ng-container>
+                        <ng-container matColumnDef="column2">
+                            <th mat-header-cell *matHeaderCellDef> Resolución </th>
+                            <td mat-cell *matCellDef="let row"> {{row.comentario}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="column3">
+                            <th mat-header-cell *matHeaderCellDef> Archivos </th>
+                            <td mat-cell *matCellDef="let row"> 
+                                <div *ngIf="row.archivos; else elseTemp">
+                                    <div *ngIf="row.archivos.includes('|')">
+                                        <br>
+                                        <li *ngFor="let item of row.archivos.split('|'); let i=index">
+                                            <a href="{{item}}" target="_blank" rel="noopener noreferrer">Ver  archivo {{i+1}}</a>
+                                        </li>
+                                    </div>
+                                    <div *ngIf="!row.archivos.includes('|')">
+                                        <br>
+                                        <li *ngFor="let item of row.archivos.split('|'); let i=index">
+                                            <a href="{{row.archivos}}" target="_blank" rel="noopener noreferrer">Ver archivo</a>
+                                        </li>
+                                    </div>
+                                </div>
+                                <ng-template #elseTemp>
+                                    Sin solventar 
+                                </ng-template>
+                                
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="['column','column2','column3']"></tr>
+                        <tr mat-row *matRowDef="let row; columns: ['column','column2','column3'];" ></tr>
+                    </table>
+                    <!-- <table matSort class="mat-elevation-z8">
+                        <tr>
+                          <th mat-sort-header="Usuario">Usuario</th>
+                          <th mat-sort-header="Resolucion">Resolución</th>
+                          <th mat-sort-header="Archivos">Archivos</th>
+                        </tr>
+                      
+                        <tr *ngFor="let resolucionR of dataSolventacion">
+                          <td>{{resolucionR.rolename}} revisor</td>
+                          <td>{{resolucionR.comentario}}</td>
+                          <td><div *ngIf="resolucionR.archivos.includes('|')">
+                            <br>
+                            <li *ngFor="let item of resolucionR.archivos.split('|'); let i=index">
+                                <a href="{{item}}" target="_blank" rel="noopener noreferrer">Ver
+                                    archivo {{i+1}}</a>
+                            </li>
+                        </div>
+                    </td>
+                        </tr>
+                      </table> -->
+                    
                 </div>
-
+        
             </div>
         </div>
         <div class="cuerpo">
