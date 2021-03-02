@@ -51,6 +51,8 @@ export class DetalleComponent implements OnInit {
   cartaResponsivaUp = '';
   files = null;
   progressFiles = false;
+  type;
+  id_solventacion;
   
 
   @ViewChild('fondovalor') fondovalor: ElementRef;
@@ -71,14 +73,17 @@ export class DetalleComponent implements OnInit {
     this.form = formBuilder.group({
       comentarios: ['']
     });
-    this.id_notificacion = atob(this.route.url['_value'][3].path);
+    this.id_notificacion = atob(this.route.snapshot.params.id);
+    let typ =atob(this.route.snapshot.params.type);
+    this.type = typ;
+    console.log(this.type,this.id_notificacion,this.folio)
  
   }
   guardaComentarios() {
 
     const valueInput = this.fondovalor.nativeElement.value
     console.log(valueInput);
-    this.uploadFileService.actualizarSolventacion(valueInput, this.id_tramite)
+    this.uploadFileService.actualizarSolventacion(valueInput, this.id_solventacion)
       .subscribe(resp => {
         Swal.fire({
           title: '¡Éxito!',
@@ -118,7 +123,7 @@ export class DetalleComponent implements OnInit {
       
     });
   
-   this.UpdateFiles(rutaArchivos,this.id_tramite);
+   this.UpdateFiles(rutaArchivos,this.id_solventacion);
   //  console.log(archivos[position]);
   }
   getFiles(id_tramite){
@@ -126,6 +131,7 @@ export class DetalleComponent implements OnInit {
     this.uploadFileService.getFiles(id_tramite).subscribe(
       (r: any) => {
        var  archivos =r.data.archivos;
+
         var res = archivos.split("|");
         this.files =res;
       }, e => {
@@ -135,7 +141,7 @@ export class DetalleComponent implements OnInit {
   }
   UpdateFiles(file,id_tramite){
     this.progressFiles = true;
-    this.uploadFileService.updateFiles(file,id_tramite).subscribe(
+    this.uploadFileService.updateFiles(file,this.id_solventacion).subscribe(
       (r: any) => {
         this.getFiles(id_tramite);
         this.progressFiles = false;
@@ -146,10 +152,10 @@ export class DetalleComponent implements OnInit {
   }
   subirFiles(file) {
     this.progressFiles = true;
-    this.uploadFileService.actualizarImagen(file, this.id_tramite)
+    this.uploadFileService.actualizarImagen(file, this.id_solventacion)
       .then();
       setTimeout(()=>{                           //<<<---using ()=> syntax
-       this.getFiles(this.id_tramite);
+       this.getFiles(this.id_solventacion);
        this.progressFiles = false;
    }, 3000);
   }
@@ -173,7 +179,7 @@ export class DetalleComponent implements OnInit {
         this.id_tramite = r.data.info.id_tramite;
         this.safeUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.consultaPDFs);
         this.loading = false;
-        this.getFiles(this.id_tramite);
+        
       }, e => {
         console.error(e);
       }
@@ -182,14 +188,15 @@ export class DetalleComponent implements OnInit {
       (res: any) => {
         console.log(res.data);
         this.campos_dinamicos = JSON.parse(JSON.stringify(res.data));
-        this.loadingCampos = false;
+        // this.loadingCampos = false;
       },
       error => {
-        this.loadingCampos = false;
+        // this.loadingCampos = false;
       }
     );
     this.uploadFileService.getNotificaciones(this.id_notificacion).subscribe(
       (res: any) => {
+        console.log(res);
         var datos        = res.data.data;
         datos[0]["type"] = "input";
         this.campos_notificacione = JSON.parse(JSON.stringify(datos));
@@ -197,6 +204,10 @@ export class DetalleComponent implements OnInit {
         this.consultaPDF = res.data.data[0].pdf;
         this.loader_pdf = false;
         this.loadingCampos = false;
+        if(this.tipo == 2){
+          this.id_solventacion = datos[0].id_solventacion;
+          this.getFiles(datos[0].id_solventacion);
+        }
       },
       error => {
         this.loadingCampos = false;
@@ -205,38 +216,5 @@ export class DetalleComponent implements OnInit {
 
    
   }
-  carta() {
-    window.open(`${environment.SERVER_ORIGIN}cartaResponsiva/${btoa(this.folio)}`, '_blank');
-  }
 
-  subirCarta(event) {
-    const formData = new FormData();
-    formData.append("file", event.target.files[0]);
-    formData.append("carta", "true");
-    this._resumenService.uploadCarta(formData, this.folio).subscribe((r: any) => {
-    this.cartaResponsivaUp = r.data;
-    }, e => {
-      console.error(e);
-    });
-  }
-
-  openFirma() {
-    this.dialogRef = this._matDialog.open(DetalleComponent, {
-      width: '350px',
-      panelClass: 'firmar-form-dialog',
-      data: {
-        action: 'firmar',
-        cadena: this.cadena,
-        curp: this.curp,
-        id_tramite: this.id_tramite,
-        parte_tramite: 'firmar_licencia_tramite',
-      },
-    });
-    this.dialogRef.afterClosed()
-      .subscribe((response: any) => {
-        if (response.status) {
-          this.cadena_firmada = response.cadena;
-        }
-      });
-  }
 }
