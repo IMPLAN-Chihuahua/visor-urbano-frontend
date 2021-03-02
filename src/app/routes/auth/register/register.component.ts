@@ -107,7 +107,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
             });
 
             this.routerA.queryParams.subscribe(e=>{
-                this.routeAnterior= e.p;
+                this.routeAnterior= e.p ? e.p:'';
                  console.log(this.routeAnterior);
                 })
     }
