@@ -117,13 +117,14 @@ export class ListComponent implements OnInit {
         //console.log(this.estado == 1);
 
         if(this.estado == 1){
-            this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(n)}`]);
+            this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(row[0].rowData.tipo)}/${btoa(n)}`]);
         }else{
             const dialogRef = this.dialog.open(NotificacionesDialogComponent, {   
             });
             dialogRef.componentInstance.folio = row[0].rowData.folio;
             dialogRef.componentInstance.municipio = row[0].rowData.municipio;
             dialogRef.componentInstance.id = row[0].rowData.id;
+            dialogRef.componentInstance.type = row[0].rowData.tipo;
 
         }
         

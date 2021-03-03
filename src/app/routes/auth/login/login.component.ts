@@ -73,12 +73,15 @@ export class LoginComponent implements OnInit {
         });
         console.log(this.router);
         console.log(this.routerA);
+       
+
         //  this.routerA.queryParams.filter(params=>{params.p}).subscribe(params=>{
         //      console.log();
         //  })
        this.routerA.queryParams.subscribe(e=>{
         this.routeAnterior= e.p;
          console.log(this.routeAnterior);
+        //  console.log(atob(this.routeAnterior));
         })
     }
 

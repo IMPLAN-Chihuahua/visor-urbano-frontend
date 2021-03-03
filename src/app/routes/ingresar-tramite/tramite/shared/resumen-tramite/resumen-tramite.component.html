@@ -32,11 +32,11 @@
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
             </div>
             <div class="m-28" *ngIf="!loading">
-                <div class="w-p-100" fxLayout="column" fxLayoutAlign="center">
-                    <div class="">
-                        <div fxFlex="60%" fxLayoutAlign="center center">
-                            <div style="width: 100% !important" fxLayout="row">
-                                <div fxFlex="100%">
+                <div class="w-p-100" fxLayout="column"  fxLayout.sm="row" fxLayoutAlign="center">
+                    <div class=""  fxLayoutAlign="center" fxLayout.lt-sm="column" fxLayoutAlign.lt-sm="center center">
+                        <div fxFlex="60%"  fxFlex.lt-sm="100%" fxLayoutAlign="center center">
+                            <div style="width: 100% !important" fxLayout="row" fxLayout.lt-sm="column" >
+                                <div fxFlex="100">
                                     <div>
                                         <p>
                                             <b>Superficie de la
@@ -100,7 +100,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div fxFlex="40%" fxLayoutAlign="center" style="
+                        <div fxFlex="40%" fxFlex.lt-sm="100%" fxLayoutAlign="center" fxLayout="row" fxLayout.lt-md="column" style="
                                 border-left: 10px solid #70ce68 !important;
                             ">
                             <img [src]="infoTramite.url_minimapa" style="width: 250px; height: 250px" alt="" />
@@ -109,7 +109,7 @@
                 </div>
             </div>
         </div>
-        <!-- Inicio información del predio -->
+        <!-- Inicio información del solicitante -->
         <div id="informacion-solicitante" *ngIf="!loadingCampos">
             <div class="informacion" fxLayout="row">
                 <img class="ico" src="assets/images/icons/ico_predio.svg" />
@@ -119,13 +119,13 @@
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
             </div>
             <div class="m-28" *ngIf="!loadingCampos">
-                <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                <div fxLayout="row wrap"  fxLayout.lt-sm="column wrap" fxLayoutAlign="space-between">
                     <ng-container *ngFor="let item of campos_dinamicos">
 
                         <div class="mt-12" *ngIf="['nombre_dueno_negocio','razon_social_dueno_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)" fxFlex="100">
                             <H2>{{ item.description }}</H2>
                         </div>
-                        <div [ngSwitch]="item.type" *ngIf="item.step == 1 && item.type != 'file'" fxFlex="33">
+                        <div [ngSwitch]="item.type" *ngIf="item.step == 1 && item.type != 'file'" fxFlex="33" fxFlex.lt-sm="50">
                             <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="item.value">
                                     <b>{{ item.description }}: </b>
@@ -155,14 +155,14 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos Adjuntos</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos">
+                <div fxLayout="row wra" fxLayoutAlign="space-between">
+                    <div class=" file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
+                        <ng-container *ngFor="let item of campos_dinamicos" >
                             <div *ngIf="
                                     item.step == 1 &&
                                     item.type == 'file'
-                                ">
-                                <div class="arch" style="display: inline-block">
+                                " fxFlex="100" fxFlex.lt-sm="100">
+                                <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -188,11 +188,11 @@
                 <img class="ico" src="assets/images/icons/ico_predio.svg" />
                 <h3>Información del Propietario</h3>
             </div>
-            <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
+            <div class="m-28" fxLayout="row"  fxLayoutAlign="center center" *ngIf="loadingCampos">
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
             </div>
             <div class="m-28" *ngIf="!loadingCampos">
-                <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                <div fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutAlign="space-between">
                     <ng-container *ngFor="let item of campos_dinamicos">
                         <div class="mt-12" *ngIf="['nombre_propietario','razon_social'].includes(item.name)" fxFlex="100">
                             <H2>{{ item.description }}</H2>
@@ -226,14 +226,14 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos Adjuntos</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos">
+                <div fxLayout="row"   fxLayoutAlign="space-between">
+                    <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column">
+                        <ng-container *ngFor="let item of campos_dinamicos" >
                             <div *ngIf="
                                     item.step == 2 &&
                                     item.type == 'file'
                                 ">
-                                <div class="arch" style="display: inline-block">
+                                <div class="arch" style="display: inline-block" fxFlex="100" fxFlex.lt-sm="100">
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -263,8 +263,8 @@
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
             </div>
             <div class="m-28" *ngIf="!loadingCampos">
-                <div fxLayout="row wrap" fxLayoutAlign="space-between">
-                    <ng-container *ngFor="let item of campos_dinamicos">
+                <div fxLayout="row wrap" fxLayout.lt-sm="column wrap" fxLayoutAlign="space-between">
+                    <ng-container *ngFor="let item of campos_dinamicos" >
                         <div [ngSwitch]="item.type" *ngIf="item.step == 3 && item.type != 'file'" fxFlex="33">
                             <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="item.value">
@@ -295,13 +295,13 @@
                     <p>Archivos Adjuntos</p>
                 </div>
                 <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos">
+                    <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
+                        <ng-container *ngFor="let item of campos_dinamicos" >
                             <div *ngIf="
                                     item.step == 3 &&
                                     item.type == 'file'
                                 ">
-                                <div class="arch" style="display: inline-block">
+                                <div class="arch" style="display: inline-block" fxFlex="100" fxFlex.lt-sm="100">
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -331,7 +331,7 @@
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
             </div>
             <div class="m-28" style="min-height: 400px;" *ngIf="!loadingCampos">
-                <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                <div fxLayout="row wrap" fxLayout.lt-sm="column wrap" fxLayoutAlign="space-between">
                     <ng-container *ngFor="let item of campos_dinamicos">
                         <div [ngSwitch]="item.type" *ngIf="item.step == 4 && item.type != 'file'" fxFlex="33">
                             <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
@@ -375,13 +375,13 @@
                     <p>Archivos Adjuntos</p>
                 </div>
                 <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos">
+                    <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
+                        <ng-container *ngFor="let item of campos_dinamicos" >
                             <div *ngIf="
                                     item.step == 4 &&
                                     item.type == 'file'
                                 ">
-                                <div class="arch" style="display: inline-block">
+                                <div class="arch" style="display: inline-block" fxFlex="100" fxFlex.lt-sm="100">
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description

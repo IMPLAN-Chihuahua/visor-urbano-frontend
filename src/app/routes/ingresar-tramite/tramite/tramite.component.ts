@@ -10,7 +10,6 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 import { environment } from '@env/environment';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 @Component({
-
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
   styleUrls: ['./tramite.component.scss', '../formulario-vu.scss']
@@ -51,6 +50,11 @@ export class TramiteComponent implements OnInit {
   croppedImage: any    = {};
   campos: string[]     = [];
   camposFile: string[] = [];
+  camposLabel = [];
+  camposLabel2 = [];
+  camposLabel3 = [];
+  camposLabel4 = [];
+  mensaje = '';
   constructor(private HttpClient: HttpClient,
     private fb: FormBuilder,
     private fb4: FormBuilder,
@@ -162,7 +166,6 @@ export class TramiteComponent implements OnInit {
           case HttpEventType.Sent:
             break;
           case HttpEventType.ResponseHeader:
-
             break;
           case HttpEventType.UploadProgress:
             this.progress   = Math.round(event.loaded * 1000 / event.total);
@@ -174,8 +177,6 @@ export class TramiteComponent implements OnInit {
               this.progress   = 0;
               this.mostrarbar = null;
             }, 1500);
-
-
         }
       }),
       catchError((error: HttpErrorResponse) => {
@@ -203,14 +204,12 @@ export class TramiteComponent implements OnInit {
     this.getCamposDinamicos();
   }
   buildFormData(formData, data, parentKey) {
-
     if (data && typeof data === 'object' && !(data instanceof Date) && !(data instanceof File)) {
       Object.keys(data).forEach(key => {
         this.buildFormData(formData, data[key], parentKey ? `${parentKey}[${key}]` : key);
       });
     } else {
       const value = data == null ? '' : data;
-
       formData.append(parentKey, value);
     }
   }
@@ -224,7 +223,6 @@ export class TramiteComponent implements OnInit {
     if (object[key] != null) {
       formData.append(key, object[key]);
     }
-
     return formData;
   }, new FormData());
 
@@ -240,32 +238,59 @@ export class TramiteComponent implements OnInit {
     return formData;
   }
 
+  
+  getErrosForm(form,camposLabel){
+    this.mensaje = '';
+    for (let property1 in form) {
+      if(form[property1].status != 'DISABLED'){
+          if(!form[property1].valid){
+            
+            if(form[property1].errors.required != undefined){
+              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ camposLabel[property1] + ' es requerido</li>';
+            }else{
+          
+              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' no cumple con la longitud legal</li>';
+              }
+              if(form[property1].errors.email != undefined   ){
+                this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' no es valido</li>';
+              }
+            }
+          }
+        }
+      }   
+  }
+
   Submit(step, event): void {
     this.splash.show();
     event.preventDefault();
     var filter_form = null;
     var valido      = false
     if (step == 1) {
+      
       filter_form   = this.filterForm.value;
       valido        =  this.filterForm.valid;
+      this.getErrosForm(this.filterForm.controls,this.camposLabel);
       const propOwn = Object.getOwnPropertyNames(this.filterForm.value);
     
       if (this.step1_propietarios) {
-        valido = true;
+         valido = true;
       }
       this.step_actual = 1;
     }
     if (step == 2) {
       filter_form   = this.filterForm_step2.value;
+   
       const propOwn = Object.getOwnPropertyNames(this.filterForm_step2.value);
       valido        = this.filterForm_step2.valid;
      
+     
+      this.getErrosForm(this.filterForm_step2.controls,this.camposLabel2);
+     
       if (!valido && propOwn.length == 1) {
-      
         for (var prop in this.filterForm_step2.value) {
           if (this.filterForm_step2.value[prop] == '') {
           }else{
-            console.log(this.filterForm_step2.value[prop]);
             valido = true;
           }   
         }
@@ -274,11 +299,14 @@ export class TramiteComponent implements OnInit {
     }
     if (step == 3) {
       filter_form      = this.filterForm_step3.value;
+      this.getErrosForm(this.filterForm_step3.controls,this.camposLabel3);
+    
       valido           = this.filterForm_step3.valid;
       this.step_actual = 3;
     }
     if (step == 4) {
       filter_form      = this.filterForm_step4.value;
+      this.getErrosForm(this.filterForm_step4.controls,this.camposLabel4);
       valido           = this.filterForm_step4.valid;
       this.step_actual = 4;
     }
@@ -321,9 +349,12 @@ export class TramiteComponent implements OnInit {
     } else {
       this.splash.hide();
       Swal.fire({
-        title: 'Error!',
-        text: 'No se puede dejar este campo en blanco',
-        icon: 'error',
+        title: 'Ups!',
+       // html:'<ul style="">'+this.mensaje+'</ul>',
+     
+        /**/
+      html:'<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">'+this.mensaje+'</ul>',
+        icon: 'warning',
         confirmButtonText: 'Ok'
       });
 
@@ -355,10 +386,22 @@ export class TramiteComponent implements OnInit {
     } else {
       baseForm = this.fb.group({});
     }
-
+  
     this.camposDinamicos.forEach((field: any) => {
       var disabled = false;
-
+    if (step == 2) {
+          this.camposLabel2[field.name] = field.description;
+    }
+    if (step == 3) {
+        this.camposLabel3[field.name] = field.description;
+    }
+    if (step == 4) {
+      this.camposLabel4[field.name] = field.description;
+    }
+    if (step == 1) {
+      this.camposLabel[field.name] = field.description;
+    }
+     
       if (step == field.step) {
         if (field.tipo_tramite == "consulta" || field.tipo_tramite == "consulta_requisitos") {
           disabled = true;
@@ -368,17 +411,38 @@ export class TramiteComponent implements OnInit {
         if (field.type == "file") {
 
           if (field.value == null) {
-            console.log('Entra Aqui', field.id);
+          
             baseForm.addControl(field.name, new FormControl('', [Validators.required]));
           } else {
             baseForm.addControl(field.name, new FormControl('', null));
           }
 
         } else {
+      
+          var required   = Validators.required;     
 
           if (field.type == "input" && field.description_rec == '|+|') {
-            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
-          } else {
+              var maximo_char = 999999999;
+              var minimo_char = 0;
+        
+              if (field.name.indexOf('cp_') > -1){
+                maximo_char = 5;
+                minimo_char = 5;
+              }
+              if (field.name.indexOf('curp') > -1) {
+                  maximo_char = 18;
+                  minimo_char = 18;
+              }
+              if (field.name.indexOf('rfc') > -1) {
+                maximo_char = 13;
+                minimo_char = 12;
+              }
+              if (field.name.indexOf('correo') > -1) {
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [,Validators.required,Validators.email]));
+              }else{
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'),Validators.maxLength(maximo_char),Validators.minLength(minimo_char)]));
+              }
+            }else{
             baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')));
           }
         }
@@ -442,18 +506,15 @@ export class TramiteComponent implements OnInit {
     this.isExpanded4 = max4;
   }
 
-
   validarIngreso() {
     const formData = new FormData();
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     formData.append("folio", folio);
     this._campoDinamico.validarIngreso(formData).subscribe(
       (res: any) => {
-
         if (res['step_uno'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1) {
           this.formCompleted = true;
         }
-
         this.extandex(res['step_actual']);
       },
       error => {

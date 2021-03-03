@@ -87,12 +87,12 @@
             </div>
 
             <div class="botones" fxLayout="row" *ngIf="!loading">
-                <div class="regresarbtn" style="cursor: pointer;" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex *ngIf="(role ==1 && cadena_firmada=='') || (role>1 && cartaResponsivaUp=='')">
+                <div class="regresarbtn" style="cursor: pointer;" fxLayout="column" fxLayoutAlign="space-between center" fxFlex *ngIf="(role ==1 && cadena_firmada=='') || (role>1 && cartaResponsivaUp=='')">
                     <a class="link" routerLink="/tramite/nuevo-tramite/{{folio64}}">Regresar a Editar</a>
 
                 </div>
 
-                <div class="mb-16" fxLayout="column" *ngIf="(role==1 && cadena_firmada!='') || (role>1 && cartaResponsivaUp!='')" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+                <div class="mb-16" fxLayout="column" *ngIf="(role==1 && cadena_firmada!='') || (role>1 && cartaResponsivaUp!='')" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }" fxLayoutAlign="space-between center" fxFlex>
                     <!--a class="link" > <img class="iconA" src="assets/images/icons/ico_aceptar1.svg"><span>Guardar</span></a-->
                     <button mat-raised-button class="button-visor-confirm" (click)="continuar()" fxFlex="30">
                         Finalizar

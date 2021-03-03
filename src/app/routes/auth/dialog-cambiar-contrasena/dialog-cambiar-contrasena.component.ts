@@ -73,7 +73,7 @@ export class DialogCambiarContrasenaComponent implements OnInit {
       },
       error => {
        this.errors = error.error.message;
-       this._snackBar.open('Contasena no existente', 'Cerrar', { duration: 5000 });
+       this._snackBar.open('Contraseña no existente', 'Cerrar', { duration: 5000 });
 
 
       }

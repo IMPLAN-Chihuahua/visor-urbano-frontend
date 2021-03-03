@@ -21,29 +21,28 @@
            <form name="recuperarForm" [formGroup]="recuperarForm" (ngSubmit)="recuperar()">
 
                <mat-form-field appearance="outline" (focusin)="hover1=true" (focusout)="hover1=false">
-                   <mat-label>Email</mat-label>
+                   <mat-label>Correo electrónico</mat-label>
                    <input matInput  formControlName="email">
                    <mat-icon class="secondary-text" matSuffix  >
                        <img *ngIf="hover1==true" src="assets/images/icons/ico_mail_active.svg" />
                        <img *ngIf="hover1==false" src="assets/images/icons/ico_mail.svg"/>
                    </mat-icon>
-                   
-                  
+                   <mat-error *ngIf="recuperarForm.get('email').hasError('required')">
+                    Correo electrónico requerido
+                </mat-error>
+                <mat-error *ngIf="recuperarForm.get('email').hasError('email')">
+                   Por favor ingresa un correo valido 
+                </mat-error>
+                        
                </mat-form-field>
 
-              
-
-              
                <div style="text-align: center;">
                <button mat-raised-button color="accent"  type="submit" class="submit-button"  >
                    Enviar
                </button>
                 </div>
            </form>
-
-
-         
-
+       
        </div>
 
    </div>

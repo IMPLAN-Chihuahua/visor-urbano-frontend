@@ -25,7 +25,7 @@
 <div class="search-wrapper">
     <div class="search" fxLayout="row" fxLayoutAlign="start center">
         <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio" />
-        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected()" [displayWith]="displayFn">
+        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected(true)" [displayWith]="displayFn">
             <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
                 {{ option.nombre }}
             </mat-option>

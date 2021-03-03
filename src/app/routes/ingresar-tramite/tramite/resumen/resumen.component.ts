@@ -15,170 +15,177 @@ import Swal from 'sweetalert2';
   selector: 'app-resumen',
   templateUrl: './resumen.component.html',
   styleUrls: ['./resumen.component.scss', '../../formulario-vu.scss'],
-  animations:fuseAnimations
+  animations: fuseAnimations
 })
 export class ResumenComponent implements OnInit {
 
-  id_tramite  ;
+  id_tramite;
   curp;
   dialogRef;
   role;
   folio64;
-  questions2 : [];
-  folio             = '' ;
-  cartaResponsiva   ='';
-  cartaResponsivaUp ='';
-  cadena            ='';
-  cadena_firmada    ='';
-  loading           = true;
-  loadingCampos     = true;
-  consultaPDF       = '';
+  questions2: [];
+  folio = '';
+  cartaResponsiva = '';
+  cartaResponsivaUp = '';
+  cadena = '';
+  cadena_firmada = '';
+  loading = true;
+  loadingCampos = true;
+  consultaPDF = '';
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
-    private route:ActivatedRoute,
+    private route: ActivatedRoute,
     private _matDialog: MatDialog,
     private _token: TokenService,
-    private _route:Router
+    private _route: Router
   ) {
     this.folio64 = this.route.snapshot.params.folio;
-    this.folio   = atob(this.route.snapshot.params.folio);
-    this.role    = this._token.get().role;
-    
-    }
+    this.folio = atob(this.route.snapshot.params.folio);
+    this.role = this._token.get().role;
+
+  }
 
   ngOnInit(): void {
-  // this.generateCadena();
+    // this.generateCadena();
   }
 
-  carta(){
-    window.open(`${environment.SERVER_ORIGIN}cartaResponsiva/${btoa(this.folio)}`,'_blank');
+  carta() {
+    window.open(`${environment.SERVER_ORIGIN}cartaResponsiva/${btoa(this.folio)}`, '_blank');
   }
 
-  subirCarta(event){
+  subirCarta(event) {
     const formData = new FormData();
     formData.append("file", event.target.files[0]);
     formData.append("carta", "true");
-    this._resumenService.uploadCarta(formData,this.folio).subscribe((r:any)=>{
-   //   console.log(r);
+    this._resumenService.uploadCarta(formData, this.folio).subscribe((r: any) => {
+      //   console.log(r);
       this.cartaResponsivaUp = r.data;
-    },e=>{
+    }, e => {
       console.error(e);
     });
   }
 
-  openFirma(){
+  openFirma() {
     this.dialogRef = this._matDialog.open(FirmarComponent, {
-       width:'350px',
-         panelClass: 'firmar-form-dialog',
-         data      : {
-           action: 'firmar',
-           cadena: this.cadena,
-           curp: this.curp,
-           id_tramite: this.id_tramite,
-           parte_tramite: 'firmar_licencia_tramite',
-         },
-     });
-     this.dialogRef.afterClosed()
-         .subscribe((response:any) => {
-           if(response.status){
-             this.cadena_firmada = response.cadena;
-           }
-         });
+      width: '350px',
+      panelClass: 'firmar-form-dialog',
+      data: {
+        action: 'firmar',
+        cadena: this.cadena,
+        curp: this.curp,
+        id_tramite: this.id_tramite,
+        parte_tramite: 'firmar_licencia_tramite',
+      },
+    });
+    this.dialogRef.afterClosed()
+      .subscribe((response: any) => {
+        if (response.status) {
+          this.cadena_firmada = response.cadena;
+        }
+      });
   }
 
-  cadenaAfirmar(event){
-    this.curp   = event.curp;
+  cadenaAfirmar(event) {
+    this.curp = event.curp;
     this.cadena = event.cadena;
   }
 
-noTengoFirma(){
-    this._resumenService.noFirmaElectronica(this.folio).subscribe((r:any)=>{
+  noTengoFirma() {
+    this._resumenService.noFirmaElectronica(this.folio).subscribe((r: any) => {
       console.log(r);
+      let acuse = 'Continuar';
+      if (r.data.acuse_no_firma != false) {
+        window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}`, '_blank');
+        acuse = `Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}">AQUÍ.</a>`;
+      }
       Swal.fire({
-        title:'Muy bien!',
-        text:'Continuar',
-        icon:'success',
-        allowOutsideClick:false,
-        showLoaderOnConfirm:true,
-        confirmButtonText:'Ok!'
+        title: '¡Muy bien!',
+        text: acuse,
+        icon: 'success',
+        allowOutsideClick: false,
+        showLoaderOnConfirm: true,
+        confirmButtonText: 'Ok!'
       }).then((result) => {
         // Read more about isConfirmed, isDenied below 
         if (result.isConfirmed) {
           this._route.navigate(['/tramites']);
         }
       });
-      if(r.data.acuse_no_firma !=false){
-        window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}`,'_blank');
+      
+
+    }, e => { console.error(e); })
+  }
+
+
+  swalFirma() {
+    Swal.fire({
+      title: '<strong>Seleccionaste la opción de "no tengo firma electrónica"</strong>',
+      icon: 'info',
+      showCancelButton: true,
+      focusConfirm: false,
+      confirmButtonText:
+        'Confirmar',
+      cancelButtonText:
+        'Cancelar',
+    }).then((result) => {
+      if (result['isConfirmed']) {
+        this.noTengoFirma();
       }
+    })
+  }
 
-    },e=>{console.error(e);})
-}
+  continuar() {
+    this._resumenService.tramiteContinuar(this.folio).subscribe((r: any) => {
+      console.log(r);
+      let text, apertura = '', acuse = '';
 
-
-swalFirma(){
-  Swal.fire({
-        title: '<strong>Seleccionaste la opción de "no tengo firma electrónica"</strong>',
-        icon: 'info',
-        showCancelButton: true,
-        focusConfirm: false,
-        confirmButtonText:
-          'Confirmar',
-        cancelButtonText:
-          'Cancelar',
-      }).then((result)=> {
-        if (result['isConfirmed']){
-          this.noTengoFirma(); 
-        }    
-  })
-}
-    
-continuar(){
-  this._resumenService.tramiteContinuar(this.folio).subscribe((r:any)=>{
-    console.log(r);
-    let text,apertura = '',acuse ='';
-       
-      if(r.data.apertura_provisional_url !=false){
-        window.open(`${environment.SERVER_ORIGIN}${r.data.apertura_provisional_url}`,'_blank');
+      if (r.data.apertura_provisional_url != false) {
+        window.open(`${environment.SERVER_ORIGIN}${r.data.apertura_provisional_url}`, '_blank');
         apertura = `${environment.SERVER_ORIGIN}${r.data.apertura_provisional_url}`;
       }
-      if(r.data.acuse_firma_electronica_url){
-        text =`<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones. 
-        ${apertura!='' ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="'+apertura+'">AQUÍ.</a>':''} Para descargar el acuse de recibo da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}">AQUÍ.</a>.</div>`;
-        window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}`,'_blank');
+      if (r.data.acuse_firma_electronica_url) {
+        text = `<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones. 
+        ${apertura != '' ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="' + apertura + '">AQUÍ.</a>' : ''} Para descargar el acuse de recibo da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}">AQUÍ.</a>.</div>`;
+        window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}`, '_blank');
       }
-    Swal.fire({
-      title:'Solicitud concluida',
-      html:text,
-      width:'40%',
-      heightAuto:true,
-      icon:'success',
-      allowOutsideClick:false,
-      showLoaderOnConfirm:true,
-      confirmButtonText:'Aceptar',
-      confirmButtonColor:'#7EDE75'
-
-    }).then((result) => {
-      /* Read more about isConfirmed, isDenied below */
-      if (result.isConfirmed) {
-        this._route.navigate(['/tramites']);
+      if (this.role > 1 || r.data.acuse_Ventanilla) {
+        text = `<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones. 
+        ${apertura != '' ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="' + apertura + '">AQUÍ.</a>' : ''} Para descargar el acuse de recibo da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_Ventanilla}">AQUÍ.</a>.</div>`;
+        window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_Ventanilla}`, '_blank');
       }
-    });
-   
+      Swal.fire({
+        title: 'Solicitud concluida',
+        html: text,
+        width: '40%',
+        heightAuto: true,
+        icon: 'success',
+        allowOutsideClick: false,
+        showLoaderOnConfirm: true,
+        confirmButtonText: 'Aceptar',
+        confirmButtonColor: '#7EDE75'
 
-  },e=>{console.error(e);})
-}
+      }).then((result) => {
+        /* Read more about isConfirmed, isDenied below */
+        if (result.isConfirmed) {
+          this._route.navigate(['/tramites']);
+        }
+      });
 
 
-  loadingOff(event){
+    }, e => { console.error(e); })
+  }
+
+
+  loadingOff(event) {
     this.id_tramite = event.id_tramite;
-    this.loading    = event.loading;
-    
-    if(event.cadenaFirmada!=0){
+    this.loading = event.loading;
+
+    if (event.cadenaFirmada != 0) {
       this.cadena_firmada = event.cadenaFirmada;
     }
-    if(event.cartaResponsiva!=0){
-    
+    if (event.cartaResponsiva != 0) {
       this.cartaResponsivaUp = event.carta_responsiva;
     }
   }
