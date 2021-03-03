@@ -1,6 +1,4 @@
-<article [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
-
-
+<div class="article" [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
     <mat-drawer-container>
         <mat-drawer-content fxLayout="column wrap" layout="column" class="inicio-banner" layout-xs="row" @animate @slideIn>
             <div class="row parte1" fxLayout fxLayout="row" fxLayoutAlign="center" fxLayoutGap.xs="0" fxLayout.xs="column">
@@ -205,4 +203,4 @@
 
 
 
-</article>
+</div>

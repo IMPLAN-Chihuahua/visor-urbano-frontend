@@ -1,4 +1,4 @@
-import { Component, OnInit,ViewEncapsulation } from '@angular/core';
+import { Component, OnInit,ViewChild,ViewEncapsulation } from '@angular/core';
 
 
 import { MtxGridColumn } from '@ng-matero/extensions';
@@ -8,6 +8,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { DialogUserComponent } from './dialog-user/dialog-user.component';
 import { FormGroup } from '@angular/forms';
 import { fuseAnimations } from '@fuse/animations';
+import { UsuariosListComponent } from './usuarios-list/usuarios-list.component';
 
 @Component({
   templateUrl: './usuarios.component.html',
@@ -22,6 +23,7 @@ export class UsuariosComponent implements OnInit {
     private _matDialog: MatDialog
     ) { }
     dialogRef;
+    @ViewChild(UsuariosListComponent) list: UsuariosListComponent;
   ngOnInit(): void {
   }
 
@@ -38,7 +40,7 @@ export class UsuariosComponent implements OnInit {
 
       this.dialogRef.afterClosed()
           .subscribe((response: FormGroup) => {
-            
+            this.list.getData();
           });
   }
 
