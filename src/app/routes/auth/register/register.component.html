@@ -69,10 +69,12 @@
                             <mat-error *ngIf="registerForm.get('celular').hasError('required')">
                                 Número de celular es requerido
                             </mat-error>
-                            <mat-error *ngIf="registerForm.get('celular').hasError('maxlength')">
-                                
+                            <mat-error *ngIf="registerForm.get('celular').hasError('minlength')">
                                Ingresa un celular valido
                             </mat-error>
+                            <mat-error *ngIf="registerForm.get('celular').hasError('maxlength')">
+                                Ingresa un celular valido
+                             </mat-error>
                         </mat-form-field>
 
                     </div>
@@ -87,7 +89,11 @@
                             </mat-error>
                             <mat-error *ngIf="registerForm.get('curp').hasError('maxlength')">
                                 
-                                Ingresar un curp valido
+                                Ingresa un curp valido
+                             </mat-error>
+                             <mat-error *ngIf="registerForm.get('curp').hasError('minlength')">
+                                
+                                Ingresa un curp valido
                              </mat-error>
                         </mat-form-field>
 
