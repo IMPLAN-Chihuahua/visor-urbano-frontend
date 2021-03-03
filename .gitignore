@@ -2,11 +2,14 @@
 
 # compiled output
 /dist
+/dist?
+/_3
 /tmp
 /out-tsc
 
 # dependencies
 /node_modules
+/node_modules_old
 
 
 

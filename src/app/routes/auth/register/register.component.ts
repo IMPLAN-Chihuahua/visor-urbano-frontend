@@ -134,7 +134,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
                 icon: 'success',
                 confirmButtonText: 'Ok'
             });
-            this.router.navigateByUrl(`/login${this.routeAnterior !='' ? '?p='+this.routeAnterior :  ''}`);
+            this.router.navigateByUrl(`/ingresar${this.routeAnterior !='' ? '?p='+this.routeAnterior :  ''}`);
         }, e => {
             this._splash.hide();
             this._snackBar.open('Correo existente', 'Cerrar', { duration: 5000 });

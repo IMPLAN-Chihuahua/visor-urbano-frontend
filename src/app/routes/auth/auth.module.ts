@@ -18,11 +18,11 @@ import { DialogCambiarContrasenaComponent } from './dialog-cambiar-contrasena/di
 
 const routes = [
     {
-        path     : 'login',
+        path     : 'ingresar',
         component: LoginComponent
     },
     {
-        path     : 'register',
+        path     : 'registrar',
         component: RegisterComponent
     },
     {
