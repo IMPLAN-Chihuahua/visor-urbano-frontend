@@ -83,7 +83,7 @@ export class ChangePasswordComponent implements OnInit {
           icon: 'success',
           confirmButtonText: 'Ok'
         });
-        this.router.navigateByUrl('/login');
+        this.router.navigateByUrl('/ingresar');
 
         //this.router.navigateByUrl('/login');
 
