@@ -42,7 +42,7 @@
         "@swimlane/ngx-charts": "14.0.0",
         "@swimlane/ngx-datatable": "17.1.0",
         "@swimlane/ngx-dnd": "8.1.2",
-        "@turf/turf": "6.3.0",
+        "@turf/turf": "5.1.6",
         "@types/prismjs": "1.16.1",
         "@types/xml2js": "0.4.8",
         "angular-calendar": "0.28.16",
@@ -65,7 +65,7 @@
         "ngx-openlayers": "0.8.22",
         "openlayers": "4.4.2",
         "perfect-scrollbar": "1.5.0",
-        "prismjs": "1.23.0",
+        "prismjs": "1.20.0",
         "proj4": "2.6.2",
         "rxjs": "6.6.0",
         "sweetalert2": "10.8.1",
@@ -77,7 +77,7 @@
         "zone.js": "0.10.3"
     },
     "devDependencies": {
-        "@angular-devkit/build-angular": "0.1102.2",
+        "@angular-devkit/build-angular": "0.1000.4",
         "@angular/cli": "10.0.4",
         "@angular/compiler-cli": "10.0.5",
         "@angular/language-service": "10.0.5",
