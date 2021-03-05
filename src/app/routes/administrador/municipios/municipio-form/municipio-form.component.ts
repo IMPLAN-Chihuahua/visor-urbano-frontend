@@ -37,7 +37,7 @@ export class MunicipioFormComponent implements OnInit {
     this.municipioForm = this._formBuilder.group({
       nombre         :['',Validators.required],
       director       :['',Validators.required],
-      direccion       :['',Validators.required],
+      direccion      :['',Validators.required],
       telefono       :['',Validators.required],
       dias_solventar :['',Validators.required],
       ficha_tramite  :['',Validators.required],
