@@ -1,0 +1,206 @@
+<app-header [deviceXs]="deviceXs"></app-header>
+
+<article [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
+   <mat-drawer-container>
+        <mat-drawer-content fxLayout="column wrap" layout="column"  layout-xs="row" @animate @slideIn>
+              
+               <div fxLayout="row" class="vu" fxLayoutAlign="center center">
+                <div fxLayout="column" class="videos"fxLayoutAlign="center center">
+                    <h1>¿Qué es Visor Urbano?</h1>>
+                    <iframe width="900" height="450" style="border-radius: 20px;" src="https://www.youtube.com/embed/yfJboo5Qkoo">
+                    </iframe>
+                   
+                </div>
+
+            </div>
+    
+        </mat-drawer-content>
+
+       
+        <mat-drawer-content class="beneficios">
+                <h1>Beneficios de tramitar tu licencia en línea
+                </h1>
+            <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayout.xs="column" fxLayout.sm="column" class="ciudadania" style="margin-top:40px;
+            margin-left: 10%; margin-right: 10%;">
+                <div fxFlex="60" class="image">
+                    <img src="assets/images/landing/img_ciudadania.svg" class="over-image">
+                </div>
+                <div fxFlex="40" class="letras">
+                    <h2>Para la Ciudadania:</h2>
+                    <ul>
+                        <li>Consultas de información gubernamental en tiempo real.</li>
+                        <li>Proceso completamente en línea</li>
+                        <li>Agiliza el tiempo del tramite y entrega de licencia</li>
+                        <li>Proceso único para todos los municipio.</li>
+                        <li>Evitar acudir a oficinas gubernamentales</li>
+                        <li>Reduccion de la discrecionalidad del proceso</li>
+                        <li>Participación proactiva de la cuidadanía en el desarolllo urbano</li>
+                    </ul>
+                </div>
+            </div>
+            <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayout.xs="column" fxLayout.sm="column" class="municipios" style=" margin-top:20px;
+              margin-left: 10%; margin-right: 10%; margin-bottom: 50px;">
+              <div fxFlex="50">
+                <h2>Para los municipios:</h2>
+                <ul>
+                    <li>Software libre y configurable</li>
+                    <li>Sin costos al alojarse en servidores del gobierno</li>
+                    <li>Obtencion de la certificación del sistema de Apertura Rapida de Empresas (SARE) 
+                        regulada por la comisión Nacional de Mejora Regulatoria.
+                    </li>
+                    <li>Transperencia proactiva al publicar todas las licencias para libre consulta.</li>
+                    <li>Generacion de reportes en tiempo real.</li>
+                    <li>Consulta de estatus, resultados y avance de indicadored en tiempo real.</li>
+                    <li>Capacitación, asesoria y acompañamiento continuo del equipo de VU.</li>
+                    <li>Transicion hacia un gobierno más abierto digital e innovador. </li>
+                    <li>Adecuar la normatividad a los nuevos estandares digitales.</li>
+
+                </ul>
+              </div>
+                <div fxFlex="50" class="imagesMuni">
+                    <img src="assets/images/landing/img_municipios.svg" class="over-image">
+                </div>
+                
+
+            </div>
+        </mat-drawer-content>
+
+        <mat-drawer-content class="comienzo" *ngIf="!deviceXs">
+            <h1>¿Cuando comienza Visor Urbano?</h1>
+            <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayout.xs="column" fxLayout.sm="column" class="ciudadania" style="margin-top:40px;
+               margin-left: 10%; margin-right: 10%;">
+                <div fxFlex="50" class="vu2016">
+                   <span>2016</span>
+                   <p class="text01">Una vez finalizada la primera etapa y dado el éxito que se tuvo, la fundación por primera vez en la historia de los 
+                       concursos en Latinoamérica decidió continuar con el apoyo al proyecto para replicarlo en todos los municipios del Estado de Jalisco y a nivel internacional.
+                   </p>
+                   
+                </div>
+                <div fxFlex="50" class="vu2020">
+                    <p class="text02">Guadalajara fue una de las cinco ciudades ganadoras del concurso de innovación llamado “Mayors Challenge” 
+                        organizado por la fundación americana Bloomberg Philanthropies, las cuales destacaron por sus ideas innovadoras y
+                         audaces que abordan desafíos urgentes, y que además tienen el mayor potencial de impacto positivo y capacidad para replicarse 
+                         en otras regiones. Se otorgó un millón de dólares para la creación de la plataforma Visor Urbano.        
+                    </p>
+                    <span>2020</span>
+                </div>
+             </div>
+        </mat-drawer-content>  
+
+        <mat-drawer-content class="comienzo" *ngIf="deviceXs">
+            <h1>¿Cuando comienza Visor Urbano?</h1>
+            <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayout.xs="column" fxLayout.sm="column" class="ciudadania" style="margin-top:40px;
+               margin-left: 10%; margin-right: 10%;">
+               <div fxFlex="50" class="vu2020">
+                <span>2016</span>
+                <p class="text04">Guadalajara fue una de las cinco ciudades ganadoras del concurso de innovación llamado “Mayors Challenge” 
+                    organizado por la fundación americana Bloomberg Philanthropies, las cuales destacaron por sus ideas innovadoras y
+                     audaces que abordan desafíos urgentes, y que además tienen el mayor potencial de impacto positivo y capacidad para replicarse 
+                     en otras regiones. Se otorgó un millón de dólares para la creación de la plataforma Visor Urbano.        
+                </p>
+               </div>
+                <div fxFlex="50" class="vu2016">
+                    <span>2020</span>
+                   <p class="text03 ">Una vez finalizada la primera etapa y dado el éxito que se tuvo, la fundación por primera vez en la historia de los 
+                       concursos en Latinoamérica decidió continuar con el apoyo al proyecto para replicarlo en todos los municipios del Estado de Jalisco y a nivel internacional.
+                   </p>
+                   
+                </div>
+                
+             </div>
+        </mat-drawer-content>  
+        
+        <mat-drawer-content >
+        <div fxLayout="row wrap" class="reconocimiento" fxLayoutAlign="center center" fxLayout.xs="column" fxLayout.sm="column" style="margin-top:40px; margin-bottom:40px;
+        margin-left: 10%; margin-right: 10%;">
+        <div fxLayout="row" class="title" fxLayoutAlign="center center">
+            <img src="assets/images/landing/reconocimientos.svg">
+            <h1>  Reconocimientos </h1>
+        </div>
+        <div fxLayout="column" fxLayoutAlign="center center">
+        <p>Entre los premios y reconocimientos otorgados a Visor Urbano están:</p>
+        <br>
+        <ul>
+            <li>Certificación mexicana SARE (Sistema de Apertura Rapida de Empresas) regulada por la Comisión Nacional de Mejora Regulatoria.</li>
+            <li>Premio Nacional de Innovación en Transparencia 2018.</li>
+            <li>Latin America Geospatial World Excellence Award. U-Gob de Gobierno Digital en la categoría de Gobierno Municipal 2019.</li>
+            <li>Mención especial de “Innovación Gubernamental” en premios IT +Gob organizados por el Comité de Informática de la Administración 
+                Pública Estatal y Municipal (CIAPEM).</li>
+            <li>Future Cities Award en la categoría “Ciudad del Futuro”, catalogándola como la iniciativa más “futurista e innovadora”.
+                Dicho premio fue entregado en 2020 en el marco de la Reunión Anual de Inversiones llevada a cabo en los Emiratos Árabes Unidos.
+            </li>   
+            <li>Además, en 2019, Guadalajara se convirtió en el primer municipio a nivel nacional en integrar un esquema de Gobierno Digital entre los
+                 países miembros de la Organización para la Cooperación y el Desarrollo Económicos (OCDE), por medio de las plataformas digitales Visor Urbano y Ciudapp.</li> 
+        </ul>
+        </div>
+        <br>
+        <br>
+
+    
+        </div>
+        </mat-drawer-content>   
+        
+        
+   
+
+        <mat-drawer-content>
+
+            <div fxLayout="row" *ngIf="!deviceXs" class="footer" fxLayoutAlign="center center" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+
+                    <p (click)="openDialogAvisos()">Aviso de Privacidad</p>
+                    <p (click)="openDialogScian()"> SCIAN</p>
+                    <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-imagef">
+                </div>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm" target="_blank">Normatividad</a> </p>
+                    <p>
+                        <a href="https://datos.jalisco.gob.mx/" target="_blank">Datos Abiertos</a> </p>
+                    <img src="assets/images/jalisco.svg" class="over-imagef">
+                </div>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <img src="assets/images/logo.svg" class="over-imagef1">
+                </div>
+            </div>
+
+
+        </mat-drawer-content>
+
+
+        <mat-drawer-content>
+
+            <div fxLayout="column" *ngIf="deviceXs" class="footer" fxLayoutAlign="center center" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+                <div fxFlex="50" fxLayout="column" fxLayoutAlign="center center">
+
+                    <p (click)="openDialogAvisos()">Aviso de Privacidad</p>
+                    <p (click)="openDialogScian()"> SCIAN</p>
+                </div>
+
+                <div fxFlex="50" fxLayout="column" fxLayoutAlign="center center">
+                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm" target="_blank">Normatividad</a> </p>
+                    <p>
+                        <a href="https://datos.jalisco.gob.mx/" target="_blank">Datos Abiertos</a> </p>
+
+                </div>
+
+                <div fxLayout="column" fxLayoutAlign="center center">
+                    <img src="assets/images/logo.svg" class="over-imagef1">
+                </div>
+            </div>
+
+
+        </mat-drawer-content>
+        
+
+        
+    </mat-drawer-container>
+</article>
+
+<!--app-content-vu [deviceXs]="deviceXs"></app-content-vu-->
+
+<!--app-footer [deviceXs]="deviceXs"></app-footer-->
+
+
