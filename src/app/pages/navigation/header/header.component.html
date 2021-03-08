@@ -40,7 +40,8 @@
 <!-- Menu Items -->
 <mat-menu #menu="matMenu" fxLayoutAlign="end">
     <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>
-    <button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button>
+    <a mat-button class="button-b" href="/VU/" routerLinkActive="active">¿Qué es VU?</a>
+    <!--button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button-->
     <a mat-button class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a>
     <button mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</button>
     <button mat-button class="button-b" (click)="sectionView('noticias')">Noticias</button>
