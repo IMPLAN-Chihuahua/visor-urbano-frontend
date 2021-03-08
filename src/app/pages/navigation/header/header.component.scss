@@ -11,13 +11,16 @@
         width: 20px;
     }
 }
-ul {
+nav ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
   }
-  li {
+ nav  li {
   display: inline;
+  display: inline;
+  margin: 1px;
+  font-size: 14px;
 }
 .mat-toolbar {
     @include media-breakpoint('lt-md') {
@@ -26,14 +29,18 @@ ul {
     @include media-breakpoint('xs') {
         width: 100%;
     }
-    a .mat-button-wrapper {
+    a  {
         font: Red Hat Display;
         letter-spacing: 0px;
-        color: #48494B;
+        color: #48494B !important;
         padding: 8px;
         height: 100% !important;
+        text-decoration: none !important;
     }
-    .active {
+    a:hover{
+
+    }
+    a.active {
         .mat-button-wrapper {
             font: Red Hat Display;
             color: #65C65D;

@@ -19,14 +19,15 @@
             <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;">
                 <nav>
                     <ul>
-                        <li><a mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</a></li>
-                        <li><a mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</a></li>
-                        <li><a mat-button class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a></li>
-                        <li><a mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</a></li>
-                        <li><a mat-button class="button-b" (click)="sectionView('noticias')">Noticias</a></li>
-                        <li><a mat-button (click)="openDialog()" class="button-b">Contacto</a></li>
+                        <li><a matRipple   class="button-b" routerLink="/" routerLinkActive="active">Inicio</a></li>
+                        <li><a matRipple  (click)="openDialogVU()" class="button-b">¿Qué es VU?</a></li>
+                        <li><a matRipple class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a></li>
+                        <li><a matRipple class="button-b" (click)="sectionView('tutoriales')">Tutoriales</a></li>
+                        <li><a matRipple class="button-b"  (click)="sectionView('noticias')">Noticias</a></li>
+                        <!-- <li><a matRipple class="button-b" href="#tutoriales" >Noticias</a></li> -->
+                        <li><a matRipple (click)="openDialog()" class="button-b">Contacto</a></li>
                         <li>
-                            <a mat-button href="/ingresar" matTooltip="Ingresar a tu cuenta">
+                            <a matRipple href="/ingresar" matTooltip="Ingresar a tu cuenta">
                                 <mat-icon><img src="assets/icons/visor/ico_login.svg" alt=""> </mat-icon>
                             </a>
                         </li>
