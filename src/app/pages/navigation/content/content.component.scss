@@ -1,5 +1,5 @@
 @import "src/@fuse/scss/fuse";
-article {
+.article {
     perspective: 1px;
     transform-style: preserve-3d;
     .inicio-banner {
@@ -26,6 +26,9 @@ article {
                 line-height: 30px;
                 text-align: left;
             }
+        }
+        @include media-breakpoint('xs') {
+            margin-top: 18px;
         }
     }
  

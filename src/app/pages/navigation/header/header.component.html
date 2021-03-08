@@ -1,6 +1,9 @@
 <mat-toolbar color="basic" class="sticky">
-    <mat-toolbar-row fxLayoutAlign="space-between center">
-        <div fxLayout="row" style="padding-left: 15%;">
+    <mat-toolbar-row  fxLayout="row" fxLayoutAlign="space-between center" >
+        <button *ngIf="deviceXs" mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+        </button>
+        <div >
             <div class="logo">
                 <a routerLink="/">
                     <img class="logo" src="assets/images/logo.svg">
@@ -9,28 +12,31 @@
 
         </div>
         <div>
-            <button *ngIf="deviceXs" mat-icon-button [matMenuTriggerFor]="menu">
-          <mat-icon>more_vert</mat-icon>
-           </button>
+            
+            <a *ngIf="deviceXs" mat-button href="/ingresar" matTooltip="Ingresar a tu cuenta">
+                <mat-icon><img src="assets/icons/visor/ico_login.svg" alt=""> </mat-icon>
+            </a>
             <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;">
-                <a mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</a>
-                <!--a mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</a-->
-                <a mat-button class="button-b" href="/VU/" routerLinkActive="active">¿Qué es VU?</a>
-                <a mat-button class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a>
-                <a mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</a>
-                <a mat-button class="button-b" (click)="sectionView('noticias')">Noticias</a>
-                <a mat-button (click)="openDialog()" class="button-b">Contacto</a>
-                <a mat-button *ngIf="false">
-                    <mat-icon>account_circle</mat-icon>
-                </a>
+                <nav>
+                    <ul>
+                        <li><a mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</a></li>
+                        <li><a mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</a></li>
+                        <li><a mat-button class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a></li>
+                        <li><a mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</a></li>
+                        <li><a mat-button class="button-b" (click)="sectionView('noticias')">Noticias</a></li>
+                        <li><a mat-button (click)="openDialog()" class="button-b">Contacto</a></li>
+                        <li>
+                            <a mat-button href="/ingresar" matTooltip="Ingresar a tu cuenta">
+                                <mat-icon><img src="assets/icons/visor/ico_login.svg" alt=""> </mat-icon>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
 
         </div>
     </mat-toolbar-row>
-
 </mat-toolbar>
-
-
 <!-- Menu Items -->
 <mat-menu #menu="matMenu" fxLayoutAlign="end">
     <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>

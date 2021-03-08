@@ -94,7 +94,7 @@
                         </div>
                         <div fxLayout="row">
                             <div fxFlex="100">
-                                <div class="arch" style="display: inline-block">
+                                <div class="arch" style="display: inline-block" *ngIf="!loadingCampos">
                                     <p class="ellipsis" [matTooltip]="campos_notificacione[0].mensaje">
                                         <b>Mensaje: </b>
                                         <br>

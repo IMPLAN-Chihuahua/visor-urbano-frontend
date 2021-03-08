@@ -36,9 +36,9 @@ export class GiroListComponent implements OnInit {
   ngOnInit(): void {
 
     this.columns = [
-      { header: 'Codigo', field: 'codigo', sortable: true},
+      { header: 'Código', field: 'codigo', sortable: true},
       { header: 'SCIAN', field: 'SCIAN', sortable: true  },
-      { header: 'Status', field: 'status', cellTemplate: this.statusTpl },
+      { header: 'Estatus', field: 'status', cellTemplate: this.statusTpl },
     ];
     this.getAll();
   }

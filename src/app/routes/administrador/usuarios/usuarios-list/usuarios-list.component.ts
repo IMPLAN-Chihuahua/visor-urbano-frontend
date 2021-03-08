@@ -59,8 +59,8 @@ export class UsuariosListComponent implements OnInit {
         type: 'button',
         width:'200px',
         buttons: [
-          { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' , click:(data)=>this.edtiUser(data) },
-          { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'supervised_user_circle' , click:(data)=>this.setRoleUser(data) },
+          { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar usuario', icon: 'create' , click:(data)=>this.edtiUser(data) },
+          { type: 'icon',tooltip:'Cambiar rol', color: 'warn', text: 'Cambiar rol', icon: 'supervised_user_circle' , click:(data)=>this.setRoleUser(data) },
         //{ type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
         ],
       }

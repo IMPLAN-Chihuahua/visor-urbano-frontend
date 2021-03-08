@@ -1,6 +1,8 @@
 @import "src/@fuse/scss/fuse";
 .mat-toolbar-row,
 .mat-toolbar-single-row {
+    margin: auto;
+    display: block;
     @media (max-width: 599px) {
         height: 100px;
     }
@@ -9,7 +11,14 @@
         width: 20px;
     }
 }
-
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+  display: inline;
+}
 .mat-toolbar {
     @include media-breakpoint('lt-md') {
         width: 30%;

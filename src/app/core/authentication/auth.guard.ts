@@ -16,7 +16,7 @@ import { TokenService } from './token.service';
 import { filter, pairwise, map } from 'rxjs/operators';
 import Swal from 'sweetalert2';
 
-const LOGIN_URL = '/login';
+const LOGIN_URL = '/ingresar';
 
 @Injectable({
   providedIn: 'root',

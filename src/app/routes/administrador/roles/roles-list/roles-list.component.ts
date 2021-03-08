@@ -74,7 +74,7 @@ export class RolesListComponent implements OnInit {
        { header :'Descripción',
             field  : 'descripcion'
         },
-        { header: 'Status', field: 'status', cellTemplate: this.statusTpl },
+        { header: 'Acciones', field: 'status', cellTemplate: this.statusTpl },
    
     ];
    // this.getData();

@@ -990,9 +990,11 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getWFSFeature(
             `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
         ).subscribe(response => {
+            console.log("response", response)
             this.construccionCoords = [];
             if (response.numberMatched > 0) {
-                const turffeatpolydissolve = turf.dissolve(turf.dissolve(response))
+                let turffeatpolydissolve = turf.dissolve(turf.dissolve(response))
+                console.log(turffeatpolydissolve)
                 turffeatpolydissolve['numberMatched'] = turffeatpolydissolve.features.length
                 turffeatpolydissolve['numberReturned'] = turffeatpolydissolve.features.length
                 turffeatpolydissolve['totalFeatures'] = turffeatpolydissolve.features.length

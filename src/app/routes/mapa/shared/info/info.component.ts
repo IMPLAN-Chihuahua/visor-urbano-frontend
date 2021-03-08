@@ -128,7 +128,6 @@ export class InfoComponent implements OnInit {
         });
         //console.log(this.predioForm);
     }
-
     campoDinamicoFunction(e) {
         if (e.campo_afectado != '') {
             if (e.campo_afectado.includes(',')) {

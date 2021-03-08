@@ -136,10 +136,18 @@
             </div>
             <div class="input-b">
                 <label for="superficie">Superficie m2 a solicitar</label>
-                <input type="number" formControlName="superficie" name="superficie" />
-                <mat-error @animate *ngIf="(predioForm.get('superficie').invalid && predioForm.get('superficie').touched) || (predioForm.get('superficie').invalid && errorFormulario)">
-                    La superficie es obligatoria
-                </mat-error>
+                <input type="number" formControlName="superficie" name="superficie"  />
+                <div class="errors"  *ngIf="predioForm.get('superficie').errors">
+                    <mat-error @animate *ngIf="(predioForm.get('superficie').invalid && predioForm.get('superficie').touched) || (predioForm.get('superficie').invalid && errorFormulario)">
+                        La superficie es obligatoria
+                    </mat-error>
+                    <mat-error @animate *ngIf="(predioForm.get('superficie').errors.min && predioForm.get('superficie').touched) || (predioForm.get('superficie').errors.min && errorFormulario)">
+                        La superficie debe ser mayor a 0
+                    </mat-error>
+                    <mat-error @animate *ngIf="(predioForm.get('superficie').errors.max && predioForm.get('superficie').touched) || (predioForm.get('superficie').errors.max && errorFormulario)">
+                        La superficie debe ser menor a 1000
+                    </mat-error>
+                </div>
             </div>
         </form>
         <mat-divider style="color: green; margin: 20px"></mat-divider>

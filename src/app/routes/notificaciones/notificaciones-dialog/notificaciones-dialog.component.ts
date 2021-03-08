@@ -27,6 +27,7 @@ export class NotificacionesDialogComponent implements OnInit {
   public folio: string;
   public municipio: string;
   public id: number;
+  public type;
 
  
 
@@ -48,7 +49,9 @@ export class NotificacionesDialogComponent implements OnInit {
     var n = this.id.toString();
     this.notificacion.updateNotificacion(this.id).subscribe(
       result => {
-        this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(n)}`]);
+        console.log(result)
+        // this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(n)}`]);
+        this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(this.type)}/${btoa(n)}`]);
         this.dialogRef.close();
       },
       error => {

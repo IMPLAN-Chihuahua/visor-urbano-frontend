@@ -67,15 +67,24 @@
             </button>
         </div>
         <div class="revisor" *ngIf="role==3">
+
             <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
             </button>
             <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
                 matTooltip="Elaborar resolución">
-                <mat-icon><img src="assets/icons/visor/ico-resolution.svg" /></mat-icon>
+                <mat-icon *ngIf="row.solventacion_ciudadano>0"
+                color="primary"
+                [matBadge]="row.solventacion_ciudadano"
+                matBadgePosition="above after"
+                matBadgeColor="accent" >
+                <img src="assets/icons/visor/ico-resolution.svg" />
+            </mat-icon>
+                <mat-icon *ngIf="row.solventacion_ciudadano==0"><img src="assets/icons/visor/ico-resolution.svg" /></mat-icon>
             </button>
         </div>
         <div class="director" *ngIf="role==4">
+
             <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle"
                 *ngIf="row.enviado_revisores">
                 <mat-icon>visibility</mat-icon>
@@ -86,7 +95,14 @@
             </button>
             <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
                 *ngIf="row.enviado_revisores && (row.aprobado_director==0 || row.aprobado_director==null)" matTooltip="Elaborar resolución">
-                <mat-icon><img src="assets/icons/visor/ico-resolution.svg" /></mat-icon>
+                <mat-icon *ngIf="row.solventacion_ciudadano>0"
+                    color="primary"
+                    [matBadge]="row.solventacion_ciudadano"
+                    matBadgePosition="above after"
+                    matBadgeColor="accent" >
+                    <img src="assets/icons/visor/ico-resolution.svg" />
+                </mat-icon>
+                    <mat-icon *ngIf="row.solventacion_ciudadano==0"><img src="assets/icons/visor/ico-resolution.svg" /></mat-icon>
             </button>
             <button mat-icon-button color="accent" (click)="ordenDialog(row)"
                 *ngIf="row.aprobado_director==1 && row.orden_pago==null" matTooltip="Subir recibo de pago">
