@@ -27,16 +27,11 @@ import { DialogScianComponent } from './dialogs/dialog-scian/dialog-scian.compon
 
 const routes = [
   {
-      path     : '',
+      path     : 'inicio',
       component: LandingComponent
   },
   {
-    path      : 'VU',
-    redirectTo: '/VU',
-    pathMatch: 'full'
-  },
-  {
-    path      : 'VU',
+    path      : 'vu',
     component: VuComponent
   },
 ]
