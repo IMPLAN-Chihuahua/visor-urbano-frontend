@@ -8,6 +8,14 @@ export const navigationUser: FuseNavigation[] = [
         type     : 'group',
         children : [
             {
+                id       : 'n-tramite',
+                title    : 'Nuevo tramite',
+                type     : 'item',
+                url      : '/tramite/iniciar-tramite',
+                icon     : 'add',
+                typeIcon : '',
+            },
+            {
                 id       : 'tramite',
                 title    : 'Mis tramites',
                 type     : 'item',

@@ -19,8 +19,9 @@
             <div *ngIf="!deviceXs" fxLayout="row" style="display: table-cell;">
                 <nav>
                     <ul>
-                        <li><a matRipple   class="button-b" routerLink="/" routerLinkActive="active">Inicio</a></li>
-                        <li><a matRipple  (click)="openDialogVU()" class="button-b">¿Qué es VU?</a></li>
+                        <li><a matRipple   class="button-b" routerLink="/inicio" routerLinkActive="active">Inicio</a></li>
+                        <!-- <li><a matRipple  (click)="openDialogVU()" class="button-b">¿Qué es VU?</a></li> -->
+                        <li><a matRipple routerLink="/vu" routerLinkActive="active"  class="button-b">¿Qué es VU?</a></li>
                         <li><a matRipple class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a></li>
                         <li><a matRipple class="button-b" (click)="sectionView('tutoriales')">Tutoriales</a></li>
                         <li><a matRipple class="button-b"  (click)="sectionView('noticias')">Noticias</a></li>

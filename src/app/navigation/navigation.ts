@@ -31,6 +31,14 @@ export const navigation: FuseNavigation[] = [
                 externalUrl:true
             },
             {
+                id       : 'n-tramite',
+                title    : 'Nuevo tramite',
+                type     : 'item',
+                url      : '/tramite/iniciar-tramite',
+                icon     : 'add',
+                typeIcon : '',
+            },
+            {
                 id       : 'tramite',
                 title    : 'Tramites',
                 type     : 'item',
