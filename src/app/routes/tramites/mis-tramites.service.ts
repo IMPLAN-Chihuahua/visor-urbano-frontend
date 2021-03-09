@@ -29,7 +29,7 @@ export class MisTramitesService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get(environment.SERVER_ORIGIN + `licencias_giro/getListadoRev?page=${page}${filtro != '' ? '&folio=' + filtro : ''}`, httpOptions).pipe(
+    return this.http.get(environment.SERVER_ORIGIN + `licencias_giro/listadoDirRev?page=${page}${filtro != '' ? '&folio=' + filtro : ''}`, httpOptions).pipe(
       tap((respuesta: any) => {
         return respuesta;
       })

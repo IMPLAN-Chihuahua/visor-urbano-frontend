@@ -110,14 +110,19 @@ export class ListComponent implements OnInit {
 
                 case 1:
                     return '<li class="text-success">Aprobado</li>';
+                    break;
                 case 2:
                     return '<li class="text-danger">Desechado</li>';
+                    break;
                 case 3:
                     return '<li class="text-warning">Prevención</li>';
+                    break;
                 case 4:
                     return '<li class="text-warning">Aprobado por director</li>';
+                    break;
                 default:
                     return '<li class="text-default">Nuevo</li>';
+                    break;
             }
         }
     }
@@ -374,7 +379,7 @@ export class ListComponent implements OnInit {
                     {
                         header: "Estatus",
                         field: "status",
-                        formatter: item => this.getStatus(item.status_actual)
+                        formatter: item => this.getStatus(item)
                     },
                     {
                         header: "Acciones",
