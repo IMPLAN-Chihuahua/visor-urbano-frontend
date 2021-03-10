@@ -7,6 +7,7 @@ import { throwError } from 'rxjs';
 import {ActivatedRoute} from '@angular/router';
 import { Router } from '@angular/router';
 import Swal from 'sweetalert2';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 
@@ -41,6 +42,8 @@ export class ChangePasswordComponent implements OnInit {
     public authService: AuthService,
     private router: Router,
     route: ActivatedRoute,
+    private _snackBar: MatSnackBar
+
 
 
   ) { 
@@ -83,15 +86,14 @@ export class ChangePasswordComponent implements OnInit {
           icon: 'success',
           confirmButtonText: 'Ok'
         });
-        this.router.navigateByUrl('/ingresar');
-
-        //this.router.navigateByUrl('/login');
+        this.router.navigateByUrl('/login');
 
       },
-
-      
+ 
       error => {
        this.errors = error.error.message;
+       this._snackBar.open('Correo electronico incorrecto', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
+
 
       }
     );
