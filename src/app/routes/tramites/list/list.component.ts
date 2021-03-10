@@ -16,18 +16,26 @@ import { OrdenPagoComponent } from '../orden-pago/orden-pago.component';
 })
 export class ListComponent implements OnInit {
     columns: MtxGridColumn[] = [];
-    columnsRole: MtxGridColumn[] = [];
+    columnsPrev: MtxGridColumn[] = [];
 
     @ViewChild("statusTpl", { static: true }) statusTpl: TemplateRef<any>;
+    @ViewChild("statusTplPrev", { static: true }) statusTplPrev: TemplateRef<any>;
     role;
-    tabs=1;
+    tabs = 1;
     filtro = '';
     list = [];
     total = 0;
     isLoading = true;
     page = 0;
     editId = 0;
+    listPrev = [];
+    totalPrev = 0;
+    isLoadingPrev = true;;
     query = {
+        order: "desc",
+        page: 0,
+    };
+    queryPrev = {
         order: "desc",
         page: 0,
     };
@@ -43,49 +51,79 @@ export class ListComponent implements OnInit {
     }
 
     ngOnInit(): void {
-       
+
         this.makeTable();
-        
+
         this.getData();
     }
     btoaf(f) {
         return btoa(f);
     }
 
-    onClick(tab){
-        // console.log(tab)
-        if(tab.index+1 == 2){
+    onClick(tab) {
+        console.log(this.role, tab.index + 1)
+        // this.tabs = tab.index + 1;
+        this.tabs = tab.index + 1;
+        if (this.role == 4 && tab.index + 1 == 2) {
+            console.log('if 1 ')
             this.getDataRev();
-        }else{
+            return
+        } else if ((this.role == 2 && tab.index + 1 == 2) || (this.role == 4 && tab.index + 1 == 3)) {
+            console.log('if 2')
+            this.getDataSolv();
+            return
+        } else {
+            console.log('if 3 ')
             this.getData();
+            return
         }
-        this.tabs=tab.index+1;
-        
+
+
+
     }
     getNextPage(e: PageEvent) {
         this.page = e.pageIndex + 1;
         this.query.page = e.pageIndex;
-        this.getData();
+        if ((this.role == 4 && this.tabs == 2)) {
+            this.getDataRev();
+        } else if ((this.role == 2 && this.tabs == 2) || (this.role == 4 && this.tabs == 3)) {
+            this.getDataSolv();
+        }
+        else {
+            this.getData();
+        }
+        // this.getData();
     }
 
     getStatus(item) {
-        switch (item) {
-
-            case 1:
-                return '<li class="text-success">Aprobado</li>';
-                break;
-            case 2:
-                return '<li class="text-danger">Desechado</li>';
-                break;
-            case 3:
-                return '<li class="text-warning">Prevención</li>';
-                break;
-            case 4:
-                return '<li class="text-warning">Aprobado por director</li>';
-                break;
-            default:
+        console.log(item)
+        if (this.role == 2) {
+            if (item.aprobado_directo == 1) {
+                return '<li class="text-success">Aprobado</li>'
+            } else if (item.enviado_revisores == 1) {
+                return '<li class="text-warning">En revision</li>';
+            } else {
                 return '<li class="text-default">Nuevo</li>';
-                break;
+            }
+        } else {
+            switch (item.status_actual) {
+
+                case 1:
+                    return '<li class="text-success">Aprobado</li>';
+                    break;
+                case 2:
+                    return '<li class="text-danger">Desechado</li>';
+                    break;
+                case 3:
+                    return '<li class="text-warning">Prevención</li>';
+                    break;
+                case 4:
+                    return '<li class="text-warning">Aprobado por director</li>';
+                    break;
+                default:
+                    return '<li class="text-default">Nuevo</li>';
+                    break;
+            }
         }
     }
 
@@ -148,7 +186,7 @@ export class ListComponent implements OnInit {
         if (event == '' || event.length > 3) {
             this.isLoading = true;
 
-            this._listado.getData(this.page, this.filtro).subscribe(
+            this._listado.getDataDir(this.page, this.filtro).subscribe(
                 (res: any) => {
                     console.log(res);
                     this.total = res.total;
@@ -162,8 +200,27 @@ export class ListComponent implements OnInit {
             );
         }
     }
+    getDataSolv(event = '') {
+        this.filtro = event;
+        if (event == '' || event.length > 3) {
+            this.isLoadingPrev = true;
 
-    makeTable(){
+            this._listado.getDataSolv(this.page, this.filtro).subscribe(
+                (res: any) => {
+                    console.log(res);
+                    this.totalPrev = res.total;
+                    this.listPrev = res.data.data;
+                    this.isLoadingPrev = false;
+                },
+                (error) => {
+                    this.isLoadingPrev = false;
+                    console.log(error);
+                }
+            );
+        }
+    }
+
+    makeTable() {
         const MESES = [
             "Enero",
             "Febrero",
@@ -210,7 +267,7 @@ export class ListComponent implements OnInit {
                             return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
                         }
                     },
-                    
+
                     {
                         header: "Acciones",
                         pinned: "right",
@@ -218,92 +275,157 @@ export class ListComponent implements OnInit {
                         cellTemplate: this.statusTpl,
                     },
                 ];
-            
-                break;
-                case 2:
-                case 3:
-                    this.columns = [
-                        {
-                            header: "Folio",
-                            field: "folio",
-                            width: '100px'
-                        },
-                        {
-                            header: "Direccion",
-                            field: "calle",
-                            formatter: (item) => {
-                                return `${item.calle} col - ${item.colonia}`;
-                            },
-                        },
-                        {
-                            header: "SCIAN",
-                            field: "nombre_scian",
-                        },
-                        {
-                            header: "Fecha de ingreso",
-                            field: "fecha_inicio_tramite",
-                            formatter: (item) => {
-                                const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
-                                return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
-                            }
-                        },
-                        {
-                            header: "Estatus",
-                            field: "status",
-                             formatter: item => this.getStatus(item.status_actual)
-                        },
-                        {
-                            header: "Acciones",
-                            pinned: "right",
-                            field: "Acciones",
-                            cellTemplate: this.statusTpl,
-                        },
-                    ];
-                    break
-                case 4:
 
-                    this.columns = [
-                        {
-                            header: "Folio",
-                            field: "folio",
-                            width: '100px'
+                break;
+            case 2:
+            case 3:
+                this.columnsPrev = [
+                    {
+                        header: "Folio",
+                        field: "folio",
+                        width: '100px'
+                    },
+                    {
+                        header: "Direccion",
+                        field: "calle",
+                        formatter: (item) => {
+                            return `${item.calle} col - ${item.colonia}`;
                         },
-                        {
-                            header: "Direccion",
-                            field: "calle",
-                            formatter: (item) => {
-                                return `${item.calle} col - ${item.colonia}`;
-                            },
+                    },
+                    {
+                        header: "SCIAN",
+                        field: "nombre_scian",
+                    },
+                    {
+                        header: "Fecha de ingreso",
+                        field: "fecha_inicio_tramite",
+                        formatter: (item) => {
+                            const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
+                            return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                        }
+                    },
+                    {
+                        header: "Acciones",
+                        pinned: "right",
+                        field: "Acciones",
+                        cellTemplate: this.statusTplPrev,
+                    },
+                ];
+                this.columns = [
+                    {
+                        header: "Folio",
+                        field: "folio",
+                        width: '100px'
+                    },
+                    {
+                        header: "Direccion",
+                        field: "calle",
+                        formatter: (item) => {
+                            return `${item.calle} col - ${item.colonia}`;
                         },
-                        {
-                            header: "SCIAN",
-                            field: "nombre_scian",
+                    },
+                    {
+                        header: "SCIAN",
+                        field: "nombre_scian",
+                    },
+                    {
+                        header: "Fecha de ingreso",
+                        field: "fecha_inicio_tramite",
+                        formatter: (item) => {
+                            const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
+                            return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                        }
+                    },
+                    {
+                        header: "Estatus",
+                        field: "status",
+                        formatter: item => this.getStatus(item)
+                    },
+                    {
+                        header: "Acciones",
+                        pinned: "right",
+                        field: "Acciones",
+                        cellTemplate: this.statusTpl,
+                    },
+                ];
+                break
+            case 4:
+
+                this.columns = [
+                    {
+                        header: "Folio",
+                        field: "folio",
+                        width: '100px'
+                    },
+                    {
+                        header: "Direccion",
+                        field: "calle",
+                        formatter: (item) => {
+                            return `${item.calle} col - ${item.colonia}`;
                         },
-                        {
-                            header: "Fecha de ingreso",
-                            field: "fecha_inicio_tramite",
-                            formatter: (item) => {
-                                const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
-                                return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
-                            }
+                    },
+                    {
+                        header: "SCIAN",
+                        field: "nombre_scian",
+                    },
+                    {
+                        header: "Fecha de ingreso",
+                        field: "fecha_inicio_tramite",
+                        formatter: (item) => {
+                            const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
+                            return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                        }
+                    },
+                    {
+                        header: "Estatus",
+                        field: "status",
+                        formatter: item => this.getStatus(item)
+                    },
+                    {
+                        header: "Acciones",
+                        pinned: "right",
+                        field: "Acciones",
+                        cellTemplate: this.statusTpl,
+                    },
+                ];
+
+                this.columnsPrev = [
+                    {
+                        header: "Folio",
+                        field: "folio",
+                        width: '100px'
+                    },
+                    {
+                        header: "Direccion",
+                        field: "calle",
+                        formatter: (item) => {
+                            return `${item.calle} col - ${item.colonia}`;
                         },
-                        {
-                            header: "Estatus",
-                            field: "status",
-                             formatter: item => this.getStatus(item.status_actual)
-                        },
-                        {
-                            header: "Acciones",
-                            pinned: "right",
-                            field: "Acciones",
-                            cellTemplate: this.statusTpl,
-                        },
-                    ];
-                
+                    },
+                    {
+                        header: "SCIAN",
+                        field: "nombre_scian",
+                    },
+                    {
+                        header: "Fecha de ingreso",
+                        field: "fecha_inicio_tramite",
+                        formatter: (item) => {
+                            const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
+                            return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                        }
+                    },
+                    {
+                        header: "Acciones",
+                        pinned: "right",
+                        field: "Acciones",
+                        cellTemplate: this.statusTplPrev,
+                    },
+                ];
+
                 break
             default:
                 break;
         }
-        
+
     }
 }

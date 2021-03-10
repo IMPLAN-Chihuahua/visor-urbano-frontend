@@ -10,7 +10,7 @@ import Swal from "sweetalert2";
 import { RevisionService } from "./services/revision.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { RevisionM } from "./revision.models";
-import { finalize } from "rxjs/operators";
+import { finalize, filter } from 'rxjs/operators';
 import { FuseSplashScreenService } from '../../../../@fuse/services/splash-screen.service';
 
 @Component({
@@ -42,9 +42,10 @@ export class RevisionComponent implements OnInit {
   dataSolventacion = [];
   resolucionRevisores = [];
   loadingForm = true;
+  aprobado_director = 0;
+  queryP;
   public modelRequsito: RevisionM = new RevisionM();
   constructor(
-    private _campoDinamico: CamposTramiteServiceService,
     private route: ActivatedRoute,
     private _matDialog: MatDialog,
     private _token: TokenService,
@@ -56,6 +57,12 @@ export class RevisionComponent implements OnInit {
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
     this.role = this._token.get().role;
+  
+    this.route.queryParamMap
+      .subscribe((params:any) => {
+        this.queryP = params.params.dir; 
+      }
+    );
     this.createForm();
   }
   ngOnInit(): void { }
@@ -71,14 +78,17 @@ export class RevisionComponent implements OnInit {
           this.dataResolucion = r.data.resolucion;
           this.dataSolventacion = r.data.solventacion;
           this.resolucionRevisores = r.data.resolucion_revisores;
-
+          if(this.role==4){
+            this.aprobado_director = r.data.tramite.aprobado_director ?? 0;
+          }
           this.modelRequsito.resolucion =
             r.data.resolucion.length > 0 ? r.data.resolucion[0].resolucion_text : '';
           this.modelRequsito.status_resolucion =
             r.data.resolucion.length ? r.data.resolucion[0].resolucion_status.toString() : "";
           resolve("Resolved");
         }).catch(e => {
-          // console.log(e);
+          resolve("false")
+           console.log(e);
         });
     });
   }
@@ -95,18 +105,40 @@ export class RevisionComponent implements OnInit {
     });
     this.loadingForm = false;
   }
-
+  validarButton(): boolean{
+    let data: {
+      resolucion,
+      status_resolucion,
+      archivo_url
+    } = this.formRevision.value;
+    data.archivo_url = this.urlArchivo;
+    // (dataRevision.status_actual==3 || dataRevision.status_actual==null && role !=4) || (role==4 && dataRevision.status_actual==1)
+    if(this.role == 4){
+      if(this.queryP!=''  && this.aprobado_director==0 && data.status_resolucion!='' && data.resolucion != '' && data.archivo_url !=''){
+        return true;
+      }else{
+        return false;
+      }
+    }else{
+      if(data.status_resolucion != '' && data.archivo_url !='' && data.resolucion != '' && (this.dataRevision.status_actual==3 || this.dataRevision.status_actual==null)){
+        return true
+      }else{
+        return false;
+      }
+    }
+    
+  }
   enviar() {
     if (this.formRevision.valid) {
-      if(this.urlArchivo==''){
-        Swal.fire({
-          title: 'Upps!',
-          text: 'Adjuntar archivo!',
-          icon: 'info',
-          confirmButtonText: 'Continuar'
-        })
-        return 
-      }
+      // if(this.urlArchivo==''){
+      //   Swal.fire({
+      //     title: 'Upps!',
+      //     text: 'Adjuntar archivo!',
+      //     icon: 'info',
+      //     confirmButtonText: 'Continuar'
+      //   })
+      //   return 
+      // }
       this._splash.show();
       let data: {
         resolucion,
@@ -114,25 +146,49 @@ export class RevisionComponent implements OnInit {
         archivo_url
       } = this.formRevision.value;
       data.archivo_url = this.urlArchivo;
-      this._revision.uploadDataRevision(this.folio, this.formRevision.value).subscribe(r => {
-        this._splash.hide();
-        Swal.fire({
-          title: 'Resolución guardada',
-          icon: 'success',
-          confirmButtonText: 'Continuar'
-        }).then(e=>{
-          console.log(e)
-          this._route.navigate(['/tramites']);
-        })
-      },e=>{
-        this._splash.hide();
-        Swal.fire({
-          title: '¡Algo a ocurrido!',
-          text:'Intentar más tarde o contactar al soporte',
-          icon: 'error',
-          confirmButtonText: 'Continuar'
-        })
-      })
+      if(this.queryP!='' && this.role == 4){
+        this._revision.uploadDataRevisionDir(this.folio, this.formRevision.value).subscribe(r => {
+          this._splash.hide();
+          Swal.fire({
+            title: 'Resolución guardada',
+            icon: 'success',
+            confirmButtonText: 'Continuar'
+          }).then(e=>{
+            console.log(e)
+            this._route.navigate(['/tramites']);
+          })
+        },e=>{
+          this._splash.hide();
+          Swal.fire({
+            title: '¡Algo a ocurrido!',
+            text:'Intentar más tarde o contactar al soporte',
+            icon: 'error',
+            confirmButtonText: 'Continuar'
+          })
+        });
+
+      }else{
+        this._revision.uploadDataRevision(this.folio, this.formRevision.value).subscribe(r => {
+          this._splash.hide();
+          Swal.fire({
+            title: 'Resolución guardada',
+            icon: 'success',
+            confirmButtonText: 'Continuar'
+          }).then(e=>{
+            console.log(e)
+            this._route.navigate(['/tramites']);
+          })
+        },e=>{
+          this._splash.hide();
+          Swal.fire({
+            title: '¡Algo a ocurrido!',
+            text:'Intentar más tarde o contactar al soporte',
+            icon: 'error',
+            confirmButtonText: 'Continuar'
+          })
+        });
+      }
+      
     }
   }
   uploadFile(event) {

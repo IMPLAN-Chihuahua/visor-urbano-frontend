@@ -11,10 +11,13 @@
             <div class="h2 mt-16">
                 Nuevo trámite</div>
         </div>
+        <a *ngIf="folio==''" mat-raised-button class="button-visor-new" href="/mapa" [@animate]="{value:'*', params:{delay:'500ms',scale:'.2'}}">
+            <mat-icon>add</mat-icon> Nuevo tramite
+        </a>
     </div>
     <!-- / HEADER -->
     <!-- CONTENT -->
-    <div class="content p-24">
+    <div class="content p-24" [@animate]="{value:'*', params:{delay:'500ms',scale:'.2'}}">
         <mat-expansion-panel expanded [disabled]="true">
             <mat-expansion-panel-header>
                 <mat-panel-title>
@@ -41,7 +44,7 @@
                 </div>
                 <br>
                 <div class="terms" fxLayout="row" fxLayoutAlign="center center">
-                    <button type="button" mat-button class="button-visor-confirm" (click)="validarFolio()" [disabled]="!disabled">Iniciar trámite</button>
+                    <button type="button" mat-button class="button-visor-confirm" (click)="validarFolio()" [disabled]="validar()">Iniciar trámite</button>
                 </div>
 
             </div>

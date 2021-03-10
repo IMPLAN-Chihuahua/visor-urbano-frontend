@@ -29,7 +29,7 @@
 
         <!-- Resoluciones atras  -->
         <div class="cuerpo" *ngIf="role==4">
-            <div id="resoluciones_dependencias" class="mt-24" *ngIf="dataSolventacion.length>0"
+            <div id="resoluciones_dependencias" class="mt-24" *ngIf="resolucionRevisores.length>0"
                 style="margin: auto; display: block;">
 
                 <div class="informacion" fxLayout="row">
@@ -41,17 +41,43 @@
                 </div>
 
                 <div class="p-24">
-                    <mat-list>
+                    <table mat-table #tableRev id="tableRev" [dataSource]="resolucionRevisores">
+                        <ng-container matColumnDef="columnR">
+                            <th mat-header-cell *matHeaderCellDef> Usuario </th>
+                            <td mat-cell *matCellDef="let row"> {{row.rolename |uppercase}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="columnR2">
+                            <th mat-header-cell *matHeaderCellDef> <p>Resolución</p>  </th>
+                            <td mat-cell *matCellDef="let row">
+                                <div [ngSwitch]="row.status_actual">
+                                <p *ngSwitchCase="null">
+                                    Pendiente
+                                </p>
+                                <p *ngSwitchCase="1">
+                                    Aprobado
+                                </p>
+                                <p *ngSwitchCase="2">
+                                    Negado
+                                </p>
+                                <p *ngSwitchCase="3">
+                                    Solventado
+                                </p>
+                            </div> </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="['columnR','columnR2']"></tr>
+                        <tr mat-row *matRowDef="let row; columns: ['columnR','columnR2'];" ></tr>
+                    </table>
+                    <!-- <mat-list>
                         <mat-list-item *ngFor="let resolucionR of resolucionRevisores">
                             <mat-icon matListIcon>person</mat-icon>
-                            <h3 matLine> {{resolucionR.rolename}} revisor</h3>
+                            <h3 matLine> {{resolucionR.rolename | uppercase}} </h3>
                             <p matLine>
-                                <span matBadge="4" matBadgeOverlap="false"> Resolución estatus:
+                                <span > Resolución estatus:
                                     {{resolucionR.resolucion_status}} </span>
-                                <span> Resolución: {{resolucionR.resolucion_text}} </span>
+                                <span> Resolución: {{resolucionR.status_actual}} </span>
                             </p>
                         </mat-list-item>
-                    </mat-list>
+                    </mat-list> -->
                 </div>
 
             </div>
@@ -69,7 +95,7 @@
                     <table mat-table #table id="tableSolv" [dataSource]="dataSolventacion">
                         <ng-container matColumnDef="column">
                             <th mat-header-cell *matHeaderCellDef> Usuario </th>
-                            <td mat-cell *matCellDef="let row"> {{row.rolename}} Revisor</td>
+                            <td mat-cell *matCellDef="let row"> {{row.rolename | uppercase}} </td>
                         </ng-container>
                         <ng-container matColumnDef="column2">
                             <th mat-header-cell *matHeaderCellDef> Resolución </th>
@@ -174,8 +200,8 @@
                                 </label>
                             </div>
                         </div>
-                        <button mat-raised-button class="button-visor-confirm"
-                            *ngIf="(dataRevision.status_actual==3 || dataRevision.status_actual==null && role !=4) || (role==4 && dataRevision.status_actual==1)"
+                        <button mat-raised-button class="button-visor-confirm" 
+                            *ngIf="validarButton()"
                             (click)="enviar()" fxFlex="30">
                             Guardar
                         </button>

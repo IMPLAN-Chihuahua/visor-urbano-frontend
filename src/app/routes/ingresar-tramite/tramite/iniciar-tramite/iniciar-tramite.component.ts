@@ -5,10 +5,12 @@ import { IniciarTramiteService } from '../../../../services/tramite/iniciar-tram
 import Swal from 'sweetalert2';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
+import { fuseAnimations } from '@fuse/animations/index';
 @Component({
   selector: 'app-iniciar-tramite',
   templateUrl: './iniciar-tramite.component.html',
-  styleUrls: ['./iniciar-tramite.component.scss']
+  styleUrls: ['./iniciar-tramite.component.scss'],
+  animations:fuseAnimations
 })
 export class IniciarTramiteComponent implements OnInit {
 
@@ -36,13 +38,30 @@ export class IniciarTramiteComponent implements OnInit {
   openDialogAvisos(){
     this.dialog.open(DialogAvisosPrivacidadComponent);
   }
+  validar():boolean{
+    if(this.folio !='' && this.disabled == true){
+      return false;
+    }else{
+      return true
+    }
+  }
   
 
   folioValidado(id){
     this.tramiteService.actualizarUsuario(id)
     .subscribe(resp=>{   
-      this.route2.navigate([`tramite/nuevo-tramite/${btoa(this.folio)}`])
+      this.route2.navigate([`tramite/nuevo-tramite/${btoa(this.folio)}`]).then(r=>{
+        this.splash.hide();
+      })
     
+    },e=>{
+      Swal.fire({
+        title: 'No Existe!',
+        text: 'No Existe el Folio',
+        icon: 'error',
+        confirmButtonText: 'Ok'
+    });
+      this.splash.hide();
     })
   }
   validarFolio(){
@@ -53,7 +72,7 @@ export class IniciarTramiteComponent implements OnInit {
     request.subscribe((res: any) => {
 
      
-      this.splash.hide();
+      
       if (res.data.length>0) {
           // Swal.fire({
           //     title: '¡Éxito!',

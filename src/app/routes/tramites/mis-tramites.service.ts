@@ -23,4 +23,28 @@ export class MisTramitesService {
       })
     );
   }
+  getDataDir(page: number, filtro: string = '') {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN + `licencias_giro/listadoDirRev?page=${page}${filtro != '' ? '&folio=' + filtro : ''}`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+  }
+  getDataSolv(page: number, filtro: string = '') {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN + `licencias_giro/getListadoSolv?page=${page}${filtro != '' ? '&folio=' + filtro : ''}`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+  }
 }
