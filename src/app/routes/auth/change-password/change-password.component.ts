@@ -86,13 +86,19 @@ export class ChangePasswordComponent implements OnInit {
           icon: 'success',
           confirmButtonText: 'Ok'
         });
-        this.router.navigateByUrl('/login');
-
+        this.router.navigateByUrl('/ingresar');
       },
  
       error => {
        this.errors = error.error.message;
-       this._snackBar.open('Correo electronico incorrecto', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
+       if(error.status == 406){
+        this._snackBar.open('El tiempo de la validación expiro', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
+        this.router.navigateByUrl('/recuperar');
+       }
+      if( error.status == 404){
+        this._snackBar.open('Correo electrónico no encontrado', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
+
+       }
 
 
       }
