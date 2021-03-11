@@ -402,7 +402,7 @@ export class RequisitosDialogComponent implements OnInit {
                 if(form.tipo_persona_condicion !='0'){
                   let tipoPersonaText="( ",leng=form.tipo_persona_condicion.length;
                   if(leng==1){
-                    condicionText = `(/tipo_persona_condicion == '${form.tipo_persona_condicion}' ) `;
+                    condicionText += `(/tipo_persona == '${form.tipo_persona_condicion}' ) `;
                     contadorCondicion++;
                   }else if(leng>1){
                     for (let i = 0; i < leng; i++) {
@@ -415,6 +415,9 @@ export class RequisitosDialogComponent implements OnInit {
                 }
                 if(contadorCondicion == 1){
                   condicionText = condicionText.replace(condicionPersonalizados,'');
+                }
+                if(condicionText.substr(-3) == '&& ' || condicionText.substr(-3) == '|| '){
+                  condicionText = condicionText.substring(0,condicionText.length-3);
                 }
                 data.condicion_visible = btoa(condicionText);
                 if(this.girosSeleccionados.length){
