@@ -129,7 +129,7 @@ export class InfoComponent implements OnInit {
         //console.log(this.predioForm);
     }
     campoDinamicoFunction(e) {
-        if (e.campo_afectado != '') {
+        if (e.campo_afectado != '' && e.campo_afectado != null) {
             if (e.campo_afectado.includes(',')) {
                 let arrayAfectado = e.campo_afectado.split(',');
                 for (let index = 0; index < arrayAfectado.length; index++) {

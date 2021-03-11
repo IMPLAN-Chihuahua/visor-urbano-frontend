@@ -416,6 +416,9 @@ export class RequisitosDialogComponent implements OnInit {
                 if(contadorCondicion == 1){
                   condicionText = condicionText.replace(condicionPersonalizados,'');
                 }
+                if(condicionText.substr(-3) == '&& ' || condicionText.substr(-3) == '|| '){
+                  condicionText = condicionText.substring(0,condicionText.length-3);
+                }
                 data.condicion_visible = btoa(condicionText);
                 if(this.girosSeleccionados.length){
                   data.condicion_giro = this.girosSeleccionados.toString();

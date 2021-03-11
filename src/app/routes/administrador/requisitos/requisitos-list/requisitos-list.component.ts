@@ -140,9 +140,12 @@ export class RequisitosListComponent implements OnInit {
   }
 
   getOpciones(data) {
-    if(data.type=='input' || data.type=='file'){
+    if(data.type=='input' || data.type=='file' || data.type == 'boolean' || data.type == 'multifile'){
       return '';
     }
+    if(data.opciones=='' || data.opciones==null){
+      return '';
+    } 
     data = data.opciones;
     const arrayDeCadenas = data.split('|');
     if (arrayDeCadenas.length > 1) {
