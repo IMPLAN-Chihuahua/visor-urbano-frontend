@@ -402,7 +402,7 @@ export class RequisitosDialogComponent implements OnInit {
                 if(form.tipo_persona_condicion !='0'){
                   let tipoPersonaText="( ",leng=form.tipo_persona_condicion.length;
                   if(leng==1){
-                    condicionText += `(/tipo_persona_condicion == '${form.tipo_persona_condicion}' ) `;
+                    condicionText += `(/tipo_persona == '${form.tipo_persona_condicion}' ) `;
                     contadorCondicion++;
                   }else if(leng>1){
                     for (let i = 0; i < leng; i++) {
