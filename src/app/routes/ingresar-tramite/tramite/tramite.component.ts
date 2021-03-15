@@ -408,7 +408,7 @@ export class TramiteComponent implements OnInit {
         } else {
           disabled = false;
         }
-        if (field.type == "file") {
+        if (field.type == "file" ||  field.type == "multifile") {
 
           if (field.value == null) {
           
