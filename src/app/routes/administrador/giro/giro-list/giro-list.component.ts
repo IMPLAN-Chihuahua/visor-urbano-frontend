@@ -10,6 +10,8 @@ import { PageEvent } from '@angular/material/paginator';
 })
 export class GiroListComponent implements OnInit {
   @ViewChild('statusTpl', { static: true }) statusTpl: TemplateRef<any>;
+  @ViewChild('impacto', { static: true }) impactoTpl: TemplateRef<any>;
+  @ViewChild('cedula', { static: true }) cedula_aperturaTpl: TemplateRef<any>;
   columns: MtxGridColumn[] = [];
 
 
@@ -38,6 +40,8 @@ export class GiroListComponent implements OnInit {
     this.columns = [
       { header: 'Código', field: 'codigo', sortable: true},
       { header: 'SCIAN', field: 'SCIAN', sortable: true  },
+      { header: 'Impacto', field: 'impacto', cellTemplate: this.impactoTpl },
+      { header: 'Cedula de apertura',field:'cedula', cellTemplate: this.cedula_aperturaTpl },
       { header: 'Estatus', field: 'status', cellTemplate: this.statusTpl },
     ];
     this.getAll();

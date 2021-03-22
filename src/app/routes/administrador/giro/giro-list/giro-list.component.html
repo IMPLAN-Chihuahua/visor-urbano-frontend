@@ -24,14 +24,21 @@
         </div>
 
         <mtx-grid [data]="list" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading"
-            [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]"
+            [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[15]"
             [columns]="columns" sortOnFront="true" sortActive="name" sortDirection="asc" sortDisableClear="true"
-            sortDisabled="false" sortStart="asc" (sortChange)="sort($event)" pageSize="20">
+            sortDisabled="false" sortStart="asc" (sortChange)="sort($event)" pageSize="15">
         </mtx-grid>
         <ng-template #statusTpl let-row let-index="index" let-col="colDef">
             <mat-slide-toggle [disabled]="spinner" [checked]="!row.encendido" color="primary" (click)="
                     onStatus(row.id, row.id_municipio, row.encendido, $event)
                 "></mat-slide-toggle>
+        </ng-template>
+        <ng-template #cedula let-row let-index="index" let-col="colDef">
+            <mat-slide-toggle [disabled]="spinner" [checked]="row.encendidocedula" color="primary"></mat-slide-toggle>
+            
+        </ng-template>
+        <ng-template #impacto let-row let-index="index" let-col="colDef">
+            Impacto
         </ng-template>
     </div>
 </div>

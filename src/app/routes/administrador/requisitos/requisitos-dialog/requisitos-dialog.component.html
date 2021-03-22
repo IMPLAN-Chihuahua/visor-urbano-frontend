@@ -214,11 +214,11 @@
                     <div fxLayout="row" fxLayoutAlign="start start">
                         <br>
                         <mat-form-field appearance="outline" fxFlex>
-                            <mat-label>Dependencias involucradas</mat-label>
+                            <mat-label>Dependencias involucradas  </mat-label>
                             <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                            <mat-select name="dependencias" multiple formControlName="dependencias">
+                            <mat-select name="dependencias" [value]="dependenciaSelected" formControlName="dependencias">
                                 <!--<mat-option value="0" selected>Sin condición</mat-option>-->
-                                <mat-option *ngFor="let dependencia of dependenciaList" [value]="dependencia.id">{{dependencia.name}}</mat-option>
+                                <mat-option *ngFor="let dependencia of dependenciaList" [value]="dependencia.id" >{{dependencia.name}}</mat-option>
                             </mat-select>
                         </mat-form-field>
                     </div>
