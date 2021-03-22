@@ -7,7 +7,8 @@ import Swal from 'sweetalert2';
 import {LocalStorageService} from "@shared/services/storage.service";
 import {MapaService} from "../../../../services/mapa/mapa.service";
 import * as xml2js from 'xml2js';
-
+import {Observable} from 'rxjs';
+import {map, startWith} from 'rxjs/operators';
 
 @Component({
     templateUrl: './capas-municipio-dialog.component.html',
@@ -25,6 +26,9 @@ export class CapasMunicipioDialogComponent implements OnInit {
     wmsFormats: string[] = [];
     wmsLayerProjections: string[] = [];
     selectedLayer: object = {};
+
+    layersFilteredOptions: Observable<string[]>;
+    formatsFilteredOptions: Observable<string[]>;
 
     constructor(public matDialogRef: MatDialogRef<CapasMunicipioDialogComponent>,
                 @Inject(MAT_DIALOG_DATA) private _data: any,
@@ -80,7 +84,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
 
                 const regex = new RegExp('https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)');
 
-                if (this.capaForm.value.url.match(regex) && (url.endsWith('wms') || url.endsWith('ows') || url.endsWith('?'))) {
+                if (this.capaForm.value.url.match(regex) && (url.endsWith('wms61') || url.endsWith('wms61?') || url.endsWith('wms') || url.endsWith('ows') || url.endsWith('wms?') || url.endsWith('ows?'))) {
                     if (!url.endsWith('?')) {
                         url = url + '?'
                     }
