@@ -39,7 +39,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
         this.action = _data.action;
 
         if (this.action === 'edit') {
-            console.log("editrr", this._data)
             this.dialogTitle = 'Editar capa';
             this.capaMapa = _data.data;
         } else {
@@ -51,11 +50,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
     }
 
     layerChanged(idx) {
-        console.log(idx)
-        console.log(this.wmsLayers[idx])
         if (this.capaForm.value.type === 'wms') {
-            console.log("[idx]", idx)
-            console.log("this.wmsLayers[idx]", this.wmsLayers[idx])
             if (this.capaForm.value.version === '1.1.1') {
                 this.wmsLayerProjections = this.wmsLayers[idx].SRS
             }
@@ -68,7 +63,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
     }
 
     wmsVersionChanged() {
-        console.log("wmsVersionChanged")
         this.capaForm.patchValue({
             url: undefined,
             layers: undefined,
@@ -100,10 +94,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
                         xml2jsparser.parseStringPromise(response).then(result => {
                             this.wmsLayers = result[jsonRoot].Capability[0].Layer[0].Layer
                             this.wmsFormats = result[jsonRoot].Capability[0].Request[0].GetMap[0].Format
-                            console.log("result[jsonRoot].", result[jsonRoot])
-                            console.log("wmsLayers", result)
-                            console.log("wmsLayers", this.wmsLayers)
-                            //console.log("wmsFormats", this.wmsFormats)
                         }).catch(function (err) {
                             // Failed err
                             this.wmsLayers = []
@@ -206,9 +196,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
     }
 
     typeLayerChanged(event) {
-        //event.value === 'wms' ? this.formTipoWMS = true : this.formTipoWMS = false
-        // this.capaForm = this.createCapaForm(event.value);
-        console.log("capaMunicipioChanged", event)
         this.capaForm.patchValue({
             url: undefined,
             layers: undefined,

@@ -2,7 +2,6 @@ import {Component, OnInit, ViewChild} from '@angular/core';
 import {MatDialog} from "@angular/material/dialog";
 import {FormGroup} from "@angular/forms";
 import {CapasMunicipioDialogComponent} from "./capas-municipio-dialog/capas-municipio-dialog.component";
-import {RequisitosListComponent} from "../requisitos/requisitos-list/requisitos-list.component";
 import {CapasMunicipioListComponent} from "./capas-municipio-list/capas-municipio-list.component";
 
 @Component({
@@ -23,9 +22,7 @@ export class CapasMunicipioComponent implements OnInit {
     }
 
     agregarCapa() {
-        console.log("agregarCapa")
         this.dialogRef = this._matDialog.open(CapasMunicipioDialogComponent, {
-            // width:'30%',
             panelClass: 'requisito-form-dialog',
             data: {
                 action: 'new'

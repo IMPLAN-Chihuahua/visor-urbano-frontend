@@ -81,13 +81,11 @@ export class CapasMunicipioListComponent implements OnInit {
     }
 
     subirCapa(data) {
-        console.log("subirCapa", data)
         data.order = data.order - 1
         this.actualizarCapa(data)
     }
 
     bajarCapa(data) {
-        console.log("bajarCapa", data)
         data.order = data.order + 1
         this.actualizarCapa(data)
     }
@@ -107,20 +105,16 @@ export class CapasMunicipioListComponent implements OnInit {
     }
 
     actualizarCapa(data) {
-        console.log("editarCapa", data)
         this._mapaService.actualizarCapaMunicipio(data).subscribe()
         setTimeout(() => {
-            console.log("actualizarCapaMunicipio")
             this.getData()
         }, 2000)
     }
 
     eliminarCapa(id) {
         if (id) {
-            console.log("eliminarCapa", id)
             this._mapaService.eliminarCapaMunicipio(id).subscribe()
             setTimeout(() => {
-                console.log("eliminarCapaMunicipio")
                 this.getData()
             }, 1000)
         } else {
@@ -129,17 +123,13 @@ export class CapasMunicipioListComponent implements OnInit {
     }
 
     isUpDisabled(data): boolean {
-        console.log("isUpDisabled", data)
         return (data.order <= 0 || data.order >= 1001)
     }
 
     getData() {
         let user = this._store.get('usr')
-        console.log("user", user)
-        console.log("user id", user.id_municipio)
         this._mapaService.getCapasMunicipio(user.id_municipio).subscribe(
             (capas: any) => {
-                console.log("capas", capas)
                 this.list = capas
                 this.total = capas.length
                 this.isLoading = false;

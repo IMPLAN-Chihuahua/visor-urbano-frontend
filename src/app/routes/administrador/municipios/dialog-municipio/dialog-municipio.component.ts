@@ -30,7 +30,6 @@ export class DialogMunicipioComponent implements OnInit {
   municipioForm: FormGroup;
   dialogTitle: string;
   ngOnInit(): void {
-    console.log("tst");
      this.municipioForm = this._formBuilder.group({  
       nombre         :[this.municipio.nombre,Validators.required],
       director       :[this.municipio.director,Validators.required],
