@@ -139,15 +139,14 @@ export class TramiteComponent implements OnInit {
           icon: 'error',
           confirmButtonText: 'Ok'
         });
+
       } else {
         this.imageContainer[keyName] = event.target.files[i];
+        this.uploadFile(event.target.files[i], keyName)
         this.campos.push(keyName);
-       
       }
-    
+
     }
-    this.uploadFile(event.target.files, keyName)
-  
   }
 
   verResumen() {
@@ -157,13 +156,7 @@ export class TramiteComponent implements OnInit {
   uploadFile(file, argument) {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     const formData = new FormData();
-
-  
-for (var i = 0; i < file.length; i++) {
- 
-    formData.append("file", file[i]);
-}
-  
+    formData.append("file", file);
     formData.append("folio", folio);
 
     this._campoDinamico.upload(formData, argument).pipe(

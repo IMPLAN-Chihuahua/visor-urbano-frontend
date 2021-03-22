@@ -94,7 +94,7 @@
                                                         <input type="file" formControlName="{{item.name}}"
                                                             class="vu-file-upload" data-max-size="2048"
                                                             accept="application/pdf, image/gif,image/jpeg,image/png"
-                                                            (change)="fileChangeEvent($event,item.name,i)" multiple>
+                                                            (change)="fileChangeEvent($event,item.name,i)">
                                                     </label>
 
                                                 </div>
@@ -201,7 +201,6 @@
 
                                         </div>
                                         <div *ngSwitchCase="'multifile'" class="vu" fxFlex="100">
-                                          
                                             <div class="file">
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
@@ -212,7 +211,7 @@
                                                     <label fxFlex="90">
                                                         <input type="file" formControlName="{{item.name}}"
                                                             class="vu-file-upload"
-                                                            (change)="fileChangeEvent($event,item.name,i)" multiple>
+                                                            (change)="fileChangeEvent($event,item.name,i)">
                                                     </label>
                                                 </div>
                                                 <div class="progress form-group"
@@ -363,7 +362,7 @@
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
                                                             class="vu-file-upload"
-                                                            (change)="fileChangeEvent($event,item.name,i)" multiple>
+                                                            (change)="fileChangeEvent($event,item.name,i)">
                                                     </label>
 
                                                 </div>
@@ -453,7 +452,6 @@
                                             </mat-form-field>
                                         </div>
                                         <div *ngSwitchCase="'multifile'" class="vu">
-                                          
                                             <div class="file">
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
@@ -463,8 +461,7 @@
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
                                                             class="vu-file-upload"
-                                                            (change)="fileChangeEvent($event,item.name,i)"
-                                                              multiple>
+                                                            (change)="fileChangeEvent($event,item.name,i)">
                                                     </label>
                                                 </div>
                                                 <div class="doc" *ngIf="item.value">
