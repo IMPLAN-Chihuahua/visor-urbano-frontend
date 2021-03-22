@@ -1,0 +1,38 @@
+<div id="mis-tramites" class="page-layout simple fullwidth">
+    <!-- HEADER -->
+    <div class="header fuse-visor-50 p-24 h-120" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
+        fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+                <mat-icon class="secondary-text s-18">home</mat-icon>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Estatus Licencia</span>
+            </div>
+            <div class="h2 mt-16">
+                Estatus Licencias
+            </div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+    <!-- CONTENT -->
+    <div class="content p-24" [@animate]="{value:'*', params:{delay:'500ms',scale:'.2'}}">
+                        <mtx-grid [data]="list" 
+                        noResultText="Sin datos"
+                        [columns]="columns" 
+                        [length]="total" 
+                        [pageOnFront]="false"
+                        (page)="getNextPage($event)" 
+                        [pageIndex]="query.page" 
+                        [pageSizeOptions]="[20]"
+                        pageSize="20">
+                </mtx-grid>
+                <ng-template #statusTpl let-row let-index="index" let-col="colDef">
+                    <div class="revisor">
+                        <button mat-icon-button color="accent" routerLink="/licencia-detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalles">
+                            <mat-icon>visibility</mat-icon>
+                        </button>
+                    </div>
+                </ng-template>
+    </div>
+    <!-- / CONTENT -->
+</div>

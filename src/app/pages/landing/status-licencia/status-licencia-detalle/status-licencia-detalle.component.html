@@ -1,0 +1,178 @@
+<div id="detalle-tramite" class="page-layout simple fullwidth">
+    <!-- HEADER -->
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
+        fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+                <!--span class="secondary-text">Tramites </span>
+               <span class="secondary-text">Nuevo Trámite</span-->
+                <mat-icon class="secondary-text s-18">home</mat-icon>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+                <span class="secondary-text">Status Licencia</span>
+                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+               
+                <span class="secondary-text"> {{folio}} </span>
+            </div>
+            <div class="h2 mt-16">Detalle Licencia</div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content p-24" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
+        <div class="cabeza row" fxLayout="row" fxLayoutAlign="center center" fxLayout.gt-xs="row">
+            <div class="giro" fxFlex="70%" style="float: left">
+                <p>
+                    GIRO DEL SOLICITANTE:
+                    <mat-progress-bar mode="buffer" *ngIf="loading"></mat-progress-bar>
+                </p>
+                <p class="servicios" *ngIf="!loading">
+                    {{ infoTramite.nombre_scian }}
+                </p>
+            </div>
+        
+            <div class="clave" fxFlex="30%">
+                <p>
+                    <!-- <mtx-loader [loading]="true" type="spinner" hasBackDrop="hasBackdrop"> -->
+                    FOLIO:
+                    <mat-progress-bar mode="buffer" *ngIf="loading"></mat-progress-bar>
+                    <!-- </mtx-loader> -->
+                </p>
+                <p class="servicios" *ngIf="!loading">
+                    {{ infoTramite.folio }}
+                </p>
+            </div>
+        </div>
+        <div class="cuerpo">
+            <div class="info">
+                <div id="informacion-general">
+                    <div class="informacion" fxLayout="row">
+                        <img class="ico" src="assets/images/icons/ico-predio.svg" />
+                        <h3>Información general</h3>
+                    </div>
+                    <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loading">
+                        <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
+                    </div>
+                    <div class="m-28" *ngIf="!loading">
+                        <div class="w-p-100" fxLayout="column"  fxLayout.sm="row" fxLayoutAlign="center">
+                            <div class=""  fxLayoutAlign="center" fxLayout.lt-sm="column" fxLayoutAlign.lt-sm="center center">
+                                <div fxFlex="60%"  fxFlex.lt-sm="100%" fxLayoutAlign="center center">
+                                    <div style="width: 100% !important" fxLayout="row" fxLayout.lt-sm="column" >
+                                        <div fxFlex="100">
+                                            <div>
+                                                <p>
+                                                    <b>Fecha Inicio:</b>
+                                                </p>
+                                                <span>{{ info.fecha_inicio }}
+                                                    mts<sup>2</sup></span>
+                                            </div>
+                                            <div>
+                                                <p>
+                                                    <b>Status:</b>
+                                                </p>
+                                                <span>{{ info.status }}
+                                                    </span>
+                                            </div>
+                                         
+                                        </div>
+                                        <div fxFlex="100">
+                                            <div>
+                                                <p>
+                                                    <b>Superficie de la
+                                                        actividad a
+                                                        solicitar:</b>
+                                                </p>
+                                                <span>{{ infoTramite.superficie_actividad }}
+                                                    mts<sup>2</sup></span>
+                                            </div>
+                                            <div class="mt-10">
+                                                <p>
+                                                    <b>Superficie de la
+                                                        propiedad:</b>
+                                                </p>
+                                                <span>{{
+                                                        infoTramite.superficie_propiedad
+                                                    }}
+                                                    mts<sup>2</sup></span>
+                                            </div>
+                                        </div>
+                                        <div fxFlex="100%">
+                                            <div>
+                                                <p>
+                                                    <b>Tipo de persona que
+                                                        solicita:</b>
+                                                </p>
+                                                <span>{{
+                                                    infoTramite.tipo_persona
+                                                }}</span>
+                                            </div>
+                                            <div class="mt-10">
+                                                <p>
+                                                    <b>Caracter del
+                                                        solicitante:</b>
+                                                </p>
+                                                <span>{{
+                                                    infoTramite.caracter_solicitante
+                                                }}</span>
+                                            </div>
+                                        </div>
+                                        <div fxFlex="100%">
+                                            <div>
+                                                <p>
+                                                    <b>Ubicación del predio:</b>
+                                                </p>
+                                                <span>{{
+                                                    infoTramite.calle
+                                                }}</span>
+                                            </div>
+                                         
+                                        </div>
+                                    </div>
+                                </div>
+                                <div fxFlex="40%" fxFlex.lt-sm="100%" fxLayoutAlign="center" fxLayout="row" fxLayout.lt-md="column" style="
+                                        border-left: 10px solid #70ce68 !important;
+                                    ">
+                                    <img [src]="infoTramite.url_minimapa" style="width: 250px; height: 250px" alt="" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="informacion-general">
+                    <div class="informacion" fxLayout="row">
+                        <img class="ico" src="assets/images/icons/ico-predio.svg" />
+                        <h3>Comentarios</h3>
+                    </div>
+                    <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loading">
+                        <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
+                    </div>
+                    <div class="m-28" *ngIf="!loading">
+                        <div class="w-p-100" fxLayout="column"  fxLayout.sm="row" >
+                            <div class=""  fxLayoutAlign="center" fxLayout.lt-sm="column" >
+                                <div fxFlex="100%"  fxFlex.lt-sm="100%" >
+                                    <mat-card class="example-card" style="margin-bottom: 70px;"  *ngFor="let item of comentarios; let i = index">
+                                        <mat-card-header>
+                                          <div mat-card-avatar class="example-header-image"></div>
+                                          <mat-card-title>Comentario {{i+1}} </mat-card-title>
+                                        
+                                        </mat-card-header>
+                                          <mat-card-content>
+                                          <p>
+                                           {{item.comentario}}
+                                          </p>
+                                        </mat-card-content>
+                                      
+                                      </mat-card>
+                                      <div>
+
+                                      </div>
+                                </div>
+                         
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       </div>
+</div>
