@@ -5,6 +5,8 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { UseradminService } from 'app/services/administrador/usuarios/useradmin.service';
 import Swal from 'sweetalert2';
 import { UserAdmin } from '../../../../models/administrador/useradmin';
+import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
+
 
 
 @Component({
@@ -22,9 +24,14 @@ export class DialogUserComponent implements OnInit {
   userForm: FormGroup;
   dialogTitle: string;
   errors = null;
+  list = [];
+  total = 0;
+  isLoading = true;
+  page = 0;
 
 
   constructor(
+    private _role:UserroleService,
     public matDialogRef: MatDialogRef<DialogUserComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private _formBuilder: FormBuilder,
@@ -50,7 +57,7 @@ export class DialogUserComponent implements OnInit {
   
 
   ngOnInit(): void {
-
+    this.getData(); 
   }
   createuserForm(): FormGroup
   {
@@ -64,6 +71,8 @@ export class DialogUserComponent implements OnInit {
           rfc         : [this.user.rfc,[Validators.required,Validators.minLength(12),Validators.maxLength(13)]],
           curp        : [this.user.curp,[Validators.required,Validators.maxLength(18),Validators.minLength(18)]],
           password    : [this.user.password,Validators.required],
+          role        : [''],
+          
       });
   }
   editeuserForm(): FormGroup
@@ -83,7 +92,8 @@ export class DialogUserComponent implements OnInit {
 
   saveUser(){
     if(this.action=='edit'){
-        this.userService.storeUsers(this.userForm.value).subscribe(
+       this.userForm.removeControl('role');
+       this.userService.storeUsers(this.userForm.value).subscribe(
           resp=>{   
         Swal.fire({
             title: '¡Éxito!',
@@ -92,6 +102,7 @@ export class DialogUserComponent implements OnInit {
             confirmButtonText: 'Ok'
         });
         this.matDialogRef.close()
+     
       })
     }else{
 
@@ -108,4 +119,23 @@ export class DialogUserComponent implements OnInit {
     } 
 
   }
+
+  getData() {
+    this.isLoading = true;
+    this._role.getRoles(this.page).subscribe(
+      (res: any) => {
+        this.total =res.total;
+        this.list = res.data;
+        this.list =  this.list.filter(role => role.name != 'admin');
+       
+        console.log(this.list);
+        this.isLoading = false;
+      },
+      error => {
+        this.isLoading = false;
+        console.log(error);
+      }
+    );
+  }
+  
 }

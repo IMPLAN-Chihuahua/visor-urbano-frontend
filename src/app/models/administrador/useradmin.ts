@@ -8,6 +8,7 @@ export class UserAdmin {
         public rfc: string;
         public curp: string;
         public password: string;
+        public role: number;
     constructor(
         UserAdmin
         ){
@@ -21,6 +22,7 @@ export class UserAdmin {
             this.rfc = UserAdmin.rfc || '';
             this.curp = UserAdmin.curp || '';
             this.password = UserAdmin.password || '';
+            this.role = UserAdmin.role || '';
 
         }
 }
