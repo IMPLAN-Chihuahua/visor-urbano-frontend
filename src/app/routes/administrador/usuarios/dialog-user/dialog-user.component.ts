@@ -45,14 +45,16 @@ export class DialogUserComponent implements OnInit {
 
             this.dialogTitle = 'Editar usuario';
             this.user = this._data.user;
+            this.userForm = this.editeuserForm();
         }
         else
         {
             this.dialogTitle = 'Crear usuario';
             this.user = new UserAdmin({});
+            this.userForm = this.createuserForm();
         }
 
-        this.userForm = this.createuserForm();
+      
    }
   
 
@@ -71,8 +73,7 @@ export class DialogUserComponent implements OnInit {
           rfc         : [this.user.rfc,[Validators.required,Validators.minLength(12),Validators.maxLength(13)]],
           curp        : [this.user.curp,[Validators.required,Validators.maxLength(18),Validators.minLength(18)]],
           password    : [this.user.password,Validators.required],
-          role        : [''],
-          
+          role        : [this.user.role,Validators.required], 
       });
   }
   editeuserForm(): FormGroup
@@ -86,6 +87,7 @@ export class DialogUserComponent implements OnInit {
           email       : [this.user.email,[Validators.required,Validators.email]],
           rfc         : [this.user.rfc,[Validators.required,Validators.minLength(12),Validators.maxLength(13)]],
           curp        : [this.user.curp,[Validators.required,Validators.maxLength(18),Validators.minLength(18)]],
+          password    : [this.user.password,Validators.required],
        
       });
   }
