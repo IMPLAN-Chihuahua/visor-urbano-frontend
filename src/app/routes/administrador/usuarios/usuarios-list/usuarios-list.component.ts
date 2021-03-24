@@ -52,7 +52,7 @@ export class UsuariosListComponent implements OnInit {
       },
       { header: 'Email', field: 'email',  width:'250px'},
       { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
-      { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente[0].name}`},
+      { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${ data.roles_pendiente>0 ? data.roles_pendiente[0]:'' }`},
       { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
       { header: 'Municipios', field: 'municipios', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
       {
@@ -92,6 +92,7 @@ export class UsuariosListComponent implements OnInit {
             return  'Pendiente';
             break;
           default:
+            return  '';
             break;
     }
     
