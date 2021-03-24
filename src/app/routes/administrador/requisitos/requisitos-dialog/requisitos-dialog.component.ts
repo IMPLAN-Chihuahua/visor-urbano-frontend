@@ -251,13 +251,13 @@ export class RequisitosDialogComponent implements OnInit {
           const element = arrayCondicion[i];
           let arrayElement = element.split('==');
           if(arrayElement[0].includes('propietario_rad')){
-            textCondicion += `Pro pietario es ${arrayElement[1].includes('propietario_i') ? 'Fiísca' : 'Moral'} ${i+1 == arrayCondicion.length ? '':'o '}`;
+            textCondicion += `Pro pietario es ${arrayElement[1].includes('propietario_i') ? 'Física' : 'Moral'} ${i+1 == arrayCondicion.length ? '':'o '}`;
           }
           if(arrayElement[0].includes('arrendatario_rad')){
-            textCondicion += `${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fiísca'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+            textCondicion += `${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Física'} ${i+1 == arrayCondicion.length ? '':' o '}`;
           }
           if(arrayElement[0].includes('carta_poder_rad')){
-            textCondicion += `${arrayElement[1].includes('persona_fisica') ? 'Fiísca' : 'Moral'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+            textCondicion += `${arrayElement[1].includes('persona_fisica') ? 'Física' : 'Moral'} ${i+1 == arrayCondicion.length ? '':' o '}`;
           }
         }
         return textCondicion;
@@ -265,13 +265,13 @@ export class RequisitosDialogComponent implements OnInit {
         let textCondicion = "Cuando ";
         let arrayElement = condicion_visible.split('==');
           if(arrayElement[0].includes('propietario_rad')){
-            textCondicion += `Propietario es ${arrayElement[1].includes('propietario_i') ? 'Fiísca' : 'Moral'}`;
+            textCondicion += `Propietario es ${arrayElement[1].includes('propietario_i') ? 'Física' : 'Moral'}`;
           }
           if(arrayElement[0].includes('arrendatario_rad')){
-            textCondicion += `Arrendatario es ${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fiísca'} `;
+            textCondicion += `Arrendatario es ${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Física'} `;
           }
           if(arrayElement[0].includes('carta_poder_rad')){
-            textCondicion += `Carta poder es ${arrayElement[1].includes('persona_fisica') ? 'Fiísca' : 'Moral'}`;
+            textCondicion += `Carta poder es ${arrayElement[1].includes('persona_fisica') ? 'Física' : 'Moral'}`;
           }
           return textCondicion;
       }
