@@ -66,6 +66,20 @@ export class DialogUserComponent implements OnInit {
           password    : [this.user.password,Validators.required],
       });
   }
+  editeuserForm(): FormGroup
+  {
+      return this._formBuilder.group({
+          id          : [this.user.id],
+          name        : [this.user.name,Validators.required],
+          apellido_p  : [this.user.apellido_p,Validators.required],
+          apellido_m  : [this.user.apellido_m],
+          celular     : [this.user.celular,[Validators.required,Validators.minLength(10),Validators.maxLength(10)]],
+          email       : [this.user.email,[Validators.required,Validators.email]],
+          rfc         : [this.user.rfc,[Validators.required,Validators.minLength(12),Validators.maxLength(13)]],
+          curp        : [this.user.curp,[Validators.required,Validators.maxLength(18),Validators.minLength(18)]],
+       
+      });
+  }
 
   saveUser(){
     if(this.action=='edit'){

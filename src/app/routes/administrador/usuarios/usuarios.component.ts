@@ -37,7 +37,6 @@ export class UsuariosComponent implements OnInit {
               action: 'new'
           }
       });
-
       this.dialogRef.afterClosed()
           .subscribe((response: FormGroup) => {
             this.list.getData();
