@@ -1,6 +1,5 @@
 import {Component, Input, Output, EventEmitter, OnChanges, SimpleChanges} from '@angular/core';
 
-
 @Component({
     selector: 'app-capas',
     templateUrl: './capas.component.html',
@@ -20,10 +19,6 @@ export class CapasComponent implements OnChanges {
     constructor() {
     }
 
-    print(val) {
-        console.log(val)
-    }
-
     capasMunicipioWMS(): any {
         return this.capasMunicipio ? this.capasMunicipio.filter(val => val.type === 'wms') : []
     }
@@ -39,12 +34,7 @@ export class CapasComponent implements OnChanges {
         //this.limpiarMediciones.emit(true)
     }
 
-
-
-
-
     dibujarAnalisis(value) {
-        console.log(value);
         this.dibujoAnalisisComercial.emit(value);
     }
 

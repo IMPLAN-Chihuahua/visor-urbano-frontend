@@ -24,23 +24,27 @@
 .item-menu {
     /* height: 75px;
     margin-bottom: 15px; */
+    margin-bottom: 15px;
     b {
         white-space: break-spaces;
-        font-size: 10px;
+        font-size: 12px;
         display: -webkit-box;
+        color: #caffb6;
     }
 }
 
 .item-menu:hover {
+    margin-bottom: 15px;
     b {
         color: #ffffff;
     }
 }
 
 .item-menu-disabled {
+    margin-bottom: 10px;
     b {
         white-space: break-spaces;
-        font-size: 10px;
+        font-size: 12px;
         display: -webkit-box;
     }
 }

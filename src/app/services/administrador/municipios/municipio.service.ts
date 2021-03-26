@@ -36,7 +36,6 @@ export class MunicipioService {
         'Authorization': this._token.get().token,
       }),
     };
-    console.log(data);
     return this.http.put<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/${data.id}`,data,httpOptions);
   } 
 }

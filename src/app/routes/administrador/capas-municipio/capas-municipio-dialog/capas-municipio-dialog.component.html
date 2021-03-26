@@ -78,23 +78,6 @@
                 </mat-form-field>
             </div>
 
-            <!--
-            <div *ngIf="this.wmsLayers.length" fxLayout="row" fxLayoutAlign="start start">
-                <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>Capa</mat-label>
-                    <mat-icon matSuffix class="secondary-text">create</mat-icon>
-                    <input name="layers" formControlName="layers" matInput required>
-                </mat-form-field>
-            </div>
-
-            <div *ngIf="this.formTipoWMS" fxLayout="row" fxLayoutAlign="start start">
-                <mat-form-field appearance="outline" fxFlex>
-                    <mat-label>Capa</mat-label>
-                    <mat-icon matSuffix class="secondary-text">create</mat-icon>
-                    <input name="layers" formControlName="layers" matInput required>
-                </mat-form-field>
-            </div>
-            -->
             <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Capa</mat-label>

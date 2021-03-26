@@ -45,7 +45,6 @@ export class MunicipioFormComponent implements OnInit {
 
   }  
   actualizarMunicipio(){
-    console.log(this.municipioForm.value);
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
     .subscribe(resp=>{   
       Swal.fire({
@@ -65,7 +64,6 @@ export class MunicipioFormComponent implements OnInit {
   getMunicipio(): void {
     let request = this.municipioService.getMunicipio();
     request.subscribe((res: any) => {
-      console.log(res.data);
       this.list          = res.data;
       this.municipioForm = this._formBuilder.group({
         nombre          :[this.list['nombre'],Validators.required],

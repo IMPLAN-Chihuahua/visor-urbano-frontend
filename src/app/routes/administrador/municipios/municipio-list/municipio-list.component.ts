@@ -77,7 +77,6 @@ export class MunicipioListComponent implements OnInit {
   }
   
   edtiMunicipio(municipio){
-    console.log(municipio.id);
     this.dialogRef = this._matDialog.open(DialogMunicipioComponent, {
       panelClass: 'contact-form-dialog',
       data      : {

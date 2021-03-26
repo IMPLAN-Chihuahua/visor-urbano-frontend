@@ -27,7 +27,6 @@ export class SidebarComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        console.log(this.activeMedia);
         //  this.activeMedia.pipe(r=> r).subscribe(respuesta => console.log(respuesta));
         if (this.activeMedia == 'xs') {
             // this.removeActive();
@@ -49,9 +48,7 @@ export class SidebarComponent implements OnInit {
     panelHerramientasButton(value): void {
         // this.panelHerramientasIsOpen = !this.panelHerramientasIsOpen
         //this.panelHerramientasIsOpen = true
-        //console.log("this.panelCapasIsOpen", this.panelHerramientasIsOpen)
         this.panelHerramientasStatus.emit(true);
         this.herramientaActivaSeleccionada.emit(value);
-        console.log("value", value)
     }
 }
