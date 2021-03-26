@@ -19,7 +19,6 @@ export class UsuariosListComponent implements OnInit {
   filter = new FormControl('');  
   columns: MtxGridColumn[] = [];
   updateUser=false;
-
   list = [];
   municipio = [];
   total = 0;
@@ -52,7 +51,7 @@ export class UsuariosListComponent implements OnInit {
       { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
       { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente.length>0 ? data.roles_pendiente[0].name : ''} `},
       { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
-      { header: 'Municipios', field: 'municipios', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
+      { header: 'Municipios', field: 'id_municipio', cellTemplate: this.statusTpl ,formatter:(data:any)=>`${data[0].apellido_p}`},
       {
         header: 'Acciones',
         field: 'acciones',
@@ -76,8 +75,32 @@ export class UsuariosListComponent implements OnInit {
   
   }
   buscar(){
-   console.log(this.filter.value);
+  
    this.getData();
+   this.columns = [
+    {
+      header: 'Nombre',
+      field: 'Nombre',
+      width:'500px',
+      formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
+    },
+    { header: 'Email', field: 'email',  width:'250px'},
+    { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
+    { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente != null ? data.roles_pendiente[0].name : ''} `},
+    { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
+    { header: 'Municipios', field: 'name', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
+    {
+      header: 'Acciones',
+      field: 'acciones',
+      type: 'button',
+      width:'200px',
+      buttons: [
+        { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar usuario', icon: 'create' , click:(data)=>this.edtiUser(data) },
+        { type: 'icon',tooltip:'Cambiar rol', color: 'warn', text: 'Cambiar rol', icon: 'supervised_user_circle' , click:(data)=>this.setRoleUser(data) },
+      //{ type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
+      ],
+    }
+  ];
     
   }
    getStatusRole(data) {
@@ -105,9 +128,7 @@ export class UsuariosListComponent implements OnInit {
   getMunicipio(){
     this._user.getMunicipios().subscribe(
       (res: any) => {
-
         this.municipio = res.data;
-        console.log(this.municipio);
       },
       error => {
         this.isLoading = false;
