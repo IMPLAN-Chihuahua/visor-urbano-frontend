@@ -96,7 +96,10 @@ export class InfoComponent implements OnInit {
             panelClass: 'myDialogStyle',
         });
         dialogSuccess.afterClosed().subscribe(r => {
-            this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
+            if(r == 1){
+                this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
+            }
+            // this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
         })
     }
 

@@ -22,7 +22,7 @@ img {
 }
 
 .texto {
-    font: normal normal bold 16px/33px Red Hat Display;
+    // font: normal normal bold 16px/33px Red Hat Display;
     //margin-left: 20px;
     //margin-right: 20px;
 }
@@ -37,3 +37,11 @@ img {
         color: white;
     }
 }
+
+
+    .buttonG {
+        width: 100%;
+        background: #999999 0% 0% no-repeat padding-box !important;
+        border-radius: 20px;
+        color: white;
+    }
