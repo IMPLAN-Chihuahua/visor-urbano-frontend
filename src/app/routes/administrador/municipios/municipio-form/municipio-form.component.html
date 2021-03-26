@@ -31,7 +31,14 @@
                     <mat-form-field appearance="outline" fxFlex>
                         <mat-label>Nombre</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                        <input name="nombre" disabled formControlName="nombre" matInput required>
+                        <input name="nombre"  formControlName="nombre" matInput required>
+                    </mat-form-field>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="start start" >
+                    <mat-form-field appearance="outline" fxFlex>
+                        <mat-label>Dependencia encargada de emitir licencia </mat-label>
+                        <mat-icon matSuffix class="secondary-text" matTooltip="Director que firma la licencia. Ejemplo: Tesoreria o padrón y licencias">help</mat-icon>
+                        <input name="area_encargada"  formControlName="area_encargada" matInput required>
                     </mat-form-field>
                 </div>
 
@@ -58,6 +65,11 @@
                 </div>
                 <div fxLayout="row" fxLayoutAlign="start start" class="mt-12 mb-12">
                     <section class="example-section">
+                        <mat-checkbox class="example-margin" name="licencias_enlinea" formControlName="licencias_enlinea">¿Emitir licencias en linea?</mat-checkbox>
+                    </section>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="start start" class="mt-12 mb-12">
+                    <section class="example-section">
                         <mat-checkbox class="example-margin" name="ficha_tramite" formControlName="ficha_tramite">¿Emite Cédula de Apertura Provisional?</mat-checkbox>
                     </section>
                 </div>
@@ -69,8 +81,10 @@
                     </mat-form-field>
                 </div>
 
-                <div fxLayout="row" fxLayoutAlign="start start">
-                    Subir una logo del municipio
+                <div fxLayout="column" fxLayoutAlign="space-around start">
+                    <mat-label>
+                        Subir una logo del municipio (Recomendamos que sea una imagen en horizontal para no afectar los estilos) <br>
+                    </mat-label>
                     <input type="file" #UploadFileInput id="fileUpload" (change)="uploadFile($event.target.files[0])" name="fileUpload" multiple="multiple" accept="image/*" />
                 </div>
 

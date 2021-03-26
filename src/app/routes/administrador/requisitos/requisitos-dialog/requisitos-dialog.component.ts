@@ -97,20 +97,33 @@ export class RequisitosDialogComponent implements OnInit {
     caracter_solicitante_condicion=[];
     tipo_persona_condicion=[];
     todasCondiciones;
+    dependenciaSelected;
     opcionesDisp = this.fb.array([]);
     @ViewChild("giroInput") giroInput: ElementRef<HTMLInputElement>;
     @ViewChild("auto") matAutocomplete: MatAutocomplete;
 
     ngOnInit(): void {
+      this.getRoleMunicipio();
         if (this._data.action == "new") {
           // this.copilot.checkInit();
         } else {
+          this.dependenciaSelected = this._data.requisito.condicion_dependencia;
             this.modelRequsito = this._data.requisito;
             console.log(this.modelRequsito);
             this.modelRequsito.step = this.modelRequsito.step.toString();
             this.getCondiciones();
+
+            if(this.modelRequsito.condicion_giro.includes(',')){
+              let d = this.modelRequsito.condicion_giro.split(',');
+              for (let i = 0; i < d.length; i++) {
+                const element = d[i];
+                this.girosSeleccionados.push(element);
+              }
+            }else if(this.modelRequsito.condicion_giro!=''){
+              this.girosSeleccionados.push(this.modelRequsito.condicion_giro);
+            }
         }
-        this.getRoleMunicipio();
+        
         this._requisitos.getGirosAdmin().subscribe((r) => {
           //  console.log(r);
             this.girosDisponibles = r.data;
@@ -137,7 +150,7 @@ export class RequisitosDialogComponent implements OnInit {
             description_rec: [
                 this.modelRequsito.description_rec,
             ],
-            check_dependencia: [false],
+            check_dependencia: [this.modelRequsito.condicion_dependencia ==null ? false:true],
             propiedad_condicion: [this.propiedad_condicion || '0'],
             propiedad_metros: [this.propiedad_metros],
             actividad_condicion: [this.actividad_condicion || '0'],
@@ -145,7 +158,7 @@ export class RequisitosDialogComponent implements OnInit {
             caracter_solicitante_condicion: [this.caracter_solicitante_condicion],
             tipo_persona_condicion: [this.tipo_persona_condicion],
             todasCondiciones: [this.todasCondiciones?? 'false'],
-            dependencias: [[]],
+            dependencias: [Number(this.modelRequsito.condicion_dependencia)],
         });
     }
     getCondiciones(){
@@ -238,13 +251,13 @@ export class RequisitosDialogComponent implements OnInit {
           const element = arrayCondicion[i];
           let arrayElement = element.split('==');
           if(arrayElement[0].includes('propietario_rad')){
-            textCondicion += `Pro pietario es ${arrayElement[1].includes('propietario_i') ? 'Fiísca' : 'Moral'} ${i+1 == arrayCondicion.length ? '':'o '}`;
+            textCondicion += `Pro pietario es ${arrayElement[1].includes('propietario_i') ? 'Física' : 'Moral'} ${i+1 == arrayCondicion.length ? '':'o '}`;
           }
           if(arrayElement[0].includes('arrendatario_rad')){
-            textCondicion += `${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fiísca'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+            textCondicion += `${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Física'} ${i+1 == arrayCondicion.length ? '':' o '}`;
           }
           if(arrayElement[0].includes('carta_poder_rad')){
-            textCondicion += `${arrayElement[1].includes('persona_fisica') ? 'Fiísca' : 'Moral'} ${i+1 == arrayCondicion.length ? '':' o '}`;
+            textCondicion += `${arrayElement[1].includes('persona_fisica') ? 'Física' : 'Moral'} ${i+1 == arrayCondicion.length ? '':' o '}`;
           }
         }
         return textCondicion;
@@ -252,13 +265,13 @@ export class RequisitosDialogComponent implements OnInit {
         let textCondicion = "Cuando ";
         let arrayElement = condicion_visible.split('==');
           if(arrayElement[0].includes('propietario_rad')){
-            textCondicion += `Propietario es ${arrayElement[1].includes('propietario_i') ? 'Fiísca' : 'Moral'}`;
+            textCondicion += `Propietario es ${arrayElement[1].includes('propietario_i') ? 'Física' : 'Moral'}`;
           }
           if(arrayElement[0].includes('arrendatario_rad')){
-            textCondicion += `Arrendatario es ${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Fiísca'} `;
+            textCondicion += `Arrendatario es ${arrayElement[1].includes('representante_arr') ? 'Moral' : 'Física'} `;
           }
           if(arrayElement[0].includes('carta_poder_rad')){
-            textCondicion += `Carta poder es ${arrayElement[1].includes('persona_fisica') ? 'Fiísca' : 'Moral'}`;
+            textCondicion += `Carta poder es ${arrayElement[1].includes('persona_fisica') ? 'Física' : 'Moral'}`;
           }
           return textCondicion;
       }
@@ -307,7 +320,7 @@ export class RequisitosDialogComponent implements OnInit {
      
    
         // if(!form.description_rec)this.errors.push( "Se debe agregar la descripción del requisito");
-        if (form.type == "select" || form.type == "opciones") {
+        if (form.type == "select" || form.type == "radio") {
             if (form.opciones.length > 2) {
                 let elementOpc = "",
                     elementLeng = "";
@@ -320,6 +333,11 @@ export class RequisitosDialogComponent implements OnInit {
                         i + 1 == form.opciones.length
                             ? `${i + 1}`
                             : `${i + 1}|`;
+                            if(form.opciones[i]==''){
+                              this.errors.push(
+                                `No puedes dejar el campo número ${i + 1} sin texto (Opciones)`
+                            );
+                            }
                 }
                 data.opciones = elementOpc;
                 data.opciones_desc = elementLeng;
@@ -424,9 +442,9 @@ export class RequisitosDialogComponent implements OnInit {
                   data.condicion_giro = this.girosSeleccionados.toString();
                 }
                 console.log(form.dependencias);
-                if(form.dependencias.length){
-                  data.condicion_dependencia = form.dependencias.toString();
-                }
+                // if(form.check_dependencia){
+                  data.condicion_dependencia =  form.check_dependencia ? form.dependencias.toString() :'';
+                //  }
                 console.log(data);
                 console.groupEnd();
 
@@ -528,6 +546,7 @@ export class RequisitosDialogComponent implements OnInit {
     }
     getRoleMunicipio(){
       this._role.getRoleMunicipaly().subscribe((r:any)=>{
+        console.log(r)
         if(r.data.length){
           this.dependenciaList = r.data;
         }

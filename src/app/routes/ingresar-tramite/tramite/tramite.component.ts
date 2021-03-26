@@ -455,7 +455,7 @@ export class TramiteComponent implements OnInit {
   getInfoConsultaRequisitos() {
     this._resumenService.getInfoTramite(atob(this.folio)).subscribe(
       (r: any) => {
-        if (r.data['info'].tipo_persona == 'Fiísca' && r.data['info'].caracter_solicitante == 'Propietario') {
+        if (r.data['info'].tipo_persona == 'Física' && r.data['info'].caracter_solicitante == 'Propietario') {
           this.step1_propietarios = true;
         } else {
           this.step1_propietarios = false;

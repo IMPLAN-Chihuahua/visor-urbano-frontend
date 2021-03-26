@@ -186,7 +186,7 @@ export class InfoComponent implements OnInit {
             case 'carta_poder':
                 this.dataEnvioPredio['caracter'] = 'Carta poder';
                 if (this.datosDinamicosActual['carta_poder_rad'].value == 'persona_fisica') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
+                    this.dataEnvioPredio['tipo_persona'] = 'Física';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -194,7 +194,7 @@ export class InfoComponent implements OnInit {
             case 'propietario':
                 this.dataEnvioPredio['caracter'] = 'Propietario';
                 if (this.datosDinamicosActual['propietario_rad'].value == 'propietario_i') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
+                    this.dataEnvioPredio['tipo_persona'] = 'Física';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -202,7 +202,7 @@ export class InfoComponent implements OnInit {
             case 'arrendatario':
                 this.dataEnvioPredio['caracter'] = 'Arrendatario';
                 if (this.datosDinamicosActual['arrendatario_rad'].value == 'arrendatario_i') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
+                    this.dataEnvioPredio['tipo_persona'] = 'Física';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }

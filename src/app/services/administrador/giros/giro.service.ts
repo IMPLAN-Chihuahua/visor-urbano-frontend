@@ -40,4 +40,41 @@ export class GiroService {
     };
     return this.http.post(environment.SERVER_ORIGIN  + 'giros_apagados',  formData, httpOptions);
   }
+  apagarCedula(id: number) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.delete(environment.SERVER_ORIGIN  + 'cedula_giro/' + id, httpOptions);
+  }
+  encenderCedulaGiro(giros_id,municipios_id) {
+    let formData = {
+      giro_id : giros_id,
+      municipio_id : municipios_id,
+    };
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post(environment.SERVER_ORIGIN  + 'cedula_giro',  formData, httpOptions);
+  }
+  guardarImpacto(giros_id,municipios_id,impacto,actual) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    let formData = {
+      giro_id : giros_id,
+      municipio_id : municipios_id,
+      impacto
+    };
+    if(actual){
+      return this.http.post(environment.SERVER_ORIGIN  + 'giro_impacto/update',formData, httpOptions);
+    }else{
+      return this.http.post(environment.SERVER_ORIGIN  + 'giro_impacto' ,formData, httpOptions);
+    }
+  }
 }
