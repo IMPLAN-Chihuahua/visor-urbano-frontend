@@ -57,13 +57,15 @@
 
             <mat-icon>visibility</mat-icon>
         </button> -->
-        <div class="ciudadano" *ngIf="role==1">
+        <div class="ciudadano" *ngIf="role==1"> 
+            <p *ngIf="row.enviado_revisores==null && row.tengo_firma==0"> Pendiente - favor de ir a ventanilla municipal</p>
+            
             <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle"
-                *ngIf="row.enviado_revisores">
+                *ngIf="row.enviado_revisores || row.tengo_firma==0">
                 <mat-icon>visibility</mat-icon>
             </button>
             <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}"
-                matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null">
+                matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null && row.tengo_firma==null">
                 <mat-icon>assignment_return</mat-icon>
             </button>
             <button mat-icon-button color="accent" (click)="ordenDialog(row)"
