@@ -7,7 +7,8 @@ import Swal from 'sweetalert2';
 import {LocalStorageService} from "@shared/services/storage.service";
 import {MapaService} from "../../../../services/mapa/mapa.service";
 import * as xml2js from 'xml2js';
-
+import {Observable} from 'rxjs';
+import {map, startWith} from 'rxjs/operators';
 
 @Component({
     templateUrl: './capas-municipio-dialog.component.html',
@@ -26,6 +27,9 @@ export class CapasMunicipioDialogComponent implements OnInit {
     wmsLayerProjections: string[] = [];
     selectedLayer: object = {};
 
+    layersFilteredOptions: Observable<string[]>;
+    formatsFilteredOptions: Observable<string[]>;
+
     constructor(public matDialogRef: MatDialogRef<CapasMunicipioDialogComponent>,
                 @Inject(MAT_DIALOG_DATA) private _data: any,
                 private _formBuilder: FormBuilder,
@@ -35,7 +39,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
         this.action = _data.action;
 
         if (this.action === 'edit') {
-            console.log("editrr", this._data)
             this.dialogTitle = 'Editar capa';
             this.capaMapa = _data.data;
         } else {
@@ -47,11 +50,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
     }
 
     layerChanged(idx) {
-        console.log(idx)
-        console.log(this.wmsLayers[idx])
         if (this.capaForm.value.type === 'wms') {
-            console.log("[idx]", idx)
-            console.log("this.wmsLayers[idx]", this.wmsLayers[idx])
             if (this.capaForm.value.version === '1.1.1') {
                 this.wmsLayerProjections = this.wmsLayers[idx].SRS
             }
@@ -64,7 +63,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
     }
 
     wmsVersionChanged() {
-        console.log("wmsVersionChanged")
         this.capaForm.patchValue({
             url: undefined,
             layers: undefined,
@@ -80,7 +78,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
 
                 const regex = new RegExp('https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)');
 
-                if (this.capaForm.value.url.match(regex) && (url.endsWith('wms') || url.endsWith('ows') || url.endsWith('?'))) {
+                if (this.capaForm.value.url.match(regex) && (url.endsWith('wms61') || url.endsWith('wms61?') || url.endsWith('wms') || url.endsWith('ows') || url.endsWith('wms?') || url.endsWith('ows?'))) {
                     if (!url.endsWith('?')) {
                         url = url + '?'
                     }
@@ -96,10 +94,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
                         xml2jsparser.parseStringPromise(response).then(result => {
                             this.wmsLayers = result[jsonRoot].Capability[0].Layer[0].Layer
                             this.wmsFormats = result[jsonRoot].Capability[0].Request[0].GetMap[0].Format
-                            console.log("result[jsonRoot].", result[jsonRoot])
-                            console.log("wmsLayers", result)
-                            console.log("wmsLayers", this.wmsLayers)
-                            //console.log("wmsFormats", this.wmsFormats)
                         }).catch(function (err) {
                             // Failed err
                             this.wmsLayers = []
@@ -202,9 +196,6 @@ export class CapasMunicipioDialogComponent implements OnInit {
     }
 
     typeLayerChanged(event) {
-        //event.value === 'wms' ? this.formTipoWMS = true : this.formTipoWMS = false
-        // this.capaForm = this.createCapaForm(event.value);
-        console.log("capaMunicipioChanged", event)
         this.capaForm.patchValue({
             url: undefined,
             layers: undefined,

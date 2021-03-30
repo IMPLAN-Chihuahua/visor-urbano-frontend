@@ -34,11 +34,9 @@ export class MapaComponent implements OnInit {
    }
 
    ngOnInit(): void {
-     console.log('inicio');
     this.route.paramMap.pipe(
       map(
         (params: ParamMap) => {
-          console.log(params);
           let id: string = params.get('id');
           if (id == "") {
             return '';

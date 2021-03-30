@@ -15,4 +15,5 @@ export class Requisitos {
     public campo_afectado: string;
     public tipo_tramite: string;
     public condicion_giro?: string;
+    public condicion_dependencia?: string;
 }
