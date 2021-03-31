@@ -10,14 +10,11 @@ export class SheetDibujarComponent implements OnInit {
 
     cancelar(event: Event): void {
         this._bottomSheetRef.dismiss('seleccionar_predio');
-        console.log("cancelar", event);
         event.preventDefault();
     }
 
     dibujar(event: Event): void {
         this._bottomSheetRef.dismiss('dibujar_predio');
-        console.log("dibujar", event);
-        console.log("dibujar", 'dibujar_predio');
         event.preventDefault();
     }
 

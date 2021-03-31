@@ -33,6 +33,8 @@ import { CapasMunicipioComponent } from './capas-municipio/capas-municipio.compo
 import { CapasMunicipioListComponent } from './capas-municipio/capas-municipio-list/capas-municipio-list.component';
 import { CapasMunicipioDialogComponent } from './capas-municipio/capas-municipio-dialog/capas-municipio-dialog.component';
 import {NgSelectModule} from "@ng-select/ng-select";
+import { ZonificacionComponent } from './zonificacion/zonificacion.component';
+import {AngularOpenlayersModule} from "ngx-openlayers";
 
 const routes = [
     {
@@ -63,6 +65,10 @@ const routes = [
         path     : 'capas-municipio',
         component: CapasMunicipioComponent
     },
+    {
+        path     : 'zonificacion',
+        component: ZonificacionComponent
+    },
 
 ];
 
@@ -85,6 +91,7 @@ const routes = [
         CapasMunicipioComponent,
         CapasMunicipioListComponent,
         CapasMunicipioDialogComponent,
+        ZonificacionComponent,
         
     ],
     imports: [
@@ -104,6 +111,7 @@ const routes = [
         NgxCopilotModule,
         ScrollToModule.forRoot(),
         NgSelectModule,
+        AngularOpenlayersModule,
     ],
     exports     : [
         UsuariosComponent

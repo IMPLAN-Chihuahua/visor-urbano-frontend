@@ -4,13 +4,21 @@
             <mat-icon> highlight_off</mat-icon>
         </button>
     </div>
+    
     <div class="items-barra">
+        <div class="item-menu">
+            <a mat-button color="primary" class="margin" href="/tramites" matTooltip="Ir a mis trámites">
+                <mat-icon class="">
+                    account_circle
+                </mat-icon>
+            </a>
+        </div>
         <div class="item-menu">
             <button mat-button color="primary" class="margin" (click)="iniciarTramiteButton()" [disabled]="barraInfoOpen">
                 <mat-icon class="mat-icon2 icon-b">
                     <img class="" src="./assets/icons/visor/ico_nuevo_tramite.svg"/>
                 </mat-icon>
-                <br><b>Nuevo tramite</b>
+                <br><b>Nuevo trámite</b>
             </button>
         </div>
         <div class="item-menu" *ngIf="municipioId > 0">

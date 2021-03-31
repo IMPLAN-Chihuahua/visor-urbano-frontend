@@ -98,11 +98,11 @@ export class ResumenComponent implements OnInit {
       let acuse = 'Continuar';
       if (r.data.acuse_no_firma != false) {
         window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}`, '_blank');
-        acuse = `Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}">AQUÍ.</a>`;
+        acuse = `Para descargar tu acuse da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_no_firma}">AQUÍ.</a>`;
       }
       Swal.fire({
         title: '¡Muy bien!',
-        text: acuse,
+        html: acuse,
         icon: 'success',
         allowOutsideClick: false,
         showLoaderOnConfirm: true,
