@@ -31,10 +31,10 @@ export class TramiteComponent implements OnInit {
   step3_visible        = false;
   step4_visible        = false;
   loading              = true;
-  step1_completed      = true;
-  step2_completed      = true;
-  step3_completed      = true;
-  step4_completed      = true;
+  step1_completed      = false;
+  step2_completed      = false;
+  step3_completed      = false;
+  step4_completed      = false;
   isExpanded1          = true;
   isExpanded2          = false;
   isExpanded3          = false;
@@ -78,24 +78,24 @@ export class TramiteComponent implements OnInit {
     });
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-
+        
         this.camposDinamicos = JSON.parse(JSON.stringify(res.data));
         res.data.forEach(element => {
           if (element.step == 1) {
             this.step1_visible   = true;
-            this.step1_completed = false;
+          //  this.step1_completed = false;
           }
           if (element.step == 2) {
             this.step2_visible   = true;
-            this.step2_completed = false;
+         //   this.step2_completed = false;
           }
           if (element.step == 3) {
             this.step3_visible   = true;
-            this.step3_completed = false;
+            //this.step3_completed = false;
           }
           if (element.step == 4) {
             this.step4_visible   = true;
-            this.step4_completed = false;
+           // this.step4_completed = false;
           }
         });
         this.folio            = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
@@ -266,27 +266,23 @@ export class TramiteComponent implements OnInit {
     event.preventDefault();
     var filter_form = null;
     var valido      = false
-    if (step == 1) {
-      
+    if (step == 1) { 
       filter_form   = this.filterForm.value;
       valido        =  this.filterForm.valid;
       this.getErrosForm(this.filterForm.controls,this.camposLabel);
       const propOwn = Object.getOwnPropertyNames(this.filterForm.value);
-    
       if (this.step1_propietarios) {
          valido = true;
+         this.step1_completed = true;
       }
       this.step_actual = 1;
     }
     if (step == 2) {
       filter_form   = this.filterForm_step2.value;
-   
+      console.log(this.filterForm_step2);
       const propOwn = Object.getOwnPropertyNames(this.filterForm_step2.value);
       valido        = this.filterForm_step2.valid;
-     
-     
       this.getErrosForm(this.filterForm_step2.controls,this.camposLabel2);
-     
       if (!valido && propOwn.length == 1) {
         for (var prop in this.filterForm_step2.value) {
           if (this.filterForm_step2.value[prop] == '') {
@@ -300,7 +296,6 @@ export class TramiteComponent implements OnInit {
     if (step == 3) {
       filter_form      = this.filterForm_step3.value;
       this.getErrosForm(this.filterForm_step3.controls,this.camposLabel3);
-    
       valido           = this.filterForm_step3.valid;
       this.step_actual = 3;
     }
@@ -310,7 +305,6 @@ export class TramiteComponent implements OnInit {
       valido           = this.filterForm_step4.valid;
       this.step_actual = 4;
     }
-
     this.submitted = true;
    
     if (valido) {
@@ -512,7 +506,14 @@ export class TramiteComponent implements OnInit {
     formData.append("folio", folio);
     this._campoDinamico.validarIngreso(formData).subscribe(
       (res: any) => {
+        this.step1_completed = (res['step_uno']    == 1)    ? true : false;
+        this.step2_completed = (res['step_dos']    == 1)    ? true : false;
+        this.step3_completed = (res['step_tres']   == 1)    ? true : false;
+        this.step4_completed = (res['step_cuatro'] == 1)    ? true : false;
+        console.log( this.step2_completed);
+        
         if (res['step_uno'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1) {
+     
           this.formCompleted = true;
         }
         this.extandex(res['step_actual']);
