@@ -113,13 +113,13 @@ export class RequisitosDialogComponent implements OnInit {
             this.modelRequsito.step = this.modelRequsito.step.toString();
             this.getCondiciones();
 
-            if(this.modelRequsito.condicion_giro.includes(',')){
+            if(this.modelRequsito.condicion_giro != null  && this.modelRequsito.condicion_giro.includes(',')){
               let d = this.modelRequsito.condicion_giro.split(',');
               for (let i = 0; i < d.length; i++) {
                 const element = d[i];
                 this.girosSeleccionados.push(element);
               }
-            }else if(this.modelRequsito.condicion_giro!=''){
+            }else if(this.modelRequsito.condicion_giro != null  && this.modelRequsito.condicion_giro!=''){
               this.girosSeleccionados.push(this.modelRequsito.condicion_giro);
             }
         }
