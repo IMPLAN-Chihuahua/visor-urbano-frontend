@@ -35,6 +35,7 @@ export class RequisitosComponent implements OnInit {
       this.dialogRef = this._matDialog.open(RequisitosDialogComponent, {
        // width:'30%',
           panelClass: 'requisito-form-dialog',
+          disableClose:true,
           data      : {
             action: 'new'
           },

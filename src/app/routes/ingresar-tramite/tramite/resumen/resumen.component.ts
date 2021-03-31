@@ -54,13 +54,16 @@ export class ResumenComponent implements OnInit {
   carta() {
     window.open(`${environment.SERVER_ORIGIN}cartaResponsiva/${btoa(this.folio)}`, '_blank');
   }
+  cartaUpload() {
+    window.open(`${environment.SERVER_ORIGIN}/${this.cartaResponsivaUp}`, '_blank');
+  }
 
   subirCarta(event) {
     const formData = new FormData();
     formData.append("file", event.target.files[0]);
     formData.append("carta", "true");
     this._resumenService.uploadCarta(formData, this.folio).subscribe((r: any) => {
-      //   console.log(r);
+         console.log(r);
       this.cartaResponsivaUp = r.data;
     }, e => {
       console.error(e);
@@ -147,12 +150,12 @@ export class ResumenComponent implements OnInit {
       }
       if (r.data.acuse_firma_electronica_url) {
         text = `<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones. 
-        ${apertura != '' ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="' + apertura + '">AQUÍ.</a>' : ''} Para descargar el acuse de recibo da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}">AQUÍ.</a>.</div>`;
+        ${apertura != '' ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="' + apertura + '">AQUÍ.</a>' : ''} Para descargar el acuse de recibo da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}">AQUÍ.</a></div>`;
         window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_firma_electronica_url}`, '_blank');
       }
       if (this.role > 1 || r.data.acuse_Ventanilla) {
         text = `<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones. 
-        ${apertura != '' ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="' + apertura + '">AQUÍ.</a>' : ''} Para descargar el acuse de recibo da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_Ventanilla}">AQUÍ.</a>.</div>`;
+        ${apertura != '' ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="' + apertura + '">AQUÍ.</a>' : ''} Para descargar el acuse de recibo da clic <a target="_blank" href="${environment.SERVER_ORIGIN}${r.data.acuse_Ventanilla}">AQUÍ.</a></div>`;
         window.open(`${environment.SERVER_ORIGIN}${r.data.acuse_Ventanilla}`, '_blank');
       }
       Swal.fire({

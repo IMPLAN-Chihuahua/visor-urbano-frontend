@@ -155,13 +155,13 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos Adjuntos</p>
                 </div>
-                <div fxLayout="row wra" fxLayoutAlign="space-between">
+                <div fxLayout="row" fxLayoutAlign="space-between">
                     <div class=" file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
                         <ng-container *ngFor="let item of campos_dinamicos" >
                             <div *ngIf="
                                     item.step == 1 &&
                                     item.type == 'file'
-                                " fxFlex="100" fxFlex.lt-sm="100">
+                                " fxFlex="33" fxFlex.lt-sm="100">
                                 <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
@@ -226,14 +226,14 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos Adjuntos</p>
                 </div>
-                <div fxLayout="row"   fxLayoutAlign="space-between">
-                    <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column">
+                <div fxLayout="row wrap"   fxLayoutAlign="space-between">
+                    <div class="row file parte1" fxLayout="row" fxLayout.lt-sm="column">
                         <ng-container *ngFor="let item of campos_dinamicos" >
                             <div *ngIf="
                                     item.step == 2 &&
                                     item.type == 'file'
-                                ">
-                                <div class="arch" style="display: inline-block" fxFlex="100" fxFlex.lt-sm="100">
+                                " fxFlex="33" fxFlex.lt-sm="100">
+                                <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -300,8 +300,8 @@
                             <div *ngIf="
                                     item.step == 3 &&
                                     item.type == 'file'
-                                ">
-                                <div class="arch" style="display: inline-block" fxFlex="100" fxFlex.lt-sm="100">
+                                " fxFlex="33" fxFlex.lt-sm="100">
+                                <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -380,8 +380,8 @@
                             <div *ngIf="
                                     item.step == 4 &&
                                     item.type == 'file'
-                                ">
-                                <div class="arch" style="display: inline-block" fxFlex="100" fxFlex.lt-sm="100">
+                                " fxFlex="33" fxFlex.lt-sm="100">
+                                <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description

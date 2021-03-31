@@ -96,7 +96,7 @@ export class ListComponent implements OnInit {
     }
 
     getStatus(item) {
-        console.log(item)
+        //console.log(item)
         if (this.role == 2) {
             if (item.aprobado_directo == 1) {
                 return '<li class="text-success">Aprobado</li>'
@@ -424,7 +424,77 @@ export class ListComponent implements OnInit {
 
                 break
             default:
-                break;
+                case 3:
+                    this.columnsPrev = [
+                        {
+                            header: "Folio",
+                            field: "folio",
+                            width: '100px'
+                        },
+                        {
+                            header: "Direccion",
+                            field: "calle",
+                            formatter: (item) => {
+                                return `${item.calle} col - ${item.colonia}`;
+                            },
+                        },
+                        {
+                            header: "SCIAN",
+                            field: "nombre_scian",
+                        },
+                        {
+                            header: "Fecha de ingreso",
+                            field: "fecha_inicio_tramite",
+                            formatter: (item) => {
+                                const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
+                                return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                            }
+                        },
+                        {
+                            header: "Acciones",
+                            pinned: "right",
+                            field: "Acciones",
+                            cellTemplate: this.statusTplPrev,
+                        },
+                    ];
+                    this.columns = [
+                        {
+                            header: "Folio",
+                            field: "folio",
+                            width: '100px'
+                        },
+                        {
+                            header: "Direccion",
+                            field: "calle",
+                            formatter: (item) => {
+                                return `${item.calle} col - ${item.colonia}`;
+                            },
+                        },
+                        {
+                            header: "SCIAN",
+                            field: "nombre_scian",
+                        },
+                        {
+                            header: "Fecha de ingreso",
+                            field: "fecha_inicio_tramite",
+                            formatter: (item) => {
+                                const f = new Date(this.role > 2 ? item.fecha_inicio_tramite : item.created_at);
+                                return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                            }
+                        },
+                        {
+                            header: "Estatus",
+                            field: "status",
+                            formatter: item => this.getStatus(item)
+                        },
+                        {
+                            header: "Acciones",
+                            pinned: "right",
+                            field: "Acciones",
+                            cellTemplate: this.statusTpl,
+                        },
+                    ];
+                    break;
         }
 
     }

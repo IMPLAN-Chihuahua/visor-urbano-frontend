@@ -224,15 +224,15 @@
                 </div>
                 <br />
                 <div class="row archivos" style="margin-top: 50px">
-                    <p>Archivos Adjuntos</p>
+                    <p>Archivos Adjuntos asd</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
+                <div fxLayout="row wrap"  fxLayoutAlign="space-between">
                     <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos">
+                        <ng-container *ngFor="let item of campos_dinamicos" fxFlex="33">
                             <div *ngIf="
                                     item.step == 2 &&
                                     item.type == 'file'
-                                ">
+                                " >
                                 <div class="arch" style="display: inline-block">
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{

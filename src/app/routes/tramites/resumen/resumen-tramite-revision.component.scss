@@ -59,23 +59,6 @@
     font-weight: bold;
 }
 
-@media screen and (min-width: 800px) {
-    .parte1 {
-        display: grid !important;
-        grid-gap: 1rem;
-        grid-template-columns: 33% 33% 33%;
-        grid-template-rows: auto;
-    }
-    .parteRadio {
-        column-count: 3;
-        -webkit-column-count: 3;
-        -moz-column-count: 3;
-        -webkit-column-break-inside: avoid;
-        page-break-inside: avoid;
-        break-inside: avoid;
-    }
-}
-
 .file img {
     width: 18px;
     height: 23px;
