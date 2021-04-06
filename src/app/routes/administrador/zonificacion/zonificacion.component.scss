@@ -1,5 +1,36 @@
 
-.ol-popup {
+.ol-attribution.ol-unselectable.ol-control>ul>li:first-child {
+    display: none;
+}
+
+::ng-deep .ol-control.ol-zoom {
+    position: fixed !important;
+    bottom: 35px !important;
+    right: 6px !important;
+    left: auto !important;
+    top: auto !important;
+}
+
+::ng-deep .ol-control.ol-attribution {
+    position: fixed !important;
+    bottom: 7px !important;
+    right: 6px !important;
+    left: auto !important;
+    top: auto !important;
+}
+
+::ng-deep .ol-control {
+    position: absolute;
+    background-color: rgba(255, 255, 255, .4);
+    border-radius: 4px;
+    padding: 20px;
+}
+
+::ng-deep .ol-attribution li {
+    font-size: 12px;
+}
+
+::ng-deep .ol-popup {
     position: absolute;
     background-color: white;
     box-shadow: 0 1px 4px rgba(0,0,0,0.2);
@@ -8,7 +39,8 @@
     border: 1px solid #cccccc;
     min-width: 280px;
 }
-.popCustom:after, .popCustom:before {
+
+::ng-deep .popCustom:after, .popCustom:before {
     top: 100%;
     border: solid transparent;
     content: " ";
@@ -17,6 +49,7 @@
     position: absolute;
     pointer-events: none;
 }
+
 .popCustom:after {
     border-top-color: white;
     border-width: 10px;
@@ -46,27 +79,6 @@
     text-decoration: none;
     color: #84d4bc;
 }
-
-.ol-control.ol-predio {
-    position: fixed !important;
-    bottom: 61px !important;
-    right: 6px !important;
-    left: auto !important;
-    top: auto !important;
-}
-
-.ol-control.ol-comercial {
-    position: fixed !important;
-    bottom: 39px !important;
-    right: 38px !important;
-    left: auto !important;
-    top: auto !important;
-}
-
-
-
-
-
 
 ::ng-deep .ol-tooltip-medir {
     position: relative;

@@ -5,7 +5,6 @@ import {Municipio} from '../../../models/mapa/Muinicipio';
 import {MapaBase} from '../../../models/mapa/MapaBase';
 import {CapaMapa} from '../../../models/mapa/CapaMapa';
 import {Observable, Subscription} from 'rxjs';
-import {CapaWMS} from '../../../models/mapa/CapaWMS';
 // @ts-ignore
 import proj4 from 'proj4';
 import {map, startWith} from 'rxjs/operators';
