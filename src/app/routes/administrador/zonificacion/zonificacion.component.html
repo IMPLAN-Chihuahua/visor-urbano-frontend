@@ -24,8 +24,8 @@
     <!-- / HEADER -->
 
     <!-- CONTENT -->
-    <div class="content p-24">
-        <div class="map-container" style="height: 100%; width: 100%">
+    <div class="content" style="height: 0;">
+        <div style="height: 100%; width: 100%">
             <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
                 <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="'EPSG:4326'">
                     <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
@@ -42,46 +42,9 @@
                     </aol-content>
                 </aol-control>
 
-                <!-- <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 14">
-                    <aol-content>
-                        <button type="button" title="Análisis comercial por círculo" (click)="dibujarAnalisis('dibujar_analisis_circulo')">
-                            <mat-icon>radio_button_unchecked</mat-icon>
-                        </button>
-                        <button type="button" title="Análisis comercial por rectangulo" (click)="dibujarAnalisis('dibujar_analisis_caja')">
-                            <mat-icon>crop_3_2</mat-icon>
-                        </button>
-                        <button type="button" title="Análisis comercial por poligono" (click)="dibujarAnalisis('dibujar_analisis_poligono')">
-                            <mat-icon>star_border</mat-icon>
-                        </button>
-                    </aol-content>
-                </aol-control>
-
-                <aol-control class="ol-unselectable ol-control ol-predio" *ngIf="mapZoom >= 18">
-                    <aol-content>
-                        <button type="button" title="Seleccionar predio" (click)="seleccionarPredio()">
-                            <mat-icon>location_on</mat-icon>
-                        </button>
-                        <button type="button" title="Dibujar predio" (click)="dibujarPredio()">
-                            <mat-icon>edit_location</mat-icon>
-                        </button>
-                        <button type="button" title="Información de objetos espaciales" (click)="obtenerInfo()">
-                            <mat-icon>info</mat-icon>
-                        </button>
-                    </aol-content>
-                </aol-control>
-                -->
-
                 <aol-interaction-default></aol-interaction-default>
 
-
-                <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon" [source]="dibujoPredio.instance" (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
-
                 <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
-
-                <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle" [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
-
-                <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
-
 
                 <aol-layer-tile>
                     <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'" [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
@@ -111,7 +74,7 @@
                     <aol-source-vector>
                         <aol-feature #aolfeatureMunicipio>
                             <aol-geometry-polygon>
-                                <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'" [id]="coord">
+                                <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'">
                                 </aol-collection-coordinates>
                                 <aol-style>
                                     <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
@@ -143,37 +106,9 @@
                 </aol-layer-vector>
 
 
-                <aol-layer-vector zIndex="11">
-                    <aol-source-vector>
-                        <aol-feature>
-                            <aol-geometry-polygon>
-                                <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
-                                </aol-collection-coordinates>
-                                <aol-style>
-                                    <aol-style-stroke [color]="'#434343'" [width]="5"></aol-style-stroke>
-                                </aol-style>
-                            </aol-geometry-polygon>
-                        </aol-feature>
-                    </aol-source-vector>
-                </aol-layer-vector>
-                <aol-layer-vector zIndex="12">
-                    <aol-source-vector>
-                        <aol-feature #limiteEstatal>
-                            <aol-geometry-polygon>
-                                <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
-                                </aol-collection-coordinates>
-                                <aol-style>
-                                    <aol-style-stroke [color]="'#55d447'" [width]="3"></aol-style-stroke>
-                                </aol-style>
-                            </aol-geometry-polygon>
-                        </aol-feature>
-                    </aol-source-vector>
-                </aol-layer-vector>
-
-
-                <div id="popUpS" #popUps [className]="WMSInfo.mostrar? 'white-50-bg popCustom':''">
+                <div #popUps [className]="WMSInfo.mostrar? 'white-50-bg popCustom':''" id="popUpS">
                     <div class="popContentCustom">
-                        <a #popupCloser [className]="WMSInfo.mostrar? 'ol-popup-closer':''" (click)="quitarPopupInfo()"></a>
+                        <a #popupCloser (click)="quitarPopupInfo()" [className]="WMSInfo.mostrar? 'ol-popup-closer':''"></a>
                         <mat-accordion multi="false">
                             <mat-expansion-panel hideToggle *ngFor="let info of WMSInfo.contenido">
                                 <mat-expansion-panel-header class="green-30-bg">
