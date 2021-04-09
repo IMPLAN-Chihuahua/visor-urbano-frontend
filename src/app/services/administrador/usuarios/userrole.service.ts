@@ -52,7 +52,10 @@ export class UserroleService {
  setRole(role_id,data){  
    console.log(data);       
       this.data = {
-         role_id:role_id
+         role_id:role_id,
+         email:data.email,
+         id_user: data.id,
+         token:this._token.get().token,
       };
       const httpOptions = {
           headers: new HttpHeaders({
