@@ -9,7 +9,7 @@ export const navigationUser: FuseNavigation[] = [
         children : [
             {
                 id       : 'n-tramite',
-                title    : 'Nuevo tramite',
+                title    : 'Nuevo trámite',
                 type     : 'item',
                 url      : '/tramite/iniciar-tramite',
                 icon     : 'add',
@@ -17,7 +17,7 @@ export const navigationUser: FuseNavigation[] = [
             },
             {
                 id       : 'tramite',
-                title    : 'Mis tramites',
+                title    : 'Mis trámites',
                 type     : 'item',
                 url      : '/tramites',
                 icon     : 'tramites',

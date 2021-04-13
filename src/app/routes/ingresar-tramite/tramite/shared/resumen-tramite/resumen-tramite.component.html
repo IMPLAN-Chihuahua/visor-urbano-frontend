@@ -1,7 +1,7 @@
 <div class="cabeza row" fxLayout="row" fxLayoutAlign="center center" fxLayout.gt-xs="row">
     <div class="giro" fxFlex="70%" style="float: left">
         <p>
-            GIRO DEL SOLICITANTE:
+            GIRO SOLICITADO:
             <mat-progress-bar mode="buffer" *ngIf="loading"></mat-progress-bar>
         </p>
         <p class="servicios" *ngIf="!loading">
@@ -39,9 +39,9 @@
                                 <div fxFlex="100">
                                     <div>
                                         <p>
-                                            <b>Superficie de la
-                                                actividad a
-                                                solicitar:</b>
+                                            <b>Superficie del
+                                                giro 
+                                                solicitado:</b>
                                         </p>
                                         <span>{{
                                                 infoTramite.superficie_actividad
@@ -71,7 +71,7 @@
                                     </div>
                                     <div class="mt-10">
                                         <p>
-                                            <b>Caracter del
+                                            <b>Carácter del
                                                 solicitante:</b>
                                         </p>
                                         <span>{{
@@ -90,7 +90,7 @@
                                     </div>
                                     <div class="mt-10">
                                         <p>
-                                            <b>Ver consula
+                                            <b>Lista de
                                                 requisitos:</b>
                                         </p>
                                         <div class="doc" fxLayout="row" fxLayoutAlign="center center">
@@ -153,7 +153,7 @@
 
                 <br />
                 <div class="row archivos" style="margin-top: 50px">
-                    <p>Archivos Adjuntos</p>
+                    <p>Archivos adjuntos</p>
                 </div>
                 <div fxLayout="row" fxLayoutAlign="space-between">
                     <div class=" file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
@@ -186,7 +186,7 @@
         <div id="informacion-propietario" *ngIf="!loadingCampos">
             <div class="informacion" fxLayout="row">
                 <img class="ico" src="assets/images/icons/ico_predio.svg" />
-                <h3>Información del Propietario</h3>
+                <h3>Información del propietario</h3>
             </div>
             <div class="m-28" fxLayout="row"  fxLayoutAlign="center center" *ngIf="loadingCampos">
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
@@ -224,7 +224,7 @@
                 </div>
                 <br />
                 <div class="row archivos" style="margin-top: 50px">
-                    <p>Archivos Adjuntos</p>
+                    <p>Archivos adjuntos</p>
                 </div>
                 <div fxLayout="row wrap"   fxLayoutAlign="space-between">
                     <div class="row file parte1" fxLayout="row" fxLayout.lt-sm="column">
@@ -257,7 +257,7 @@
         <div id="informacion-predio" *ngIf="!loadingCampos">
             <div class="informacion" fxLayout="row">
                 <img class="ico" src="assets/images/icons/ico-predio.svg" />
-                <h3>Información del Predio</h3>
+                <h3>Información del predio</h3>
             </div>
             <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
@@ -292,7 +292,7 @@
                 </div>
                 <br />
                 <div class="row archivos" style="margin-top: 50px">
-                    <p>Archivos Adjuntos</p>
+                    <p>Archivos adjuntos</p>
                 </div>
                 <div fxLayout="row" fxLayoutAlign="space-between">
                     <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
@@ -325,7 +325,7 @@
         <div id="informacion-establecimiento" class="mb-48" *ngIf="!loadingCampos">
             <div class="informacion" fxLayout="row">
                 <img class="ico" src="assets/images/icons/ico-establecimiento.svg" />
-                <h3>Información del Establecimiento</h3>
+                <h3>Información del establecimiento</h3>
             </div>
             <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
@@ -372,7 +372,7 @@
             </div-->
                 <br />
                 <div class="row archivos mt-40 mb-40">
-                    <p>Archivos Adjuntos</p>
+                    <p>Archivos adjuntos</p>
                 </div>
                 <div fxLayout="row" fxLayoutAlign="space-between">
                     <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
