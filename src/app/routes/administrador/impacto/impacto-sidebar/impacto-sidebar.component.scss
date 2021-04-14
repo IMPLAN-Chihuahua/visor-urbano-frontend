@@ -1,4 +1,13 @@
 
+.mat-button.mat-white {
+    color: white;
+}
+
+
+.mat-button.color-boton {
+    color: #3e8838;
+}
+
 @media (min-width: 1300px) {
     .barra-lateral {
         left: 64px;
@@ -27,13 +36,12 @@
     position: fixed;
     top: 0;
     padding-top: 14px;
-    margin-top: 172px;
+    margin-top: 173px;
 }
 
 .item-menu {
-    /* height: 75px;
-    margin-bottom: 15px; */
-    margin-bottom: 15px;
+    margin-top: 5px;
+    margin-bottom: 5px;
 
     b {
         white-space: break-spaces;
@@ -44,7 +52,8 @@
 }
 
 .item-menu:hover {
-    margin-bottom: 15px;
+    margin-top: 5px;
+    margin-bottom: 5px;
 
     b {
         color: #ffffff;

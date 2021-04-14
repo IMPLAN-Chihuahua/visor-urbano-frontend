@@ -7,6 +7,7 @@ import * as ol from "openlayers";
 import {LocalStorageService} from "@shared/services/storage.service";
 import {MapaService} from "../../../services/mapa/mapa.service";
 import {MatDialog} from "@angular/material/dialog";
+import {Observable} from "rxjs";
 
 @Component({
     selector: 'app-impacto',
@@ -16,11 +17,13 @@ import {MatDialog} from "@angular/material/dialog";
 export class ImpactoComponent implements OnInit {
     mapZoom: number = 7;
     WMSInfo = {mostrar: false, contenido: []};
-    capasMunicipio = new CapaMapa;
+    capasMunicipio: Observable<CapaMapa[]>;
     aolInteraction: string = '';
     municipioCoords = [];
     coord;
     isLoading: boolean = false;
+    panelHerramientas = false;
+    herramientaActiva: string = 'capas'
 
     @ViewChild('impactoFeatureMunicipio') impactoFeatureMunicipio: any;
     @ViewChild('impactoView') impactoView: any;

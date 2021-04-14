@@ -34,6 +34,7 @@ import { CapasMunicipioListComponent } from './capas-municipio/capas-municipio-l
 import { CapasMunicipioDialogComponent } from './capas-municipio/capas-municipio-dialog/capas-municipio-dialog.component';
 import {NgSelectModule} from "@ng-select/ng-select";
 import { ImpactoComponent } from './impacto/impacto.component';
+import { ImpactoHerramientasComponent } from "./impacto/impacto-herramientas/impacto-herramientas.component";
 import {AngularOpenlayersModule} from "ngx-openlayers";
 
 import {ImpactoSidebarComponent} from './impacto/impacto-sidebar/impacto-sidebar.component';
@@ -95,6 +96,7 @@ const routes = [
         CapasMunicipioDialogComponent,
         ImpactoComponent,
         ImpactoSidebarComponent,
+        ImpactoHerramientasComponent,
     ],
     imports: [
         RouterModule.forChild(routes),

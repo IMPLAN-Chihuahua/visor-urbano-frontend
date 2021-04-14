@@ -33,8 +33,7 @@ export class ImpactoSidebarComponent implements OnInit {
     }
 
     panelHerramientasButton(value): void {
-        // this.panelHerramientasIsOpen = !this.panelHerramientasIsOpen
-        //this.panelHerramientasIsOpen = true
+        console.log(value)
         this.panelHerramientasStatus.emit(true);
         this.herramientaActivaSeleccionada.emit(value);
     }
