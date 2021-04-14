@@ -87,13 +87,14 @@ export class InfoComponent implements OnInit {
 
     }
 
-    openSuccessDialog(folio): void {
+    openSuccessDialog(folio,emite=0,consulta=''): void {
         let dialogSuccess = this.dialog.open(DialogSuccessComponent, {
             width: '505px',
             height: '479px',
             id: 'successDialog',
             disableClose: true,
             panelClass: 'myDialogStyle',
+            data: { emite,consulta },
         });
         dialogSuccess.afterClosed().subscribe(r => {
             if(r == 1){
@@ -258,7 +259,7 @@ export class InfoComponent implements OnInit {
         this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
             console.log(x);
             this.cancelarTramite();
-            this.openSuccessDialog(x.data.folio);
+            this.openSuccessDialog(x.data.folio,x.data.emitir_licencia,x.data.url);
 
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
 

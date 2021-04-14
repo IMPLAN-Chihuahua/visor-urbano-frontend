@@ -77,7 +77,7 @@ export class MunicipioFormComponent implements OnInit {
         id              :[ this.list['id'],Validators.required],
         dias_solventar  :[ this.list['dias_solventar'],Validators.required],
         ficha_tramite   :[ this.list['ficha_tramite'],Validators.required],
-        licencias_enlinea   :[ this.list['emitir-licencia'],Validators.required],
+        licencias_enlinea   :[ this.list['emitir_licencia'],Validators.required],
       })
     },
     error => {
