@@ -1,3 +1,10 @@
+
+@media (min-width: 1300px) {
+    .barra-lateral {
+        left: 64px;
+    }
+}
+
 .barra-lateral {
     z-index: 4;
     //display: flex;
@@ -11,13 +18,14 @@
     box-shadow: 0px -1px 26px #464E3A1A;
     border-radius: 0px 25px 25px 0px;
     opacity: 1;
+
     .icon-b {
         font-size: 32px;
     }
+
     transition: width 2s;
     position: fixed;
     top: 0;
-    left: 0;
     padding-top: 14px;
     margin-top: 172px;
 }
@@ -26,6 +34,7 @@
     /* height: 75px;
     margin-bottom: 15px; */
     margin-bottom: 15px;
+
     b {
         white-space: break-spaces;
         font-size: 12px;
@@ -36,6 +45,7 @@
 
 .item-menu:hover {
     margin-bottom: 15px;
+
     b {
         color: #ffffff;
     }
@@ -43,6 +53,7 @@
 
 .item-menu-disabled {
     margin-bottom: 10px;
+
     b {
         white-space: break-spaces;
         font-size: 12px;
