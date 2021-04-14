@@ -44,6 +44,8 @@ export class TramiteComponent implements OnInit {
   folio                = '';
   filterFields         : any[];
   camposDinamicos      : [];
+  camposFijos      : [];
+  camposData           = [];
   submitted            = false;
   imageContainer       = [];
   imageChangedEvent:any= {};
@@ -78,16 +80,18 @@ export class TramiteComponent implements OnInit {
     });
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
+      
         
-        this.camposDinamicos = JSON.parse(JSON.stringify(res.data));
-        res.data.forEach(element => {
+        this.camposFijos     = res[1][0].data;
+        this.camposDinamicos = JSON.parse(JSON.stringify( res[0].data.concat(this.camposFijos)));
+        res[0].data.forEach(element => {
           if (element.step == 1) {
             this.step1_visible   = true;
-          //  this.step1_completed = false;
+            //this.step1_completed = false;
           }
           if (element.step == 2) {
             this.step2_visible   = true;
-         //   this.step2_completed = false;
+            //this.step2_completed = false;
           }
           if (element.step == 3) {
             this.step3_visible   = true;
@@ -476,7 +480,15 @@ export class TramiteComponent implements OnInit {
   getCamposDinamicos() {
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        this.camposDinamicos = res.data;
+        console.log(res[0].data);
+      
+       
+      
+        this.camposFijos     = res[1][0].data;
+        this.camposDinamicos = res[0].data.concat(this.camposFijos);
+        console.log(this.camposDinamicos);
+    
+       
       },
       error => {
       }
@@ -511,9 +523,7 @@ export class TramiteComponent implements OnInit {
         this.step3_completed = (res['step_tres']   == 1)    ? true : false;
         this.step4_completed = (res['step_cuatro'] == 1)    ? true : false;
         console.log( this.step2_completed);
-        
         if (res['step_uno'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1) {
-     
           this.formCompleted = true;
         }
         this.extandex(res['step_actual']);
@@ -521,6 +531,5 @@ export class TramiteComponent implements OnInit {
       error => {
       }
     );
-
   }
 }
