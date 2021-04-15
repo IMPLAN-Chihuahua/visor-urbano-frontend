@@ -111,7 +111,7 @@ export class DefaultInterceptor implements HttpInterceptor {
 
         break
       case 500:
-       // this.goto(`/sessions/${error.status}`);
+       //this.goto(`/tramites`);
         break;
       default:
         if (error instanceof HttpErrorResponse) {

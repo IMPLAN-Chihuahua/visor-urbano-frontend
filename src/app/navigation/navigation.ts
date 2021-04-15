@@ -32,7 +32,7 @@ export const navigation: FuseNavigation[] = [
             },
             {
                 id       : 'n-tramite',
-                title    : 'Nuevo tramite',
+                title    : 'Nuevo trámite',
                 type     : 'item',
                 url      : '/tramite/iniciar-tramite',
                 icon     : 'add',
@@ -40,7 +40,7 @@ export const navigation: FuseNavigation[] = [
             },
             {
                 id       : 'tramite',
-                title    : 'Tramites',
+                title    : 'Trámites',
                 type     : 'item',
                 url      : '/tramites',
                 icon     : 'tramites',
