@@ -137,6 +137,8 @@ export class ListComponent implements OnInit {
     emitirDialog(row) {
         this.dialogRef = this._matDialog.open(EmitirLicenciaComponent, {
             panelClass: 'emitir-form-dialog',
+            width:'50%',
+            disableClose:true,
             data: {
                 action: 'new',
                 data: row
