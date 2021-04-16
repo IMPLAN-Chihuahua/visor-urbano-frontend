@@ -37,9 +37,4 @@ export class ImpactoSidebarComponent implements OnInit {
         this.panelHerramientasStatus.emit(true);
         this.herramientaActivaSeleccionada.emit(value);
     }
-
-    mostrarCapas(): void {
-        this.panelHerramientasStatus.emit(true);
-        this.herramientaActivaSeleccionada.emit('capas');
-    }
 }

@@ -36,7 +36,8 @@
         <mat-divider></mat-divider>
 
         <div class="item-menu">
-            <button mat-button class="margin color-boton" (click)="panelHerramientasButton('herramientas')">
+            <!-- <button mat-button class="margin color-boton" (click)="panelHerramientasButton('ajustes')"> -->
+            <button mat-button class="margin color-boton" disabled>
                 <mat-icon>
                     build
                 </mat-icon>
@@ -45,7 +46,7 @@
         </div>
         <mat-divider></mat-divider>
         <div class="item-menu">
-            <button mat-button color="primary" class="margin" (click)="mostrarCapas()">
+            <button mat-button color="primary" class="margin" (click)="panelHerramientasButton('capas')">
                 <mat-icon class="mat-icon2 icon-b"><img src="./assets/icons/visor/capas.svg"/></mat-icon>
                 <br><b>Capas</b>
             </button>

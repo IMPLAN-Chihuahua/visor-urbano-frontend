@@ -51,7 +51,6 @@ export class ImpactoComponent implements OnInit {
         this.herramientaActiva = event
     }
 
-
     dataTableKeyValue(data) {
         return Object.entries(data).map(val => {
             return {clave: val[0], valor: String(val[1])}
