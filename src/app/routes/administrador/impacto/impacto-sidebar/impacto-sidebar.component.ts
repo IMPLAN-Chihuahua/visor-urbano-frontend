@@ -14,6 +14,8 @@ export class ImpactoSidebarComponent implements OnInit {
 
     @Output() panelHerramientasStatus = new EventEmitter<boolean>();
     @Output() herramientaActivaSeleccionada = new EventEmitter<string>();
+    @Output() interaction = new EventEmitter<string>();
+    barInteraction = ''
     barraI = false;
 
     constructor() {
@@ -30,6 +32,11 @@ export class ImpactoSidebarComponent implements OnInit {
 
     iniciarTramiteButton(): void {
         // this.newTramite.emit(true);
+    }
+
+    setInteraction(val): void {
+        this.barInteraction = val
+        this.interaction.emit(val)
     }
 
     panelHerramientasButton(value): void {

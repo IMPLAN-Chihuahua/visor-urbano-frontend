@@ -7,38 +7,38 @@
     <div class="items-barra">
 
         <div class="item-menu">
-            <button mat-button class="margin color-boton" (click)="iniciarTramiteButton()">
+            <button mat-button class="margin color-boton" (click)="setInteraction('agregar')">
                 <mat-icon>
                     add
                 </mat-icon>
-                <br><b>Agregar</b>
+                <br><b [ngStyle]="{'text-decoration': (barInteraction=='agregar') ? 'underline' : 'none'}">Agregar</b>
             </button>
         </div>
 
         <div class="item-menu">
-            <button mat-button class="margin color-boton" (click)="iniciarTramiteButton()">
+            <button mat-button class="margin color-boton" (click)="setInteraction('editar')">
                 <mat-icon>
                     edit
                 </mat-icon>
-                <br><b>Editar</b>
+                <br><b [ngStyle]="{'text-decoration': (barInteraction=='editar') ? 'underline' : 'none'}">Editar</b>
             </button>
         </div>
 
         <div class="item-menu">
-            <button mat-button class="margin color-boton" (click)="iniciarTramiteButton()">
+            <button mat-button class="margin color-boton" (click)="setInteraction('eliminar')">
                 <mat-icon>
                     delete
                 </mat-icon>
-                <br><b>Eliminar</b>
+                <br><b [ngStyle]="{'text-decoration': (barInteraction=='eliminar') ? 'underline' : 'none'}">Eliminar</b>
             </button>
         </div>
 
         <div class="item-menu">
-            <button mat-button class="margin color-boton" (click)="iniciarTramiteButton()">
+            <button mat-button class="margin color-boton" (click)="setInteraction('info')">
                 <mat-icon>
                     info
                 </mat-icon>
-                <br><b> Info</b>
+                <br><b [ngStyle]="{'text-decoration': (barInteraction=='info') ? 'underline' : 'none'}"> Info</b>
             </button>
         </div>
 
