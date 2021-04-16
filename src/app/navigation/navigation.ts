@@ -47,6 +47,14 @@ export const navigation: FuseNavigation[] = [
                 typeIcon : 'custom',
             },
             {
+                id       : 'historico',
+                title    : 'Historico Licencia',
+                type     : 'item',
+                url      : '/historico',
+                icon     : 'tramites',
+                typeIcon : 'custom',
+            },
+            {
                 id       : 'administrador',
                 title    : 'Administrador',
                 type     : 'collapsable',

@@ -1,0 +1,61 @@
+<div id="tramite" class="page-layout simple fullwidth">
+    <!-- HEADER -->
+    <div class="header fuse-visor-50 p-24 h-120" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
+        fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+               
+                <span class="secondary-text">historico</span>
+            </div>
+            <div class="h2 mt-16">
+                Historico licencias</div>
+        </div>
+        
+    </div>
+    <!-- / HEADER -->
+    <!-- CONTENT -->
+    <div class="content p-24">
+        <div class="m-28" fxLayout="row" fxLayoutAlign="center center" >
+            <mat-card class="example-card">
+                <mat-card-header>
+                  
+                <div class="example-button-row" style="direction: rtl; padding-left: 94%;">
+                        <div class="example-flex-container">
+                         <div class="example-button-container" >
+                        <button style="background-color:#70CE68"  (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+                          <mat-icon>cloud_upload</mat-icon>
+                        </button>
+                        <button style="background-color:red"  (click)="deleteAll($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+                            <mat-icon>delete_forever</mat-icon>
+                        </button>
+                        <button style="background-color:#70CE68"  (click)="descargarDemo($event)"  mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+                            <mat-icon>cloud_download</mat-icon>
+                        </button>
+                      </div>
+                    </div>
+                </div>
+                </mat-card-header>
+                 <mat-card-content>
+                
+                        <mtx-grid [data]="list" 
+                        noResultText="Sin datos"
+                        [columns]="columns" 
+                        [length]="total" 
+                        [loading]="isLoading" 
+                        [pageOnFront]="false"
+                        (page)="getNextPage($event)" 
+                        [pageIndex]="query.page" 
+                        [pageSizeOptions]="[20]"
+                        pageSize="20">
+                        </mtx-grid>
+            
+                </mat-card-content>
+                <mat-card-actions>
+             
+                </mat-card-actions>
+              </mat-card>
+        </div>
+        
+    </div>
+    <!-- / CONTENT -->
+</div>
