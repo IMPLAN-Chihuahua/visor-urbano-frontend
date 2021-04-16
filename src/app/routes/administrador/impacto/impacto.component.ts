@@ -105,11 +105,9 @@ export class ImpactoComponent implements OnInit {
     }
 
     dataTableKeyValue(data) {
-        console.log("data", data)
         const d = Object.entries(data).map(val => {
             return {clave: val[0], valor: String(val[1])}
         })
-        console.log("d", d)
         return d
     }
 
