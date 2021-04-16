@@ -40,8 +40,6 @@
 
         <app-impacto-sidebar [barraIOpen]="true" (panelHerramientasStatus)="panelHerramientas=true" (herramientaActivaSeleccionada)="setHerramientaActiva($event)"></app-impacto-sidebar>
 
-
-
         <div class="map-container" style="height: 100%; width: 100%">
             <aol-map #impactoMap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
                      [loadTilesWhileInteracting]="true">
@@ -65,7 +63,7 @@
                     </aol-source-tilewms>
                 </aol-layer-tile>
 
-                <!--
+
                 <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index" [opacity]="capa.opacity">
                     <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url"  [projection]="capa.projection"
                                         [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
@@ -83,7 +81,7 @@
                     <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url" [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"></aol-source-xyz>
 
                 </aol-layer-tile>
--->
+
 
                 <aol-layer-vector>
                     <aol-source-vector>

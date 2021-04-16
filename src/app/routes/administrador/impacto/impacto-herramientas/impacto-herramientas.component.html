@@ -1,13 +1,6 @@
 <div *ngIf="herramientaActiva==='capas'">
     <mat-tab-group>
         <mat-tab label="Capas">
-            <p>capas</p>
-            <p>capas</p>
-            <p>capas</p>
-            <p>capas</p>
-            <p>capas</p>
-            <p>capas</p>
-            <p>capas</p>
             <mat-list>
                 <mat-list-item *ngFor="let capa of capasMunicipio; let indice = index">
                     <h3 matLine style="padding: 0 0 0 4px;">
@@ -33,12 +26,6 @@
             </mat-list>
         </mat-tab>
         <mat-tab label="Simbología">
-            <p>Simbología</p>
-            <p>Simbología</p>
-            <p>Simbología</p>
-            <p>Simbología</p>
-            <p>Simbología</p>
-            <p>Simbología</p>
             <div style="width: 303px;">
                 <mat-accordion>
                     <mat-expansion-panel *ngFor="let capa of capasMunicipioWMS()">

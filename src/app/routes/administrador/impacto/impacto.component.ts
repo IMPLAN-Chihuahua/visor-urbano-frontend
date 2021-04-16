@@ -79,6 +79,13 @@ export class ImpactoComponent implements OnInit {
                 // console.log(error);
             }
         )
+        this._mapaService.getCapasMunicipio(user.id_municipio).subscribe(
+            response => {
+                this.capasMunicipio = response;
+            }, error => {
+                // console.log(error)
+            }
+        );
     }
 
 }
