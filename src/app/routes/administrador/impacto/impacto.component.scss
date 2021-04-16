@@ -114,10 +114,6 @@
     border-top-color: #7edd76;
 }
 
-
-
-
-
 ::ng-deep .mat-dialog-container {
     padding: 0px !important;
 }
@@ -146,49 +142,6 @@ mat-label.truncate-text {
     text-overflow: ellipsis;
     overflow: hidden;
     white-space: nowrap;
-}
-
-.capas {
-    max-height: 530px;
-    max-width: 400px;
-    position: fixed;
-    z-index: 5;
-    background-color: #7EDD76;
-    right: 4px;
-    top: 200px;
-    border-radius: 25px;
-    display: flex;
-    flex-direction: row;
-    box-shadow: 0px -1px 26px #464E3A1A;
-
-    .left {
-        /*   width: 25%;
-        height: 100%;
-        padding: 0;
-        margin-right: 4px;
-        display: block;
-        text-align: center;*/
-        /* width: 25% !important; */
-        width: 43px;
-        height: 100%;
-        padding: 0;
-        margin-right: 4px;
-        display: block;
-        text-align: center;
-        margin: auto;
-        cursor: pointer;
-
-        .mat-icon {
-            margin-top: 100%;
-            margin-bottom: 100%;
-        }
-    }
-
-    .capas-content {
-        width: 75%;
-        height: 100%;
-
-    }
 }
 
 
