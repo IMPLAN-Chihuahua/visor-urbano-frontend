@@ -49,6 +49,13 @@
                         <input name="director" formControlName="director" matInput required>
                     </mat-form-field>
                 </div>
+                <div fxLayout="column" fxLayoutAlign="space-around start">
+                    <mat-label>
+                        Adjuntar firma del director <br> (De preferencia imagen PNG sin fondo para que se vea mejor )<br> <br>
+                    </mat-label>
+                    <input type="file" #UploadFileInput id="fileUpload" (change)="uploadFile($event.target.files[0])" name="fileUpload" multiple="multiple" accept="image/*" />
+                </div>
+                <br>
                 <div fxLayout="row" fxLayoutAlign="start start">
                     <mat-form-field appearance="outline" fxFlex>
                         <mat-label>Ubicación</mat-label>
@@ -83,7 +90,7 @@
 
                 <div fxLayout="column" fxLayoutAlign="space-around start">
                     <mat-label>
-                        Subir una logo del municipio (Recomendamos que sea una imagen en horizontal para no afectar los estilos) <br>
+                        Subir una logo del municipio (Recomendamos que sea una imagen en horizontal para no afectar los estilos) <br><br>
                     </mat-label>
                     <input type="file" #UploadFileInput id="fileUpload" (change)="uploadFile($event.target.files[0])" name="fileUpload" multiple="multiple" accept="image/*" />
                 </div>

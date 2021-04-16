@@ -33,11 +33,14 @@
 
                 <mat-form-field appearance="outline" (focusin)="hover2=true" (focusout)="hover2=false">
                     <mat-label>Contraseña</mat-label>
-                    <input matInput type="password" formControlName="password">
-                    <mat-icon class="secondary-text" matSuffix>
+                    <input matInput [type]="hide ? 'password' : 'text'" formControlName="password">
+                    <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'" [attr.aria-pressed]="hide">
+                        <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                        </button>
+                    <!-- <mat-icon class="secondary-text" matSuffix>
                         <img *ngIf="hover2==true" src="assets/images/icons/ico_password_active.svg" />
                         <img *ngIf="hover2==false" src="assets/images/icons/ico_password.svg" />
-                    </mat-icon>
+                    </mat-icon> -->
                     <mat-error>
                         Contraseña es requerida
                     </mat-error>
