@@ -1,6 +1,7 @@
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {CapaMapa} from '../../../models/mapa/CapaMapa';
 import {environment} from "@env/environment";
+import {fuseAnimations} from '@fuse/animations';
 // @ts-ignore
 import proj4 from 'proj4';
 import * as ol from "openlayers";
@@ -12,7 +13,8 @@ import {Observable} from "rxjs";
 @Component({
     selector: 'app-impacto',
     templateUrl: './impacto.component.html',
-    styleUrls: ['./impacto.component.scss']
+    styleUrls: ['./impacto.component.scss'],
+    animations: fuseAnimations
 })
 export class ImpactoComponent implements OnInit {
     mapZoom: number = 7;
@@ -43,6 +45,10 @@ export class ImpactoComponent implements OnInit {
 
     onClickOverMap(event: any): void {
         console.log("onClickOverMap", event)
+    }
+
+    setHerramientaActiva(event) {
+        this.herramientaActiva = event
     }
 
 
