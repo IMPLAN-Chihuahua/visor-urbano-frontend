@@ -51,6 +51,12 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard], 
     },
+    { 
+        path: 'historico', 
+        loadChildren: () => import('./routes/historico/historico.module').then(m => m.HistoricoModule),
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard], 
+    },
 
     {
         path: '**',
@@ -64,6 +70,7 @@ const appRoutes: Routes = [
 @NgModule({
     declarations: [
         AppComponent,
+      
     ],
     imports: [
         BrowserModule,
@@ -94,6 +101,7 @@ const appRoutes: Routes = [
         MaterialExtensionsModule,
         ScrollToModule.forRoot(),
         NotificacionesModule,
+        
         // PdfViewerModule
     ],
     bootstrap: [
