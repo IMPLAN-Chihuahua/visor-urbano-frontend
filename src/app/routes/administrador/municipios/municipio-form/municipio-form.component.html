@@ -53,7 +53,7 @@
                     <mat-label>
                         Adjuntar firma del director <br> (De preferencia imagen PNG sin fondo para que se vea mejor )<br> <br>
                     </mat-label>
-                    <input type="file" #UploadFileInput id="fileUpload" (change)="uploadFile($event.target.files[0])" name="fileUpload" multiple="multiple" accept="image/*" />
+                    <input type="file" #UploadFileInputFirma id="fileUploadFirma" (change)="uploadFileFirma($event.target.files[0])" name="fileUploadFirma"  accept="image/*" />
                 </div>
                 <br>
                 <div fxLayout="row" fxLayoutAlign="start start">

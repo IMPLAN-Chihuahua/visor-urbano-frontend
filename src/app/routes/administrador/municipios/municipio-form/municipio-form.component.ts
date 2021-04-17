@@ -25,6 +25,7 @@ export class MunicipioFormComponent implements OnInit {
       municipio :MunicipioModel;
       action: string;
       imagenSubir: File;
+      imagenSubirFirma: File;
       municipioForm: FormGroup;
       dialogTitle: string;
       list = [];
@@ -61,6 +62,12 @@ export class MunicipioFormComponent implements OnInit {
   uploadFile(file:File){
      this.imagenSubir = file;
      this.uploadFileService.actualizarImagen(this.imagenSubir,this.list['id'])
+     .then();
+  }
+  uploadFileFirma(file:File){
+    console.log(file);
+     this.imagenSubirFirma = file;
+     this.uploadFileService.actualizarImagenFirma(this.imagenSubirFirma,this.list['id'])
      .then();
   }
   getMunicipio(): void {
