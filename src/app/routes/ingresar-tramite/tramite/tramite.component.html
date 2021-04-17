@@ -28,8 +28,8 @@
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
-                    <span class="material-icons estilos" *ngIf="!step1_completed" title="Formulario incompleto">info</span>
-                    <span class="material-icons estilos2"  *ngIf="step1_completed" title="Formulario completo">check_circle</span>
+                    <span class="material-icons estilos" *ngIf="!step1_completed" matTooltip="Formulario incompleto">info</span>
+                    <span class="material-icons estilos2"  *ngIf="step1_completed" matTooltip="Formulario completo">check_circle</span>
                 </mat-expansion-panel-header>
                 <div class="pt-40 h-100-p">
                     <div fxLayout="row" fxLayoutAlign="space-between">
@@ -53,8 +53,6 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-
-
                                                     <img fxFlex="10%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
@@ -76,7 +74,7 @@
                                                         <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
-                                            <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted)"
+                                            <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted )"
                                                 class="alert">
                                                 <div *ngIf="filterForm.controls[item.name].errors.required">
                                                     Seleccione archivo {{item.description}}
@@ -157,8 +155,8 @@
                     <mat-panel-description>
                     </mat-panel-description>
 
-                    <span class="material-icons estilos" *ngIf="!step2_completed"  title="Formulario incompleto">info</span>
-                    <span class="material-icons estilos2"  *ngIf="step2_completed"  title="Formulario completo">check_circle</span>
+                    <span class="material-icons estilos" *ngIf="!step2_completed"  matTooltip="Formulario incompleto">info</span>
+                    <span class="material-icons estilos2"  *ngIf="step2_completed"  matTooltip="Formulario completo">check_circle</span>
                 </mat-expansion-panel-header>
                 <div class="pt-20">
                     <div fxLayout="row" fxLayoutAlign="space-between">
@@ -266,9 +264,11 @@
                                                     {{controlText}}
                                                 </mat-radio-button>
                                             </mat-radio-group>
-                                        </div>
+                                        </div>         
                                     </div>
+                                   
                                 </ng-container>
+                              
                             </div>
                             <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
                         </form>
@@ -283,8 +283,8 @@
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
-                    <span class="material-icons estilos" *ngIf="!step3_completed"  title="Formulario incompleto">info</span>
-                    <span class="material-icons estilos2" *ngIf="step3_completed"  title="Formulario completo">check_circle</span>
+                    <span class="material-icons estilos" *ngIf="!step3_completed"  matTooltip="Formulario incompleto">info</span>
+                    <span class="material-icons estilos2" *ngIf="step3_completed"  matTooltip="Formulario completo">check_circle</span>
                 </mat-expansion-panel-header>
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
