@@ -212,7 +212,7 @@ descargarDemo(event){
   );
 
   console.log(environment.SERVER_ORIGIN+'/'+'formato-visor-historico.xlsx');
-  window.open(environment.SERVER_ORIGIN+'/'+'formato-visor-historico.xlsx', '_blank');
+  window.open(environment.SERVER_ORIGIN+''+'formato-visor-historico.xlsx', '_blank');
 }
 
 
