@@ -245,6 +245,20 @@ export class TramiteComponent implements OnInit {
   
   getErrosForm(form,camposLabel){
     this.mensaje = '';
+    if (typeof form['anexo_1'] !== 'undefined') {
+      form['anexo_1'].status = "VALID";
+    }
+    if (typeof form['anexo_2'] !== 'undefined') {
+      form['anexo_2'].status = "VALID";
+    }
+    if (typeof form['anexo_3'] !== 'undefined') {
+      form['anexo_3'].status = "VALID";
+    }
+    if (typeof form['anexo_4'] !== 'undefined') {
+      form['anexo_4'].status = "VALID";
+    }
+   
+ 
     for (let property1 in form) {
       if(form[property1].status != 'DISABLED'){
           if(!form[property1].valid){
@@ -407,10 +421,16 @@ export class TramiteComponent implements OnInit {
           disabled = false;
         }
         if (field.type == "file" ||  field.type == "multifile") {
-
+         
           if (field.value == null) {
           
-            baseForm.addControl(field.name, new FormControl('', [Validators.required]));
+            if(field.name != 'anexo_1' || field.name != 'anexo_2' ||  field.name != 'anexo_3' || field.name != 'anexo_4'   ){
+              baseForm.addControl(field.name, new FormControl('', [Validators.required]));
+            }else{
+            
+              baseForm.addControl(field.name, new FormControl('', null));
+            }
+         
           } else {
             baseForm.addControl(field.name, new FormControl('', null));
           }
@@ -481,9 +501,7 @@ export class TramiteComponent implements OnInit {
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
         console.log(res[0].data);
-      
-       
-      
+    
         this.camposFijos     = res[1][0].data;
         this.camposDinamicos = res[0].data.concat(this.camposFijos);
         console.log(this.camposDinamicos);
