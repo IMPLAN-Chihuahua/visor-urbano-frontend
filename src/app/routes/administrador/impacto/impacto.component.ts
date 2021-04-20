@@ -27,11 +27,19 @@ export class ImpactoComponent implements OnInit {
     panelHerramientas = false;
     herramientaActiva: string = 'capas'
     popUp: ol.Overlay;
+    impactoWFSURL = undefined;
+    vectorSourceNivelImpacto: any;
+    vectorLayerNivelImpacto: any;
 
-    @ViewChild('impactoFeatureMunicipio') impactoFeatureMunicipio: any;
+    impactoGeoJSONFeatures: Observable<object>
+
+
+    @ViewChild('impactoFeaturesMunicipio') impactoFeaturesMunicipio: any;
+    @ViewChild('impactoSourceVector') impactoSourceVector: any;
     @ViewChild('impactoMap') impactoMap: any;
     @ViewChild('impactoView') impactoView: any;
-    @ViewChild('popUps') popUps: ElementRef;
+    @ViewChild('impactoInfoPopUp') impactoInfoPopUp: ElementRef;
+    @ViewChild('impactoGeoJSON') impactoGeoJSON: ElementRef;
     @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
 
     constructor(
@@ -42,9 +50,59 @@ export class ImpactoComponent implements OnInit {
     }
 
     ngOnInit(): void {
+        let user = this._store.get('usr')
+        //this.impactoWFSURL = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=municipio_id=${user.id_municipio}`
+        this.impactoWFSURL = `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto-geom/?municipio=${user.id_municipio}`
+
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
         proj4('EPSG:32613');
+
         this.getData()
+        this.vectorSourceNivelImpacto = new ol.source.Vector({
+            format: new ol.format.GeoJSON(),
+            url: this.impactoWFSURL,
+        });
+        this.vectorLayerNivelImpacto = new ol.layer.Vector({
+            source: this.vectorSourceNivelImpacto,
+            zIndex: 2000,
+            style: new ol.style.Style({
+                fill: new ol.style.Fill({
+                    color: 'rgba(255, 255, 255, 0.2)',
+                }),
+                stroke: new ol.style.Stroke({
+                    color: '#7edd76',
+                    width: 2,
+                }),
+                image: new ol.style.Circle({
+                    radius: 7,
+                    fill: new ol.style.Fill({
+                        color: '#7edd76',
+                    }),
+                }),
+            }),
+        });
+        setTimeout(() => {
+            this.impactoMap.instance.addLayer(this.vectorLayerNivelImpacto)
+        }, 200)
+
+    }
+
+    getColor(val) {
+        switch (val) {
+            case 1:
+                return '#1a964144'
+            case 2:
+                return '#8acc6244'
+            case 3:
+                return '#ffdf9a44'
+            case 4:
+                return '#f6905344'
+            case 5:
+                return '#d7191c44'
+            default:
+                return '#00000044'
+        }
+
     }
 
     onClickOverMap(event: any): void {
@@ -63,16 +121,14 @@ export class ImpactoComponent implements OnInit {
             this.WMSInfo.mostrar = true
             let urlsInfo = []
             this.popUp = new ol.Overlay({
-                element: this.popUps.nativeElement,
+                element: this.impactoInfoPopUp.nativeElement,
                 position: event.coordinate,
                 autoPan: true,
                 autoPanAnimation: {
                     source: event.coordinate
                 }
             });
-            let d = this.popUp.setPosition(clickCoord4326);
             this.impactoMap.instance.addOverlay(this.popUp);
-            let idt = ol.Map;
             if (this.SourceWMS.length) {
                 this.SourceWMS.forEach(source => {
                     const layersName = source.instance.getParams().LAYERS.split(":")
@@ -127,6 +183,12 @@ export class ImpactoComponent implements OnInit {
     getData() {
         this.isLoading = true;
         let user = this._store.get('usr')
+        //this.impactoWFSURL = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=municipio_id=${user.id_municipio}`
+        //this.impactoWFSURL = `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto-geom/?municipio=${user.id_municipio}`
+        console.log(this.impactoWFSURL)
+        this._mapaService.getWFSFeature(this.impactoWFSURL).subscribe(features => {
+            this.impactoGeoJSONFeatures = features
+        })
         this._mapaService.getGeomMunicipio(user.id_municipio).subscribe(
             municipio => {
                 this.municipioCoords = [];
@@ -135,7 +197,7 @@ export class ImpactoComponent implements OnInit {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
                 console.log("this.municipioCoords", this.municipioCoords)
-                const extent = this.impactoFeatureMunicipio.instance.O.geometry.getExtent();
+                const extent = this.impactoFeaturesMunicipio.instance.O.geometry.getExtent();
                 setTimeout(() => {
                     this.impactoView.instance.fit(extent, {duration: 200});
                 }, 150);

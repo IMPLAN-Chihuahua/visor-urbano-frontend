@@ -33,6 +33,12 @@ export class MapaService {
         return this.httpClient.get(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/municipios-geom/${value}/`);
     }
 
+    getImpactoMunicipio(municipio: number): any {
+        const headers = new HttpHeaders();
+        headers.append('Access-Control-Allow-Origin', '*');
+        return this.httpClient.get(`${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=municipio_id=${municipio}`);
+    }
+
     getCapasMunicipio(value: number): any {
         return this.httpClient.get<CapaMapa[]>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/?municipality=${value}`);
     }

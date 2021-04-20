@@ -47,7 +47,6 @@ export class MapaViewComponent implements OnInit {
         private _bottomSheet: MatBottomSheet,
         private _requisitos: RequisitosService,
         private mapaService: MapaService,
-        private elementRef: ElementRef
     ) {
         this.mediaSub = this._mediaObserver.media$.subscribe((res: MediaChange) => {
             this.activeMedia = res.mqAlias;
@@ -65,7 +64,6 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('popUps') popUps: ElementRef;
     @ViewChild(InfoComponent) infoComponent: InfoComponent;
     @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
-    errorFormulario = false;
     geoserver_url = environment.SERVER_ORIGIN_GEO_SERVER
     errorFormularioMessage = [];
     vistaInicial: boolean = true;
@@ -89,7 +87,6 @@ export class MapaViewComponent implements OnInit {
     WMSInfo = {mostrar: false, contenido: []};
     girosSeleccionados: string[] = [];
     nombresGirosSeleccionados: string[] = [];
-    predioArea = '';
     coord: any;
     prediocoord: any;
     direccionInput: boolean = true;
@@ -127,18 +124,14 @@ export class MapaViewComponent implements OnInit {
     camposDiamicosMunicipio: any;
     datosDinamicosActual = {};
     cargandoMunicipio = false;
-    dataEnvioPredio: any = {};
     capaAnalisisComercial: Object;
     capaAnalisisComercialURL: string = '';
-
     controlActividades = new FormControl();
-
     filteredGiros: Observable<any[]>;
     separatorKeysCodes: number[] = [ENTER, COMMA];
     girosCtrl = new FormControl();
     girosDisponibles: Object[];
     nuevoPoligonoID: number;
-
     sketch: any;
     helpTooltipElement: any;
     helpTooltip: any;
@@ -150,7 +143,6 @@ export class MapaViewComponent implements OnInit {
     drawMedicion: ol.interaction.Draw;
     capaMediciones: ol.layer.Vector;
     sourceMediciones: ol.source.Vector;
-    dibujosMediciones: any[];
     medicionesDistancia: any[] = [];
     medicionesArea: any[] = [];
 
