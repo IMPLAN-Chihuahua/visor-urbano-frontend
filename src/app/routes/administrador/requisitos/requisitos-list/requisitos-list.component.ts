@@ -293,7 +293,7 @@ export class RequisitosListComponent implements OnInit {
     document.querySelector(`.header`).scrollIntoView();
     this._requisitos.getRequisitos(this.page).subscribe(
       (res: any) => {
-      //  console.log(res);
+     
         this.total = res.total;
         this.list = res.data;
         this.isLoading = false;

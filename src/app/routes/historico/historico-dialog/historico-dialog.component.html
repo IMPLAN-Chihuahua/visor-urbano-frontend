@@ -1,3 +1,4 @@
+
 <div class="dialog-content-wrapper">
     <div class="header fuse-visor-50 p-24 h-120" style="margin-top: -15%;" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
     fxLayoutAlign.gt-xs="space-between center">
@@ -34,11 +35,11 @@
 
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
 
-        <button mat-button class="save-button" (click)="matDialogRef.close()" >
+        <button mat-button class="save-button" (click)="matDialogRef.close()"   [ngStyle]="btnCss">
             Aceptar
         </button>
       
-        <button  mat-button class="save-button" (click)="matDialogRef.close()"  aria-label="cancelar">
+        <button  mat-button class="save-button" (click)="matDialogRef.close()"  [ngStyle]="btnCssCancel"  aria-label="cancelar">
             Cancelar
         </button>
     </div>

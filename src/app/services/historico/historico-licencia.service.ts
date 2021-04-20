@@ -25,13 +25,13 @@ export class HistoricoLicenciaService {
        });  
      }
 
-     getHistorico(page: number) {
+     getHistorico(page: number,filter:string) {
       const httpOptions = {
         headers: new HttpHeaders({
           'Authorization': this._token.get().token,
         }),
       };
-      return this.http.get(environment.SERVER_ORIGIN + `get-historico-licencia?page=${page}`, httpOptions).pipe(
+      return this.http.get(environment.SERVER_ORIGIN + `get-historico-licencia?page=${page}&filter=${filter}`, httpOptions).pipe(
         tap((respuesta: any) => {
           return respuesta;
         })
