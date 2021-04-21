@@ -33,6 +33,52 @@ export class ImpactoComponent implements OnInit {
 
     impactoGeoJSONFeatures: Observable<object>
 
+    nivelImpacto1 = new ol.style.Style({
+        fill: new ol.style.Fill({color: '#1a964144'}),
+        stroke: new ol.style.Stroke({color: '#000', width: 2}),
+    })
+    nivelImpacto2 = new ol.style.Style({
+        fill: new ol.style.Fill({color: '#8acc6244'}),
+        stroke: new ol.style.Stroke({color: '#000', width: 2}),
+    })
+    nivelImpacto3 = new ol.style.Style({
+        fill: new ol.style.Fill({color: '#ffdf9a44'}),
+        stroke: new ol.style.Stroke({color: '#000', width: 2}),
+    })
+    nivelImpacto4 = new ol.style.Style({
+        fill: new ol.style.Fill({color: '#f6905344'}),
+        stroke: new ol.style.Stroke({color: '#000', width: 2}),
+        text: new ol.style.Text({
+            text: '[4] Alto',
+            font: '12px sans-serif',
+            fill: new ol.style.Fill({
+                color: '#000',
+            }),
+            stroke: new ol.style.Stroke({
+                color: '#fff',
+                width: 3,
+            }),
+        })
+    })
+    nivelImpacto5 = new ol.style.Style({
+        fill: new ol.style.Fill({color: '#d7191c44'}),
+        stroke: new ol.style.Stroke({color: '#000', width: 2}),
+        text: new ol.style.Text({
+            text: '[5] Máximo',
+            fill: new ol.style.Fill({
+                color: '#000',
+            }),
+            stroke: new ol.style.Stroke({
+                color: '#fff',
+                width: 3,
+            })
+        })
+    })
+    nivelImpacto0 = new ol.style.Style({
+        fill: new ol.style.Fill({color: '#00000044'}),
+        stroke: new ol.style.Stroke({color: '#000'}),
+    })
+
 
     @ViewChild('impactoFeaturesMunicipio') impactoFeaturesMunicipio: any;
     @ViewChild('impactoSourceVector') impactoSourceVector: any;
@@ -48,6 +94,7 @@ export class ImpactoComponent implements OnInit {
         private _matDialog: MatDialog,
     ) {
     }
+
 
     ngOnInit(): void {
         let user = this._store.get('usr')
@@ -65,21 +112,12 @@ export class ImpactoComponent implements OnInit {
         this.vectorLayerNivelImpacto = new ol.layer.Vector({
             source: this.vectorSourceNivelImpacto,
             zIndex: 2000,
-            style: new ol.style.Style({
-                fill: new ol.style.Fill({
-                    color: 'rgba(255, 255, 255, 0.2)',
-                }),
-                stroke: new ol.style.Stroke({
-                    color: '#7edd76',
-                    width: 2,
-                }),
-                image: new ol.style.Circle({
-                    radius: 7,
-                    fill: new ol.style.Fill({
-                        color: '#7edd76',
-                    }),
-                }),
-            }),
+            style: (feature, resolution) => {
+                const nivel_impacto = feature.get('nivel_impacto')
+                return nivel_impacto === 1 ? this.nivelImpacto1 : nivel_impacto === 2 ? this.nivelImpacto1
+                    : nivel_impacto === 3 ? this.nivelImpacto3 : nivel_impacto === 4 ? this.nivelImpacto4
+                    : nivel_impacto === 5 ? this.nivelImpacto5 : this.nivelImpacto0
+            },
         });
         setTimeout(() => {
             this.impactoMap.instance.addLayer(this.vectorLayerNivelImpacto)
@@ -87,23 +125,6 @@ export class ImpactoComponent implements OnInit {
 
     }
 
-    getColor(val) {
-        switch (val) {
-            case 1:
-                return '#1a964144'
-            case 2:
-                return '#8acc6244'
-            case 3:
-                return '#ffdf9a44'
-            case 4:
-                return '#f6905344'
-            case 5:
-                return '#d7191c44'
-            default:
-                return '#00000044'
-        }
-
-    }
 
     onClickOverMap(event: any): void {
         const clickCoord4326 = event.coordinate;
@@ -158,6 +179,7 @@ export class ImpactoComponent implements OnInit {
 
     setInteraction(event) {
         this.aolInteraction = event
+        console.log(event)
     }
 
     dataTableKeyValue(data) {
