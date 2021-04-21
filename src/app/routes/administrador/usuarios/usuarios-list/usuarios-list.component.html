@@ -20,7 +20,6 @@
           [pageSizeOptions]="[20]"
           pageSize="20">
     <ng-template #statusTpl let-row let-index="index" let-col="colDef">
-      
         <select matNativeControl #mySelect (change)='onOptionsSelected(mySelect.value,list[index].id)'
                 [disabled]="tipoRole">
                 <option value="0">Sin municipio</option>

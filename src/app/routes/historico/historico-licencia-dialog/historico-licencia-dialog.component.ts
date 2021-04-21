@@ -16,10 +16,14 @@ import Swal from 'sweetalert2';
 })
 export class HistoricoLicenciaDialogComponent implements OnInit {
 
- 
+
   btnCss = {
     'background-color': '#70CE68',
      'color': 'white' 
+  };
+  btnCssCancel = {
+      'background-color': 'red',
+       'color': 'white' 
   };
   user :UserAdmin;
   historico : Historico;

@@ -74,33 +74,33 @@ export class UsuariosListComponent implements OnInit {
     }
   
   }
-  buscar(){
-  
-   this.getData();
-   this.columns = [
-    {
-      header: 'Nombre',
-      field: 'Nombre',
-      width:'500px',
-      formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
-    },
-    { header: 'Email', field: 'email',  width:'250px'},
-    { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
-    { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente != null ? data.roles_pendiente[0].name : ''} `},
-    { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
-    { header: 'Municipios', field: 'name', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
-    {
-      header: 'Acciones',
-      field: 'acciones',
-      type: 'button',
-      width:'200px',
-      buttons: [
-        { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar usuario', icon: 'create' , click:(data)=>this.edtiUser(data) },
-        { type: 'icon',tooltip:'Cambiar rol', color: 'warn', text: 'Cambiar rol', icon: 'supervised_user_circle' , click:(data)=>this.setRoleUser(data) },
-      //{ type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
-      ],
+  buscar(){  
+    if(this.filter.value != ''){
+      this.getData();
+      this.columns = [
+        {
+          header: 'Nombre',
+          field: 'Nombre',
+          width:'500px',
+          formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
+        },
+        { header: 'Email', field: 'email',  width:'250px'},
+        { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
+        { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente.length>0 ? data.roles_pendiente[0].name : ''} `},  { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
+        { header: 'Municipios', field: 'name', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
+        {
+          header: 'Acciones',
+          field: 'acciones',
+          type: 'button',
+          width:'200px',
+          buttons: [
+            { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar usuario', icon: 'create' , click:(data)=>this.edtiUser(data) },
+            { type: 'icon',tooltip:'Cambiar rol', color: 'warn', text: 'Cambiar rol', icon: 'supervised_user_circle' , click:(data)=>this.setRoleUser(data) },
+          //{ type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
+          ],
+        }
+      ];
     }
-  ];
     
   }
    getStatusRole(data) {
@@ -119,7 +119,6 @@ export class UsuariosListComponent implements OnInit {
     
   }
   getNextPage(e: PageEvent) {
-    console.log(e);
     this.page = e.pageIndex + 1;
     this.query.page = e.pageIndex;
     this.getData();
@@ -156,7 +155,7 @@ export class UsuariosListComponent implements OnInit {
     this.isLoading = true;
     this._user.getUsers(this.page,this.filter.value).subscribe(
       (res: any) => {
-      console.log(res);
+ 
       this.total =res.total;
       this.list = res.data;
       this.isLoading = false;

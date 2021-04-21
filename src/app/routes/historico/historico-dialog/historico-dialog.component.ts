@@ -16,6 +16,14 @@ export class HistoricoDialogComponent implements OnInit {
   public capaForm: FormGroup;
   public roleForm   :FormGroup;
   public modelRole  :Role = new Role(); 
+  btnCss = {
+    'background-color': '#70CE68',
+     'color': 'white' 
+  };
+  btnCssCancel = {
+    'background-color': 'red',
+     'color': 'white' 
+  };
   
   constructor(public matDialogRef: MatDialogRef<HistoricoDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,

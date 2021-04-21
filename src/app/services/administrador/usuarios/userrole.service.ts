@@ -54,7 +54,7 @@ export class UserroleService {
       this.data = {
          role_id:role_id,
          email:data.email,
-         id_user: data.id,
+         id_user: data.user_id,
          token:this._token.get().token,
       };
       const httpOptions = {
@@ -62,7 +62,7 @@ export class UserroleService {
             'Authorization': this._token.get().token,
           }),
       };
-      return this.http.post<UserRole[]>(environment.SERVER_ORIGIN +`control_roles/asignar/${data.id}`,this.data,httpOptions);
+      return this.http.post<UserRole[]>(environment.SERVER_ORIGIN +`control_roles/asignar/${data.user_id}`,this.data,httpOptions);
   }
     setSubRole(role_id){          
        
