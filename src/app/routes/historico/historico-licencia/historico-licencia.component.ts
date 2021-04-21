@@ -154,8 +154,7 @@ export class HistoricoLicenciaComponent implements OnInit {
             this.isLoading = false;
             console.log(error);
           }
-        );
-        
+        ); 
       }
     })   
   }
@@ -220,8 +219,6 @@ export class HistoricoLicenciaComponent implements OnInit {
         );
       }
     })
-  
-    
   }
   
   editarCapa(data) {
@@ -231,23 +228,17 @@ export class HistoricoLicenciaComponent implements OnInit {
             action: 'edit'
         }
     });
-
     this.dialogRef.afterClosed().subscribe(e => {
         this.getData();
     })
 }
-
 descargarDemo(event){
   const url = this.router.serializeUrl(
     this.router.createUrlTree([`/custompage`])
   );
-
   console.log(environment.SERVER_ORIGIN+'/'+'formato-visor-historico.xlsx');
   window.open(environment.SERVER_ORIGIN+''+'formato-visor-historico.xlsx', '_blank');
 }
-
-
-
 getData() {
     this.isLoading = true;
     this._historicoLicencia.getHistorico(this.page,this.filter.value).subscribe(
@@ -264,12 +255,9 @@ getData() {
       }
     );
   }
-
   getNextPage(e: PageEvent) {
     this.page = e.pageIndex + 1;
     this.query.page = e.pageIndex;
     this.getData();
   }
 }
-
-
