@@ -48,10 +48,14 @@ export class UsuariosListComponent implements OnInit {
         formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
       },
       { header: 'Email', field: 'email',  width:'250px'},
-      { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
-      { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente.length>0 ? data.roles_pendiente[0].name : ''} `},
+      { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.name.length>0 ? data.name : 'ciudadano'} ` },
+      { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${ data.name2 != null ? data.name2 : '' } `},
       { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
-      { header: 'Municipios', field: 'id_municipio', cellTemplate: this.statusTpl ,formatter:(data:any)=>`${data[0].apellido_p}`},
+    
+    //  { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
+     // { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente.length>0 ? data.roles_pendiente[0].name : ''} `},
+      //{ header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
+      { header: 'Municipios', field: 'id_municipio', cellTemplate: this.statusTpl ,formatter:(data:any)=>`${data.nombre}`},
       {
         header: 'Acciones',
         field: 'acciones',
@@ -85,8 +89,12 @@ export class UsuariosListComponent implements OnInit {
           formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
         },
         { header: 'Email', field: 'email',  width:'250px'},
-        { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
-        { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente.length>0 ? data.roles_pendiente[0].name : ''} `},  { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
+        { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ` },
+        { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => ` `},
+        { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
+       
+       // { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
+       // { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente.length>0 ? data.roles_pendiente[0].name : ''} `},  { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
         { header: 'Municipios', field: 'name', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
         {
           header: 'Acciones',
@@ -153,11 +161,12 @@ export class UsuariosListComponent implements OnInit {
 
   getData() {
     this.isLoading = true;
-    this._user.getUsers(this.page,this.filter.value).subscribe(
+    this._user.getUsers2(this.page,this.filter.value).subscribe(
       (res: any) => {
  
       this.total =res.total;
       this.list = res.data;
+      console.log(this.list);
       this.isLoading = false;
       },
       error => {
@@ -169,6 +178,7 @@ export class UsuariosListComponent implements OnInit {
 
 
   setRoleUser(user){
+  
         this.dialogRef = this._matDialog.open(DialogUserRoleComponent, {
           panelClass: 'contact-form-dialog',
           data      : {

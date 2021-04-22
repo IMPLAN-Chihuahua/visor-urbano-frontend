@@ -50,7 +50,7 @@ export class DialogUserRoleComponent implements OnInit {
   selectedItem(evento,id,idr,i) {
  
     if(evento.checked){
-      this._role.setRole(id,this._data.user)
+      this._role.setRole2(id,this._data.user)
       .subscribe(resp=>{   
         Swal.fire({
             title: '¡Éxito!',
@@ -82,6 +82,8 @@ export class DialogUserRoleComponent implements OnInit {
     }
     return false;
   }
+
+  
   
   selectedSubrole(evento,id) {
     if(evento.checked){
@@ -114,11 +116,18 @@ export class DialogUserRoleComponent implements OnInit {
     this.isLoading = true;
     this._role.getRoles(this.page).subscribe(
       (res: any) => {
+        console.log(this._data);
         this.total =res.total;
         this.list = res.data;
+        console.log(this.list);
         this.list =  this.list.filter(role => role.name != 'admin');
         this.roles_id= this._data.user.roles;
-
+        this.selected = this._data.user.role_id;
+        this.selected = this.selected-1;
+        if(this.selected > 4){
+          this.selected =  this.selected-1;
+        }
+        /*
         if (Array.isArray( this.roles_id) &&  this.roles_id.length) {
           this.roles_id.forEach(element => {
             this.selected = element.id-1;
@@ -129,8 +138,8 @@ export class DialogUserRoleComponent implements OnInit {
         }else{
           this.roles_id.forEach(element => {
             this.selected = element.id;
-        });
-        }
+        });*
+        }*/
         console.log( this.selected)
         this.isLoading = false;
       },
