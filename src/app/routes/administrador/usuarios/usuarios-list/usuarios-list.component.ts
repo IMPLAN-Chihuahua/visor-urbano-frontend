@@ -45,7 +45,7 @@ export class UsuariosListComponent implements OnInit {
         header: 'Nombre',
         field: 'Nombre',
         width:'500px',
-        formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
+        formatter: (data: any) => `${data.nombre_user} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
       },
       { header: 'Email', field: 'email',  width:'250px'},
       { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.name.length>0 ? data.name : 'ciudadano'} ` },
@@ -79,36 +79,36 @@ export class UsuariosListComponent implements OnInit {
   
   }
   buscar(){  
-    if(this.filter.value != ''){
+    //if(this.filter.value != ''){
       this.getData();
-      this.columns = [
-        {
-          header: 'Nombre',
-          field: 'Nombre',
-          width:'500px',
-          formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
-        },
-        { header: 'Email', field: 'email',  width:'250px'},
-        { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ` },
-        { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => ` `},
-        { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
+      // this.columns = [
+      //   {
+      //     header: 'Nombre',
+      //     field: 'Nombre',
+      //     width:'500px',
+      //     formatter: (data: any) => `${data.name} ${data.apellido_p ?? ''} ${data.apellido_m ?? ''}`
+      //   },
+      //   { header: 'Email', field: 'email',  width:'250px'},
+      //   { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ` },
+      //   { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => ` `},
+      //   { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
        
-       // { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
-       // { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente.length>0 ? data.roles_pendiente[0].name : ''} `},  { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
-        { header: 'Municipios', field: 'name', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
-        {
-          header: 'Acciones',
-          field: 'acciones',
-          type: 'button',
-          width:'200px',
-          buttons: [
-            { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar usuario', icon: 'create' , click:(data)=>this.edtiUser(data) },
-            { type: 'icon',tooltip:'Cambiar rol', color: 'warn', text: 'Cambiar rol', icon: 'supervised_user_circle' , click:(data)=>this.setRoleUser(data) },
-          //{ type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
-          ],
-        }
-      ];
-    }
+      //  // { header: 'Rol',  width:'200px', field: 'roles1', formatter:(data:any)=>` ${data.roles.length>0 ? data.roles[0].name : 'ciudadano'} ` },
+      //  // { header: 'Rol Pendiente', field: 'rolePendiente',  width:'250px', formatter: (data: any) => `${data.roles_pendiente.length>0 ? data.roles_pendiente[0].name : ''} `},  { header: 'Rol Status', field: 'role_status',  width:'250px',formatter: (data) => this.getStatusRole(data.role_status)},
+      //   { header: 'Municipios', field: 'name', cellTemplate: this.statusTpl ,formatter:(data:any)=>``},
+      //   {
+      //     header: 'Acciones',
+      //     field: 'acciones',
+      //     type: 'button',
+      //     width:'200px',
+      //     buttons: [
+      //       { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar usuario', icon: 'create' , click:(data)=>this.edtiUser(data) },
+      //       { type: 'icon',tooltip:'Cambiar rol', color: 'warn', text: 'Cambiar rol', icon: 'supervised_user_circle' , click:(data)=>this.setRoleUser(data) },
+      //     //{ type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
+      //     ],
+      //   }
+      // ];
+   // }
     
   }
    getStatusRole(data) {
