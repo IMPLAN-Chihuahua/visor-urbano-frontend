@@ -9,6 +9,7 @@ import {LocalStorageService} from "@shared/services/storage.service";
 import {MapaService} from "../../../services/mapa/mapa.service";
 import {MatDialog} from "@angular/material/dialog";
 import {Observable} from "rxjs";
+import Swal from 'sweetalert2';
 
 @Component({
     selector: 'app-impacto',
@@ -30,49 +31,30 @@ export class ImpactoComponent implements OnInit {
     impactoWFSURL = undefined;
     vectorSourceNivelImpacto: any;
     vectorLayerNivelImpacto: any;
+    deleteSelect: ol.interaction.Select = new ol.interaction.Select();
 
     impactoGeoJSONFeatures: Observable<object>
 
     nivelImpacto1 = new ol.style.Style({
         fill: new ol.style.Fill({color: '#1a964144'}),
-        stroke: new ol.style.Stroke({color: '#000', width: 2}),
+        stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto2 = new ol.style.Style({
         fill: new ol.style.Fill({color: '#8acc6244'}),
-        stroke: new ol.style.Stroke({color: '#000', width: 2}),
+        stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto3 = new ol.style.Style({
         fill: new ol.style.Fill({color: '#ffdf9a44'}),
-        stroke: new ol.style.Stroke({color: '#000', width: 2}),
+        stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto4 = new ol.style.Style({
         fill: new ol.style.Fill({color: '#f6905344'}),
-        stroke: new ol.style.Stroke({color: '#000', width: 2}),
-        text: new ol.style.Text({
-            text: '[4] Alto',
-            font: '12px sans-serif',
-            fill: new ol.style.Fill({
-                color: '#000',
-            }),
-            stroke: new ol.style.Stroke({
-                color: '#fff',
-                width: 3,
-            }),
-        })
+        stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
+
     nivelImpacto5 = new ol.style.Style({
         fill: new ol.style.Fill({color: '#d7191c44'}),
-        stroke: new ol.style.Stroke({color: '#000', width: 2}),
-        text: new ol.style.Text({
-            text: '[5] Máximo',
-            fill: new ol.style.Fill({
-                color: '#000',
-            }),
-            stroke: new ol.style.Stroke({
-                color: '#fff',
-                width: 3,
-            })
-        })
+        stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto0 = new ol.style.Style({
         fill: new ol.style.Fill({color: '#00000044'}),
@@ -112,16 +94,64 @@ export class ImpactoComponent implements OnInit {
         this.vectorLayerNivelImpacto = new ol.layer.Vector({
             source: this.vectorSourceNivelImpacto,
             zIndex: 2000,
-            style: (feature, resolution) => {
+            style: (feature) => {
                 const nivel_impacto = feature.get('nivel_impacto')
                 return nivel_impacto === 1 ? this.nivelImpacto1 : nivel_impacto === 2 ? this.nivelImpacto1
                     : nivel_impacto === 3 ? this.nivelImpacto3 : nivel_impacto === 4 ? this.nivelImpacto4
-                    : nivel_impacto === 5 ? this.nivelImpacto5 : this.nivelImpacto0
+                        : nivel_impacto === 5 ? this.nivelImpacto5 : this.nivelImpacto0
             },
         });
         setTimeout(() => {
             this.impactoMap.instance.addLayer(this.vectorLayerNivelImpacto)
         }, 200)
+
+
+        this.deleteSelect.on('select', (select) => {
+            const id = select.selected[0].c
+            console.log("select", select)
+            console.log("select.target.getFeatures()", select.target.getFeatures())
+            console.log("select.selected", select.selected)
+            console.log("id", id)
+            if (id) {
+                Swal.fire({
+                    title: '¿Está seguro que quiere eliminar este polígono?',
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    showDenyButton: true,
+                    showCancelButton: false,
+                    confirmButtonText: `Sí, eliminar`,
+                    confirmButtonColor: '#d14529',
+                    denyButtonText: 'Cancelar',
+                    denyButtonColor: '#2778c4'
+                }).then((result) => {
+                    /* Read more about isConfirmed, isDenied below */
+                    if (result.isConfirmed) {
+                        console.log("eliminar")
+
+                        this._mapaService.elimiarNivelimpacto(id).subscribe()
+
+
+
+                            Swal.fire('Polígono eliminado!', '', 'success').then(() => {
+                                this.deleteSelect.getFeatures().clear()
+                            })
+
+
+
+                    } else if (result.isDenied) {
+                        console.log("cancelar")
+                        Swal.fire('Polígono sin cambios', '', 'info').then(() => {
+                            this.deleteSelect.getFeatures().clear()
+                        })
+
+                    }
+                })
+
+            }
+
+
+        })
+
 
     }
 
@@ -129,11 +159,9 @@ export class ImpactoComponent implements OnInit {
     onClickOverMap(event: any): void {
         const clickCoord4326 = event.coordinate;
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
-        console.log(this.impactoView.instance)
         const resolution = this.impactoView.instance.getResolution()
-        console.log(resolution)
 
-        console.log("onClickOverMap", event)
+        // console.log("onClickOverMap", event)
         console.log(this.aolInteraction)
 
         if (this.aolInteraction === 'info') {
@@ -171,6 +199,11 @@ export class ImpactoComponent implements OnInit {
                 }
             }
         }
+
+        if (this.aolInteraction === 'eliminar') {
+            let deleteSelect = this.deleteSelect.getFeatures();
+            console.log("deleteSelect", deleteSelect)
+        }
     }
 
     setHerramientaActiva(event) {
@@ -180,6 +213,10 @@ export class ImpactoComponent implements OnInit {
     setInteraction(event) {
         this.aolInteraction = event
         console.log(event)
+        if (event === 'eliminar') {
+            console.log("set interaction eliminar")
+            this.impactoMap.instance.addInteraction(this.deleteSelect)
+        }
     }
 
     dataTableKeyValue(data) {
@@ -231,7 +268,23 @@ export class ImpactoComponent implements OnInit {
         )
         this._mapaService.getCapasMunicipio(user.id_municipio).subscribe(
             response => {
-                this.capasMunicipio = response;
+                const capas = response;
+                capas.push({
+                    active: true,
+                    attribution: '',
+                    cql_filter: `municipio_id=${user.id_municipio}`,
+                    format: "image/png8",
+                    label: "Niveles de impacto",
+                    layers: "VUJ:nivel_impacto",
+                    opacity: 1,
+                    projection: "EPSG:4326",
+                    type: "wms",
+                    url: "https://api-visorurbano.jalisco.gob.mx/geoserver/wms",
+                    value: "nivel_impacto",
+                    version: "1.3.0",
+                    visible: true
+                })
+                this.capasMunicipio = capas
             }, error => {
                 // console.log(error)
             }

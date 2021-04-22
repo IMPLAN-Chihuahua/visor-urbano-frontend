@@ -14,5 +14,6 @@ export class CapaMapa {
     municipality: any;
     editable: boolean;
     type_geom: string;
+    cql_filter: string;
     projection: string;
   }
