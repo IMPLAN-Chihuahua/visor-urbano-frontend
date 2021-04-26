@@ -73,6 +73,29 @@ export class ImpactoComponent implements OnInit {
     ) {
     }
 
+    capasMunicipioChange(): void {
+        console.log("cambió", this.capasMunicipio)
+        let layers = this.impactoMap.instance.getLayers()
+        console.log("map instance", this.impactoMap.instance)
+        console.log("map layers", layers)
+        layers.forEach(layer => {
+            try {
+                let params = layer.getSource().getParams()
+                if (params.LAYERS === 'VUJ:nivel_impacto') {
+                    if (params.updated) {
+                        params.updated = !params.updated
+                    } else {
+                        params.updated = true
+                    }
+                    console.log("VUJ:nivel_impacto")
+                    console.log("layer params", params)
+                    console.log(layer.getSource())
+                    layer.getSource().updateParams(params);
+                    layer.getSource().refresh();
+                }
+            } catch (error) { }
+        })
+    }
 
     ngOnInit(): void {
         let user = this._store.get('usr')
@@ -156,7 +179,6 @@ export class ImpactoComponent implements OnInit {
                                     // @ts-ignore
                                     if (capa.value === 'nivel_impacto') {
                                         console.log("capa", capa)
-
                                     }
                                 })
 
@@ -176,7 +198,7 @@ export class ImpactoComponent implements OnInit {
                                             console.log("layer params", params)
                                             console.log(layer.getSource())
                                             layer.getSource().updateParams(params);
-                                            //layer.getSource().refresh();
+                                            layer.getSource().refresh();
                                         }
                                     } catch (error) { }
 
