@@ -55,6 +55,7 @@ export class IniciarTramiteComponent implements OnInit {
       })
     
     },e=>{
+      console.log(e);
       Swal.fire({
         title: 'No Existe!',
         text: 'No Existe el Folio',
@@ -100,6 +101,13 @@ export class IniciarTramiteComponent implements OnInit {
         }
     },
     error => {
+      console.log();
+      Swal.fire({
+        title: 'Upps!',
+        text: error.error.error,
+        icon: 'error',
+        confirmButtonText: 'Ok'
+    });
       this.splash.hide();
   });
   }
