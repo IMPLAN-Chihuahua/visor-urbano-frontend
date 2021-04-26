@@ -140,15 +140,24 @@ export class ImpactoComponent implements OnInit {
 
                             Swal.fire('Polígono eliminado!', '', 'success').then(() => {
                                 this.deleteSelect.getFeatures().clear()
+
                                 //recargar geojson
 
-                                this.impactoMap.instance.removeLayer(this.vectorLayerNivelImpacto)
-                                this.impactoMap.instance.addLayer(this.vectorLayerNivelImpacto)
+                                this.vectorSourceNivelImpacto.clear()
+                                //this.impactoMap.instance.removeLayer(this.vectorLayerNivelImpacto)
+                                //this.impactoMap.instance.addLayer(this.vectorLayerNivelImpacto)
 
                                 //recargar wms de zonificacion
-                                this.getCapasMunicipio();
-                                this.impactoView.instance.remount()
+                                //this.getCapasMunicipio();
+                                this.capasMunicipio.forEach(capa => {
+                                    console.log("capa", capa)
+                                    // @ts-ignore
+                                    console.log("capa.value", capa.value)
+                                    // @ts-ignore
+                                    if (capa.value === 'nivel_impacto') {
 
+                                    }
+                                })
 
                             })
 
@@ -253,26 +262,32 @@ export class ImpactoComponent implements OnInit {
         return data.split(".")[0]
     }
 
+    setImpactoLayer() {
+        const user = this._store.get('usr')
+        return {
+            active: true,
+            attribution: '',
+            cql_filter: `municipio_id=${user.id_municipio}`,
+            format: "image/png8",
+            label: "Niveles de impacto",
+            layers: "VUJ:nivel_impacto",
+            opacity: 1,
+            projection: "EPSG:4326",
+            type: "wms",
+            url: "https://api-visorurbano.jalisco.gob.mx/geoserver/wms",
+            value: "nivel_impacto",
+            version: "1.3.0",
+            visible: true
+        }
+    }
+
     getCapasMunicipio() {
-        let user = this._store.get('usr')
+        this.capasMunicipio = undefined
+        const user = this._store.get('usr')
         this._mapaService.getCapasMunicipio(user.id_municipio).subscribe(
             response => {
                 const capas = response;
-                capas.push({
-                    active: true,
-                    attribution: '',
-                    cql_filter: `municipio_id=${user.id_municipio}`,
-                    format: "image/png8",
-                    label: "Niveles de impacto",
-                    layers: "VUJ:nivel_impacto",
-                    opacity: 1,
-                    projection: "EPSG:4326",
-                    type: "wms",
-                    url: "https://api-visorurbano.jalisco.gob.mx/geoserver/wms",
-                    value: "nivel_impacto",
-                    version: "1.3.0",
-                    visible: true
-                })
+                capas.push(this.setImpactoLayer())
                 this.capasMunicipio = capas
             }, error => {
                 // console.log(error)
