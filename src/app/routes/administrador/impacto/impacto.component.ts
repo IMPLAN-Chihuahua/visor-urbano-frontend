@@ -33,8 +33,6 @@ export class ImpactoComponent implements OnInit {
     vectorLayerNivelImpacto: any;
     deleteSelect: ol.interaction.Select = new ol.interaction.Select();
 
-    impactoGeoJSONFeatures: Observable<object>
-
     nivelImpacto1 = new ol.style.Style({
         fill: new ol.style.Fill({color: '#1a964144'}),
         stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
@@ -51,7 +49,6 @@ export class ImpactoComponent implements OnInit {
         fill: new ol.style.Fill({color: '#f6905344'}),
         stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
-
     nivelImpacto5 = new ol.style.Style({
         fill: new ol.style.Fill({color: '#d7191c44'}),
         stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
@@ -60,7 +57,6 @@ export class ImpactoComponent implements OnInit {
         fill: new ol.style.Fill({color: '#00000044'}),
         stroke: new ol.style.Stroke({color: '#000'}),
     })
-
 
     @ViewChild('impactoFeaturesMunicipio') impactoFeaturesMunicipio: any;
     @ViewChild('impactoSourceVector') impactoSourceVector: any;
@@ -112,9 +108,7 @@ export class ImpactoComponent implements OnInit {
 
         this.deleteSelect.on('select', (select) => {
             const id = select.selected[0].c
-            console.log("select", select)
             console.log("select.target.getFeatures()", select.target.getFeatures())
-            console.log("select.selected", select.selected)
             console.log("id", id)
             if (id) {
                 Swal.fire({
@@ -150,13 +144,21 @@ export class ImpactoComponent implements OnInit {
                                 //recargar wms de zonificacion
                                 //this.getCapasMunicipio();
                                 this.capasMunicipio.forEach(capa => {
-                                    console.log("capa", capa)
-                                    // @ts-ignore
-                                    console.log("capa.value", capa.value)
                                     // @ts-ignore
                                     if (capa.value === 'nivel_impacto') {
+                                        console.log("capa", capa)
 
                                     }
+                                })
+
+                                let layers = this.impactoMap.instance.getLayers()
+                                console.log("map instance", this.impactoMap.instance)
+                                console.log("map layers", layers)
+                                layers.forEach(layer => {
+                                    let prop = layer.getProperties()
+                                    let source = prop.source
+                                    console.log("layer source", source)
+                                    console.log("layer source properties", source.getProperties())
                                 })
 
                             })
@@ -298,12 +300,6 @@ export class ImpactoComponent implements OnInit {
     getData() {
         this.isLoading = true;
         let user = this._store.get('usr')
-        //this.impactoWFSURL = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=municipio_id=${user.id_municipio}`
-        //this.impactoWFSURL = `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto-geom/?municipio=${user.id_municipio}`
-        console.log(this.impactoWFSURL)
-        this._mapaService.getWFSFeature(this.impactoWFSURL).subscribe(features => {
-            this.impactoGeoJSONFeatures = features
-        })
         this._mapaService.getGeomMunicipio(user.id_municipio).subscribe(
             municipio => {
                 this.municipioCoords = [];
