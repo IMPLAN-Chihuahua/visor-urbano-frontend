@@ -110,6 +110,15 @@ export class ImpactoComponent implements OnInit {
             const id = select.selected[0].c
             console.log("select.target.getFeatures()", select.target.getFeatures())
             console.log("id", id)
+            console.log("this.aolInteraction", this.aolInteraction)
+            let capaImpacto
+            this.capasMunicipio.forEach(capa => {
+                // @ts-ignore
+                if (capa.layers === 'VUJ:nivel_impacto') {
+                    capaImpacto = capa
+                }
+            })
+
             if (id) {
                 Swal.fire({
                     title: '¿Está seguro que quiere eliminar este polígono?',
@@ -155,18 +164,29 @@ export class ImpactoComponent implements OnInit {
                                 console.log("map instance", this.impactoMap.instance)
                                 console.log("map layers", layers)
                                 layers.forEach(layer => {
-                                    let prop = layer.getProperties()
-                                    let source = prop.source
-                                    console.log("layer source", source)
-                                    console.log("layer source properties", source.getProperties())
-                                })
+                                    try {
+                                        let params = layer.getSource().getParams()
+                                        if (params.LAYERS === 'VUJ:nivel_impacto') {
+                                            if (params.updated) {
+                                                params.updated = !params.updated
+                                            } else {
+                                                params.updated = true
+                                            }
+                                            console.log("VUJ:nivel_impacto")
+                                            console.log("layer params", params)
+                                            console.log(layer.getSource())
+                                            layer.getSource().updateParams(params);
+                                            //layer.getSource().refresh();
+                                        }
+                                    } catch (error) { }
 
+                                })
+                                console.log("map layers2", layers)
                             })
 
                         }).catch(error => {
                             console.log("eliminar error")
                         })
-
 
                     } else if (result.isDenied) {
                         console.log("cancelar")
@@ -176,15 +196,11 @@ export class ImpactoComponent implements OnInit {
 
                     }
                 })
-
+            } else {
+                this.deleteSelect.getFeatures().clear()
             }
-
-
         })
-
-
     }
-
 
     onClickOverMap(event: any): void {
         const clickCoord4326 = event.coordinate;
@@ -192,7 +208,7 @@ export class ImpactoComponent implements OnInit {
         const resolution = this.impactoView.instance.getResolution()
 
         // console.log("onClickOverMap", event)
-        console.log(this.aolInteraction)
+        console.log("clic on map", this.aolInteraction)
 
         if (this.aolInteraction === 'info') {
 
@@ -238,14 +254,28 @@ export class ImpactoComponent implements OnInit {
 
     setHerramientaActiva(event) {
         this.herramientaActiva = event
+        console.log("setHerramientaActiva", event)
     }
 
     setInteraction(event) {
         this.aolInteraction = event
+
         console.log(event)
+
+        let capaImpacto
+        this.capasMunicipio.forEach(capa => {
+            // @ts-ignore
+            if (capa.layers === 'VUJ:nivel_impacto') {
+                // @ts-ignore
+                capa.visible = true
+            }
+        })
+
         if (event === 'eliminar') {
             console.log("set interaction eliminar")
             this.impactoMap.instance.addInteraction(this.deleteSelect)
+        } else {
+            this.impactoMap.instance.removeInteraction(this.deleteSelect)
         }
     }
 
