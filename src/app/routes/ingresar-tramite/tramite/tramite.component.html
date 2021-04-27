@@ -74,12 +74,15 @@
                                                         <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
+
+                                            <div *ngIf="item.name != 'anexo_1'">
                                             <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted )"
                                                 class="alert">
                                                 <div *ngIf="filterForm.controls[item.name].errors.required">
                                                     Seleccione archivo {{item.description}}
                                                 </div>
                                             </div>
+                                        </div>
                                         </div>
                                         <div *ngSwitchCase="'multifile'" class="vu">
                                             <div class="file">
@@ -169,6 +172,7 @@
                                     <div [ngSwitch]="item.type" *ngIf="item.step==2" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
                                         <div *ngSwitchCase="'file'" class="vu" fxFlex="100">
+                                       
                                             <div class="file">
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
@@ -192,13 +196,14 @@
                                                         <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
-
+                                            <div *ngIf="item.name != 'anexo_2'">
                                             <div *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted)"
                                                 class="alert">
                                                 <div *ngIf="filterForm_step2.controls[item.name].errors.required">
                                                     Seleccione archivo {{item.description}}
                                                 </div>
                                             </div>
+                                        </div>
 
                                         </div>
                                         <div *ngSwitchCase="'multifile'" class="vu" fxFlex="100">
@@ -225,13 +230,14 @@
                                                         <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
-
-                                            <div *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted)"
+                                          
+                                            <div  *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted )"
                                                 class="alert">
                                                 <div *ngIf="filterForm_step2.controls[item.name].errors.required">
                                                     Seleccione archivo {{item.description}}
                                                 </div>
-                                            </div>
+                                           
+                                        </div>
 
                                         </div>
 
@@ -298,8 +304,6 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-
-
                                                     <img fxFlex="10%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
@@ -316,12 +320,14 @@
                                                             src="assets/images/icons/ico-file.svg">
                                                         <span>Ver archivo</span></a>
                                                 </div>
+                                                <div *ngIf="item.name != 'anexo_3'">
                                                 <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)"
                                                     class="alert">
                                                     <div *ngIf="filterForm_step3.controls[item.name].errors.required">
                                                         Seleccione archivo {{item.description}}
                                                     </div>
                                                 </div>
+                                            </div>
                                             </div>
 
                                         </div>
@@ -444,12 +450,14 @@
                                                             src="assets/images/icons/ico-file.svg">
                                                         <span>Ver archivo</span></a>
                                                 </div>
+                                                <div *ngIf="item.name != 'anexo_4'">
                                                 <div *ngIf="filterForm_step4.controls[item.name].invalid && (filterForm_step4.controls[item.name].dirty || filterForm_step4.controls[item.name].touched || submitted)"
                                                     class="alert">
                                                     <div *ngIf="filterForm_step4.controls[item.name].errors.required">
                                                         Seleccione archivo {{item.description}}
                                                     </div>
                                                 </div>
+                                            </div>
                                             </div>
                                         </div>
                                         <div *ngSwitchCase="'input'" class="vu">

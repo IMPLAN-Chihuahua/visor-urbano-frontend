@@ -245,6 +245,7 @@ export class TramiteComponent implements OnInit {
   
   getErrosForm(form,camposLabel){
     this.mensaje = '';
+  
     if (typeof form['anexo_1'] !== 'undefined') {
       form['anexo_1'].status = "VALID";
     }
@@ -260,25 +261,53 @@ export class TramiteComponent implements OnInit {
    
  
     for (let property1 in form) {
+     
       if(form[property1].status != 'DISABLED'){
           if(!form[property1].valid){
-            
             if(form[property1].errors.required != undefined){
               this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ camposLabel[property1] + ' es requerido</li>';
             }else{
-          
               if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
                 this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' no cumple con la longitud legal</li>';
               }
               if(form[property1].errors.email != undefined   ){
                 this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' no es valido</li>';
               }
+              if(form[property1].errors.pattern != undefined ){
+                  this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' contiene caracteres invalidos</li>';
+              }
+             
             }
           }
         }
       }   
   }
 
+
+  validador(formulario) {
+    const propOwn         = Object.getOwnPropertyNames(formulario.value);
+    let valido            = formulario.valid;
+    let contadorInvalidos = 0;
+    if (!valido) {
+      for (var prop in formulario.value) {
+        if (formulario.value[prop] == '' &&  formulario.value[prop] == 'VALID') {
+            console.log(formulario.controls[prop].status);
+        }else{
+          if(formulario.controls[prop].status != 'VALID'){
+           
+            contadorInvalidos++;
+          }
+        }
+      }
+    }
+    if(contadorInvalidos == 0){
+      valido   = true;
+    }else{
+      valido   = false;
+    }
+    
+    return valido;
+  }
   Submit(step, event): void {
     this.splash.show();
     event.preventDefault();
@@ -288,39 +317,26 @@ export class TramiteComponent implements OnInit {
       filter_form   = this.filterForm.value;
       valido        =  this.filterForm.valid;
       this.getErrosForm(this.filterForm.controls,this.camposLabel);
-      const propOwn = Object.getOwnPropertyNames(this.filterForm.value);
-      if (this.step1_propietarios) {
-         valido = true;
-         this.step1_completed = true;
-      }
+      valido = this.validador(this.filterForm);
       this.step_actual = 1;
     }
     if (step == 2) {
-      filter_form   = this.filterForm_step2.value;
-      console.log(this.filterForm_step2);
-      const propOwn = Object.getOwnPropertyNames(this.filterForm_step2.value);
-      valido        = this.filterForm_step2.valid;
+      filter_form      = this.filterForm_step2.value;
       this.getErrosForm(this.filterForm_step2.controls,this.camposLabel2);
-      if (!valido && propOwn.length == 1) {
-        for (var prop in this.filterForm_step2.value) {
-          if (this.filterForm_step2.value[prop] == '') {
-          }else{
-            valido = true;
-          }   
-        }
-      }
+      valido           = this.validador(this.filterForm_step2);
       this.step_actual = 2;
     }
     if (step == 3) {
       filter_form      = this.filterForm_step3.value;
+      let contadorInvalidos = 0;
       this.getErrosForm(this.filterForm_step3.controls,this.camposLabel3);
-      valido           = this.filterForm_step3.valid;
+      valido           = this.validador(this.filterForm_step3);
       this.step_actual = 3;
     }
     if (step == 4) {
       filter_form      = this.filterForm_step4.value;
       this.getErrosForm(this.filterForm_step4.controls,this.camposLabel4);
-      valido           = this.filterForm_step4.valid;
+      valido = this.validador(this.filterForm_step4);
       this.step_actual = 4;
     }
     this.submitted = true;
@@ -540,7 +556,6 @@ export class TramiteComponent implements OnInit {
         this.step2_completed = (res['step_dos']    == 1)    ? true : false;
         this.step3_completed = (res['step_tres']   == 1)    ? true : false;
         this.step4_completed = (res['step_cuatro'] == 1)    ? true : false;
-        console.log( this.step2_completed);
         if (res['step_uno'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1) {
           this.formCompleted = true;
         }
