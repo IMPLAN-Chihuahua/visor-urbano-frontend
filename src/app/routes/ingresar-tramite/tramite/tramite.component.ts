@@ -149,10 +149,8 @@ export class TramiteComponent implements OnInit {
         this.uploadFile(event.target.files[i], keyName)
         this.campos.push(keyName);
       }
-
     }
   }
-
   verResumen() {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     this.route2.navigate([`tramite/resumen/${folio}`])
@@ -291,10 +289,8 @@ export class TramiteComponent implements OnInit {
     if (!valido) {
       for (var prop in formulario.value) {
         if (formulario.value[prop] == '' &&  formulario.value[prop] == 'VALID') {
-            console.log(formulario.controls[prop].status);
         }else{
           if(formulario.controls[prop].status != 'VALID'){
-           
             contadorInvalidos++;
           }
         }
@@ -378,10 +374,7 @@ export class TramiteComponent implements OnInit {
       this.splash.hide();
       Swal.fire({
         title: 'Ups!',
-       // html:'<ul style="">'+this.mensaje+'</ul>',
-     
-        /**/
-      html:'<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">'+this.mensaje+'</ul>',
+        html:'<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">'+this.mensaje+'</ul>',
         icon: 'warning',
         confirmButtonText: 'Ok'
       });
@@ -417,17 +410,17 @@ export class TramiteComponent implements OnInit {
   
     this.camposDinamicos.forEach((field: any) => {
       var disabled = false;
-    if (step == 2) {
-          this.camposLabel2[field.name] = field.description;
+    if(step == 2) {
+        this.camposLabel2[field.name] = field.description;
     }
-    if (step == 3) {
+    if(step == 3) {
         this.camposLabel3[field.name] = field.description;
     }
-    if (step == 4) {
-      this.camposLabel4[field.name] = field.description;
+    if(step == 4) {
+      this.camposLabel4[field.name]   = field.description;
     }
-    if (step == 1) {
-      this.camposLabel[field.name] = field.description;
+    if(step == 1) {
+      this.camposLabel[field.name]    = field.description;
     }
      
       if (step == field.step) {
@@ -437,16 +430,12 @@ export class TramiteComponent implements OnInit {
           disabled = false;
         }
         if (field.type == "file" ||  field.type == "multifile") {
-         
           if (field.value == null) {
-          
             if(field.name != 'anexo_1' || field.name != 'anexo_2' ||  field.name != 'anexo_3' || field.name != 'anexo_4'   ){
               baseForm.addControl(field.name, new FormControl('', [Validators.required]));
             }else{
-            
               baseForm.addControl(field.name, new FormControl('', null));
             }
-         
           } else {
             baseForm.addControl(field.name, new FormControl('', null));
           }
@@ -458,7 +447,7 @@ export class TramiteComponent implements OnInit {
           if (field.type == "input" && field.description_rec == '|+|') {
               var maximo_char = 999999999;
               var minimo_char = 0;
-        
+  
               if (field.name.indexOf('cp_') > -1){
                 maximo_char = 5;
                 minimo_char = 5;
@@ -516,13 +505,9 @@ export class TramiteComponent implements OnInit {
   getCamposDinamicos() {
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        console.log(res[0].data);
-    
+
         this.camposFijos     = res[1][0].data;
-        this.camposDinamicos = res[0].data.concat(this.camposFijos);
-        console.log(this.camposDinamicos);
-    
-       
+        this.camposDinamicos = res[0].data.concat(this.camposFijos);  
       },
       error => {
       }
