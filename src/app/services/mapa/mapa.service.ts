@@ -63,6 +63,12 @@ export class MapaService {
             {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
     }
 
+    nuevoNivelImpacto(data) {
+        return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto/`,
+            data,
+            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+    }
+
     agregarCapaMunicipio(data) {
         return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/`,
             data,

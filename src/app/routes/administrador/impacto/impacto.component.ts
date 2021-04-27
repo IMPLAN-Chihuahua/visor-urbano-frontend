@@ -32,6 +32,9 @@ export class ImpactoComponent implements OnInit {
     vectorSourceNivelImpacto: any;
     vectorLayerNivelImpacto: any;
     deleteSelect: ol.interaction.Select = new ol.interaction.Select();
+    nuevoPoligono: any;
+    snap: any;
+
     refreshkey: number = 0;
 
     nivelImpacto1 = new ol.style.Style({
@@ -78,8 +81,6 @@ export class ImpactoComponent implements OnInit {
         console.log("cambió", this.capasMunicipio)
 
         setTimeout(() => {
-
-
             let layers = this.impactoMap.instance.getLayers()
             console.log("map instance", this.impactoMap.instance)
             console.log("map layers", layers)
@@ -102,6 +103,8 @@ export class ImpactoComponent implements OnInit {
     }
 
     ngOnInit(): void {
+
+        this.nuevoPoligono = new ol.interaction.Draw({type: 'Polygon', source: this.vectorSourceNivelImpacto});
         let user = this._store.get('usr')
         //this.impactoWFSURL = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=municipio_id=${user.id_municipio}`
         this.impactoWFSURL = `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto-geom/?municipio=${user.id_municipio}`
@@ -124,6 +127,7 @@ export class ImpactoComponent implements OnInit {
                         : nivel_impacto === 5 ? this.nivelImpacto5 : this.nivelImpacto0
             },
         });
+        this.snap = new ol.interaction.Snap({source: this.vectorLayerNivelImpacto.getSource()});
         setTimeout(() => {
             console.log("this.impactoMap.instance", this.impactoMap.instance)
             this.impactoMap.instance.addLayer(this.vectorLayerNivelImpacto)
@@ -220,7 +224,6 @@ export class ImpactoComponent implements OnInit {
         console.log("clic on map", this.aolInteraction)
 
         if (this.aolInteraction === 'info') {
-
             this.WMSInfo = {mostrar: false, contenido: []};
             this.WMSInfo.mostrar = true
             let urlsInfo = []
@@ -260,6 +263,13 @@ export class ImpactoComponent implements OnInit {
             let deleteSelect = this.deleteSelect.getFeatures();
             console.log("deleteSelect", deleteSelect)
         }
+
+
+        if (this.aolInteraction === 'agregar') {
+            //meh
+        }
+
+
     }
 
     setHerramientaActiva(event) {
@@ -272,20 +282,80 @@ export class ImpactoComponent implements OnInit {
 
         console.log(event)
 
-        let capaImpacto
-        this.capasMunicipio.forEach(capa => {
-            // @ts-ignore
-            if (capa.layers === 'VUJ:nivel_impacto') {
-                // @ts-ignore
-                capa.visible = true
-            }
-        })
+        this.impactoMap.instance.removeInteraction(this.deleteSelect)
+        this.impactoMap.instance.removeInteraction(this.nuevoPoligono)
+        this.impactoMap.instance.removeInteraction(this.snap)
+
+        this.nuevoPoligono.setActive(false)
+
 
         if (event === 'eliminar') {
             console.log("set interaction eliminar")
             this.impactoMap.instance.addInteraction(this.deleteSelect)
-        } else {
-            this.impactoMap.instance.removeInteraction(this.deleteSelect)
+        }
+
+        if (event === 'agregar') {
+            console.log("set interaction agregar")
+
+            this.nuevoPoligono.setActive(true)
+            this.impactoMap.instance.addInteraction(this.nuevoPoligono)
+            this.impactoMap.instance.addInteraction(this.snap)
+
+            this.nuevoPoligono.on('drawend', (evt) => {
+                const coord = evt.feature.getGeometry().getCoordinates()
+                const nuevoPoligono = {
+                    "nivel_impacto": 0,
+                    "geom": {
+                        "type": "Polygon",
+                        "coordinates": [coord]
+                    }
+                }
+                console.log(coord)
+                //console.log(this.nuevoPoligono)
+
+                Swal.fire({
+                    title: 'Introduzca el nivel de impacto',
+                    input: 'radio',
+                    inputOptions: {1: "Mínimo", 2: "Bajo", 3: "Medio", 4: "Alto", 5: "Máximo"},
+                    inputAttributes: {
+                        autocapitalize: 'off'
+                    },
+                    showCancelButton: true,
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Agregar',
+                    showLoaderOnConfirm: true,
+                    preConfirm: (val) => {
+                        const valorImpacto = parseInt(val)
+                        nuevoPoligono.nivel_impacto = valorImpacto
+                        console.log("valorImpacto", valorImpacto)
+
+                        return this._mapaService.nuevoNivelImpacto(nuevoPoligono).subscribe(
+                            response => {
+                                console.log(response)
+                            }, error => {
+                                Swal.showValidationMessage(
+                                    `Error: ${error}`
+                                )
+                            }
+                        );
+
+                    },
+                    allowOutsideClick: () => !Swal.isLoading()
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: `${result}'s avatar`,
+                            imageUrl: ''
+                        })
+                    }
+                })
+            })
+
+        }
+
+        if (event === 'editar') {
+            console.log("set interaction editar")
+            //this.impactoMap.instance.addInteraction(this.snap)
         }
     }
 
