@@ -43,10 +43,13 @@
 
                         <mat-card style="padding: 0; box-shadow: none;" cdk-scrollable>
 
-                            <img *ngIf="capa.url.endsWith('?')" alt="Leyenda WMS" style="max-width: initial;"
+                            <img *ngIf="capa.value!=='nivel_impacto' && capa.url.endsWith('?')" alt="Leyenda WMS" style="max-width: initial;"
                                  src="{{ capa.url }}service=wms&request=GetLegendGraphic&VERSION={{ capa.version }}&FORMAT=image/png&LAYER={{ capa.layers }}">
-                            <img *ngIf="!capa.url.endsWith('?')" alt="Leyenda WMS" style="max-width: initial;"
+                            <img *ngIf="capa.value!=='nivel_impacto' && !capa.url.endsWith('?')" alt="Leyenda WMS" style="max-width: initial;"
                                  src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION={{ capa.version }}&FORMAT=image/png&LAYER={{ capa.layers }}">
+
+                            <img *ngIf="capa.value==='nivel_impacto'" alt="Leyenda WMS" style="max-width: initial;"
+                                 src="{{ capa.url }}?service=wms&request=GetLegendGraphic&VERSION={{ capa.version }}&FORMAT=image/png&LAYER={{ capa.layers }}&width=40&height=30">
 
                         </mat-card>
 

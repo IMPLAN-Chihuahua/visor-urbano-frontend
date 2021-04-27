@@ -76,6 +76,29 @@ export class ImpactoComponent implements OnInit {
 
     capasMunicipioChange(): void {
         console.log("cambió", this.capasMunicipio)
+
+        setTimeout(() => {
+
+
+            let layers = this.impactoMap.instance.getLayers()
+            console.log("map instance", this.impactoMap.instance)
+            console.log("map layers", layers)
+            layers.forEach(layer => {
+                try {
+                    let params = layer.getSource().getParams()
+                    if (params.LAYERS === 'VUJ:nivel_impacto') {
+                        this.refreshkey += 1;
+                        params.updated = this.refreshkey
+                        console.log("VUJ:nivel_impacto")
+                        console.log("layer params", params)
+                        console.log(layer.getSource())
+                        layer.getSource().updateParams(params);
+                        layer.getSource().refresh();
+                    }
+                } catch (error) {
+                }
+            })
+        }, 300)
     }
 
     ngOnInit(): void {
@@ -147,7 +170,6 @@ export class ImpactoComponent implements OnInit {
 
                             Swal.fire('Polígono eliminado!', '', 'success').then(() => {
                                 this.deleteSelect.getFeatures().clear()
-
                                 this.vectorSourceNivelImpacto.clear()
 
 
@@ -158,25 +180,17 @@ export class ImpactoComponent implements OnInit {
                                     try {
                                         let params = layer.getSource().getParams()
                                         if (params.LAYERS === 'VUJ:nivel_impacto') {
-
-                                            setTimeout(() => {
-                                                if (params.updated) {
-                                                    params.updated = false
-                                                } else {
-                                                    params.updated = true
-                                                }
-                                                refreshkey: number = 0;
-                                                console.log("VUJ:nivel_impacto")
-                                                console.log("layer params", params)
-                                                console.log(layer.getSource())
-                                                layer.getSource().updateParams(params);
-                                                layer.getSource().refresh();
-                                            }, 400)
+                                            this.refreshkey += 1;
+                                            params.updated = this.refreshkey
+                                            console.log("VUJ:nivel_impacto")
+                                            console.log("layer params", params)
+                                            console.log(layer.getSource())
+                                            layer.getSource().updateParams(params);
+                                            layer.getSource().refresh();
                                         }
-                                    } catch (error) { }
-
+                                    } catch (error) {
+                                    }
                                 })
-                                console.log("map layers2", layers)
                             })
 
                         }).catch(error => {
@@ -231,8 +245,9 @@ export class ImpactoComponent implements OnInit {
                 if (urlsInfo.length) {
                     urlsInfo.forEach(url => {
                         this._mapaService.getWFSFeature(url[1]).subscribe(response => {
-                            if (response.numberReturned > 0) {
+                            if (response.numberReturned > 0 && this.WMSInfo.mostrar) {
                                 // filtrar solo vectores
+
                                 this.WMSInfo.contenido.push({nombre: url[0], datos: response})
                             }
                         })
