@@ -32,29 +32,30 @@ export class ImpactoComponent implements OnInit {
     vectorSourceNivelImpacto: any;
     vectorLayerNivelImpacto: any;
     deleteSelect: ol.interaction.Select = new ol.interaction.Select();
+    refreshkey: number = 0;
 
     nivelImpacto1 = new ol.style.Style({
-        fill: new ol.style.Fill({color: '#1a964144'}),
+        //fill: new ol.style.Fill({color: '#1a964144'}),
         stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto2 = new ol.style.Style({
-        fill: new ol.style.Fill({color: '#8acc6244'}),
+        //fill: new ol.style.Fill({color: '#8acc6244'}),
         stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto3 = new ol.style.Style({
-        fill: new ol.style.Fill({color: '#ffdf9a44'}),
+        //fill: new ol.style.Fill({color: '#ffdf9a44'}),
         stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto4 = new ol.style.Style({
-        fill: new ol.style.Fill({color: '#f6905344'}),
+        //fill: new ol.style.Fill({color: '#f6905344'}),
         stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto5 = new ol.style.Style({
-        fill: new ol.style.Fill({color: '#d7191c44'}),
+        //fill: new ol.style.Fill({color: '#d7191c44'}),
         stroke: new ol.style.Stroke({color: '#fff', width: 3, lineDash: [4, 8]}),
     })
     nivelImpacto0 = new ol.style.Style({
-        fill: new ol.style.Fill({color: '#00000044'}),
+        //fill: new ol.style.Fill({color: '#00000044'}),
         stroke: new ol.style.Stroke({color: '#000'}),
     })
 
@@ -73,38 +74,8 @@ export class ImpactoComponent implements OnInit {
     ) {
     }
 
-    capasMunicipioChange(event): void {
-
+    capasMunicipioChange(): void {
         console.log("cambió", this.capasMunicipio)
-        console.log("event", event)
-        setTimeout(() => {
-            let layers = this.impactoMap.instance.getLayers()
-            console.log("map instance", this.impactoMap.instance)
-            console.log("map layers", layers)
-            layers.forEach(layer => {
-                try {
-                    let source = layer.getSource()
-                    console.log("source", source)
-                    let params = layer.getSource().getParams()
-                    console.log("params", params)
-                    if (params.LAYERS === 'VUJ:nivel_impacto') {
-                        if (params.updated) {
-                            params.updated = !params.updated
-                        } else {
-                            params.updated = true
-                        }
-                        console.log("VUJ:nivel_impacto")
-                        console.log("layer params", params)
-                        console.log(layer.getSource())
-                        layer.getSource().updateParams(params);
-                        if (params.visible)
-
-                            layer.getSource().refresh();
-                    }
-                } catch (error) {
-                }
-            })
-        }, 200)
     }
 
     ngOnInit(): void {
@@ -177,20 +148,8 @@ export class ImpactoComponent implements OnInit {
                             Swal.fire('Polígono eliminado!', '', 'success').then(() => {
                                 this.deleteSelect.getFeatures().clear()
 
-                                //recargar geojson
-
                                 this.vectorSourceNivelImpacto.clear()
-                                //this.impactoMap.instance.removeLayer(this.vectorLayerNivelImpacto)
-                                //this.impactoMap.instance.addLayer(this.vectorLayerNivelImpacto)
 
-                                //recargar wms de zonificacion
-                                //this.getCapasMunicipio();
-                                this.capasMunicipio.forEach(capa => {
-                                    // @ts-ignore
-                                    if (capa.value === 'nivel_impacto') {
-                                        console.log("capa", capa)
-                                    }
-                                })
 
                                 let layers = this.impactoMap.instance.getLayers()
                                 console.log("map instance", this.impactoMap.instance)
@@ -199,19 +158,22 @@ export class ImpactoComponent implements OnInit {
                                     try {
                                         let params = layer.getSource().getParams()
                                         if (params.LAYERS === 'VUJ:nivel_impacto') {
-                                            if (params.updated) {
-                                                params.updated = !params.updated
-                                            } else {
-                                                params.updated = true
-                                            }
-                                            console.log("VUJ:nivel_impacto")
-                                            console.log("layer params", params)
-                                            console.log(layer.getSource())
-                                            layer.getSource().updateParams(params);
-                                            layer.getSource().refresh();
+
+                                            setTimeout(() => {
+                                                if (params.updated) {
+                                                    params.updated = false
+                                                } else {
+                                                    params.updated = true
+                                                }
+                                                refreshkey: number = 0;
+                                                console.log("VUJ:nivel_impacto")
+                                                console.log("layer params", params)
+                                                console.log(layer.getSource())
+                                                layer.getSource().updateParams(params);
+                                                layer.getSource().refresh();
+                                            }, 400)
                                         }
-                                    } catch (error) {
-                                    }
+                                    } catch (error) { }
 
                                 })
                                 console.log("map layers2", layers)

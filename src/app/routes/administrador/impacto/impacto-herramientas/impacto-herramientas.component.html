@@ -4,8 +4,14 @@
             <mat-list>
                 <mat-list-item *ngFor="let capa of capasMunicipio; let indice = index">
                     <h3 matLine style="padding: 0 0 0 4px;">
-                        <mat-checkbox style="margin-right: 12px;"
+                        <mat-checkbox style="margin-right: 12px;" [disabled]="capasMunicipio[indice]['value']==='nivel_impacto'"
+                                      *ngIf="capasMunicipio[indice]['value']!=='nivel_impacto'"
                                       matTooltip="{{ capasMunicipio[indice]['visible'] ? 'Desctivar esta capa' : 'Activar esta capa' }}"
+                                      [(ngModel)]="capasMunicipio[indice]['visible']"
+                                      (change)="updateCapasMunicipio()"></mat-checkbox>
+                        <mat-checkbox style="margin-right: 12px; cursor: not-allowed" [disabled]="capasMunicipio[indice]['value']==='nivel_impacto'"
+                                      *ngIf="capasMunicipio[indice]['value']==='nivel_impacto'"
+                                      matTooltip="Esta capa no se puede desactivar"
                                       [(ngModel)]="capasMunicipio[indice]['visible']"
                                       (change)="updateCapasMunicipio()"></mat-checkbox>
                         <button mat-icon-button color="primary" matTooltip="Zoom a esta capa">
