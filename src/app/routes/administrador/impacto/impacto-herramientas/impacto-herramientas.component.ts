@@ -19,10 +19,8 @@ export class ImpactoHerramientasComponent implements OnChanges {
         return this.capasMunicipio ? this.capasMunicipio.filter(val => val.type === 'wms') : []
     }
 
-    updateCapasMunicipio(event): void {
-        console.log("updateCapasMunicipio", this.capasMunicipio, event)
+    updateCapasMunicipio(): void {
         if (this.capasMunicipio) {
-
             this.capasMunicipioChange.emit(this.capasMunicipio)
         }
     }
@@ -30,7 +28,7 @@ export class ImpactoHerramientasComponent implements OnChanges {
 
 
     ngOnChanges(changes: SimpleChanges) {
-        this.updateCapasMunicipio(changes);
+        this.updateCapasMunicipio();
     }
 
 }

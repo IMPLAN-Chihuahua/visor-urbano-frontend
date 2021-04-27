@@ -73,28 +73,38 @@ export class ImpactoComponent implements OnInit {
     ) {
     }
 
-    capasMunicipioChange(): void {
+    capasMunicipioChange(event): void {
+
         console.log("cambió", this.capasMunicipio)
-        let layers = this.impactoMap.instance.getLayers()
-        console.log("map instance", this.impactoMap.instance)
-        console.log("map layers", layers)
-        layers.forEach(layer => {
-            try {
-                let params = layer.getSource().getParams()
-                if (params.LAYERS === 'VUJ:nivel_impacto') {
-                    if (params.updated) {
-                        params.updated = !params.updated
-                    } else {
-                        params.updated = true
+        console.log("event", event)
+        setTimeout(() => {
+            let layers = this.impactoMap.instance.getLayers()
+            console.log("map instance", this.impactoMap.instance)
+            console.log("map layers", layers)
+            layers.forEach(layer => {
+                try {
+                    let source = layer.getSource()
+                    console.log("source", source)
+                    let params = layer.getSource().getParams()
+                    console.log("params", params)
+                    if (params.LAYERS === 'VUJ:nivel_impacto') {
+                        if (params.updated) {
+                            params.updated = !params.updated
+                        } else {
+                            params.updated = true
+                        }
+                        console.log("VUJ:nivel_impacto")
+                        console.log("layer params", params)
+                        console.log(layer.getSource())
+                        layer.getSource().updateParams(params);
+                        if (params.visible)
+
+                            layer.getSource().refresh();
                     }
-                    console.log("VUJ:nivel_impacto")
-                    console.log("layer params", params)
-                    console.log(layer.getSource())
-                    layer.getSource().updateParams(params);
-                    layer.getSource().refresh();
+                } catch (error) {
                 }
-            } catch (error) { }
-        })
+            })
+        }, 200)
     }
 
     ngOnInit(): void {
@@ -200,7 +210,8 @@ export class ImpactoComponent implements OnInit {
                                             layer.getSource().updateParams(params);
                                             layer.getSource().refresh();
                                         }
-                                    } catch (error) { }
+                                    } catch (error) {
+                                    }
 
                                 })
                                 console.log("map layers2", layers)

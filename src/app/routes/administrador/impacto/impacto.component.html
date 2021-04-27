@@ -29,7 +29,7 @@
             <mat-icon *ngIf="panelHerramientas">keyboard_arrow_right</mat-icon>
         </div>
         <div class="herramientas p-16" fxFlex="100%">
-            <app-impacto-herramientas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva" (capasMunicipioChange)="capasMunicipioChange()"></app-impacto-herramientas>
+            <app-impacto-herramientas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva" (capasMunicipioChange)="capasMunicipioChange($event)"></app-impacto-herramientas>
         </div>
     </div>
 
