@@ -1,4 +1,4 @@
-import {Component, Input, Output, EventEmitter, OnChanges, SimpleChanges} from '@angular/core';
+import {Component, Input, Output, EventEmitter, OnChanges, SimpleChanges, SimpleChange} from '@angular/core';
 
 @Component({
     selector: 'app-impacto-herramientas',
@@ -19,8 +19,10 @@ export class ImpactoHerramientasComponent implements OnChanges {
         return this.capasMunicipio ? this.capasMunicipio.filter(val => val.type === 'wms') : []
     }
 
-    updateCapasMunicipio(): void {
+    updateCapasMunicipio(event): void {
+        console.log("updateCapasMunicipio", this.capasMunicipio, event)
         if (this.capasMunicipio) {
+
             this.capasMunicipioChange.emit(this.capasMunicipio)
         }
     }
@@ -28,7 +30,7 @@ export class ImpactoHerramientasComponent implements OnChanges {
 
 
     ngOnChanges(changes: SimpleChanges) {
-        this.updateCapasMunicipio();
+        this.updateCapasMunicipio(changes);
     }
 
 }
