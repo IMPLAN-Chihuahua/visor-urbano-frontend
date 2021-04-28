@@ -80,12 +80,12 @@ export class GiroListComponent implements OnInit {
                 .apagarGiro(id_giro, id_municipio)
                 .subscribe((res) => {
                     this.getAll();
-                    this.spinner = false;
+                    //this.spinner = false;
                 });
         } else {
             await this.giroService.encenderGiro(encendido).subscribe((res) => {
                 this.getAll();
-                this.spinner = false;
+                //this.spinner = false;
             });
         }
 
@@ -102,7 +102,7 @@ export class GiroListComponent implements OnInit {
       this.giroService.guardarImpacto(id_giro,id_municipio,event.target.value,impacto).subscribe(r=>{
         console.log(r);
         this.getAll();
-        this.spinner = false;
+        //this.spinner = false;
       },e=>{
         console.error(e);
       })
@@ -121,14 +121,14 @@ export class GiroListComponent implements OnInit {
                 .encenderCedulaGiro(id_giro, id_municipio)
                 .subscribe((res) => {
                   this.getAll();
-                  this.spinner = false;
+                  //this.spinner = false;
                 });
         } else {
             await this.giroService
                 .apagarCedula(encendido)
                 .subscribe((res) => {
                   this.getAll();
-                  this.spinner = false;
+                  //this.spinner = false;
                 });
         }
         // await this.getAll();
@@ -139,12 +139,11 @@ export class GiroListComponent implements OnInit {
         // }, 1000);
     }
 
-    getAll(): void {
+    async getAll() {
         this.isLoading = true;
         // this.list = [];
         this.spinner = true;
-        let request = this.giroService.getAll(this.page, this.query);
-        request.subscribe(
+        await  this.giroService.getAll(this.page, this.query).subscribe(
             (res: any) => {
                 this.total = res.total;
                 this.list = res.data;
