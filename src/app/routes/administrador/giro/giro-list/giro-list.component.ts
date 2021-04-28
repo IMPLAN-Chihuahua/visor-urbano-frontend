@@ -72,23 +72,26 @@ export class GiroListComponent implements OnInit {
         this.query.order = e;
         this.getAll();
     }
-    onStatus(id_giro: number, id_municipio: number, encendido: number) {
+    async onStatus(id_giro: number, id_municipio: number, encendido: number) {
         // console.log(encendido);
         this.spinner = true;
         if (encendido == null) {
-            this.giroService
+           await this.giroService
                 .apagarGiro(id_giro, id_municipio)
-                .subscribe((res) => {});
+                .subscribe((res) => {
+                    this.getAll();
+                    this.spinner = false;
+                });
         } else {
-            this.giroService.encenderGiro(encendido).subscribe((res) => {});
+            await this.giroService.encenderGiro(encendido).subscribe((res) => {
+                this.getAll();
+                this.spinner = false;
+            });
         }
 
-        setTimeout(() => {
-            //<<<---using ()=> syntax
-            this.getAll();
-            this.spinner = false;
-        }, 1000);
+
     }
+
     async updateImpacto(
         id_giro: number,
         id_municipio: number,
@@ -138,6 +141,7 @@ export class GiroListComponent implements OnInit {
 
     getAll(): void {
         this.isLoading = true;
+        // this.list = [];
         let request = this.giroService.getAll(this.page, this.query);
         request.subscribe(
             (res: any) => {
