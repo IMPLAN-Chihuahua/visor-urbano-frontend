@@ -142,15 +142,18 @@ export class GiroListComponent implements OnInit {
     getAll(): void {
         this.isLoading = true;
         // this.list = [];
+        this.spinner = true;
         let request = this.giroService.getAll(this.page, this.query);
         request.subscribe(
             (res: any) => {
                 this.total = res.total;
                 this.list = res.data;
                 this.isLoading = false;
+                this.spinner = false;
             },
             (error) => {
                 this.isLoading = false;
+                this.spinner = false;
             }
         );
     }
