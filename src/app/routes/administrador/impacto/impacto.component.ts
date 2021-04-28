@@ -293,7 +293,7 @@ export class ImpactoComponent implements OnInit {
             console.log('select', select)
 
             if (select.selected.length > 0) {
-                if (!select.selected[0].c) {
+                if (!select.selected[0].c || select.deselected.length > 0) {
                     this.modifySelect.getFeatures().clear()
                 } else {
                     // console.log("geometry", select.selected[0].getGeometry().getCoordinates())
@@ -303,7 +303,6 @@ export class ImpactoComponent implements OnInit {
             if (select.deselected.length > 0) {
                 select.deselected.forEach(feat => {
                     console.log("deselected feat", feat)
-
                     const coord = feat.getGeometry().getCoordinates()
                     const id = feat.c
                     const objFeature = {
