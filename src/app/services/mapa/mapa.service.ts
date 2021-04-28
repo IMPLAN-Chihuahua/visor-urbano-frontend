@@ -87,7 +87,7 @@ export class MapaService {
             {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
     }
 
-    elimiarNivelimpacto(id) {
+    eliminarNivelimpacto(id) {
         return this.httpClient.delete<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto/${id}/`,
             {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}})
     }
