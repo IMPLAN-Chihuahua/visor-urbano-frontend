@@ -290,13 +290,9 @@ export class ImpactoComponent implements OnInit {
         })
 
         this.modifySelect.on('select', (select) => {
-            console.log('select', select)
-
             if (select.selected.length > 0) {
                 if (!select.selected[0].c || select.deselected.length > 0) {
                     this.modifySelect.getFeatures().clear()
-                } else {
-                    // console.log("geometry", select.selected[0].getGeometry().getCoordinates())
                 }
             }
 
