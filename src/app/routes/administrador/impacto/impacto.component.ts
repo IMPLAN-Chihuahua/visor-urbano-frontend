@@ -31,20 +31,10 @@ export class ImpactoComponent implements OnInit {
     impactoWFSURL: string;
     vectorSourceNivelImpacto: any;
     vectorLayerNivelImpacto: any;
-    vectorLayerNivelImpactoNuevo: ol.layer.Vector = new ol.layer.Vector({
-        source: new ol.source.Vector(),
-        style: new ol.style.Style({
-            fill: new ol.style.Fill({
-                color: 'rgba(255, 255, 255, 0.2)',
-            }),
-            stroke: new ol.style.Stroke({
-                color: '#ffcc33',
-                width: 2,
-            })
-        })
-    });
     deleteSelect: ol.interaction.Select = new ol.interaction.Select();
+    modifySelect: ol.interaction.Select = new ol.interaction.Select();
     nuevoPoligono: any;
+    editarPoligono: any;
     snap: any;
 
     refreshkey: number = 0;
@@ -86,8 +76,7 @@ export class ImpactoComponent implements OnInit {
         private _store: LocalStorageService,
         private _mapaService: MapaService,
         private _matDialog: MatDialog,
-    ) {
-    }
+    ) { }
 
     capasMunicipioChange(): void {
         console.log("cambió", this.capasMunicipio)
@@ -115,8 +104,6 @@ export class ImpactoComponent implements OnInit {
     }
 
     ngOnInit(): void {
-
-
         let user = this._store.get('usr')
         //this.impactoWFSURL = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=municipio_id=${user.id_municipio}`
         this.impactoWFSURL = `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto-geom/?municipio=${user.id_municipio}`
@@ -125,8 +112,6 @@ export class ImpactoComponent implements OnInit {
         proj4('EPSG:32613');
 
         this.getData()
-
-
 
         this.vectorSourceNivelImpacto = new ol.source.Vector({
             format: new ol.format.GeoJSON(),
@@ -142,7 +127,13 @@ export class ImpactoComponent implements OnInit {
                         : nivel_impacto === 5 ? this.nivelImpacto5 : this.nivelImpacto0
             },
         });
-        this.nuevoPoligono = new ol.interaction.Draw({type: 'Polygon', source: this.vectorLayerNivelImpacto.getSource()});
+        this.nuevoPoligono = new ol.interaction.Draw({
+            type: 'Polygon',
+            source: this.vectorLayerNivelImpacto.getSource()
+        });
+        this.editarPoligono = new ol.interaction.Modify({
+            features: this.modifySelect.getFeatures()
+        });
         this.snap = new ol.interaction.Snap({source: this.vectorLayerNivelImpacto.getSource()});
         setTimeout(() => {
             console.log("this.impactoMap.instance", this.impactoMap.instance)
@@ -228,6 +219,10 @@ export class ImpactoComponent implements OnInit {
                 this.deleteSelect.getFeatures().clear()
             }
         })
+
+        this.modifySelect.on('modifyend', (modifyend) => {
+            console.log("modifyend", modifyend)
+        })
     }
 
     onClickOverMap(event: any): void {
@@ -273,11 +268,11 @@ export class ImpactoComponent implements OnInit {
             }
         }
 
+        //borrar este if
         if (this.aolInteraction === 'eliminar') {
             let deleteSelect = this.deleteSelect.getFeatures();
             console.log("deleteSelect", deleteSelect)
         }
-
 
 
     }
@@ -295,12 +290,13 @@ export class ImpactoComponent implements OnInit {
         console.log("interaction")
         console.log(event)
 
+        this.nuevoPoligono.setActive(false)
+        this.editarPoligono.setActive(false)
+
         this.impactoMap.instance.removeInteraction(this.deleteSelect)
         this.impactoMap.instance.removeInteraction(this.nuevoPoligono)
+        this.impactoMap.instance.removeInteraction(this.editarPoligono)
         this.impactoMap.instance.removeInteraction(this.snap)
-
-        //this.nuevoPoligono.setActive(false)
-
 
         if (event === 'eliminar') {
             console.log("set interaction eliminar")
@@ -329,9 +325,7 @@ export class ImpactoComponent implements OnInit {
                     title: 'Introduzca el nivel de impacto',
                     input: 'radio',
                     inputOptions: {1: "Mínimo", 2: "Bajo", 3: "Medio", 4: "Alto", 5: "Máximo"},
-                    inputAttributes: {
-                        autocapitalize: 'off'
-                    },
+                    inputAttributes: {autocapitalize: 'off'},
                     showCancelButton: true,
                     cancelButtonText: 'Cancelar',
                     confirmButtonText: 'Agregar',
@@ -349,17 +343,12 @@ export class ImpactoComponent implements OnInit {
                                 )
                             }
                         );
-
                     },
                     allowOutsideClick: () => !Swal.isLoading()
                 }).then((result) => {
                     console.log("then result", result)
                     if (result.isConfirmed) {
-                        // recargar todo
-
-                        // this.deleteSelect.getFeatures().clear()
                         this.vectorSourceNivelImpacto.clear()
-
                         let layers = this.impactoMap.instance.getLayers()
                         console.log("map instance", this.impactoMap.instance)
                         console.log("map layers", layers)
@@ -378,8 +367,6 @@ export class ImpactoComponent implements OnInit {
                             } catch (error) {
                             }
                         })
-
-
                         Swal.fire({
                             title: `Polígono guardado con éxito`,
                         })
@@ -398,7 +385,14 @@ export class ImpactoComponent implements OnInit {
 
         if (event === 'editar') {
             console.log("set interaction editar")
-            //this.impactoMap.instance.addInteraction(this.snap)
+            this.editarPoligono.setActive(true)
+            this.impactoMap.instance.addInteraction(this.modifySelect)
+            this.impactoMap.instance.addInteraction(this.editarPoligono)
+            this.impactoMap.instance.addInteraction(this.snap)
+
+            this.editarPoligono.on('modifyend', (evt) => {
+                console.log('modifyend', evt)
+            })
         }
     }
 
