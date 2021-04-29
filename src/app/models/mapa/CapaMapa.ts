@@ -1,4 +1,4 @@
-export interface CapaMapa {
+export class CapaMapa {
     id: number;
     value: string;
     label: string;
@@ -9,9 +9,11 @@ export interface CapaMapa {
     attribution: string;
     opacity: number;
     format: string;
+    version: string;
     owner: number;
     municipality: any;
     editable: boolean;
     type_geom: string;
+    cql_filter: string;
     projection: string;
   }

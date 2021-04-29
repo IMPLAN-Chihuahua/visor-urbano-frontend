@@ -19,7 +19,6 @@
     <div class="herramientas p-16" fxFlex="100%">
         <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva" (dibujoAnalisisComercial)="dibujarAnalisis($event)" [mapaInteraccion]="aolInteraction" [sourceMediciones]="sourceMediciones" (mapaInteraccionSeleccionado)="setMapaInteraccion($event)"></app-capas>
     </div>
-
 </div>
 
 <div class="search-wrapper">
@@ -141,38 +140,10 @@
 
         <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle" [source]="dibujoComercial.instance" (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
-        <!--
-        <aol-interaction-draw *ngIf="aolInteraction==='medir_distancia' && mapZoom>=18" type="LineString"
-                              [source]="medicion.instance" (onDrawStart)="medirDistanciaIniciado($event)"
-                              (onDrawEnd)="medirDistanciaTerminado($event)"></aol-interaction-draw>
-
-        <aol-interaction-draw *ngIf="aolInteraction==='medir_area' && mapZoom>=18" type="Polygon"
-                              [source]="medicion.instance" (onDrawStart)="medirAreaIniciado($event)"
-                              (onDrawEnd)="medirAreaTerminado($event)"></aol-interaction-draw>
-        -->
-
-        <!--
-        <div id="popup-info" class="ol-popup" *ngIf="aolInteraction=='obtener_info'">
-            <a (click)="aolInteraction='seleccionar_predio'" id="popup-info-closer" class="ol-popup-closer"></a>
-            <div id="popup-info-content">Meh</div>
-        </div> -->
-
-
-        <!-- <aol-layer-tile>
-            <aol-source-xyz [url]="
-                    'https://api.mapbox.com/styles/v1/mapbox/light-v10/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA'
-                "></aol-source-xyz>
-        </aol-layer-tile>-->
-        <!--<aol-layer-tile>
-            <aol-source-xyz [url]="
-                    'https://api.mapbox.com/styles/v1/mapbox/streets-v11/tiles/256/{z}/{x}/{y}?access_token=pk.eyJ1Ijoibml6aGlzYWViYSIsImEiOiJjanZwZXNpeWYwZDcxNDlwOXVhejg1Yno3In0.kqEaQSkVaFMpKKtx0FyNRA'
-                "></aol-source-xyz>
-        </aol-layer-tile> -->
         <aol-layer-tile>
             <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'" [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
             </aol-source-tilewms>
         </aol-layer-tile>
-
 
         <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index" [opacity]="capa.opacity">
             <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url"  [projection]="capa.projection"
@@ -206,7 +177,6 @@
             </aol-source-vector>
         </aol-layer-vector>
 
-
         <aol-layer-vector zIndex="11">
             <aol-source-vector #dibujoPredio>
                 <aol-style>
@@ -227,7 +197,6 @@
             </aol-source-vector>
         </aol-layer-vector>
 
-
         <aol-layer-tile zIndex="16" *ngIf="denueFilter !== ''">
             <aol-source-tilewms [url]="geoserver_url + '/ows'" [params]="{
                                     LAYERS: 'VUJ:denue',
@@ -240,7 +209,6 @@
                 }">
             </aol-source-tilewms>
         </aol-layer-tile>
-
 
         <aol-layer-vector zIndex="11">
             <aol-source-vector>
@@ -255,6 +223,7 @@
                 </aol-feature>
             </aol-source-vector>
         </aol-layer-vector>
+
         <aol-layer-vector zIndex="12">
             <aol-source-vector>
                 <aol-feature #limiteEstatal>
@@ -306,7 +275,6 @@
             <aol-source-geojson [url]="capaAnalisisComercialURL"></aol-source-geojson>
         </aol-layer-vector>
 
-
         <aol-layer-vector zIndex="15">
             <aol-source-vector>
                 <aol-feature>
@@ -324,6 +292,7 @@
                 </aol-feature>
             </aol-source-vector>
         </aol-layer-vector>
+
         <aol-layer-vector zIndex="15">
             <aol-source-vector>
                 <aol-feature>
@@ -341,7 +310,6 @@
                 </aol-feature>
             </aol-source-vector>
         </aol-layer-vector>
-
 
         <div id="popUpS" #popUps [className]="WMSInfo.mostrar? 'white-50-bg popCustom':''">
             <div class="popContentCustom">

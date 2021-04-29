@@ -98,10 +98,10 @@ export const navigation: FuseNavigation[] = [
                         url  : '/administrador/capas-municipio'
                     },
                     {
-                        id   : 'zonificacion',
-                        title: 'Zonificación',
+                        id   : 'impacto',
+                        title: 'Nivel de impacto',
                         type : 'item',
-                        url  : '/administrador/zonificacion'
+                        url  : '/administrador/impacto'
                     },
                    /* {
                         id   : 'municipios',

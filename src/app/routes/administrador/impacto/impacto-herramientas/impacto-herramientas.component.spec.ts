@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ZonificacionComponent } from './zonificacion.component';
+import { ImpactoHerramientasComponent } from './impacto-herramientas.component';
 
-describe('ZonificacionComponent', () => {
-  let component: ZonificacionComponent;
-  let fixture: ComponentFixture<ZonificacionComponent>;
+describe('CapasComponent', () => {
+  let component: ImpactoHerramientasComponent;
+  let fixture: ComponentFixture<ImpactoHerramientasComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ZonificacionComponent ]
+      declarations: [ ImpactoHerramientasComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ZonificacionComponent);
+    fixture = TestBed.createComponent(ImpactoHerramientasComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

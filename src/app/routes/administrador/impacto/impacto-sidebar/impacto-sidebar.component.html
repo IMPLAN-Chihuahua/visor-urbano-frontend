@@ -1,0 +1,64 @@
+<div class="barra-lateral active" *ngIf="barraIOpen" @animate [@slideInLeft]="barraIOpen" #barraLateral>
+    <div *ngIf="false" style="margin-top: -55px;margin-bottom: 20px;">
+        <button mat-icon-button aria-label="Cerrar" (click)="removeActive()">
+            <mat-icon> highlight_off</mat-icon>
+        </button>
+    </div>
+    <div class="items-barra">
+
+        <div class="item-menu">
+            <button mat-button class="margin color-boton" (click)="setInteraction('agregar')">
+                <mat-icon>
+                    add
+                </mat-icon>
+                <br><b [ngStyle]="{'text-decoration': (barInteraction=='agregar') ? 'underline' : 'none', 'color': (barInteraction=='agregar') ? '#fff' : '#caffb6'}">Agregar</b>
+            </button>
+        </div>
+
+        <div class="item-menu">
+            <button mat-button class="margin color-boton" (click)="setInteraction('editar')">
+                <mat-icon>
+                    edit
+                </mat-icon>
+                <br><b [ngStyle]="{'text-decoration': (barInteraction=='editar') ? 'underline' : 'none', 'color': (barInteraction=='editar') ? '#fff' : '#caffb6'}">Editar</b>
+            </button>
+        </div>
+
+        <div class="item-menu">
+            <button mat-button class="margin color-boton" (click)="setInteraction('eliminar')">
+                <mat-icon>
+                    delete
+                </mat-icon>
+                <br><b [ngStyle]="{'text-decoration': (barInteraction=='eliminar') ? 'underline' : 'none', 'color': (barInteraction=='eliminar') ? '#fff' : '#caffb6'}">Eliminar</b>
+            </button>
+        </div>
+
+        <div class="item-menu">
+            <button mat-button class="margin color-boton" (click)="setInteraction('info')">
+                <mat-icon>
+                    info
+                </mat-icon>
+                <br><b [ngStyle]="{'text-decoration': (barInteraction=='info') ? 'underline' : 'none', 'color': (barInteraction=='info') ? '#fff' : '#caffb6'}"> Info</b>
+            </button>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <!-- <div class="item-menu">
+            < !-- <button mat-button class="margin color-boton" (click)="panelHerramientasButton('ajustes')"> -- >
+            <button mat-button class="margin color-boton" disabled>
+                <mat-icon>
+                    build
+                </mat-icon>
+                <br><b>Ajustes</b>
+            </button>
+        </div> -->
+        <mat-divider></mat-divider>
+        <div class="item-menu">
+            <button mat-button color="primary" class="margin" (click)="panelHerramientasButton('capas')">
+                <mat-icon class="mat-icon2 icon-b"><img src="./assets/icons/visor/capas.svg"/></mat-icon>
+                <br><b>Capas</b>
+            </button>
+        </div>
+    </div>
+</div>
