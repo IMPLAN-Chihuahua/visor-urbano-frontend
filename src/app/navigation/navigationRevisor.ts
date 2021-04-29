@@ -9,7 +9,7 @@ export const navigationRevisor: FuseNavigation[] = [
         children : [
             {
                 id       : 'tramite',
-                title    : 'Tramites',
+                title    : 'Trámites',
                 type     : 'item',
                 url      : '/tramites',
                 icon     : 'tramites',

@@ -36,10 +36,26 @@ export const navigation: FuseNavigation[] = [
                 externalUrl:true
             },
             {
+                id       : 'n-tramite',
+                title    : 'Nuevo trámite',
+                type     : 'item',
+                url      : '/tramite/iniciar-tramite',
+                icon     : 'add',
+                typeIcon : '',
+            },
+            {
                 id       : 'tramite',
-                title    : 'Tramites',
+                title    : 'Trámites',
                 type     : 'item',
                 url      : '/tramites',
+                icon     : 'tramites',
+                typeIcon : 'custom',
+            },
+            {
+                id       : 'historico',
+                title    : 'Historico Licencia',
+                type     : 'item',
+                url      : '/historico',
                 icon     : 'tramites',
                 typeIcon : 'custom',
             },

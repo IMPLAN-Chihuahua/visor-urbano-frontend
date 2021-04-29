@@ -87,16 +87,20 @@ export class InfoComponent implements OnInit {
 
     }
 
-    openSuccessDialog(folio): void {
+    openSuccessDialog(folio,emite=0,consulta=''): void {
         let dialogSuccess = this.dialog.open(DialogSuccessComponent, {
             width: '505px',
             height: '479px',
             id: 'successDialog',
             disableClose: true,
             panelClass: 'myDialogStyle',
+            data: { emite,consulta },
         });
         dialogSuccess.afterClosed().subscribe(r => {
-            this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
+            if(r == 1){
+                this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
+            }
+            // this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
         })
     }
 
@@ -128,9 +132,8 @@ export class InfoComponent implements OnInit {
         });
         //console.log(this.predioForm);
     }
-
     campoDinamicoFunction(e) {
-        if (e.campo_afectado != '') {
+        if (e.campo_afectado != '' && e.campo_afectado != null) {
             if (e.campo_afectado.includes(',')) {
                 let arrayAfectado = e.campo_afectado.split(',');
                 for (let index = 0; index < arrayAfectado.length; index++) {
@@ -187,7 +190,7 @@ export class InfoComponent implements OnInit {
             case 'carta_poder':
                 this.dataEnvioPredio['caracter'] = 'Carta poder';
                 if (this.datosDinamicosActual['carta_poder_rad'].value == 'persona_fisica') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
+                    this.dataEnvioPredio['tipo_persona'] = 'Física';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -195,7 +198,7 @@ export class InfoComponent implements OnInit {
             case 'propietario':
                 this.dataEnvioPredio['caracter'] = 'Propietario';
                 if (this.datosDinamicosActual['propietario_rad'].value == 'propietario_i') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
+                    this.dataEnvioPredio['tipo_persona'] = 'Física';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -203,7 +206,7 @@ export class InfoComponent implements OnInit {
             case 'arrendatario':
                 this.dataEnvioPredio['caracter'] = 'Arrendatario';
                 if (this.datosDinamicosActual['arrendatario_rad'].value == 'arrendatario_i') {
-                    this.dataEnvioPredio['tipo_persona'] = 'Fiísca';
+                    this.dataEnvioPredio['tipo_persona'] = 'Física';
                 } else {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
@@ -256,7 +259,7 @@ export class InfoComponent implements OnInit {
         this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
             console.log(x);
             this.cancelarTramite();
-            this.openSuccessDialog(x.data.folio);
+            this.openSuccessDialog(x.data.folio,x.data.emitir_licencia,x.data.url);
 
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
 

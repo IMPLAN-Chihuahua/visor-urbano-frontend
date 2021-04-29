@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { LandingComponent } from './landing/landing.component';
 import { HeaderComponent } from './navigation/header/header.component';
+import { VuComponent } from './navigation/vu/vu.component';
 
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -23,10 +24,15 @@ import { DialogScianComponent } from './dialogs/dialog-scian/dialog-scian.compon
 
 
 
+
 const routes = [
   {
-      path     : '',
+      path     : 'inicio',
       component: LandingComponent
+  },
+  {
+    path      : 'vu',
+    component: VuComponent
   },
 ]
 
@@ -38,7 +44,9 @@ const routes = [
     DialogContactosComponent,
     DialogVUComponent,
     DialogAvisosPrivacidadComponent,
-    DialogScianComponent
+    DialogScianComponent,
+    VuComponent,
+
   ],
   imports: [
     RouterModule.forChild(routes),

@@ -4,7 +4,7 @@
         fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
-                <!--span class="secondary-text">Tramites </span>
+                <!--span class="secondary-text">Trámites</span>
                <span class="secondary-text">Nuevo Trámite</span-->
                 <mat-icon class="secondary-text s-18">home</mat-icon>
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
@@ -21,7 +21,7 @@
         <div class="cabeza row" fxLayout="row" fxLayoutAlign="center center" fxLayout.gt-xs="row">
             <div class="giro" fxFlex="70%" style="float: left">
                 <p>
-                    GIRO DEL SOLICITANTE:
+                    GIRO SOLICITADO:
                     <mat-progress-bar mode="buffer" *ngIf="loading"></mat-progress-bar>
                 </p>
                 <p class="servicios" *ngIf="!loading">
@@ -110,7 +110,7 @@
                     <div id="informacion-predio" *ngIf="!loadingCampos">
                         <div class="informacion" fxLayout="row">
                             <img class="ico" src="assets/images/icons/ico-predio.svg" />
-                            <h3>Información del Predio</h3>
+                            <h3>Información del predio</h3>
                         </div>
                         <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                             <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>

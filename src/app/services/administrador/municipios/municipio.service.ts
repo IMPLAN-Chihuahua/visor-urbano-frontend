@@ -30,13 +30,17 @@ export class MunicipioService {
     return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/auth`,httpOptions);
   }
 
-  actualizarMunicipio(data:{name:string,director:string,id:number,ficha_tramite:number,dias_solventar:number,direccion :string,telefono:string}){
+  actualizarMunicipio(data:{name:string,director:string,id:number,ficha_tramite:number,dias_solventar:number,direccion :string,telefono:string,licencias_enlinea:number}){
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.put<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/${data.id}`,data,httpOptions);
+    console.log(data);
+    let d = data;
+    d.licencias_enlinea = Number(d.licencias_enlinea);
+    
+    return this.http.put<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/${data.id}`,d,httpOptions);
   } 
 }
 

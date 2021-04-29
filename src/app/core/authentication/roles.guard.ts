@@ -12,7 +12,7 @@ import {
 import { DOCUMENT } from '@angular/common';
 import { TokenService } from './token.service';
 
-const LOGIN_URL = '/login';
+const LOGIN_URL = '/ingresar';
 
 @Injectable({
   providedIn: 'root',

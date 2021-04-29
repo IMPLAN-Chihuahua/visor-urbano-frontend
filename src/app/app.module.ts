@@ -22,7 +22,7 @@ import { MaterialModule } from './material.module';
 import { AuthGuard } from './core/authentication/auth.guard';
 import { RolesGuard } from './core/authentication/roles.guard';
 import { DefaultInterceptor } from './core/interceptors/default.interceptor';
-import  {  PdfViewerModule  }  from  'ng2-pdf-viewer';
+// import  {  PdfViewerModule  }  from  'ng2-pdf-viewer';
 import { AngularOpenlayersModule } from 'ngx-openlayers';
 import { MapaModule } from './routes/mapa/mapa.module';
 import { AuthModule } from './routes/auth/auth.module';
@@ -51,10 +51,16 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard], 
     },
+    { 
+        path: 'historico', 
+        loadChildren: () => import('./routes/historico/historico.module').then(m => m.HistoricoModule),
+        canActivate: [AuthGuard],
+        canActivateChild: [AuthGuard], 
+    },
 
     {
         path: '**',
-        redirectTo: '',
+        redirectTo: 'inicio',
     }
 
 
@@ -64,6 +70,7 @@ const appRoutes: Routes = [
 @NgModule({
     declarations: [
         AppComponent,
+      
     ],
     imports: [
         BrowserModule,
@@ -94,7 +101,8 @@ const appRoutes: Routes = [
         MaterialExtensionsModule,
         ScrollToModule.forRoot(),
         NotificacionesModule,
-        PdfViewerModule
+        
+        // PdfViewerModule
     ],
     bootstrap: [
         AppComponent

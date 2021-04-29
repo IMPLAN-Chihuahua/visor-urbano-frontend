@@ -23,6 +23,7 @@ export class LoginComponent implements OnInit {
     hover1:boolean = false;
     hover2:boolean = false;
     routeAnterior;
+    hide = true;
     /**
      * Constructor
      *

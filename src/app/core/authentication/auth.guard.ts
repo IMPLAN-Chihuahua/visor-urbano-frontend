@@ -16,7 +16,7 @@ import { TokenService } from './token.service';
 import { filter, pairwise, map } from 'rxjs/operators';
 import Swal from 'sweetalert2';
 
-const LOGIN_URL = '/login';
+const LOGIN_URL = '/ingresar';
 
 @Injectable({
   providedIn: 'root',
@@ -58,8 +58,8 @@ export class AuthGuard implements CanActivate, CanActivateChild, CanLoad {
   }
 
   private process(route:any=''): boolean {
-    console.log(route);
-    console.log(this.token.get());
+    // console.log(route);
+    // console.log(this.token.get());
     const res = this.checkJWT(this.token.get<any>(), 1000);
     const exp = this.checkExpiration(this.token.get<any>(), 1000);
   // if (!res || !exp) {

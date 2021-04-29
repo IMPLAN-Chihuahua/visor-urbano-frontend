@@ -35,4 +35,11 @@ export class RevisionService {
       })
     });  
   }
+  uploadDataRevisionDir(folio,data){
+    return this.http.post<any>(environment.SERVER_ORIGIN + `revision/updateDir/${btoa(folio)}`, data ,{
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      })
+    });  
+  }
 }

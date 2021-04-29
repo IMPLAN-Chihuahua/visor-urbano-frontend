@@ -196,7 +196,7 @@ export class DetalleComponent implements OnInit {
     );
     this.uploadFileService.getNotificaciones(this.id_notificacion).subscribe(
       (res: any) => {
-        console.log(res);
+        console.log(res,'getnoti');
         var datos        = res.data.data;
         datos[0]["type"] = "input";
         this.campos_notificacione = JSON.parse(JSON.stringify(datos));
