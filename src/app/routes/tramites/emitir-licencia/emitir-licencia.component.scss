@@ -9,7 +9,7 @@ mat-dialog-container {
         width: 100%;
     }
     @include media-breakpoint('gt-xs') {
-        width: 400px;
+        width: 600px;
     }
     .mat-dialog-container {
         padding: 0 !important;
@@ -22,7 +22,7 @@ mat-dialog-container {
         }
     }
     .dialog-content-wrapper {
-        max-height: 85vh;
+        max-height: 90vh;
         display: flex;
         flex-direction: column;
     }

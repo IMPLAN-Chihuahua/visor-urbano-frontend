@@ -25,6 +25,7 @@ export class MunicipioFormComponent implements OnInit {
       municipio :MunicipioModel;
       action: string;
       imagenSubir: File;
+      imagenSubirFirma: File;
       municipioForm: FormGroup;
       dialogTitle: string;
       list = [];
@@ -36,11 +37,13 @@ export class MunicipioFormComponent implements OnInit {
     this.getMunicipio(); 
     this.municipioForm = this._formBuilder.group({
       nombre         :['',Validators.required],
+      area_encargada :['',Validators.required],
       director       :['',Validators.required],
-      direccion       :['',Validators.required],
+      direccion      :['',Validators.required],
       telefono       :['',Validators.required],
       dias_solventar :['',Validators.required],
       ficha_tramite  :['',Validators.required],
+      licencias_enlinea  :['',Validators.required],
     })
 
   }  
@@ -61,18 +64,27 @@ export class MunicipioFormComponent implements OnInit {
      this.uploadFileService.actualizarImagen(this.imagenSubir,this.list['id'])
      .then();
   }
+  uploadFileFirma(file:File){
+    console.log(file);
+     this.imagenSubirFirma = file;
+     this.uploadFileService.actualizarImagenFirma(this.imagenSubirFirma,this.list['id'])
+     .then();
+  }
   getMunicipio(): void {
     let request = this.municipioService.getMunicipio();
     request.subscribe((res: any) => {
+      console.log(res);
       this.list          = res.data;
       this.municipioForm = this._formBuilder.group({
-        nombre          :[this.list['nombre'],Validators.required],
+        nombre          :[{value:this.list['nombre'],disabled:true},Validators.required],
+        area_encargada  :[ this.list['area_encargada'],Validators.required],
         director        :[ this.list['director'],Validators.required],
         direccion       :[ this.list['direccion'],Validators.required],
         telefono        :[ this.list['telefono'],Validators.required],
         id              :[ this.list['id'],Validators.required],
         dias_solventar  :[ this.list['dias_solventar'],Validators.required],
         ficha_tramite   :[ this.list['ficha_tramite'],Validators.required],
+        licencias_enlinea   :[ this.list['emitir_licencia'],Validators.required],
       })
     },
     error => {

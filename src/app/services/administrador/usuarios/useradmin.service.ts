@@ -26,6 +26,19 @@ export class UseradminService {
     );
   }
 
+
+  getUsers2(page: number,filter:string) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN + `usuarios/get?page=${page}&filter=${filter}`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+  }
   storeUsers(model:UserAdmin) {
     if (model.id) {
       const httpOptions = {

@@ -4,17 +4,17 @@
         fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
-                <!--span class="secondary-text">Tramites </span>
+                <!--span class="secondary-text">Trámites</span>
                <span class="secondary-text">Nuevo Trámite</span-->
                 <mat-icon class="secondary-text s-18">home</mat-icon>
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
                 <span class="secondary-text">Trámites</span>
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
-                <span class="secondary-text"> tramite</span>
+                <span class="secondary-text"> trámite</span>
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
                 <span class="secondary-text"> {{folio}} </span>
             </div>
-            <div class="h2 mt-16">Revision de documentos</div>
+            <div class="h2 mt-16">Expediente Digital</div>
         </div>
     </div>
     <!-- / HEADER -->
@@ -29,7 +29,7 @@
 
         <!-- Resoluciones atras  -->
         <div class="cuerpo" *ngIf="role==4">
-            <div id="resoluciones_dependencias" class="mt-24" *ngIf="dataSolventacion.length>0"
+            <div id="resoluciones_dependencias" class="" *ngIf="resolucionRevisores.length>0"
                 style="margin: auto; display: block;">
 
                 <div class="informacion" fxLayout="row">
@@ -37,21 +37,59 @@
                     <div class="font-size-40 m-12">
                         <mat-icon [inline]="true" color="green">history</mat-icon>
                     </div>
-                    <h3> Historial de resoluciones </h3>
+                    <h3> Historial de resoluciones</h3>
                 </div>
 
                 <div class="p-24">
-                    <mat-list>
+                    <table mat-table #tableRev id="tableRev" [dataSource]="resolucionRevisores">
+                        <ng-container matColumnDef="columnR">
+                            <th mat-header-cell *matHeaderCellDef> Usuario </th>
+                            <td mat-cell *matCellDef="let row"> {{row.rolename |uppercase}}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="columnR2">
+                            <th mat-header-cell *matHeaderCellDef> <p>Resolución</p>  </th>
+                            <td mat-cell *matCellDef="let row">
+                                <div [ngSwitch]="row.status_actual">
+                                <p *ngSwitchCase="null">
+                                    Pendiente
+                                </p>
+                                <p *ngSwitchCase="1">
+                                    Aprobado
+                                </p>
+                                <p *ngSwitchCase="2">
+                                    Desechado
+                                </p>
+                                <p *ngSwitchCase="3">
+                                    Prevenido
+                                </p>
+                            </div> </td>
+                        </ng-container>
+                        <ng-container matColumnDef="columnR3">
+                            <th mat-header-cell *matHeaderCellDef> Archivo </th>
+                            <td mat-cell *matCellDef="let row">
+                                <div *ngIf="row.archivo_actual!=null; else elseTemplateArchivo">
+                                    <a href="{{row.archivo_actual}}" target="_blank" rel="noopener noreferrer">Ver archivo</a>
+                                </div>
+                                <ng-template #elseTemplateArchivo>
+                                    Sin resolución adjunta
+                                </ng-template>
+                                 
+                            </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="['columnR','columnR2','columnR3']"></tr>
+                        <tr mat-row *matRowDef="let row; columns: ['columnR','columnR2','columnR3'];" ></tr>
+                    </table>
+                    <!-- <mat-list>
                         <mat-list-item *ngFor="let resolucionR of resolucionRevisores">
                             <mat-icon matListIcon>person</mat-icon>
-                            <h3 matLine> {{resolucionR.rolename}} revisor</h3>
+                            <h3 matLine> {{resolucionR.rolename | uppercase}} </h3>
                             <p matLine>
-                                <span matBadge="4" matBadgeOverlap="false"> Resolución estatus:
+                                <span > Resolución estatus:
                                     {{resolucionR.resolucion_status}} </span>
-                                <span> Resolución: {{resolucionR.resolucion_text}} </span>
+                                <span> Resolución: {{resolucionR.status_actual}} </span>
                             </p>
                         </mat-list-item>
-                    </mat-list>
+                    </mat-list> -->
                 </div>
 
             </div>
@@ -69,10 +107,10 @@
                     <table mat-table #table id="tableSolv" [dataSource]="dataSolventacion">
                         <ng-container matColumnDef="column">
                             <th mat-header-cell *matHeaderCellDef> Usuario </th>
-                            <td mat-cell *matCellDef="let row"> {{row.rolename}} Revisor</td>
+                            <td mat-cell *matCellDef="let row"> {{row.rolename | uppercase}} </td>
                         </ng-container>
                         <ng-container matColumnDef="column2">
-                            <th mat-header-cell *matHeaderCellDef> Resolución </th>
+                            <th mat-header-cell *matHeaderCellDef> Detalle de resolución </th>
                             <td mat-cell *matCellDef="let row"> {{row.comentario}} </td>
                         </ng-container>
                         <ng-container matColumnDef="column3">
@@ -151,7 +189,7 @@
                     </div>
                     <mat-divider class="mt-24 w-60-p" style="display: block; margin: auto;"></mat-divider>
                     <div fxLayout="column" fxLayoutAlign="center center">
-                        <textarea formControlName="resolucion" placeholder="Escribe tu resolución del tramite"
+                        <textarea formControlName="resolucion" placeholder="Detalla el sentido de tu resolución"
                             class="mat-elevation-z4 text-resolucio" name="" id="" rows="10"></textarea>
                         <mat-error class="mt-24 "
                             *ngIf="formRevision.controls['resolucion'].invalid && formRevision.controls['resolucion'].touched">
@@ -174,8 +212,8 @@
                                 </label>
                             </div>
                         </div>
-                        <button mat-raised-button class="button-visor-confirm"
-                            *ngIf="(dataRevision.status_actual==3 || dataRevision.status_actual==null && role !=4) || (role==4 && dataRevision.status_actual==1)"
+                        <button mat-raised-button class="button-visor-confirm" 
+                            *ngIf="validarButton()"
                             (click)="enviar()" fxFlex="30">
                             Guardar
                         </button>

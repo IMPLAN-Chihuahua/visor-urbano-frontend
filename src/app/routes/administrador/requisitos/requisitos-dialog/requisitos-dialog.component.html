@@ -31,7 +31,7 @@
                         <mat-icon matSuffix *ngIf="requisitoForm.value.type!='select'" class="secondary-text" matTooltipPosition="right" matTooltip="Si tienes una lista de más de 5 opciones a elegir por el solicitante, selecciona esta opción. (El solicitante solo se podrá seleccionar una)">help</mat-icon>
                     </mat-option>
                     <mat-option value="radio">Selección de opciones
-                        <mat-icon matSuffix *ngIf="requisitoForm.value.type!='boolean'" class="secondary-text" matTooltipPosition="right" matTooltip="Si tienes una lista de 3 a 5 opciones a elegir por el solicitante, selecciona esta opción. (El solicitante solo se podrá seleccionar una)">help</mat-icon>
+                        <mat-icon matSuffix *ngIf="requisitoForm.value.type!='radio'" class="secondary-text" matTooltipPosition="right" matTooltip="Si tienes una lista de 3 a 5 opciones a elegir por el solicitante, selecciona esta opción. (El solicitante solo se podrá seleccionar una)">help</mat-icon>
                     </mat-option>
                 </mat-select>
             </mat-form-field>
@@ -192,7 +192,7 @@
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                         <mat-select name="tipo_persona_condicion" multiple formControlName="tipo_persona_condicion">
                             <!--  <mat-option value="0" selected>Sin condición</mat-option>-->
-                            <mat-option value="Fiísca">Física</mat-option>
+                            <mat-option value="Física">Física</mat-option>
                             <mat-option value="Moral">Moral</mat-option>
                         </mat-select>
                     </mat-form-field>
@@ -214,11 +214,11 @@
                     <div fxLayout="row" fxLayoutAlign="start start">
                         <br>
                         <mat-form-field appearance="outline" fxFlex>
-                            <mat-label>Dependencias involucradas</mat-label>
+                            <mat-label>Dependencias involucradas  </mat-label>
                             <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                            <mat-select name="dependencias" multiple formControlName="dependencias">
+                            <mat-select name="dependencias" [value]="dependenciaSelected" formControlName="dependencias">
                                 <!--<mat-option value="0" selected>Sin condición</mat-option>-->
-                                <mat-option *ngFor="let dependencia of dependenciaList" [value]="dependencia.id">{{dependencia.name}}</mat-option>
+                                <mat-option *ngFor="let dependencia of dependenciaList" [value]="dependencia.id" >{{dependencia.name}}</mat-option>
                             </mat-select>
                         </mat-form-field>
                     </div>

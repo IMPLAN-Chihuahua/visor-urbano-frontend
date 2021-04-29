@@ -5,6 +5,8 @@ import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, ValidatorFn,
 import Swal from 'sweetalert2';
 import { AuthService } from '../../../core/authentication/auth.service';
 import { TokenService } from '../../../core/authentication/token.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 
 
 
@@ -33,7 +35,9 @@ export class RecuperarComponent implements OnInit {
      */
     private _fuseConfigService: FuseConfigService,
     private _formBuilder: FormBuilder,
-    public authService: AuthService
+    public authService: AuthService,
+    private _snackBar: MatSnackBar
+
 
 
    
@@ -64,7 +68,6 @@ export class RecuperarComponent implements OnInit {
   }
 
   recuperar() {
-   //console.log("sending email");
     const user = this.recuperarForm.value;
     console.log(user);
 
@@ -75,7 +78,7 @@ export class RecuperarComponent implements OnInit {
         this.successMsg = result;
         Swal.fire({
           title: '¡Éxito!',
-          text: 'Correo enviado checa su inbox!',
+          text: 'Ingresa a tu bandeja de entrada para más información',
           icon: 'success',
           confirmButtonText: 'Ok'
       });
@@ -83,6 +86,8 @@ export class RecuperarComponent implements OnInit {
 
       },(error) => {
         this.errors = error.error.message;
+        this._snackBar.open('Correo electrónico no encontrado', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
+
       })
 
    

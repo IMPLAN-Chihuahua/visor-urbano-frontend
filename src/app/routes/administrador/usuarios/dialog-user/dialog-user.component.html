@@ -74,9 +74,17 @@
                     <input name="password" type="password" formControlName="password" matInput required>
                 </mat-form-field>
             </div>
-
-
-
+   
+            <div fxLayout="row" *ngIf="action !== 'edit'" fxLayoutAlign="start start">
+                <mat-form-field appearance="outline" fxFlex>
+                    <mat-label>Rol</mat-label>
+                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                    <mat-select name="role" formControlName="role" required>
+                        <mat-option *ngFor="let role of list" [value]="role.id" >{{role.name}}</mat-option>
+     
+                    </mat-select>
+                </mat-form-field>
+           </div>
         </form>
 
     </div>

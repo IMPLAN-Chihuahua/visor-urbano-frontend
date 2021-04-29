@@ -36,4 +36,28 @@ export class FileUploadService {
     }
 
   }
+  async actualizarImagenFirma(archivo:File,id:number){
+    try {
+      const url  = environment.SERVER_ORIGIN +`municipios/${id}/firma`;
+      const formData = new FormData();
+      formData.append('image',archivo);
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+       const resp = await fetch(url,{
+           method:'POST',
+           headers:{
+            'Authorization': this._token.get().token,
+          },
+          body:formData
+       });
+       console.log(resp)
+    } catch (error) {
+      console.log(error);
+      return false;
+    }
+
+  }
 }

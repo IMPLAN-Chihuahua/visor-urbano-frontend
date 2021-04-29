@@ -11,13 +11,14 @@ import { MtxGridModule } from '@ng-matero/extensions';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { ResumenTramiteComponent } from 'app/routes/ingresar-tramite/tramite/shared/resumen-tramite/resumen-tramite.component';
+import { SeguimientoLicenciaComponent } from './seguimiento-licencia/seguimiento-licencia.component';
 
 
 
 @NgModule({
-  declarations: [ResumenTramiteRevisionComponent,ResumenTramiteComponent],
+  declarations: [ResumenTramiteRevisionComponent,ResumenTramiteComponent, SeguimientoLicenciaComponent],
   // providers:[ResumenTramiteRevisionComponent],
-  exports:[ResumenTramiteRevisionComponent,ResumenTramiteComponent],
+  exports:[ResumenTramiteRevisionComponent,ResumenTramiteComponent, SeguimientoLicenciaComponent],
   imports: [
     CommonModule,
         TranslateModule,

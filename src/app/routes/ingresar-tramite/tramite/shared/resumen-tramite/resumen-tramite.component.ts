@@ -57,8 +57,8 @@ export class ResumenTramiteComponent implements OnInit {
     );
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        //////console.log(res);
-        this.campos_dinamicos = JSON.parse(JSON.stringify(res.data));
+        //console.log(res);
+        this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
         ////console.log(this.campos_dinamicos)
         this.loadingCampos=false;
       },

@@ -142,7 +142,7 @@ export class ToolbarComponent implements OnInit, OnDestroy
         
         this.token.clear();
         this.settings.removeUser();
-        setTimeout(() => window.location.href = `/login`,1000);
+        setTimeout(() => window.location.href = `/ingresar`,1000);
     }
 
     /**

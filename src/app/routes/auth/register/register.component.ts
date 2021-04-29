@@ -89,12 +89,11 @@ export class RegisterComponent implements OnInit, OnDestroy {
             nombre: ['', Validators.required],
             apellidoP: ['', Validators.required],
             apellidoM: [''],
-            celular: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-            curp: ['', [Validators.required, Validators.minLength(18), Validators.maxLength(18)]],
+            celular: ['', [Validators.required, Validators.minLength(10),Validators.maxLength(10)]],
+            curp: ['', [Validators.required, Validators.minLength(18),Validators.maxLength(18)]],
             email: ['', [Validators.required, Validators.email]],
             password: ['', [Validators.required, Validators.minLength(6)]],
             passwordConfirm: ['', [Validators.required, confirmPasswordValidator]]
-            
         });
     
 
@@ -134,7 +133,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
                 icon: 'success',
                 confirmButtonText: 'Ok'
             });
-            this.router.navigateByUrl(`/login${this.routeAnterior !='' ? '?p='+this.routeAnterior :  ''}`);
+            this.router.navigateByUrl(`/ingresar${this.routeAnterior !='' ? '?p='+this.routeAnterior :  ''}`);
         }, e => {
             this._splash.hide();
             this._snackBar.open('Correo existente', 'Cerrar', { duration: 5000 });

@@ -24,8 +24,8 @@ export class ResumenService {
        headers: new HttpHeaders({
          'Authorization': this._token.get().token,
        }),
-       observe: 'events',
-       reportProgress: true
+       //observe: 'events',
+       //reportProgress: true
      });  
    }
   public tramiteContinuar(folio) {
