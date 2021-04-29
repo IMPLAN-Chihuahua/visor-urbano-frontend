@@ -106,6 +106,7 @@ export class MapaViewComponent implements OnInit {
         espacio_publico: [],
         url_minimapa: "",
         cuerpos_agua: {},
+        nivel_impacto: 0,
     };
     municipioId = 0;
     municipio = {
@@ -912,6 +913,21 @@ export class MapaViewComponent implements OnInit {
         });
     }
 
+    getNivelImpacto(coord): void {
+        this.apivujService.getWFSFeature(
+            `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
+        ).subscribe(response => {
+            if (response.numberMatched > 0) {
+                response.forEach(val => {
+                    console.log("impacto val", val)
+                })
+                //this.datosPredio.nivel_impacto =
+            }
+        }, error => {
+            this.datosPredio.nivel_impacto = 0
+        });
+    }
+
     getDatosEspacioPublico(coord): void {
         this.apivujService.getWFSFeature(
             `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:espaciopublico&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
@@ -1084,6 +1100,7 @@ export class MapaViewComponent implements OnInit {
         event.feature.getGeometry().getCoordinates()[0].forEach(val => {
             poly32613.push(proj4('EPSG:4326', 'EPSG:32613', val))
         })
+
         const polyPredioWKT32613 = 'POLYGON (' +
             [poly32613].map((ring) => {
                 return '(' + ring.map((p) => {

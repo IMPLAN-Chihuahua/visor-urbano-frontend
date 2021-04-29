@@ -178,7 +178,7 @@ export class ImpactoComponent implements OnInit {
                         }
                     );
                 },
-                allowOutsideClick: () => !Swal.isLoading()
+                allowOutsideClick: false
             }).then((result) => {
                 console.log("then result", result)
                 if (result.isConfirmed) {
@@ -338,7 +338,7 @@ export class ImpactoComponent implements OnInit {
                                 }
                             );
                         },
-                        allowOutsideClick: () => !Swal.isLoading()
+                        allowOutsideClick: false
                     }).then((result) => {
                         console.log("then result", result)
                         if (result.isConfirmed) {
