@@ -1,9 +1,4 @@
 import { FuseNavigation } from '@fuse/types';
-import {LocalStorageService} from "@shared/services/storage.service";
-const _store = new LocalStorageService()
-const user = _store.get('usr')
-const municipio =
-user.id_municipio
 
 export const navigation: FuseNavigation[] = [
     {
@@ -32,7 +27,7 @@ export const navigation: FuseNavigation[] = [
                 type     : 'item',
                 icon     : 'map',
                 typeIcon : '',
-                url      : `/mapa/${this.municipio.nombre.replace(/ /g, "-")}`,
+                url      : `/mapa/`,
                 externalUrl:true
             },
             {

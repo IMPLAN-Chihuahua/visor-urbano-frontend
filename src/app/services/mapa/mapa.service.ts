@@ -11,11 +11,6 @@ import {map} from 'rxjs/operators';
     providedIn: 'root'
 })
 export class MapaService {
-    municipioActual: {
-        id: string,
-        nombre: string,
-    };
-
     constructor(private httpClient: HttpClient) {
     }
 
