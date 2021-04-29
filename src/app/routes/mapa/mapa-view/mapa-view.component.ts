@@ -766,6 +766,7 @@ export class MapaViewComponent implements OnInit {
                             this.limpiarMapa()
                             if (response.features[0].properties.municipio_id === this.municipio.id) {
                                 this.datosPredio.area_construccion = 0;
+                                this.datosPredio.nivel_impacto = 0;
                                 const predio = [];
                                 response.features[0].geometry.coordinates[0].forEach(vert => {
                                     predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
@@ -796,6 +797,7 @@ export class MapaViewComponent implements OnInit {
                                 this.getDatosCuerposAgua(wktstr)
                                 this.getDomicilioGoogleMaps(clickCoord4326)
                                 this.getDatosConstruccion(wktstr)
+                                this.getNivelImpacto(wktstr)
                                 this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
                                 this.cargandoMunicipio = true;
                                 this.barraIOpen = true
@@ -809,6 +811,7 @@ export class MapaViewComponent implements OnInit {
                                     });
                                     this.cargandoMunicipio = false;
                                     this.camposDiamicosMunicipio = response.data;
+                                    console.log("datosPredio", this.datosPredio)
                                 }, error => {
                                     this.cargandoMunicipio = false;
                                 });
@@ -915,13 +918,16 @@ export class MapaViewComponent implements OnInit {
 
     getNivelImpacto(coord): void {
         this.apivujService.getWFSFeature(
-            `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
+            `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=VUJ:nivel_impacto_32613&outputFormat=application/json&cql_filter=INTERSECTS(geom, ${coord})`
         ).subscribe(response => {
+            console.log("impacto response", response)
             if (response.numberMatched > 0) {
-                response.forEach(val => {
-                    console.log("impacto val", val)
+                response.features.forEach(feat => {
+                    console.log("impacto val", feat)
+                    if (feat.properties.nivel_impacto > this.datosPredio.nivel_impacto) {
+                        this.datosPredio.nivel_impacto = feat.properties.nivel_impacto
+                    }
                 })
-                //this.datosPredio.nivel_impacto =
             }
         }, error => {
             this.datosPredio.nivel_impacto = 0
@@ -1024,6 +1030,7 @@ export class MapaViewComponent implements OnInit {
             cqlFilter = `INTERSECTS(geom, ${poligono32613}) ${filtroActividades}`
             this.denueFilter = cqlFilter
             let wfsurl = `${denuebaseurl}${cqlFilter}`
+            console.log("wfsurl", wfsurl)
             this.apivujService.getWFSFeature(wfsurl).subscribe(response => {
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
@@ -1088,6 +1095,7 @@ export class MapaViewComponent implements OnInit {
 
     dibujoTerminado(event): void {
         this.datosPredio.area_construccion = 0;
+        this.datosPredio.nivel_impacto = 0;
         this.barraIOpen = false;
         this.pasoT = 1;
         const polygon = turf.polygon(event.feature.getGeometry().getCoordinates())
@@ -1118,6 +1126,7 @@ export class MapaViewComponent implements OnInit {
         this.getDatosCuerposAgua(polyPredioWKT32613)
         this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
         this.getDatosConstruccion(polyPredioWKT32613)
+        this.getNivelImpacto(polyPredioWKT32613)
 
         this.cargandoMunicipio = true;
         this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
@@ -1143,6 +1152,7 @@ export class MapaViewComponent implements OnInit {
             this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
+            console.log("datosPredio", this.datosPredio)
         }, 500);
     }
 

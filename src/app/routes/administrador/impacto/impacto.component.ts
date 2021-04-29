@@ -454,13 +454,10 @@ export class ImpactoComponent implements OnInit {
 
         if (event === 'agregar') {
             console.log("set interaction agregar")
-
             this.editarPoligono.setActive(false)
             this.nuevoPoligono.setActive(true)
             this.impactoMap.instance.addInteraction(this.nuevoPoligono)
             this.impactoMap.instance.addInteraction(this.snap)
-
-
         }
 
         if (event === 'editar') {
@@ -470,16 +467,15 @@ export class ImpactoComponent implements OnInit {
             this.impactoMap.instance.addInteraction(this.modifySelect)
             this.impactoMap.instance.addInteraction(this.editarPoligono)
             this.impactoMap.instance.addInteraction(this.snap)
-
-
         }
     }
 
     dataTableKeyValue(data) {
-        const d = Object.entries(data).map(val => {
+        /* const datos = Object.entries(data).map(val => {
             return {clave: val[0], valor: String(val[1])}
         })
-        return d
+        return datos */
+        return Object.entries(data).map(val => {return {clave: val[0], valor: String(val[1])}})
     }
 
     quitarPopupInfo(): void {
