@@ -10,7 +10,6 @@ import { SettingsService } from '../../../core/settings.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MapaService } from 'app/services/mapa/mapa.service';
-import { resolve } from 'dns';
 
 @Component({
     selector: 'login',
@@ -138,7 +137,6 @@ export class LoginComponent implements OnInit {
             if(role==6){
                url =  '/administrador/capas-municipio';
             }
-        
                 window.location.href = url;
                 this.router.navigateByUrl(url);
                 this._splash.hide();
