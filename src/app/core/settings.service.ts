@@ -12,6 +12,7 @@ export interface User {
   rol?: number,
   rol_name?:string
   id_municipio?:number
+  nombre_municipio?:string
   image_municipio?:string
 }
 
