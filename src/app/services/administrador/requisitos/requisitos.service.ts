@@ -12,13 +12,13 @@ export class RequisitosService {
   constructor(private http: HttpClient,
               private _token: TokenService) { }
 
-  getRequisitos(page: number) {
+  getRequisitos(page: number,filter:string) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get(environment.SERVER_ORIGIN + `campos?page=${page}`, httpOptions).pipe(
+    return this.http.get(environment.SERVER_ORIGIN + `campos?page=${page}&filter=${filter}`, httpOptions).pipe(
       tap((respuesta: any) => {
         return respuesta;
       })

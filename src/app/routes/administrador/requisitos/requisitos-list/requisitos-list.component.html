@@ -1,10 +1,19 @@
+<form name="buscarUsuarioForm"  >
+    <div class="example-header">
+        <mat-form-field>
+        <input matInput placeholder=""   [formControl]="filter">
+        </mat-form-field>
+        <button mat-raised-button color="accent"  class="submit-button" (click)="buscar()">
+            Buscar
+        </button>
+    </div>
+</form>
 <mtx-grid [headerTemplate]="headerTpl" [data]="list" nextPageLabel="Siguiente" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[10]"
     pageSize="10">
 </mtx-grid>
 <ng-template #statusRow let-row let-index="index" let-col="colDef">
-    <mat-slide-toggle *ngIf="row.id_municipio==1 || row.type=='file'" [checked]="row.existe" color="warn" (click)="onStatus(row.id,row.existe,$event)">Estado</mat-slide-toggle>
+    <mat-slide-toggle *ngIf="row.id_municipio==1 || row.type=='file'" [checked]="row.id_requi" color="warn" (click)="onStatus(row,$event)">Estado</mat-slide-toggle>
 </ng-template>
-
 <ng-template #headerTpl let-col>
     {{col.header}}
     <mat-icon *ngIf="col.description" [matTooltip]="col.description">info</mat-icon>
