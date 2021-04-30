@@ -39,6 +39,10 @@ export class ImpactoSidebarComponent implements OnInit {
         this.interaction.emit(val)
     }
 
+    refreshMap(): void {
+
+    }
+
     panelHerramientasButton(value): void {
         console.log(value)
         this.panelHerramientasStatus.emit(true);

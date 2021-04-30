@@ -342,10 +342,7 @@ export class ImpactoComponent implements OnInit {
                     }).then((result) => {
                         console.log("then result", result)
                         if (result.isConfirmed) {
-                            this.vectorSourceNivelImpacto.clear()
                             let layers = this.impactoMap.instance.getLayers()
-                            console.log("map instance", this.impactoMap.instance)
-                            console.log("map layers", layers)
                             layers.forEach(layer => {
                                 try {
                                     let params = layer.getSource().getParams()
@@ -361,6 +358,7 @@ export class ImpactoComponent implements OnInit {
                                 } catch (error) {
                                 }
                             })
+                            this.vectorSourceNivelImpacto.clear()
                             Swal.fire({
                                 title: `Polígono guardado con éxito`,
                             })
@@ -447,6 +445,56 @@ export class ImpactoComponent implements OnInit {
         this.impactoMap.instance.removeInteraction(this.editarPoligono)
         this.impactoMap.instance.removeInteraction(this.snap)
 
+
+        if (event === 'file_upload') {
+            console.log("file_upload")
+            this.aolInteraction = ''
+            Swal.fire({
+                icon: 'info',
+                html: `<div class="info-impacto">
+                    <p>La función de subir permite subir datos vectoriales de los niveles de impacto.</p>
+                    <p>Los datos a subir deben estar en formato <a href="https://geojson.org" target="_blank">GeoJSON</a> con el sistema de coordenadas de referencia (CRS) <a href="https://epsg.io/4326" target="_blank">EPSG:4326</a>.</p>
+                    <p>La capa requiere ser de geometría de tipo Polígono, ningún otro tipo de geometría está permitido.</p>
+                    <p>Es recomendable que la capa tenga un campo en sus atributos con el nombre de campo \'nivel_impacto\' con valores númericos en el rango [1, 5], los cuales cooresponden a los valores:</p>
+                    <ol>
+                    <li>Mínimo</li>
+                    <li>Bajo</li>
+                    <li>Medio</li>
+                    <li>Alto</li>
+                    <li>Máximo</li>
+                    </ol>
+                    <p>Cualquier otro valor será ignorado, y cualquier otra columna también.</p>
+                    <p>Si su capa no cuenta con los valores o no están de acuerdo al criterio descrito arriba, puede aún actualizar los valores de los poligonos con la herramienta editar, pero debe hacerlo de uno a la vez.</p>
+                    </div>`,
+                showCancelButton: true,
+                cancelButtonText: 'Cancelar',
+                confirmButtonText: 'Subir archivo',
+                allowOutsideClick: false,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Subir Capa GeoJSON!',
+                        html: 'Seleccione el archivo a subir.',
+                        input: 'file',
+                        inputAttributes: {
+                            'accept': 'application/geojson, application/json',
+                            'aria-label': 'Seleccione el archivo geojson a subir'
+                        }
+                    })
+                }
+            })
+        }
+
+        if (event === 'refresh') {
+            this.impactoMap.instance.getLayers().forEach(layer => {
+                try {
+                    layer.getSource().refresh()
+                } catch (error) {
+                }
+            });
+            this.aolInteraction = ''
+        }
+
         if (event === 'eliminar') {
             console.log("set interaction eliminar")
             this.impactoMap.instance.addInteraction(this.deleteSelect)
@@ -475,7 +523,9 @@ export class ImpactoComponent implements OnInit {
             return {clave: val[0], valor: String(val[1])}
         })
         return datos */
-        return Object.entries(data).map(val => {return {clave: val[0], valor: String(val[1])}})
+        return Object.entries(data).map(val => {
+            return {clave: val[0], valor: String(val[1])}
+        })
     }
 
     quitarPopupInfo(): void {

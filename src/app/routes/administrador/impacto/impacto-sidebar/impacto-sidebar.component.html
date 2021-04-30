@@ -11,7 +11,8 @@
                 <mat-icon>
                     add
                 </mat-icon>
-                <br><b [ngStyle]="{'text-decoration': (barInteraction=='agregar') ? 'underline' : 'none', 'color': (barInteraction=='agregar') ? '#fff' : '#caffb6'}">Agregar</b>
+                <br><b
+                [ngStyle]="{'text-decoration': (barInteraction=='agregar') ? 'underline' : 'none', 'color': (barInteraction=='agregar') ? '#fff' : '#479440'}">Agregar</b>
             </button>
         </div>
 
@@ -20,7 +21,8 @@
                 <mat-icon>
                     edit
                 </mat-icon>
-                <br><b [ngStyle]="{'text-decoration': (barInteraction=='editar') ? 'underline' : 'none', 'color': (barInteraction=='editar') ? '#fff' : '#caffb6'}">Editar</b>
+                <br><b
+                [ngStyle]="{'text-decoration': (barInteraction=='editar') ? 'underline' : 'none', 'color': (barInteraction=='editar') ? '#fff' : '#479440'}">Editar</b>
             </button>
         </div>
 
@@ -29,7 +31,8 @@
                 <mat-icon>
                     delete
                 </mat-icon>
-                <br><b [ngStyle]="{'text-decoration': (barInteraction=='eliminar') ? 'underline' : 'none', 'color': (barInteraction=='eliminar') ? '#fff' : '#caffb6'}">Eliminar</b>
+                <br><b
+                [ngStyle]="{'text-decoration': (barInteraction=='eliminar') ? 'underline' : 'none', 'color': (barInteraction=='eliminar') ? '#fff' : '#479440'}">Eliminar</b>
             </button>
         </div>
 
@@ -38,21 +41,36 @@
                 <mat-icon>
                     info
                 </mat-icon>
-                <br><b [ngStyle]="{'text-decoration': (barInteraction=='info') ? 'underline' : 'none', 'color': (barInteraction=='info') ? '#fff' : '#caffb6'}"> Info</b>
+                <br><b
+                [ngStyle]="{'text-decoration': (barInteraction=='info') ? 'underline' : 'none', 'color': (barInteraction=='info') ? '#fff' : '#479440'}">
+                Info</b>
             </button>
         </div>
 
         <mat-divider></mat-divider>
 
-        <!-- <div class="item-menu">
-            < !-- <button mat-button class="margin color-boton" (click)="panelHerramientasButton('ajustes')"> -- >
-            <button mat-button class="margin color-boton" disabled>
+        <div class="item-menu">
+            <button mat-button class="margin color-boton" style="padding: 0 4px;" (click)="setInteraction('refresh')">
                 <mat-icon>
-                    build
+                    refresh
                 </mat-icon>
-                <br><b>Ajustes</b>
+                <br><b
+                [ngStyle]="{'text-decoration': 'none', 'color': '#479440'}">
+                Refrescar</b>
             </button>
-        </div> -->
+        </div>
+
+        <div class="item-menu">
+            <button mat-button class="margin color-boton" (click)="setInteraction('file_upload')">
+                <mat-icon>
+                    publish
+                </mat-icon>
+                <br><b
+                [ngStyle]="{'text-decoration': 'none', 'color': '#479440'}">
+                Subir</b>
+            </button>
+        </div>
+
         <mat-divider></mat-divider>
         <div class="item-menu">
             <button mat-button color="primary" class="margin" (click)="panelHerramientasButton('capas')">
