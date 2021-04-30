@@ -1,6 +1,7 @@
 import { FuseNavigation } from '@fuse/types';
 import { LocalStorageService } from '../shared/services/storage.service';
 const _service = new LocalStorageService();
+
 export const navigation: FuseNavigation[] = [
     {
         id       : 'applications',
