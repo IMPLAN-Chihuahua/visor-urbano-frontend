@@ -9,6 +9,7 @@ import { FuseSplashScreenService } from '../../../../@fuse/services/splash-scree
 import { SettingsService } from '../../../core/settings.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MapaService } from 'app/services/mapa/mapa.service';
 
 @Component({
     selector: 'login',
@@ -39,7 +40,8 @@ export class LoginComponent implements OnInit {
         private _settings: SettingsService,
         private router: Router,
         private routerA: ActivatedRoute,
-        private _snackBar: MatSnackBar
+        private _snackBar: MatSnackBar,
+        private _mapaService: MapaService,
     ) {
         // Configure the layout
         this._fuseConfigService.config = {
@@ -86,36 +88,40 @@ export class LoginComponent implements OnInit {
         })
     }
 
-    login() {
+     async login() {
         const user = this.loginForm.value;
         this._splash.show();
-        this._auth.login(user.email, user.password).subscribe((respuesta: any) => {
+          await this._auth.login(user.email, user.password).subscribe( async (respuesta: any) => {
             const e      = respuesta.data;
             const token  = e.access_token,
                 uid      = e.user.id,
                 username = e.user.email,
                 role     = e.user.role_id,
                 expiration     = e.expiration;
-            this._settings.setUser({
-                id: uid,
-                name: e.user.name,
-                email: username,
-                avatar: '/assets/images/default.png',
-                rol: e.user.role_id,
-                rol_name: e.user.role_name,
-                id_municipio: e.user.id_municipio,
-                image_municipio: e.user.image_municipio ??  ''
-            });
+                let data = {
+                    id: uid,
+                    name: e.user.name,
+                    email: username,
+                    avatar: '/assets/images/default.png',
+                    rol: e.user.role_id,
+                    rol_name: e.user.role_name,
+                    id_municipio: e.user.id_municipio,
+                    nombre_municipio: '',
+                    image_municipio: e.user.image_municipio ??  ''
+                };
+                this.token.set({ token, uid, username, role, expiration });
+                 if(e.user.id_municipio>0){
+                    await this._mapaService.getGeomMunicipio(e.user.id_municipio)
+                    .subscribe((r:any)=>{
+                        data.nombre_municipio = r.properties.nombre.replace(/ /g,"-");
+                        this._settings.setUser(data);
+                        this.goto(e.user.role_id)
+                   })
+                }else{
+                        this._settings.setUser(data);
+                        this.goto(e.user.role_id)
+                }
             this.cargando = false;
-            this.token.set({ token, uid, username, role, expiration });
-            let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
-            if(e.user.role_id==6){
-               url =  '/administrador/capas-municipio';
-            }
-            
-            window.location.href = url;
-            this.router.navigateByUrl(url);
-            this._splash.hide();
         }, e => {
             console.log(e, 'error');
             this.cargando = false;
@@ -124,5 +130,15 @@ export class LoginComponent implements OnInit {
             this._snackBar.open('Usuario o contraseña incorrectos', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
         }
         );
+    }
+
+    goto(role){
+        let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
+            if(role==6){
+               url =  '/administrador/capas-municipio';
+            }
+                window.location.href = url;
+                this.router.navigateByUrl(url);
+                this._splash.hide();
     }
 }
