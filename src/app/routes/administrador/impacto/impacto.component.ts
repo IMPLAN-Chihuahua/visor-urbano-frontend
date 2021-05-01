@@ -71,6 +71,7 @@ export class ImpactoComponent implements OnInit {
     @ViewChild('impactoInfoPopUp') impactoInfoPopUp: ElementRef;
     @ViewChild('impactoGeoJSON') impactoGeoJSON: ElementRef;
     @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
+    geoserver_url = environment.SERVER_ORIGIN_GEO_SERVER
 
     constructor(
         private _store: LocalStorageService,
@@ -327,10 +328,9 @@ export class ImpactoComponent implements OnInit {
                         preConfirm: (val) => {
                             const valorImpacto = parseInt(val)
                             objFeature.nivel_impacto = valorImpacto
-
                             return this._mapaService.actualizarNivelImpacto(objFeature).subscribe(
                                 response => {
-                                    console.log("response", response)
+                                    console.log("response actualizarNivelImpacto", response)
                                 }, error => {
                                     Swal.showValidationMessage(
                                         `No se guardó el poligono`
@@ -340,7 +340,7 @@ export class ImpactoComponent implements OnInit {
                         },
                         allowOutsideClick: false
                     }).then((result) => {
-                        console.log("then result", result)
+                        console.log("then actualizarNivelImpacto result", result)
                         if (result.isConfirmed) {
                             let layers = this.impactoMap.instance.getLayers()
                             layers.forEach(layer => {
@@ -548,7 +548,7 @@ export class ImpactoComponent implements OnInit {
             opacity: 1,
             projection: "EPSG:4326",
             type: "wms",
-            url: "https://api-visorurbano.jalisco.gob.mx/geoserver/wms",
+            url: this.geoserver_url + "/wms",
             value: "nivel_impacto",
             version: "1.3.0",
             visible: true
