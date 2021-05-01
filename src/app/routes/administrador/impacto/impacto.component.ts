@@ -468,19 +468,78 @@ export class ImpactoComponent implements OnInit {
                     </div>`,
                 showCancelButton: true,
                 cancelButtonText: 'Cancelar',
-                confirmButtonText: 'Subir archivo',
+                confirmButtonText: 'Continuar',
                 allowOutsideClick: false,
             }).then((result) => {
                 if (result.isConfirmed) {
                     Swal.fire({
-                        title: 'Subir Capa GeoJSON!',
+                        showCancelButton: true,
+                        cancelButtonText: 'Cancelar',
+                        confirmButtonText: 'Subir archivo',
+                        allowOutsideClick: false,
+                        title: 'Subir Capa GeoJSON',
                         html: 'Seleccione el archivo a subir.',
                         input: 'file',
                         inputAttributes: {
-                            'accept': 'application/geojson, application/json',
-                            'aria-label': 'Seleccione el archivo geojson a subir'
-                        }
+                            name: "upload[]",
+                            id: "fileToUpload",
+                            accept: 'application/geojson, application/json',
+                        },
+
+                        preConfirm: (file) => {
+                            if (file) {
+                                const reader = new FileReader;
+                                reader.onload = (e) => {
+                                    console.log("e", e)
+                                    //debugger;
+                                    return {
+                                        title: 'Your uploaded picture',
+                                        imageUrl: e.target.result,
+                                        imageAlt: 'The uploaded picture'
+                                    }
+                                };
+                                reader.readAsBinaryString(file);
+                            }
+                        },
+
+
                     })
+
+                        /* .then((result) => {
+                        if (true) {
+                            console.log("result", result)
+
+                            // procesar el archivo y solo cuando termine y si todo termina bien mandar el success. y si no mandar otro error
+                            let formData = new FormData();
+                            //formData.append(result.value, result.value);
+
+                            console.log("formData", formData)
+
+
+                            Swal.fire({
+                                icon: 'success',
+                                confirmButtonText: 'Aceptar',
+                                allowOutsideClick: true,
+                                title: 'Subir Capa GeoJSON',
+                                html: 'Subido con exito.',
+                            })
+                        } else {
+                            let error = ""
+                            let confirmText = 'Aceptar'
+                            if (!result) {
+                                error = ": No se seleccionó ningún archivo."
+                                confirmText = "Cerrar"
+                            }
+                            Swal.fire({
+                                icon: 'error',
+                                confirmButtonText: confirmText,
+                                allowOutsideClick: true,
+                                title: 'Subir Capa GeoJSON',
+                                html: `Error ${error}`,
+
+                            })
+                        }
+                    }) */
                 }
             })
         }
