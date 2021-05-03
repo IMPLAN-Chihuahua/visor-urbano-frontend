@@ -80,21 +80,26 @@ export class ImpactoComponent implements OnInit {
     ) {
     }
 
+    refreshLayers() {
+        let layers = this.impactoMap.instance.getLayers()
+        layers.forEach(layer => {
+            try {
+                let params = layer.getSource().getParams()
+                if (params.LAYERS === 'VUJ:nivel_impacto') {
+                    this.refreshkey += 1;
+                    params.updated = this.refreshkey
+                    layer.getSource().updateParams(params);
+                    layer.getSource().refresh();
+                }
+            } catch (error) {
+            }
+        })
+        this.vectorSourceNivelImpacto.clear()
+    }
+
     capasMunicipioChange(): void {
         setTimeout(() => {
-            let layers = this.impactoMap.instance.getLayers()
-            layers.forEach(layer => {
-                try {
-                    let params = layer.getSource().getParams()
-                    if (params.LAYERS === 'VUJ:nivel_impacto') {
-                        this.refreshkey += 1;
-                        params.updated = this.refreshkey
-                        layer.getSource().updateParams(params);
-                        layer.getSource().refresh();
-                    }
-                } catch (error) {
-                }
-            })
+            this.refreshLayers()
         }, 300)
     }
 
@@ -156,7 +161,6 @@ export class ImpactoComponent implements OnInit {
                 preConfirm: (val) => {
                     const valorImpacto = parseInt(val)
                     nuevoPoligono.nivel_impacto = valorImpacto
-
                     return this._mapaService.nuevoNivelImpacto(nuevoPoligono).subscribe(
                         response => {
                         }, error => {
@@ -169,20 +173,7 @@ export class ImpactoComponent implements OnInit {
                 allowOutsideClick: false
             }).then((result) => {
                 if (result.isConfirmed) {
-                    this.vectorSourceNivelImpacto.clear()
-                    let layers = this.impactoMap.instance.getLayers()
-                    layers.forEach(layer => {
-                        try {
-                            let params = layer.getSource().getParams()
-                            if (params.LAYERS === 'VUJ:nivel_impacto') {
-                                this.refreshkey += 1;
-                                params.updated = this.refreshkey
-                                layer.getSource().updateParams(params);
-                                layer.getSource().refresh();
-                            }
-                        } catch (error) {
-                        }
-                    })
+                    this.refreshLayers()
                     Swal.fire({
                         title: `Polígono guardado con éxito`,
                     })
@@ -210,47 +201,30 @@ export class ImpactoComponent implements OnInit {
                     confirmButtonText: `Sí, eliminar`,
                     confirmButtonColor: '#d14529',
                     denyButtonText: 'Cancelar',
-                    denyButtonColor: '#2778c4'
-                }).then((result) => {
-                    /* Read more about isConfirmed, isDenied below */
-                    if (result.isConfirmed) {
+                    denyButtonColor: '#2778c4',
+                    preConfirm: () => {
                         let eliminarPoligono = new Promise((resolve) => {
                             resolve(this._mapaService.eliminarNivelimpacto(id).subscribe())
                         })
                         eliminarPoligono.then(() => {
                             Swal.fire('Polígono eliminado!', '', 'success').then(() => {
                                 this.deleteSelect.getFeatures().clear()
-                                this.vectorSourceNivelImpacto.clear()
-                                let layers = this.impactoMap.instance.getLayers()
-                                layers.forEach(layer => {
-                                    try {
-                                        let params = layer.getSource().getParams()
-                                        if (params.LAYERS === 'VUJ:nivel_impacto') {
-                                            this.refreshkey += 1;
-                                            params.updated = this.refreshkey
-                                            layer.getSource().updateParams(params);
-                                            layer.getSource().refresh();
-                                        }
-                                    } catch (error) {
-                                    }
-                                })
+                                this.refreshLayers()
                             })
-
                         }).catch(error => {
                         })
-
-                    } else if (result.isDenied) {
+                    },
+                }).then((result) => {
+                    if (result.isDenied) {
                         Swal.fire('Polígono sin cambios', '', 'info').then(() => {
                             this.deleteSelect.getFeatures().clear()
                         })
-
                     }
                 })
             } else {
                 this.deleteSelect.getFeatures().clear()
             }
         })
-
 
         this.editarPoligono.on('modifyend', (evt) => {
             // console.log('editarPoligono modifyend', evt)
@@ -401,6 +375,7 @@ export class ImpactoComponent implements OnInit {
         this.impactoMap.instance.removeInteraction(this.nuevoPoligono)
         this.impactoMap.instance.removeInteraction(this.editarPoligono)
         this.impactoMap.instance.removeInteraction(this.snap)
+
         if (event === 'file_upload') {
             this.aolInteraction = ''
             Swal.fire({
@@ -495,20 +470,8 @@ export class ImpactoComponent implements OnInit {
                                                                         })
                                                                     }
                                                                 }).then(() => {
-                                                                    let layers = this.impactoMap.instance.getLayers()
-                                                                    layers.forEach(layer => {
-                                                                        try {
-                                                                            let params = layer.getSource().getParams()
-                                                                            if (params.LAYERS === 'VUJ:nivel_impacto') {
-                                                                                this.refreshkey += 1;
-                                                                                params.updated = this.refreshkey
-                                                                                layer.getSource().updateParams(params);
-                                                                                layer.getSource().refresh();
-                                                                            }
-                                                                        } catch (error) {
-                                                                        }
-                                                                    })
-                                                                    this.vectorSourceNivelImpacto.clear()
+                                                                    this.refreshLayers()
+
                                                                 })
                                                             } else {
                                                                 if (errores.length > 0) {
@@ -554,12 +517,7 @@ export class ImpactoComponent implements OnInit {
         }
 
         if (event === 'refresh') {
-            this.impactoMap.instance.getLayers().forEach(layer => {
-                try {
-                    layer.getSource().refresh()
-                } catch (error) {
-                }
-            });
+            this.refreshLayers()
             this.aolInteraction = ''
         }
 
