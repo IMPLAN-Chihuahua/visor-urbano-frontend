@@ -488,58 +488,171 @@ export class ImpactoComponent implements OnInit {
 
                         preConfirm: (file) => {
                             if (file) {
+                                console.log("Archivo", file)
                                 const reader = new FileReader;
-                                reader.onload = (e) => {
-                                    console.log("e", e)
-                                    //debugger;
-                                    return {
-                                        title: 'Your uploaded picture',
-                                        imageUrl: e.target.result,
-                                        imageAlt: 'The uploaded picture'
+
+                                reader.onloadend = (e) => {
+                                    //console.log("reader.onloadend", e)
+
+                                    try {
+                                        const fileJSON = JSON.parse(<string>e.target.result)
+
+                                        console.log("fileJSON", fileJSON)
+                                        console.log("CRS", fileJSON.crs.properties.name)
+
+                                        if (fileJSON.type && fileJSON.type === 'FeatureCollection') {
+
+                                            if (fileJSON.crs && fileJSON.features && fileJSON.name && fileJSON.type &&
+                                                fileJSON.features.length > 0 && fileJSON.type === 'FeatureCollection' &&
+                                                fileJSON.crs.properties.name === 'urn:ogc:def:crs:OGC:1.3:CRS84') {
+                                            } else {
+                                                Swal.fire({
+                                                    icon: 'error',
+                                                    text: 'El archivo seleccionado no es válido'
+                                                })
+                                            }
+
+                                        } else {
+                                            Swal.fire({
+                                                icon: 'error',
+                                                text: 'El archivo seleccionado no es válido'
+                                            })
+                                        }
+
+                                        //if (fileJSON.crs.properties.name === '')
+
+                                        let correctos = []
+                                        let errores = []
+                                        let c = 0
+
+                                        fileJSON.features.forEach(feat => {
+                                            console.log("feat", feat)
+                                            c++
+                                            if (feat.geometry.type === 'Polygon') {
+                                                const nuevoPoligono = {
+                                                    "nivel_impacto": feat.properties.nivel_impacto || 1,
+                                                    "municipio": user.id_municipio,
+                                                    "geom": {
+                                                        "type": "Polygon",
+                                                        "coordinates": feat.geometry.coordinates
+                                                    }
+                                                }
+                                                this._mapaService.nuevoNivelImpacto(nuevoPoligono).subscribe(
+                                                    response => {
+                                                        console.log("response", response)
+                                                        correctos.push(response)
+                                                        if (fileJSON.features.length === c) {
+                                                            if (correctos.length > 0) {
+                                                                Swal.fire({
+                                                                    icon: 'success',
+                                                                    text: `${correctos.length} elementos agregados correctamente.`,
+                                                                }).then(() => {
+                                                                    if (errores.length > 0) {
+                                                                        Swal.fire({
+                                                                            icon: 'error',
+                                                                            text: `${correctos.length} elementos con errores no pudieron ser agregados.`,
+                                                                        })
+                                                                    }
+                                                                }).then(() => {
+                                                                    console.log("fin!!!!")
+
+                                                                    let layers = this.impactoMap.instance.getLayers()
+                                                                    layers.forEach(layer => {
+                                                                        try {
+                                                                            let params = layer.getSource().getParams()
+                                                                            if (params.LAYERS === 'VUJ:nivel_impacto') {
+                                                                                this.refreshkey += 1;
+                                                                                params.updated = this.refreshkey
+                                                                                console.log("VUJ:nivel_impacto")
+                                                                                console.log("layer params", params)
+                                                                                console.log(layer.getSource())
+                                                                                layer.getSource().updateParams(params);
+                                                                                layer.getSource().refresh();
+                                                                            }
+                                                                        } catch (error) {
+                                                                        }
+                                                                    })
+                                                                    this.vectorSourceNivelImpacto.clear()
+
+                                                                })
+                                                            } else {
+                                                                if (errores.length > 0) {
+                                                                    Swal.fire({
+                                                                        icon: 'error',
+                                                                        text: `${correctos.length} elementos con errores no pudieron ser agregados.`,
+                                                                    })
+                                                                }
+                                                            }
+                                                        }
+                                                    }, error => {
+                                                        errores.push(error)
+                                                    }
+                                                )
+                                            } else {
+                                                errores.push('Geometría no es de tipo polígono')
+                                            }
+                                        })
+                                    } catch (error) {
+                                        Swal.fire({
+                                            icon: 'error',
+                                            text: `Error: ${error}`
+                                        })
                                     }
+                                }
+                                reader.onerror = (e) => {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        text: `$Error: {e}`,
+                                    })
                                 };
                                 reader.readAsBinaryString(file);
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    text: 'No se seleccionó ningún archivo'
+                                })
                             }
                         },
 
-
+                    }).then(result => {
+                        console.log("result ", result)
                     })
 
-                        /* .then((result) => {
-                        if (true) {
-                            console.log("result", result)
+                    /* .then((result) => {
+                    if (true) {
+                        console.log("result", result)
 
-                            // procesar el archivo y solo cuando termine y si todo termina bien mandar el success. y si no mandar otro error
-                            let formData = new FormData();
-                            //formData.append(result.value, result.value);
+                        // procesar el archivo y solo cuando termine y si todo termina bien mandar el success. y si no mandar otro error
+                        let formData = new FormData();
+                        //formData.append(result.value, result.value);
 
-                            console.log("formData", formData)
+                        console.log("formData", formData)
 
 
-                            Swal.fire({
-                                icon: 'success',
-                                confirmButtonText: 'Aceptar',
-                                allowOutsideClick: true,
-                                title: 'Subir Capa GeoJSON',
-                                html: 'Subido con exito.',
-                            })
-                        } else {
-                            let error = ""
-                            let confirmText = 'Aceptar'
-                            if (!result) {
-                                error = ": No se seleccionó ningún archivo."
-                                confirmText = "Cerrar"
-                            }
-                            Swal.fire({
-                                icon: 'error',
-                                confirmButtonText: confirmText,
-                                allowOutsideClick: true,
-                                title: 'Subir Capa GeoJSON',
-                                html: `Error ${error}`,
-
-                            })
+                        Swal.fire({
+                            icon: 'success',
+                            confirmButtonText: 'Aceptar',
+                            allowOutsideClick: true,
+                            title: 'Subir Capa GeoJSON',
+                            html: 'Subido con exito.',
+                        })
+                    } else {
+                        let error = ""
+                        let confirmText = 'Aceptar'
+                        if (!result) {
+                            error = ": No se seleccionó ningún archivo."
+                            confirmText = "Cerrar"
                         }
-                    }) */
+                        Swal.fire({
+                            icon: 'error',
+                            confirmButtonText: confirmText,
+                            allowOutsideClick: true,
+                            title: 'Subir Capa GeoJSON',
+                            html: `Error ${error}`,
+
+                        })
+                    }
+                }) */
                 }
             })
         }
