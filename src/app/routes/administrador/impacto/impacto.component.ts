@@ -71,6 +71,7 @@ export class ImpactoComponent implements OnInit {
     @ViewChild('impactoInfoPopUp') impactoInfoPopUp: ElementRef;
     @ViewChild('impactoGeoJSON') impactoGeoJSON: ElementRef;
     @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
+    geoserver_url = environment.SERVER_ORIGIN_GEO_SERVER
 
     constructor(
         private _store: LocalStorageService,
@@ -79,28 +80,26 @@ export class ImpactoComponent implements OnInit {
     ) {
     }
 
-    capasMunicipioChange(): void {
-        console.log("cambió", this.capasMunicipio)
-
-        setTimeout(() => {
-            let layers = this.impactoMap.instance.getLayers()
-            console.log("map instance", this.impactoMap.instance)
-            console.log("map layers", layers)
-            layers.forEach(layer => {
-                try {
-                    let params = layer.getSource().getParams()
-                    if (params.LAYERS === 'VUJ:nivel_impacto') {
-                        this.refreshkey += 1;
-                        params.updated = this.refreshkey
-                        console.log("VUJ:nivel_impacto")
-                        console.log("layer params", params)
-                        console.log(layer.getSource())
-                        layer.getSource().updateParams(params);
-                        layer.getSource().refresh();
-                    }
-                } catch (error) {
+    refreshLayers() {
+        let layers = this.impactoMap.instance.getLayers()
+        layers.forEach(layer => {
+            try {
+                let params = layer.getSource().getParams()
+                if (params.LAYERS === 'VUJ:nivel_impacto') {
+                    this.refreshkey += 1;
+                    params.updated = this.refreshkey
+                    layer.getSource().updateParams(params);
+                    layer.getSource().refresh();
                 }
-            })
+            } catch (error) {
+            }
+        })
+        this.vectorSourceNivelImpacto.clear()
+    }
+
+    capasMunicipioChange(): void {
+        setTimeout(() => {
+            this.refreshLayers()
         }, 300)
     }
 
@@ -137,16 +136,11 @@ export class ImpactoComponent implements OnInit {
         });
         this.snap = new ol.interaction.Snap({source: this.vectorLayerNivelImpacto.getSource()});
         setTimeout(() => {
-            console.log("this.impactoMap.instance", this.impactoMap.instance)
             this.impactoMap.instance.addLayer(this.vectorLayerNivelImpacto)
-
-            console.log("this.impactoMap.instance", this.impactoMap.instance)
-            console.log("this.impactoMap.instance.getLayers()", this.impactoMap.instance.getLayers())
         }, 200)
 
         this.nuevoPoligono.on('drawend', (evt) => {
             const coord = evt.feature.getGeometry().getCoordinates()
-            console.log("coord", coord)
             const nuevoPoligono = {
                 "nivel_impacto": 0,
                 "municipio": user.id_municipio,
@@ -167,10 +161,8 @@ export class ImpactoComponent implements OnInit {
                 preConfirm: (val) => {
                     const valorImpacto = parseInt(val)
                     nuevoPoligono.nivel_impacto = valorImpacto
-
                     return this._mapaService.nuevoNivelImpacto(nuevoPoligono).subscribe(
                         response => {
-                            console.log("response", response)
                         }, error => {
                             Swal.showValidationMessage(
                                 `No se guardó el poligono`
@@ -180,27 +172,8 @@ export class ImpactoComponent implements OnInit {
                 },
                 allowOutsideClick: false
             }).then((result) => {
-                console.log("then result", result)
                 if (result.isConfirmed) {
-                    this.vectorSourceNivelImpacto.clear()
-                    let layers = this.impactoMap.instance.getLayers()
-                    console.log("map instance", this.impactoMap.instance)
-                    console.log("map layers", layers)
-                    layers.forEach(layer => {
-                        try {
-                            let params = layer.getSource().getParams()
-                            if (params.LAYERS === 'VUJ:nivel_impacto') {
-                                this.refreshkey += 1;
-                                params.updated = this.refreshkey
-                                console.log("VUJ:nivel_impacto")
-                                console.log("layer params", params)
-                                console.log(layer.getSource())
-                                layer.getSource().updateParams(params);
-                                layer.getSource().refresh();
-                            }
-                        } catch (error) {
-                        }
-                    })
+                    this.refreshLayers()
                     Swal.fire({
                         title: `Polígono guardado con éxito`,
                     })
@@ -218,10 +191,6 @@ export class ImpactoComponent implements OnInit {
 
         this.deleteSelect.on('select', (select) => {
             const id = select.selected[0].c
-            console.log("select.target.getFeatures()", select.target.getFeatures())
-            console.log("id", id)
-            console.log("this.aolInteraction", this.aolInteraction)
-
             if (id) {
                 Swal.fire({
                     title: '¿Está seguro que quiere eliminar este polígono?',
@@ -232,52 +201,24 @@ export class ImpactoComponent implements OnInit {
                     confirmButtonText: `Sí, eliminar`,
                     confirmButtonColor: '#d14529',
                     denyButtonText: 'Cancelar',
-                    denyButtonColor: '#2778c4'
-                }).then((result) => {
-                    /* Read more about isConfirmed, isDenied below */
-                    if (result.isConfirmed) {
-                        console.log("eliminar")
-
+                    denyButtonColor: '#2778c4',
+                    preConfirm: () => {
                         let eliminarPoligono = new Promise((resolve) => {
                             resolve(this._mapaService.eliminarNivelimpacto(id).subscribe())
                         })
-
                         eliminarPoligono.then(() => {
-
                             Swal.fire('Polígono eliminado!', '', 'success').then(() => {
                                 this.deleteSelect.getFeatures().clear()
-                                this.vectorSourceNivelImpacto.clear()
-
-                                let layers = this.impactoMap.instance.getLayers()
-                                console.log("map instance", this.impactoMap.instance)
-                                console.log("map layers", layers)
-                                layers.forEach(layer => {
-                                    try {
-                                        let params = layer.getSource().getParams()
-                                        if (params.LAYERS === 'VUJ:nivel_impacto') {
-                                            this.refreshkey += 1;
-                                            params.updated = this.refreshkey
-                                            console.log("VUJ:nivel_impacto")
-                                            console.log("layer params", params)
-                                            console.log(layer.getSource())
-                                            layer.getSource().updateParams(params);
-                                            layer.getSource().refresh();
-                                        }
-                                    } catch (error) {
-                                    }
-                                })
+                                this.refreshLayers()
                             })
-
                         }).catch(error => {
-                            console.log("eliminar error")
                         })
-
-                    } else if (result.isDenied) {
-                        console.log("cancelar")
+                    },
+                }).then((result) => {
+                    if (result.isDenied) {
                         Swal.fire('Polígono sin cambios', '', 'info').then(() => {
                             this.deleteSelect.getFeatures().clear()
                         })
-
                     }
                 })
             } else {
@@ -286,7 +227,7 @@ export class ImpactoComponent implements OnInit {
         })
 
         this.editarPoligono.on('modifyend', (evt) => {
-            console.log('editarPoligono modifyend', evt)
+            // console.log('editarPoligono modifyend', evt)
         })
 
         this.modifySelect.on('select', (select) => {
@@ -298,7 +239,7 @@ export class ImpactoComponent implements OnInit {
 
             if (select.deselected.length > 0) {
                 select.deselected.forEach(feat => {
-                    console.log("deselected feat", feat)
+                    //console.log("deselected feat", feat)
                     const coord = feat.getGeometry().getCoordinates()
                     const id = feat.c
                     const objFeature = {
@@ -310,9 +251,6 @@ export class ImpactoComponent implements OnInit {
                             "coordinates": coord
                         }
                     }
-                    console.log("id", id)
-                    console.log("coord", coord)
-                    console.log("objFeature", objFeature)
 
                     Swal.fire({
                         title: 'Seleccione nivel de impacto',
@@ -327,10 +265,9 @@ export class ImpactoComponent implements OnInit {
                         preConfirm: (val) => {
                             const valorImpacto = parseInt(val)
                             objFeature.nivel_impacto = valorImpacto
-
                             return this._mapaService.actualizarNivelImpacto(objFeature).subscribe(
                                 response => {
-                                    console.log("response", response)
+                                    // console.log("response actualizarNivelImpacto", response)
                                 }, error => {
                                     Swal.showValidationMessage(
                                         `No se guardó el poligono`
@@ -340,12 +277,8 @@ export class ImpactoComponent implements OnInit {
                         },
                         allowOutsideClick: false
                     }).then((result) => {
-                        console.log("then result", result)
                         if (result.isConfirmed) {
-                            this.vectorSourceNivelImpacto.clear()
                             let layers = this.impactoMap.instance.getLayers()
-                            console.log("map instance", this.impactoMap.instance)
-                            console.log("map layers", layers)
                             layers.forEach(layer => {
                                 try {
                                     let params = layer.getSource().getParams()
@@ -361,6 +294,7 @@ export class ImpactoComponent implements OnInit {
                                 } catch (error) {
                                 }
                             })
+                            this.vectorSourceNivelImpacto.clear()
                             Swal.fire({
                                 title: `Polígono guardado con éxito`,
                             })
@@ -433,12 +367,7 @@ export class ImpactoComponent implements OnInit {
 
     setInteraction(event) {
         const user = this._store.get('usr')
-
         this.aolInteraction = event
-
-        console.log("interaction")
-        console.log(event)
-
         this.nuevoPoligono.setActive(false)
         this.editarPoligono.setActive(false)
 
@@ -447,13 +376,156 @@ export class ImpactoComponent implements OnInit {
         this.impactoMap.instance.removeInteraction(this.editarPoligono)
         this.impactoMap.instance.removeInteraction(this.snap)
 
+        if (event === 'file_upload') {
+            this.aolInteraction = ''
+            Swal.fire({
+                icon: 'info',
+                html: `<div class="info-impacto">
+                    <p>La función de subir permite subir datos vectoriales de los niveles de impacto.</p>
+                    <p>Los datos a subir deben estar en formato <a href="https://geojson.org" target="_blank">GeoJSON</a> con el sistema de coordenadas de referencia (CRS) <a href="https://epsg.io/4326" target="_blank">EPSG:4326</a>.</p>
+                    <p>La capa requiere ser de geometría de tipo Polígono, ningún otro tipo de geometría está permitido.</p>
+                    <p>Es recomendable que la capa tenga un campo en sus atributos con el nombre de campo \'nivel_impacto\' con valores númericos en el rango [1, 5], los cuales cooresponden a los valores:</p>
+                    <ol>
+                    <li>Mínimo</li>
+                    <li>Bajo</li>
+                    <li>Medio</li>
+                    <li>Alto</li>
+                    <li>Máximo</li>
+                    </ol>
+                    <p>Cualquier otro valor será ignorado, y cualquier otra columna también.</p>
+                    <p>Si su capa no cuenta con los valores o no están de acuerdo al criterio descrito arriba, puede aún actualizar los valores de los poligonos con la herramienta editar, pero debe hacerlo de uno a la vez.</p>
+                    </div>`,
+                showCancelButton: true,
+                cancelButtonText: 'Cancelar',
+                confirmButtonText: 'Continuar',
+                allowOutsideClick: false,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        showCancelButton: true,
+                        cancelButtonText: 'Cancelar',
+                        confirmButtonText: 'Subir archivo',
+                        allowOutsideClick: false,
+                        title: 'Subir Capa GeoJSON',
+                        html: 'Seleccione el archivo a subir.',
+                        input: 'file',
+                        inputAttributes: {
+                            name: "upload[]",
+                            id: "fileToUpload",
+                            accept: 'application/geojson, application/json',
+                        },
+
+                        preConfirm: (file) => {
+                            if (file) {
+                                const reader = new FileReader;
+                                reader.onloadend = (e) => {
+                                    try {
+                                        const fileJSON = JSON.parse(<string>e.target.result)
+                                        if (fileJSON.type && fileJSON.type === 'FeatureCollection') {
+
+                                            if (fileJSON.crs && fileJSON.features && fileJSON.name && fileJSON.type &&
+                                                fileJSON.features.length > 0 && fileJSON.type === 'FeatureCollection' &&
+                                                fileJSON.crs.properties.name === 'urn:ogc:def:crs:OGC:1.3:CRS84') {
+                                            } else {
+                                                Swal.fire({
+                                                    icon: 'error',
+                                                    text: 'El archivo seleccionado no es válido'
+                                                })
+                                            }
+
+                                        } else {
+                                            Swal.fire({
+                                                icon: 'error',
+                                                text: 'El archivo seleccionado no es válido'
+                                            })
+                                        }
+                                        let correctos = []
+                                        let errores = []
+                                        let c = 0
+                                        fileJSON.features.forEach(feat => {
+                                            console.log("feat", feat)
+                                            c++
+                                            if (feat.geometry.type === 'Polygon') {
+                                                const nuevoPoligono = {
+                                                    "nivel_impacto": feat.properties.nivel_impacto || 1,
+                                                    "municipio": user.id_municipio,
+                                                    "geom": {
+                                                        "type": "Polygon",
+                                                        "coordinates": feat.geometry.coordinates
+                                                    }
+                                                }
+                                                this._mapaService.nuevoNivelImpacto(nuevoPoligono).subscribe(
+                                                    response => {
+                                                        correctos.push(response)
+                                                        if (fileJSON.features.length === c) {
+                                                            if (correctos.length > 0) {
+                                                                Swal.fire({
+                                                                    icon: 'success',
+                                                                    text: `${correctos.length} elementos agregados correctamente.`,
+                                                                }).then(() => {
+                                                                    if (errores.length > 0) {
+                                                                        Swal.fire({
+                                                                            icon: 'error',
+                                                                            text: `${correctos.length} elementos con errores no pudieron ser agregados.`,
+                                                                        })
+                                                                    }
+                                                                }).then(() => {
+                                                                    this.refreshLayers()
+
+                                                                })
+                                                            } else {
+                                                                if (errores.length > 0) {
+                                                                    Swal.fire({
+                                                                        icon: 'error',
+                                                                        text: `${correctos.length} elementos con errores no pudieron ser agregados.`,
+                                                                    })
+                                                                }
+                                                            }
+                                                        }
+                                                    }, error => {
+                                                        errores.push(error)
+                                                    }
+                                                )
+                                            } else {
+                                                errores.push('Geometría no es de tipo polígono')
+                                            }
+                                        })
+                                    } catch (error) {
+                                        Swal.fire({
+                                            icon: 'error',
+                                            text: `Error: ${error}`
+                                        })
+                                    }
+                                }
+                                reader.onerror = (e) => {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        text: `$Error: {e}`,
+                                    })
+                                };
+                                reader.readAsBinaryString(file);
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    text: 'No se seleccionó ningún archivo'
+                                })
+                            }
+                        },
+                    })
+                }
+            })
+        }
+
+        if (event === 'refresh') {
+            this.refreshLayers()
+            this.aolInteraction = ''
+        }
+
         if (event === 'eliminar') {
-            console.log("set interaction eliminar")
             this.impactoMap.instance.addInteraction(this.deleteSelect)
         }
 
         if (event === 'agregar') {
-            console.log("set interaction agregar")
             this.editarPoligono.setActive(false)
             this.nuevoPoligono.setActive(true)
             this.impactoMap.instance.addInteraction(this.nuevoPoligono)
@@ -461,7 +533,6 @@ export class ImpactoComponent implements OnInit {
         }
 
         if (event === 'editar') {
-            console.log("set interaction editar")
             this.nuevoPoligono.setActive(false)
             this.editarPoligono.setActive(true)
             this.impactoMap.instance.addInteraction(this.modifySelect)
@@ -471,11 +542,9 @@ export class ImpactoComponent implements OnInit {
     }
 
     dataTableKeyValue(data) {
-        /* const datos = Object.entries(data).map(val => {
+        return Object.entries(data).map(val => {
             return {clave: val[0], valor: String(val[1])}
         })
-        return datos */
-        return Object.entries(data).map(val => {return {clave: val[0], valor: String(val[1])}})
     }
 
     quitarPopupInfo(): void {
@@ -498,7 +567,7 @@ export class ImpactoComponent implements OnInit {
             opacity: 1,
             projection: "EPSG:4326",
             type: "wms",
-            url: "https://api-visorurbano.jalisco.gob.mx/geoserver/wms",
+            url: this.geoserver_url + "/wms",
             value: "nivel_impacto",
             version: "1.3.0",
             visible: true
@@ -529,7 +598,6 @@ export class ImpactoComponent implements OnInit {
                 municipio.geometry.coordinates[0].forEach(val => {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
-                console.log("this.municipioCoords", this.municipioCoords)
                 const extent = this.impactoFeaturesMunicipio.instance.O.geometry.getExtent();
                 setTimeout(() => {
                     this.impactoView.instance.fit(extent, {duration: 200});
@@ -537,7 +605,6 @@ export class ImpactoComponent implements OnInit {
             },
             (error) => {
                 this.isLoading = false;
-                // console.log(error);
             }
         )
         this.getCapasMunicipio();

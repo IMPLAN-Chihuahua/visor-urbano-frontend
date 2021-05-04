@@ -22,6 +22,7 @@ export class CapasMunicipioDialogComponent implements OnInit {
     public dialogTitle: string;
 
     formTipoWMS: boolean = false;
+    wmsURLOK = false;
     wmsLayers: any[] = [];
     wmsFormats: string[] = [];
     wmsLayerProjections: string[] = [];
@@ -49,8 +50,16 @@ export class CapasMunicipioDialogComponent implements OnInit {
         this.capaForm = this.createCapaForm('xyz');
     }
 
+    wmsImageFormats() {
+        const formatosSoportados = ['image/png', 'image/gif', 'image/gif;subtype=animated', 'image/png8',
+            'image/png; mode=8bit', 'image/svg', 'image/svg xml', 'image/svg+xml', 'image/vnd.jpeg-png',
+            'image/vnd.jpeg-png8']
+        return this.wmsFormats.filter(val => formatosSoportados.includes(val))
+    }
+
     layerChanged(idx) {
         if (this.capaForm.value.type === 'wms') {
+            console.log("this.wmsLayers[idx]", this.wmsLayers[idx])
             if (this.capaForm.value.version === '1.1.1') {
                 this.wmsLayerProjections = this.wmsLayers[idx].SRS
             }
@@ -74,33 +83,46 @@ export class CapasMunicipioDialogComponent implements OnInit {
     urlChanged(e) {
         if (this.capaForm.value.url) {
             let url = this.capaForm.value.url
+
             if (this.capaForm.value.type === 'wms') {
 
                 const regex = new RegExp('https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)');
 
-                if (this.capaForm.value.url.match(regex) && (url.endsWith('wms61') || url.endsWith('wms61?') || url.endsWith('wms') || url.endsWith('ows') || url.endsWith('wms?') || url.endsWith('ows?'))) {
-                    if (!url.endsWith('?')) {
+                // if (this.capaForm.value.url.match(regex) && (url.endsWith('wms61') || url.endsWith('wms61?') || url.endsWith('wms') || url.endsWith('ows') || url.endsWith('wms?') || url.endsWith('ows?'))) {
+                if (this.capaForm.value.url.match(regex) && this.capaForm.value.url.length > 20) {
+                    if (!url.endsWith('?') && !url.endsWith('/')) {
                         url = url + '?'
                     }
-
                     let jsonRoot;
-
                     this.capaForm.value.version === '1.3.0' ? jsonRoot = 'WMS_Capabilities' : jsonRoot = 'WMT_MS_Capabilities'
-
                     const wmsURl = url + `service=wms&version=${this.capaForm.value.version}&request=GetCapabilities`
-
                     this._mapaService.getWMSCapabilities(wmsURl).subscribe(response => {
+                        // console.log("response", response)
                         const xml2jsparser = new xml2js.Parser();
                         xml2jsparser.parseStringPromise(response).then(result => {
+                            if (result[jsonRoot].Service && result[jsonRoot].Service.length > 0) {
+                                if (result[jsonRoot].Service[0].Name[0].toUpperCase().includes('WMS')) {
+                                    console.log("WMS OK")
+                                    this.wmsURLOK = true
+
+                                } else {
+                                    console.log("WMS MAL")
+                                    this.wmsURLOK = false
+                                }
+                            }
                             this.wmsLayers = result[jsonRoot].Capability[0].Layer[0].Layer
                             this.wmsFormats = result[jsonRoot].Capability[0].Request[0].GetMap[0].Format
-                        }).catch(function (err) {
+                            console.log("this.wmsFormats", this.wmsFormats)
+                            console.log("result", result)
+                        }).catch(function (error) {
                             // Failed err
                             this.wmsLayers = []
                             this.wmsFormats = []
                             this.wmsProjections = []
                             this.selectedLayer = {}
+                            //console.log("error", error)
                         });
+                    }, error => {
                     })
                 } else {
                     this.wmsLayers = []

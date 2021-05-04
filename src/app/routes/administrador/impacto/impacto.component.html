@@ -53,7 +53,7 @@
                 <aol-interaction-default></aol-interaction-default>
 
                 <aol-layer-tile>
-                    <aol-source-tilewms [url]="'https://api-visorurbano.jalisco.gob.mx/geoserver/gwc/service/wms'"
+                    <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'"
                                         [attributions]="'Gobierno de Jalisco'"
                                         [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
                     </aol-source-tilewms>

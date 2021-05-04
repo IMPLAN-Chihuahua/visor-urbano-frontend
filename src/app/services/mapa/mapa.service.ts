@@ -11,11 +11,6 @@ import {map} from 'rxjs/operators';
     providedIn: 'root'
 })
 export class MapaService {
-    municipioActual: {
-        id: string,
-        nombre: string,
-    };
-
     constructor(private httpClient: HttpClient) {
     }
 
@@ -60,47 +55,46 @@ export class MapaService {
     guardarRegistroTramite(data) {
         return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/`,
             data,
-            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+            {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}});
     }
 
     nuevoNivelImpacto(data) {
         return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto/`,
             data,
-            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+            {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}});
     }
 
     actualizarNivelImpacto(data) {
         return this.httpClient.put<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto/${data.id}/`,
             data,
-            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+            {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}});
     }
 
     agregarCapaMunicipio(data) {
         return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/`,
             data,
-            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+            {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}});
     }
 
     getWMSCapabilities(url) {
         // @ts-ignore
         return this.httpClient.get<any>(url,{responseType: 'text'})
-        //return this.httpClient.get<any>(url)
     }
 
     actualizarCapaMunicipio(data) {
         return this.httpClient.put<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/${data.id}/`,
             data,
-            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+            {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}});
     }
 
     eliminarNivelimpacto(id) {
         return this.httpClient.delete<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto/${id}/`,
-            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}})
+            {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}})
     }
 
     eliminarCapaMunicipio(id) {
         return this.httpClient.delete<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/capas-mapa/${id}/`,
-            {headers: {'Authorization': 'Token 928494f701d9f36e8ff16ce15fd05c27967e8736'}});
+            {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}});
     }
 
     consultaRequisitos(data) {

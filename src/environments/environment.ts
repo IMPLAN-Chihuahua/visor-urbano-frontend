@@ -5,10 +5,11 @@
 export const environment = {
     production: false,
     hmr       : false,
-    SERVER_ORIGIN: 'http://localhost:8000/',
-    SERVER_ORIGIN_GEO_SERVER: 'https://api-visorurbano.jalisco.gob.mx/geoserver',
+    SERVER_ORIGIN: 'https://api-visorurbano.jalisco.gob.mx/',
+    SERVER_ORIGIN_GEO_SERVER: 'https://geoserver.iux.com.mx/geoserver',
     SERVER_ORIGIN_MAPA_JALISCO: 'https://mapa.jalisco.gob.mx',
-    SERVER_ORIGIN_DJANGO: 'https://api-visorurbano.jalisco.gob.mx/mapa',
+    SERVER_ORIGIN_DJANGO: 'https://django.iux.com.mx',
+    DJANGO_AUTH_TOKEN: '4dba3c236289cfd7b1bc3da399b56b66fc5efdb8'
 };
 
 /*
