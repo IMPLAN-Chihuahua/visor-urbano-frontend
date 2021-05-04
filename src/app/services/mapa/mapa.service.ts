@@ -79,7 +79,6 @@ export class MapaService {
     getWMSCapabilities(url) {
         // @ts-ignore
         return this.httpClient.get<any>(url,{responseType: 'text'})
-        //return this.httpClient.get<any>(url)
     }
 
     actualizarCapaMunicipio(data) {

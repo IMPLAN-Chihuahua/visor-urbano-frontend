@@ -20,6 +20,14 @@
                     </mat-select>
                 </mat-form-field>
             </div>
+            <div *ngIf="this.capaForm.value.type === 'xyz'" fxLayout="row" fxLayoutAlign="start start">
+                <mat-form-field appearance="outline" fxFlex>
+                    <mat-label>versión</mat-label>
+                    <mat-select name="version" formControlName="version" required [disabled]="true">
+                        <mat-option value="1.1.1">1.0</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
             <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>versión</mat-label>
@@ -81,7 +89,7 @@
             <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Capa</mat-label>
-                    <mat-select name="layers" formControlName="layers" required>
+                    <mat-select name="layers" formControlName="layers" required [disabled]="!wmsURLOK">
                         <mat-option *ngFor="let capa of this.wmsLayers; let idx=index" [value]="capa.Name[0]" (onSelectionChange)="layerChanged(idx)">
                             {{capa.Title[0]}}
                         </mat-option>
@@ -91,8 +99,8 @@
             <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Formato</mat-label>
-                    <mat-select name="format" formControlName="format" required>
-                        <mat-option *ngFor="let formato of this.wmsFormats" [value]="formato">
+                    <mat-select name="format" formControlName="format" required [disabled]="!wmsURLOK">
+                        <mat-option *ngFor="let formato of this.wmsImageFormats()" [value]="formato">
                             {{formato}}
                         </mat-option>
                     </mat-select>
@@ -101,7 +109,7 @@
             <div *ngIf="this.capaForm.value.type === 'wms'" fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Proyección</mat-label>
-                    <mat-select name="projection" formControlName="projection" required>
+                    <mat-select name="projection" formControlName="projection" required [disabled]="!wmsURLOK">
                         <mat-option *ngFor="let proyeccion of this.wmsLayerProjections" [value]="proyeccion">
                             {{proyeccion}}
                         </mat-option>
