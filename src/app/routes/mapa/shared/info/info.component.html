@@ -149,6 +149,19 @@
                     </mat-error>
                 </div>
             </div>
+            <div class="input-b mt-8" >
+                <mat-form-field appearance="outline" style="width: 100%; font-size: 12px;">
+                    <mat-label>Venta de alcohol</mat-label>
+                    <mat-select required formControlName="alcohol" [value]="'0'">
+                      <mat-option value="0" selected>NO INCLUIR</mat-option>
+                      <mat-option value="1">BEBIDAS DE BAJA GRADUACIÓN CERRADA</mat-option>
+                      <mat-option value="2">BEBIDAS DE BAJA GRADUACIÓN ABIERTA</mat-option>
+                      <mat-option value="3">BEBIDAS DE ALTA GRADUACIÓN CERRADA</mat-option>
+                      <mat-option value="4">BEBIDAS DE ALTA GRADUACIÓN ABIERTA</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+            </div>
+            
         </form>
         <mat-divider style="color: green; margin: 20px"></mat-divider>
 
@@ -191,7 +204,7 @@
                     </div>
 
                     <div *ngSwitchCase="d.type=='select'">
-                        <mat-form-field appearance="outline" *ngIf="d.requerido==1">
+                        <mat-form-field appearance="outline" *ngIf="d.requerido==1" style="width: 100%; font-size: 12px;">
                             <mat-label>{{d.description}}</mat-label>
                             <mat-select placeholder="{{d.description}}" [(ngModel)]="datosDinamicosActual[d.name].value" [name]="d.name">
                                 <mat-option *ngFor="let item of d.opciones.split('|'); let i = index" [value]="d.opciones_desc.split('|')[i]">

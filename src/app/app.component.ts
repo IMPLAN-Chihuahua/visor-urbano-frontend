@@ -20,6 +20,9 @@ import { navigationVentanilla } from 'app/navigation/navigationVentanilla';
 import { navigationUser } from 'app/navigation/navigationUser';
 import { navigationTec } from 'app/navigation/navigationTec';
 import { TokenService } from './core/authentication/token.service';
+import { Router, NavigationEnd } from '@angular/router'; 
+
+declare let ga: Function;
 
 @Component({
     selector   : 'app',
@@ -55,9 +58,16 @@ export class AppComponent implements OnInit, OnDestroy
         private _fuseTranslationLoaderService: FuseTranslationLoaderService,
         private _translateService: TranslateService,
         private _platform: Platform,
-        private _token: TokenService
+        private _token: TokenService,
+        public router: Router
     )
     {
+        this.router.events.subscribe(event => {
+            if (event instanceof NavigationEnd) {
+              ga('set', 'page_title', event.urlAfterRedirects);
+              ga('send', 'pageview');
+            }
+          });
         // Get default navigation
        // this.navigation = navigationUser;
         switch (this._token.get<any>().role) {
