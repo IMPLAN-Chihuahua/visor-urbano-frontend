@@ -5,7 +5,7 @@ import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from '../../../../services/administrador/requisitos/requisitos.service';
 import { RequisitosDialogComponent } from '../requisitos-dialog/requisitos-dialog.component';
-
+import { SettingsService } from '@core/settings.service';
 @Component({
   selector: 'app-requisitos-list',
   templateUrl: './requisitos-list.component.html',
@@ -16,7 +16,7 @@ export class RequisitosListComponent implements OnInit {
   columns: MtxGridColumn[] = [];
   filter = new FormControl('');  
 
-  updateUser = false;
+  myUser ;
   list = [];
   total = 0;
   isLoading = true;
@@ -30,8 +30,11 @@ export class RequisitosListComponent implements OnInit {
   dialogRef;
   constructor(
     private _matDialog: MatDialog,
-    private _requisitos: RequisitosService
-  ) { }
+    private _requisitos: RequisitosService,
+    private _sett: SettingsService
+  ) {
+    this.myUser = this._sett.user;
+   }
 
 
   ngOnInit(): void {
