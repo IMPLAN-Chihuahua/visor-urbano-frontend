@@ -49,6 +49,14 @@ export const navigation: FuseNavigation[] = [
                 typeIcon : 'custom',
             },
             {
+                id       : 'historico_visor',
+                title    : 'Licencias Emitidas',
+                type     : 'item',
+                url      : '/licencias-emitidas',
+                icon     : 'history',
+                typeIcon : '',
+            },
+            {
                 id       : 'historico',
                 title    : 'Historico Licencia',
                 type     : 'item',

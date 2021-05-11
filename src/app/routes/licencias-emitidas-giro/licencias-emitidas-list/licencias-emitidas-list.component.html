@@ -1,0 +1,64 @@
+<div id="tramite" class="page-layout simple fullwidth">
+    <!-- HEADER -->
+    <div class="header fuse-visor-50 p-24 h-120" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
+        fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+               
+                <span class="secondary-text">historico</span>
+            </div>
+            <div class="h2 mt-16">
+                Licencias emitidas Visor Urbano</div>
+        </div>
+        
+    </div>
+   
+    <!-- / HEADER -->
+    <!-- CONTENT -->
+    <div class="content p-24">
+        <form name="buscarUsuarioForm" style="margin-bottom: -40px;margin-left: 29px;" >
+            <div class="example-header">
+                <mat-form-field>
+                <input matInput placeholder="Buscar licencia" (keyup)="getData()" type="email" [formControl]="filter">
+                </mat-form-field>
+                <!-- <button mat-raised-button color="accent"  class="submit-button" >
+                    Buscar
+                </button> -->
+            </div>
+    </form>
+        <div class="m-28" fxLayout="row" fxLayoutAlign="center center" >
+                        <mtx-grid [data]="list" 
+                        noResultText="Sin datos"
+                        [columns]="columns" 
+                        [length]="total" 
+                        [loading]="isLoading" 
+                        [pageOnFront]="false"
+                        (page)="getNextPage($event)" 
+                        [pageIndex]="query.page" 
+                        [pageSizeOptions]="[10]"
+                        pageSize="10">
+                        </mtx-grid>
+        </div>
+        
+    </div>
+    <!-- / CONTENT -->
+</div>
+
+<ng-template #statusTplPago let-row let-index="index" let-col="colDef">
+    <section class="example-section">
+        <mat-slide-toggle>
+          Slide me!
+        </mat-slide-toggle>
+      </section>
+</ng-template>
+<ng-template #statusTpl let-row let-index="index" let-col="colDef">
+    <button mat-icon-button color="primary" routerLink="/tramites/detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
+        <mat-icon>visibility</mat-icon>
+    </button>
+    <a mat-icon-button color="accent" target="_blank" href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}"  matTooltip="Ver licencia">
+        <mat-icon>picture_as_pdf</mat-icon>
+    </a>
+    <button mat-icon-button color="warn" routerLink="/tramites/detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
+        <mat-icon>delete</mat-icon>
+    </button>
+</ng-template>

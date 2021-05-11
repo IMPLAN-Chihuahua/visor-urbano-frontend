@@ -60,8 +60,31 @@ export class EmitirLicenciaComponent implements OnInit {
 
   generarLicencia(){
     if(this.generarForm.valid){
-      Swal.showLoading();
-      this._emitir.generar(this.row.folio, this.generarForm.value).subscribe((r: any) => {
+      if(this.type==2){
+        Swal.fire({
+          icon:'question',
+          title: '¿Estás seguro de emitir la licencia?',
+          showCancelButton: true,
+          confirmButtonText: `Emitir`,
+          cancelButtonText: `Cancelar`
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.showLoading();
+            this.generate();
+          } 
+        })
+      }else{
+        this.generate();
+      }
+      
+    }
+    console.log(this.generarForm.valid);
+    console.log(this.generarForm.value);
+  }
+
+  generate(){
+    Swal.showLoading();
+      this._emitir.generar(this.row.folio, this.generarForm.value,this.type).subscribe((r: any) => {
         this.error = '';
   
         Swal.close();
@@ -71,7 +94,7 @@ export class EmitirLicenciaComponent implements OnInit {
           icon: 'success',
           confirmButtonText: 'Ok'
         });
-        console.log(r);
+        window.open(`${r.data}`, '_blank');
         this.matDialogRef.close({ status: true });
   
         console.log(r);
@@ -87,11 +110,7 @@ export class EmitirLicenciaComponent implements OnInit {
         // this.error = e.error.error;
         // console.error(e.error.error);
       });
-    }
-    console.log(this.generarForm.valid);
-    console.log(this.generarForm.value);
   }
-
   emitirLicencia() {
     if (this.licencia == '') {
       this.error = 'Adjuntar licencia';
