@@ -9,6 +9,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { ResumenService } from 'app/services/tramite/resumen.service';
 import { environment } from '@env/environment';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
+import { TokenService } from '@core/authentication/token.service';
 @Component({
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
@@ -16,47 +17,48 @@ import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 })
 
 export class TramiteComponent implements OnInit {
- 
+
   @ViewChild('img') imagen;
-  progress: number     = 0;
-  mostrarbar: string   = null;
-  env                  = environment.SERVER_ORIGIN;
-  filterForm:            FormGroup;
-  filterForm_step2:      FormGroup;
-  filterForm_step3:      FormGroup;
-  filterForm_step4:      FormGroup;
-  step_actual          = null;
-  step1_visible        = false;
-  step2_visible        = false;
-  step3_visible        = false;
-  step4_visible        = false;
-  loading              = true;
-  step1_completed      = false;
-  step2_completed      = false;
-  step3_completed      = false;
-  step4_completed      = false;
-  isExpanded1          = true;
-  isExpanded2          = false;
-  isExpanded3          = false;
-  isExpanded4          = false;
-  formCompleted        = false;
-  step1_propietarios   = false;
-  folio                = '';
-  filterFields         : any[];
-  camposDinamicos      : [];
-  camposFijos      : [];
-  camposData           = [];
-  submitted            = false;
-  imageContainer       = [];
-  imageChangedEvent:any= {};
-  croppedImage: any    = {};
-  campos: string[]     = [];
+  progress: number = 0;
+  mostrarbar: string = null;
+  env = environment.SERVER_ORIGIN;
+  filterForm: FormGroup;
+  filterForm_step2: FormGroup;
+  filterForm_step3: FormGroup;
+  filterForm_step4: FormGroup;
+  step_actual = null;
+  step1_visible = false;
+  step2_visible = false;
+  step3_visible = false;
+  step4_visible = false;
+  loading = true;
+  step1_completed = false;
+  step2_completed = false;
+  step3_completed = false;
+  step4_completed = false;
+  isExpanded1 = true;
+  isExpanded2 = false;
+  isExpanded3 = false;
+  isExpanded4 = false;
+  formCompleted = false;
+  step1_propietarios = false;
+  folio = '';
+  filterFields: any[];
+  camposDinamicos: [];
+  camposFijos: [];
+  camposData = [];
+  submitted = false;
+  imageContainer = [];
+  imageChangedEvent: any = {};
+  croppedImage: any = {};
+  campos: string[] = [];
   camposFile: string[] = [];
   camposLabel = [];
   camposLabel2 = [];
   camposLabel3 = [];
   camposLabel4 = [];
   mensaje = '';
+  role = 0;
   constructor(private HttpClient: HttpClient,
     private fb: FormBuilder,
     private fb4: FormBuilder,
@@ -65,7 +67,8 @@ export class TramiteComponent implements OnInit {
     private route2: Router,
     private _resumenService: ResumenService,
     private activatedRoute: ActivatedRoute,
-    private splash: FuseSplashScreenService) {
+    private splash: FuseSplashScreenService,
+    private _token: TokenService) {
     this.filterForm_step2 = this.fb.group({
       test: [null]
     });
@@ -80,33 +83,33 @@ export class TramiteComponent implements OnInit {
     });
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-      
-        
-        this.camposFijos     = res[1][0].data;
-        this.camposDinamicos = JSON.parse(JSON.stringify( res[0].data.concat(this.camposFijos)));
+        this.camposFijos = res[1][0].data;
+        this.camposDinamicos = JSON.parse(JSON.stringify(res[0].data.concat(this.camposFijos)));
         res[0].data.forEach(element => {
           if (element.step == 1) {
-            this.step1_visible   = true;
+            this.step1_visible = true;
             //this.step1_completed = false;
           }
           if (element.step == 2) {
-            this.step2_visible   = true;
+            this.step2_visible = true;
             //this.step2_completed = false;
           }
           if (element.step == 3) {
-            this.step3_visible   = true;
+            this.step3_visible = true;
             //this.step3_completed = false;
           }
           if (element.step == 4) {
-            this.step4_visible   = true;
-           // this.step4_completed = false;
+            this.step4_visible = true;
+            // this.step4_completed = false;
           }
         });
-        this.folio            = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-        this.filterForm       = this.generateFilterForm(1);
+        this.folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+        this.filterForm = this.generateFilterForm(1);
         this.filterForm_step2 = this.generateFilterForm(2);
         this.filterForm_step4 = this.generateFilterForm(4);
         this.filterForm_step3 = this.generateFilterForm(3);
+        this.role = _token.get().role;
+        console.log(this.role);
         this.getInfoConsultaRequisitos();
       },
       error => {
@@ -134,7 +137,7 @@ export class TramiteComponent implements OnInit {
   */
   fileChangeEvent(event, keyName): void {
     var numero_files = event.target.files.length;
-    this.submitted   = false;
+    this.submitted = false;
     for (var i = 0; i < numero_files; i++) {
       if (event.target.files[i].size > 5242880) {
         Swal.fire({
@@ -170,13 +173,13 @@ export class TramiteComponent implements OnInit {
           case HttpEventType.ResponseHeader:
             break;
           case HttpEventType.UploadProgress:
-            this.progress   = Math.round(event.loaded * 1000 / event.total);
+            this.progress = Math.round(event.loaded * 1000 / event.total);
             this.mostrarbar = argument;
             break;
           case HttpEventType.Response:
 
             setTimeout(() => {
-              this.progress   = 0;
+              this.progress = 0;
               this.mostrarbar = null;
             }, 1500);
         }
@@ -240,10 +243,10 @@ export class TramiteComponent implements OnInit {
     return formData;
   }
 
-  
-  getErrosForm(form,camposLabel){
+
+  getErrosForm(form, camposLabel) {
     this.mensaje = '';
-  
+
     if (typeof form['anexo_1'] !== 'undefined') {
       form['anexo_1'].status = "VALID";
     }
@@ -256,91 +259,94 @@ export class TramiteComponent implements OnInit {
     if (typeof form['anexo_4'] !== 'undefined') {
       form['anexo_4'].status = "VALID";
     }
-   
- 
+
     for (let property1 in form) {
-     
-      if(form[property1].status != 'DISABLED'){
-          if(!form[property1].valid){
-            if(form[property1].errors.required != undefined){
-              this.mensaje = this.mensaje +'<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo '+''+ camposLabel[property1] + ' es requerido</li>';
-            }else{
-              if(form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined  ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' no cumple con la longitud legal</li>';
-              }
-              if(form[property1].errors.email != undefined   ){
-                this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' no es valido</li>';
-              }
-              if(form[property1].errors.pattern != undefined ){
-                  this.mensaje = this.mensaje +'<li>El Campo '+''+ camposLabel[property1] + ' contiene caracteres invalidos</li>';
-              }
-             
+      if (form[property1].status != 'DISABLED') {
+       
+        if (!form[property1].valid) {
+          if (form[property1].errors.required != undefined) {
+            this.mensaje = this.mensaje + '<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo ' + '' + camposLabel[property1] + ' es requerido</li>';
+          } else {
+            if (form[property1].errors.minlength != undefined || form[property1].errors.maxlength != undefined) {
+              this.mensaje = this.mensaje + '<li>El Campo ' + '' + camposLabel[property1] + ' no cumple con la longitud legal</li>';
             }
+            if (form[property1].errors.email != undefined) {
+              this.mensaje = this.mensaje + '<li>El Campo ' + '' + camposLabel[property1] + ' no es valido</li>';
+            }
+            if (form[property1].errors.pattern != undefined) {
+              this.mensaje = this.mensaje + '<li>El Campo ' + '' + camposLabel[property1] + ' contiene caracteres invalidos</li>';
+            }
+
           }
         }
-      }   
+      }
+    }
   }
 
 
   validador(formulario) {
-    const propOwn         = Object.getOwnPropertyNames(formulario.value);
-    let valido            = formulario.valid;
+    const propOwn = Object.getOwnPropertyNames(formulario.value);
+    let valido = formulario.valid;
     let contadorInvalidos = 0;
     if (!valido) {
       for (var prop in formulario.value) {
-        if (formulario.value[prop] == '' &&  formulario.value[prop] == 'VALID') {
-        }else{
-          if(formulario.controls[prop].status != 'VALID'){
+        if (formulario.value[prop] == '' && formulario.value[prop] == 'VALID') {
+        } else {
+          if (formulario.controls[prop].status != 'VALID') {
             contadorInvalidos++;
           }
         }
       }
     }
-    if(contadorInvalidos == 0){
-      valido   = true;
-    }else{
-      valido   = false;
+    if (contadorInvalidos == 0) {
+      valido = true;
+    } else {
+      valido = false;
     }
-    
+
     return valido;
   }
   Submit(step, event): void {
     this.splash.show();
     event.preventDefault();
     var filter_form = null;
-    var valido      = false
-    if (step == 1) { 
-      filter_form   = this.filterForm.value;
-      valido        =  this.filterForm.valid;
-      this.getErrosForm(this.filterForm.controls,this.camposLabel);
+    var valido = false
+    if (step == 1) {
+      filter_form = this.filterForm.value;
+      valido = this.filterForm.valid;
+      this.getErrosForm(this.filterForm.controls, this.camposLabel);
       valido = this.validador(this.filterForm);
       this.step_actual = 1;
     }
     if (step == 2) {
-      filter_form      = this.filterForm_step2.value;
-      this.getErrosForm(this.filterForm_step2.controls,this.camposLabel2);
-      valido           = this.validador(this.filterForm_step2);
+      filter_form = this.filterForm_step2.value;
+      this.getErrosForm(this.filterForm_step2.controls, this.camposLabel2);
+      valido = this.validador(this.filterForm_step2);
       this.step_actual = 2;
     }
     if (step == 3) {
-      filter_form      = this.filterForm_step3.value;
+      filter_form = this.filterForm_step3.value;
       let contadorInvalidos = 0;
-      this.getErrosForm(this.filterForm_step3.controls,this.camposLabel3);
-      valido           = this.validador(this.filterForm_step3);
+      this.getErrosForm(this.filterForm_step3.controls, this.camposLabel3);
+      valido = this.validador(this.filterForm_step3);
       this.step_actual = 3;
     }
     if (step == 4) {
-      filter_form      = this.filterForm_step4.value;
-      this.getErrosForm(this.filterForm_step4.controls,this.camposLabel4);
+      filter_form = this.filterForm_step4.value;
+      this.getErrosForm(this.filterForm_step4.controls, this.camposLabel4);
       valido = this.validador(this.filterForm_step4);
       this.step_actual = 4;
+      if (this._token.get().role == 4) {
+        valido = true;
+      }
     }
     this.submitted = true;
-   
+
+    
     if (valido) {
 
       this.validateAll(filter_form).then((arrayValidated) => {
-        var json_arr   = JSON.stringify(arrayValidated);
+        var json_arr = JSON.stringify(arrayValidated);
         const formData = new FormData();
         this._campoDinamico.uploadData(this.getFormData(arrayValidated)).pipe()
           .subscribe(
@@ -374,7 +380,7 @@ export class TramiteComponent implements OnInit {
       this.splash.hide();
       Swal.fire({
         title: 'Ups!',
-        html:'<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">'+this.mensaje+'</ul>',
+        html: '<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">' + this.mensaje + '</ul>',
         icon: 'warning',
         confirmButtonText: 'Ok'
       });
@@ -392,9 +398,9 @@ export class TramiteComponent implements OnInit {
           delete allValues[key];
         }
 
-        if (Object.keys(allValues).length >0) {
+        if (Object.keys(allValues).length > 0) {
           resolve(allValues)
-        }else{
+        } else {
           resolve(true)
         }
       });
@@ -407,65 +413,81 @@ export class TramiteComponent implements OnInit {
     } else {
       baseForm = this.fb.group({});
     }
-  
+
     this.camposDinamicos.forEach((field: any) => {
       var disabled = false;
-    if(step == 2) {
+      if (step == 2) {
         this.camposLabel2[field.name] = field.description;
-    }
-    if(step == 3) {
+      }
+      if (step == 3) {
         this.camposLabel3[field.name] = field.description;
-    }
-    if(step == 4) {
-      this.camposLabel4[field.name]   = field.description;
-    }
-    if(step == 1) {
-      this.camposLabel[field.name]    = field.description;
-    }
-     
+      }
+      if (step == 4) {
+        this.camposLabel4[field.name] = field.description;
+      }
+      if (step == 1) {
+        this.camposLabel[field.name] = field.description;
+      }
+
       if (step == field.step) {
+      
         if (field.tipo_tramite == "consulta" || field.tipo_tramite == "consulta_requisitos") {
           disabled = true;
         } else {
           disabled = false;
         }
-        if (field.type == "file" ||  field.type == "multifile") {
+        if (field.type == "file" || field.type == "multifile") {
           if (field.value == null) {
-            if(field.name != 'anexo_1' || field.name != 'anexo_2' ||  field.name != 'anexo_3' || field.name != 'anexo_4'   ){
-              baseForm.addControl(field.name, new FormControl('', [Validators.required]));
-            }else{
+            if (field.name != 'anexo_1' || field.name != 'anexo_2' || field.name != 'anexo_3' || field.name != 'anexo_4') {
+              if (this._token.get().role == 4) {
+                baseForm.addControl(field.name, new FormControl(''));
+              } else {
+                baseForm.addControl(field.name, new FormControl('', [Validators.required]));
+              }
+            } else {
               baseForm.addControl(field.name, new FormControl('', null));
             }
           } else {
             baseForm.addControl(field.name, new FormControl('', null));
           }
-
         } else {
-      
-          var required   = Validators.required;     
-
+         
+          var required = null;
+          if (this.role == 4) {
+            required = null;
+          } else {
+            required = Validators.required;
+          }
           if (field.type == "input" && field.description_rec == '|+|') {
-              var maximo_char = 999999999;
-              var minimo_char = 0;
-  
-              if (field.name.indexOf('cp_') > -1){
-                maximo_char = 5;
-                minimo_char = 5;
+            var maximo_char = 999999999;
+            var minimo_char = 0;
+            if (field.name.indexOf('cp_') > -1) {
+              maximo_char = 5;
+              minimo_char = 5;
+            }
+            if (field.name.indexOf('curp') > -1) {
+              maximo_char = 18;
+              minimo_char = 18;
+            }
+            if (field.name.indexOf('rfc') > -1) {
+              maximo_char = 13;
+              minimo_char = 12;
+            }
+            if (field.name.indexOf('correo') > -1) {
+              if (this._token.get().role == 4) {
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }));
+              } else {
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [, Validators.required, Validators.email]));
               }
-              if (field.name.indexOf('curp') > -1) {
-                  maximo_char = 18;
-                  minimo_char = 18;
+            } else {
+              if (this._token.get().role == 4) {
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
+              } else {
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
               }
-              if (field.name.indexOf('rfc') > -1) {
-                maximo_char = 13;
-                minimo_char = 12;
-              }
-              if (field.name.indexOf('correo') > -1) {
-                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [,Validators.required,Validators.email]));
-              }else{
-                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'),Validators.maxLength(maximo_char),Validators.minLength(minimo_char)]));
-              }
-            }else{
+            }
+          }else{
+            console.log(field.type,field.name);
             baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')));
           }
         }
@@ -505,17 +527,14 @@ export class TramiteComponent implements OnInit {
   getCamposDinamicos() {
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-
-        this.camposFijos     = res[1][0].data;
-        this.camposDinamicos = res[0].data.concat(this.camposFijos);  
+        this.camposFijos = res[1][0].data;
+        this.camposDinamicos = res[0].data.concat(this.camposFijos);
       },
       error => {
       }
     );
   }
-
   extandex(step) {
-
     step = step + 1;
     if (step == 5) {
       step = 4;
@@ -530,17 +549,16 @@ export class TramiteComponent implements OnInit {
     this.isExpanded3 = max3;
     this.isExpanded4 = max4;
   }
-
   validarIngreso() {
     const formData = new FormData();
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     formData.append("folio", folio);
     this._campoDinamico.validarIngreso(formData).subscribe(
       (res: any) => {
-        this.step1_completed = (res['step_uno']    == 1)    ? true : false;
-        this.step2_completed = (res['step_dos']    == 1)    ? true : false;
-        this.step3_completed = (res['step_tres']   == 1)    ? true : false;
-        this.step4_completed = (res['step_cuatro'] == 1)    ? true : false;
+        this.step1_completed = (res['step_uno'] == 1) ? true : false;
+        this.step2_completed = (res['step_dos'] == 1) ? true : false;
+        this.step3_completed = (res['step_tres'] == 1) ? true : false;
+        this.step4_completed = (res['step_cuatro'] == 1) ? true : false;
         if (res['step_uno'] == 1 && res['step_dos'] == 1 && res['step_tres'] == 1 && res['step_cuatro'] == 1) {
           this.formCompleted = true;
         }

@@ -249,7 +249,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -291,7 +291,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -323,7 +323,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -363,7 +363,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -401,7 +401,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -437,7 +437,7 @@ export class ListComponent implements OnInit {
                             header: "Direccion",
                             field: "calle",
                             formatter: (item) => {
-                                return `${item.calle} col - ${item.colonia}`;
+                                return `${item.calle}, colonia ${item.colonia}`;
                             },
                         },
                         {
@@ -469,7 +469,7 @@ export class ListComponent implements OnInit {
                             header: "Direccion",
                             field: "calle",
                             formatter: (item) => {
-                                return `${item.calle} col - ${item.colonia}`;
+                                return `${item.calle}, colonia ${item.colonia}`;
                             },
                         },
                         {
