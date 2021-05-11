@@ -8,7 +8,7 @@ import { FirmarComponent } from '../shared/firmar/firmar.component';
 import { TokenService } from '@core/authentication/token.service';
 import { environment } from '@env/environment';
 import Swal from 'sweetalert2';
-
+import { EmitirLicenciaComponent } from '../../../tramites/emitir-licencia/emitir-licencia.component';
 
 
 @Component({
@@ -178,6 +178,24 @@ export class ResumenComponent implements OnInit {
 
 
     }, e => { console.error(e); })
+  }
+
+  continuarGenerar() {
+      this.dialogRef = this._matDialog.open(EmitirLicenciaComponent, {
+          panelClass: 'emitir-form-dialog',
+          width:'50%',
+          disableClose:true,
+          data: {
+              action: 'new',
+              data: {folio:this.folio},
+              type:2
+          }
+      });
+      this.dialogRef.afterClosed()
+          .subscribe((response) => {
+            console.log(response)
+          });
+  
   }
 
 

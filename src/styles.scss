@@ -156,6 +156,23 @@ body {
         max-width: 90% !important;
     }
 }
+.button-visor-warning {
+    max-width: 100% !important;
+    width: 250px !important;
+    min-height: 50px !important;
+    color: #FFFFFF;
+    background: #D4DD40 0% 0% no-repeat padding-box !important;
+    border-radius: 25px !important;
+    opacity: 1 !important;
+    text-align: center !important;
+    letter-spacing: 0.4px !important;
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+    font-size: 16px;
+    @include media-breakpoint('xs') {
+        max-width: 90% !important;
+    }
+}
 
 mtx-grid {
     box-shadow: 1px 1px 5px 0px rgba(50, 50, 50, 0.75);
