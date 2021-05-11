@@ -15,6 +15,7 @@ export class EmitirLicenciaComponent implements OnInit {
   public emitirForm: FormGroup;
   public action: string;
   public row;
+  public type: number = 1;
   public licencia;
   public dialogTitle: string;
   error;
@@ -35,6 +36,9 @@ export class EmitirLicenciaComponent implements OnInit {
   ) {
     this.action = _data.action;
     this.row = _data.data;
+    this.type = _data.type;
+    //Type == 1 Emitir en listado admin
+    //Type == 2 Emitir en resumen
   }
 
   ngOnInit(): void {
@@ -74,7 +78,7 @@ export class EmitirLicenciaComponent implements OnInit {
       }, e => {
         Swal.close();
         Swal.fire({
-          title: 'Algo a ocurrido!',
+          title: 'Algo ha ocurrido!',
           text: 'Intentar más tarde!',
           icon: 'error',
           confirmButtonText: 'Ok'
