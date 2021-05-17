@@ -29,6 +29,30 @@ export class MunicipioService {
     };
     return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/auth`,httpOptions);
   }
+  getFirmas() {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(environment.SERVER_ORIGIN +`municipios/firmate`,httpOptions);
+  }
+  updateFirma(order, data) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post(environment.SERVER_ORIGIN +`municipios/firmate/${order}`,data,httpOptions);
+  }
+  deleteFirma(id) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.delete(environment.SERVER_ORIGIN +`municipios/firmate/${id}`,httpOptions);
+  }
 
   actualizarMunicipio(data:{name:string,director:string,id:number,ficha_tramite:number,dias_solventar:number,direccion :string,telefono:string,licencias_enlinea:number}){
     const httpOptions = {
