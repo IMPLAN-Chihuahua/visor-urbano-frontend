@@ -87,6 +87,14 @@
                         <input name="dias_solventar" type="number" formControlName="dias_solventar" matInput required>
                     </mat-form-field>
                 </div>
+                <div fxLayout="row" fxLayoutAlign="start start">
+                    <mat-form-field appearance="outline" fxFlex>
+                        <mat-label>Restricciones o texto adicional en la licencia</mat-label>
+                        <textarea matInput formControlName="restricciones_licencia" rows="5"></textarea>
+                        <mat-error *ngIf="municipioForm.get('restricciones_licencia').invalid && municipioForm.get('restricciones_licencia').errors.maxlength">  Solo puedes ingresar {{municipioForm.get('restricciones_licencia').errors.maxlength.requiredLength}} caracteres, actualmente tienes {{municipioForm.get('restricciones_licencia').errors.maxlength.requiredLength}}</mat-error>
+                      </mat-form-field>
+                </div>
+                
 
                 <div fxLayout="column" fxLayoutAlign="space-around start">
                     <mat-label>

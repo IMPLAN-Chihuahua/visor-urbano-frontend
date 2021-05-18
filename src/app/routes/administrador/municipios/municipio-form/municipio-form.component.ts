@@ -46,6 +46,7 @@ export class MunicipioFormComponent implements OnInit {
       dias_solventar :['',Validators.required],
       ficha_tramite  :['',Validators.required],
       licencias_enlinea  :['',Validators.required],
+      restricciones_licencia  :['',[Validators.required,Validators.maxLength(700)]],
     })
     this.firma[1] = this._formBuilder.group({
       nombre_firma         :['',Validators.required],
@@ -70,6 +71,10 @@ export class MunicipioFormComponent implements OnInit {
 
   }  
   actualizarMunicipio(){
+    console.log(this.municipioForm);
+    if(this.municipioForm.invalid){
+      return;
+    }
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
     .subscribe(resp=>{   
       Swal.fire({
@@ -106,6 +111,7 @@ export class MunicipioFormComponent implements OnInit {
         dias_solventar  :[ this.list['dias_solventar'],Validators.required],
         ficha_tramite   :[ this.list['ficha_tramite'],Validators.required],
         licencias_enlinea   :[ this.list['emitir_licencia'],Validators.required],
+        restricciones_licencia   :[ this.list['restricciones_licencia'],[Validators.required,Validators.maxLength(700)]],
       })
     },
     error => {
