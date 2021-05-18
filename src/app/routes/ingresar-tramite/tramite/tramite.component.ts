@@ -512,14 +512,13 @@ export class TramiteComponent implements OnInit {
   getInfoConsultaRequisitos() {
     this._resumenService.getInfoTramite(atob(this.folio)).subscribe(
       (r: any) => {
-        this.calle = r.data['info'].calle;
+        this.calle   = r.data['info'].calle;
         this.colonia = r.data['info'].colonia;
         if (r.data['info'].tipo_persona == 'Física' && r.data['info'].caracter_solicitante == 'Propietario') {
           this.step1_propietarios = true;
         } else {
           this.step1_propietarios = false;
         }
-
       }, e => {
         console.error(e);
       }
