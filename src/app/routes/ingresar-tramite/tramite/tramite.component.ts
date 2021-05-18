@@ -47,6 +47,8 @@ export class TramiteComponent implements OnInit {
   camposDinamicos: [];
   camposFijos: [];
   camposData = [];
+  calle = '';
+  colonia = '';
   submitted = false;
   imageContainer = [];
   imageChangedEvent: any = {};
@@ -341,8 +343,6 @@ export class TramiteComponent implements OnInit {
       }
     }
     this.submitted = true;
-
-    
     if (valido) {
 
       this.validateAll(filter_form).then((arrayValidated) => {
@@ -392,12 +392,10 @@ export class TramiteComponent implements OnInit {
     return new Promise((resolve, reject) => {
       let allValues = filter_form
       Object.keys(filter_form).forEach((key, index) => {
-
         if (this.imageContainer[key]) {
           allValues[key] = null;
           delete allValues[key];
         }
-
         if (Object.keys(allValues).length > 0) {
           resolve(allValues)
         } else {
@@ -428,9 +426,7 @@ export class TramiteComponent implements OnInit {
       if (step == 1) {
         this.camposLabel[field.name] = field.description;
       }
-
-      if (step == field.step) {
-      
+      if (step == field.step) {      
         if (field.tipo_tramite == "consulta" || field.tipo_tramite == "consulta_requisitos") {
           disabled = true;
         } else {
@@ -439,8 +435,15 @@ export class TramiteComponent implements OnInit {
         if (field.type == "file" || field.type == "multifile") {
           if (field.value == null) {
             if (field.name != 'anexo_1' || field.name != 'anexo_2' || field.name != 'anexo_3' || field.name != 'anexo_4') {
-              if (this._token.get().role == 4) {
-                baseForm.addControl(field.name, new FormControl(''));
+             
+              if (this._token.get().role >= 1) {
+              
+                if(field.requerido_funcionario == 1){
+                  baseForm.addControl(field.name, new FormControl('', [Validators.required]));
+                }else{
+                  baseForm.addControl(field.name, new FormControl(''));
+                }
+               
               } else {
                 baseForm.addControl(field.name, new FormControl('', [Validators.required]));
               }
@@ -474,14 +477,23 @@ export class TramiteComponent implements OnInit {
               minimo_char = 12;
             }
             if (field.name.indexOf('correo') > -1) {
-              if (this._token.get().role == 4) {
-                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }));
+              if (this._token.get().role >= 1) {
+                if(field.requerido_funcionario == 1){
+                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [, Validators.required, Validators.email]));
+                }else{
+                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }));
+                }
+        
               } else {
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [, Validators.required, Validators.email]));
               }
             } else {
-              if (this._token.get().role == 4) {
-                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
+              if (this._token.get().role >= 1) {
+                if(field.requerido_funcionario == 1){
+                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
+                }else{
+                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
+                }   
               } else {
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
               }
@@ -500,6 +512,8 @@ export class TramiteComponent implements OnInit {
   getInfoConsultaRequisitos() {
     this._resumenService.getInfoTramite(atob(this.folio)).subscribe(
       (r: any) => {
+        this.calle = r.data['info'].calle;
+        this.colonia = r.data['info'].colonia;
         if (r.data['info'].tipo_persona == 'Física' && r.data['info'].caracter_solicitante == 'Propietario') {
           this.step1_propietarios = true;
         } else {
