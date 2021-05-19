@@ -436,7 +436,7 @@ export class TramiteComponent implements OnInit {
           if (field.value == null) {
             if (field.name != 'anexo_1' || field.name != 'anexo_2' || field.name != 'anexo_3' || field.name != 'anexo_4') {
              
-              if (this._token.get().role >= 1) {
+              if (this._token.get().role > 1) {
               
                 if(field.requerido_funcionario == 1){
                   baseForm.addControl(field.name, new FormControl('', [Validators.required]));
@@ -477,7 +477,7 @@ export class TramiteComponent implements OnInit {
               minimo_char = 12;
             }
             if (field.name.indexOf('correo') > -1) {
-              if (this._token.get().role >= 1) {
+              if (this._token.get().role > 1) {
                 if(field.requerido_funcionario == 1){
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [, Validators.required, Validators.email]));
                 }else{
@@ -488,7 +488,7 @@ export class TramiteComponent implements OnInit {
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [, Validators.required, Validators.email]));
               }
             } else {
-              if (this._token.get().role >= 1) {
+              if (this._token.get().role > 1) {
                 if(field.requerido_funcionario == 1){
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
                 }else{
