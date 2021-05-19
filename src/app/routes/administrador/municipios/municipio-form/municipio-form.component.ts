@@ -46,6 +46,7 @@ export class MunicipioFormComponent implements OnInit {
       dias_solventar :['',Validators.required],
       ficha_tramite  :['',Validators.required],
       licencias_enlinea  :['',Validators.required],
+      generar_licencia_ventanilla  :['',Validators.required],
       restricciones_licencia  :['',[Validators.required,Validators.maxLength(700)]],
     })
     this.firma[1] = this._formBuilder.group({
@@ -111,6 +112,7 @@ export class MunicipioFormComponent implements OnInit {
         dias_solventar  :[ this.list['dias_solventar'],Validators.required],
         ficha_tramite   :[ this.list['ficha_tramite'],Validators.required],
         licencias_enlinea   :[ this.list['emitir_licencia'],Validators.required],
+        generar_licencia_ventanilla   :[ this.list['generar_licencia_ventanilla'],Validators.required],
         restricciones_licencia   :[ this.list['restricciones_licencia'],[Validators.required,Validators.maxLength(700)]],
       })
     },
