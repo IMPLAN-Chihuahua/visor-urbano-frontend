@@ -47,7 +47,7 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
     
   ) {
             this.action = _data.action;
-            this.dialogTitle = 'Editar usuario';
+            this.dialogTitle = 'Editar Historico';
             this.historico = this._data.user;
             console.log(this.historico.id);
             this.userForm = this.editeuserForm();
