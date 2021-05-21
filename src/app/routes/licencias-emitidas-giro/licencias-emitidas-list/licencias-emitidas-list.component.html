@@ -5,10 +5,10 @@
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
                
-                <span class="secondary-text">historico</span>
+                <span class="secondary-text">Historial</span>
             </div>
             <div class="h2 mt-16">
-                Licencias emitidas Visor Urbano</div>
+                Licencias emitidas por Visor Urbano</div>
         </div>
         
     </div>
@@ -16,18 +16,10 @@
     <!-- / HEADER -->
     <!-- CONTENT -->
     <div class="content p-24">
-        <form name="buscarUsuarioForm" style="margin-bottom: -40px;margin-left: 29px;" >
-            <div class="example-header">
-                <mat-form-field>
-                <input matInput placeholder="Buscar licencia" (keyup)="getData()" type="email" [formControl]="filter">
-                </mat-form-field>
-                <!-- <button mat-raised-button color="accent"  class="submit-button" >
-                    Buscar
-                </button> -->
-            </div>
-    </form>
+        
         <div class="m-28" fxLayout="row" fxLayoutAlign="center center" >
-                        <mtx-grid [data]="list" 
+                        <mtx-grid [data]="list"  [showToolbar]="true"
+                        [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl" 
                         noResultText="Sin datos"
                         [columns]="columns" 
                         [length]="total" 
@@ -46,8 +38,14 @@
 
 <ng-template #statusTplPago let-row let-index="index" let-col="colDef">
     <section class="example-section">
-        <mat-slide-toggle>
-          Slide me!
+        <mat-slide-toggle color="primary" [checked]="row.status_pago==1" [disabled]="row.status_pago==1" (click)="seguro($event,row)"  >
+        <ng-container *ngIf="row.status_pago; else elseTemplatePago">
+            Pagada
+        </ng-container>
+        <ng-template #elseTemplatePago>
+            Sin pagar
+        </ng-template>
+        
         </mat-slide-toggle>
       </section>
 </ng-template>
@@ -62,3 +60,18 @@
         <mat-icon>delete</mat-icon>
     </button>
 </ng-template>
+
+
+<ng-template #toolbarTpl>
+    <form name="buscarUsuarioForm" >
+        <div class="example-header pl-24 pt-4">
+            <mat-form-field>
+            <input matInput placeholder="Buscar licencia" (keyup)="getData()" type="email" [formControl]="filter">
+            </mat-form-field>
+            <!-- <button mat-raised-button color="accent"  class="submit-button" >
+                Buscar
+            </button> -->
+        </div>
+</form>
+  </ng-template>
+  

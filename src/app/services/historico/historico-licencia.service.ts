@@ -50,22 +50,30 @@ export class HistoricoLicenciaService {
       );
     }
 
+    licenciaPagada(id,data){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+
+        return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/pagar/${id}`,data,httpOptions);
+      
+      
+    }
+
 
     storeHistorial(model:Historico,id) {
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
       if (id) {
-        const httpOptions = {
-            headers: new HttpHeaders({
-              'Authorization': this._token.get().token,
-            }),
-        };
         return this.http.put<Historico[]>(environment.SERVER_ORIGIN +`editar/${id}`,model,httpOptions);
       }else{ 
         delete model.id;  
-        const httpOptions = {
-          headers: new HttpHeaders({
-            'Authorization': this._token.get().token,
-          }),
-        };
+       
         return this.http.post<Historico[]>(environment.SERVER_ORIGIN +`editar`,model,httpOptions);
       }
     }
