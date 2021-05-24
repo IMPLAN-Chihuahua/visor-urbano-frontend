@@ -11,7 +11,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { RouterModule } from '@angular/router';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-
+import { MaterialModule } from '../../material.module';
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 const routes = [
 
@@ -31,6 +32,7 @@ const routes = [
     MatToolbarModule,
     MatSlideToggleModule,
     ReactiveFormsModule,
+    MatTooltipModule,
     RouterModule.forChild(routes)
   ]
 })

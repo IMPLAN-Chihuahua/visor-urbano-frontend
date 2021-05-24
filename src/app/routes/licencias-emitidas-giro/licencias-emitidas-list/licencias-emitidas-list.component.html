@@ -4,74 +4,84 @@
         fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
-               
+
                 <span class="secondary-text">Historial</span>
             </div>
             <div class="h2 mt-16">
                 Licencias emitidas por Visor Urbano</div>
         </div>
-        
+
     </div>
-   
+
     <!-- / HEADER -->
     <!-- CONTENT -->
     <div class="content p-24">
-        
-        <div class="m-28" fxLayout="row" fxLayoutAlign="center center" >
-                        <mtx-grid [data]="list"  [showToolbar]="true"
-                        [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl" 
-                        noResultText="Sin datos"
-                        [columns]="columns" 
-                        [length]="total" 
-                        [loading]="isLoading" 
-                        [pageOnFront]="false"
-                        (page)="getNextPage($event)" 
-                        [pageIndex]="query.page" 
-                        [pageSizeOptions]="[10]"
-                        pageSize="10">
-                        </mtx-grid>
+
+        <div class="m-28" fxLayout="row" fxLayoutAlign="center center">
+            <mtx-grid [data]="list" [showToolbar]="true" [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl"
+                noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading"
+                [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[10]"
+                pageSize="10">
+            </mtx-grid>
         </div>
-        
+
     </div>
     <!-- / CONTENT -->
 </div>
 
 <ng-template #statusTplPago let-row let-index="index" let-col="colDef">
     <section class="example-section">
-        <mat-slide-toggle color="primary" [checked]="row.status_pago==1" [disabled]="row.status_pago==1" (click)="seguro($event,row)"  >
-        <ng-container *ngIf="row.status_pago; else elseTemplatePago">
-            Pagada
-        </ng-container>
-        <ng-template #elseTemplatePago>
-            Sin pagar
-        </ng-template>
-        
+        <mat-slide-toggle color="primary" [checked]="row.status_pago==1" [disabled]="row.status_pago==1"
+            (click)="seguro($event,row)">
+            <ng-container *ngIf="row.status_pago; else elseTemplatePago">
+                Pagada
+            </ng-container>
+            <ng-template #elseTemplatePago>
+                Sin pagar
+            </ng-template>
+
         </mat-slide-toggle>
-      </section>
+    </section>
 </ng-template>
 <ng-template #statusTpl let-row let-index="index" let-col="colDef">
-    <button mat-icon-button color="primary" routerLink="/tramites/detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
+    <button mat-icon-button color="primary" routerLink="/tramites/detalle/{{btoaf(row.folio)}}"
+        matTooltip="Ver detalle">
         <mat-icon>visibility</mat-icon>
     </button>
-    <a mat-icon-button color="accent" target="_blank" href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}"  matTooltip="Ver licencia">
+    <a mat-icon-button color="accent" target="_blank"
+        href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}" matTooltip="Ver licencia">
         <mat-icon>picture_as_pdf</mat-icon>
     </a>
-    <button mat-icon-button color="warn" routerLink="/tramites/detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
-        <mat-icon>delete</mat-icon>
+    <button mat-icon-button color="warn" (click)="bajaLicencia(row)" matTooltip="Dar de baja" *ngIf="row.status_baja==0">
+        <mat-icon><img src="assets/icons/visor/content_paste_off.svg" alt="" srcset=""></mat-icon>
     </button>
+</ng-template>
+<ng-template #statusBaja let-row let-index="index" let-col="colDef">
+    <ng-container *ngIf="row.status_baja==1; else elseTemplateBaja">
+        <div style="text-align: center !important;">
+            Dada de baja
+            <br>
+            <button mat-icon-button color="accent" (click)="motivoBaja(row)" matTooltip="Ver motivo">
+                <mat-icon>description</mat-icon>
+            </button>
+        </div>
+    </ng-container>
+    <ng-template #elseTemplateBaja>
+
+    </ng-template>
+
 </ng-template>
 
 
 <ng-template #toolbarTpl>
-    <form name="buscarUsuarioForm" >
+    <form name="buscarUsuarioForm">
         <div class="example-header pl-24 pt-4">
             <mat-form-field>
-            <input matInput placeholder="Buscar licencia" (keyup)="getData()" type="email" [formControl]="filter">
+                <input matInput placeholder="Buscar licencia" (keyup)="getData()" type="email" [formControl]="filter">
             </mat-form-field>
             <!-- <button mat-raised-button color="accent"  class="submit-button" >
                 Buscar
             </button> -->
         </div>
-</form>
-  </ng-template>
-  
+    </form>
+</ng-template>

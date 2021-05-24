@@ -58,8 +58,15 @@ export class HistoricoLicenciaService {
       };
 
         return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/pagar/${id}`,data,httpOptions);
-      
-      
+    }
+    bajaLicencia(id,data){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+
+        return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/baja/${id}`,data,httpOptions);
     }
 
 

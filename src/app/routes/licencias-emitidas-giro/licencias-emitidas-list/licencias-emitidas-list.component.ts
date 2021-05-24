@@ -19,8 +19,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
     columnsRole: MtxGridColumn[] = [];
     filter = new FormControl("");
     @ViewChild("statusTpl", { static: true }) statusTpl: TemplateRef<any>;
-    @ViewChild("statusTplPago", { static: true })
-    statusTplPago: TemplateRef<any>;
+    @ViewChild("statusTplPago", { static: true }) statusTplPago: TemplateRef<any>;
+    @ViewChild("statusBaja", { static: true }) statusBaja: TemplateRef<any>;
+    
     updateUser = false;
     list = [];
     total = 0;
@@ -46,12 +47,13 @@ export class LicenciasEmitidasListComponent implements OnInit {
             },
             { header: "Actividad comercial", field: "actividad_comercial" },
             { header: "Dirección", field: "calle" },
-            { header: "Codigo Giro", field: "codigo_scian" },
+            { header: "Código Giro", field: "codigo_scian" },
+            
             {
-                header: "Fecha de emición",
-                field: "fecha_emicion",
+                header: "Fecha de emisión",
+                field: "fecha_emision",
                 formatter: (data) => {
-                    let f = new Date(data.fecha_emicion);
+                    let f = new Date(data.fecha_emision);
                     return `${f.getDate()}/${f.getMonth()}/${f.getFullYear()}`;
                 },
             },
@@ -61,6 +63,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
                 field: "status_pago",
                 cellTemplate: this.statusTplPago,
             },
+            { header: "Estatus Baja", field: "status_baja",cellTemplate:this.statusBaja },
             {
                 header: "Acciones",
                 field: "municipio",
@@ -77,7 +80,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
             text: 'Actualizar el estatus de la licencia a "Pagada"',
             icon: "question",
             showCancelButton: true,
-            confirmButtonColor: "#3085d6",
+            confirmButtonColor: "#70CE68",
             cancelButtonColor: "#d33",
             confirmButtonText: "Confirmar",
             cancelButtonText: "Cencelar",
@@ -105,6 +108,48 @@ export class LicenciasEmitidasListComponent implements OnInit {
         );
     }
 
+    motivoBaja(row){
+      Swal.fire(row.motivo_baja)
+    }
+
+  async   bajaLicencia(row){
+      const { value: text } = await Swal.fire({
+        icon:'question',
+        text:'Una indica el motivo de baja de la licencia, esto no afectara el tramite en general, solo la licencia emitida',
+        input: 'textarea',
+        inputLabel: 'Motivo baja',
+        inputPlaceholder: 'Indica el motivo de la baja de la licencia',
+        inputValidator: (value) => {
+          if (!value) {
+            return 'Ingresar el motivo de la baja'
+          }
+        },
+        showCancelButton: true,
+            confirmButtonColor: "#70CE68",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Confirmar",
+            cancelButtonText: "Cencelar",
+      })
+      
+      if (text) {
+        this.isLoading = true; 
+        this._historicoLicencia.bajaLicencia(row.id,{motivo:text}).subscribe(
+          (r:any)=>{
+          console.log(r)
+          this.isLoading = false; 
+        },e=>{
+          console.error(e)
+          this.isLoading = false; 
+        });
+        row.status_baja = 1;
+        row.motivo_baja = text;
+        console.log(row)
+        Swal.fire(text)
+        
+      }else{
+
+      }
+    }
     getData() {
         this.isLoading = true;
         this._historicoLicencia

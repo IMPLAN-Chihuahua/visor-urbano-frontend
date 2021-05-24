@@ -186,8 +186,8 @@ export class DetalleComponent implements OnInit {
     );
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        console.log(res.data);
-        this.campos_dinamicos = JSON.parse(JSON.stringify(res.data));
+        console.log(res);
+        this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
         // this.loadingCampos = false;
       },
       error => {
