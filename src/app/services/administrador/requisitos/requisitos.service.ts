@@ -46,6 +46,7 @@ export class RequisitosService {
         'Authorization': this._token.get().token,
       }),
     };
+    console.log(model);
     if (model.id) {
         delete model.name;    
         return this.http.put<any[]>(environment.SERVER_ORIGIN +`campos/${model.id}`,model,httpOptions);

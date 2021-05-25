@@ -109,7 +109,7 @@ export class RequisitosDialogComponent implements OnInit {
     } else {
       this.dependenciaSelected = this._data.requisito.condicion_dependencia;
       this.modelRequsito = this._data.requisito;
-      console.log(this.modelRequsito);
+    
       this.modelRequsito.step = this.modelRequsito.step.toString();
       this.getCondiciones();
 
@@ -282,8 +282,8 @@ export class RequisitosDialogComponent implements OnInit {
   }
 
   guardar() {
-
-    //    console.log(this.requisitoForm);
+console.log('re_____')
+        console.log(this.requisitoForm);
     let form = this.requisitoForm.value;
     this.errors = [];
     console.log(form);
@@ -438,7 +438,9 @@ export class RequisitosDialogComponent implements OnInit {
           if (condicionText.substr(-3) == '&& ' || condicionText.substr(-3) == '|| ') {
             condicionText = condicionText.substring(0, condicionText.length - 3);
           }
-          data.condicion_visible = btoa(condicionText);
+         
+          
+          data.condicion_visible =  window.btoa(unescape(encodeURIComponent( condicionText )));
           if (this.girosSeleccionados.length) {
             data.condicion_giro = this.girosSeleccionados.toString();
           }

@@ -239,7 +239,7 @@
         <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="saveUser()" [disabled]="userForm.invalid" aria-label="SAVE" [ngStyle]="btnCss">
             Agregar
         </button>
-        <button *ngIf="action !== 'new'"mat-button class="save-button" (click)="saveUser()" [disabled]="userForm.invalid" aria-label="SAVE" [ngStyle]="btnCss">
+        <button *ngIf="action !== 'new'"mat-button class="save-button" (click)="saveUser()" aria-label="SAVE" [ngStyle]="btnCss">
             Editar
         </button>
 

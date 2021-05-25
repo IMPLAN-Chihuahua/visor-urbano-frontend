@@ -35,14 +35,14 @@
         </ng-template>
 
         <ng-template #statusTpl let-row let-index="index" let-col="colDef">
-            <mat-slide-toggle [disabled]="spinner" [checked]="row.giro_apagado == 1" color="primary" (click)="
+            <mat-slide-toggle [disabled]="spinner" [checked]="row.giro_apagado == 1" color="primary" (change)="
                     onStatus(row.giros_id, row.municipios_id, row.giro_apagado, $event)
                 "></mat-slide-toggle>
         </ng-template>
         <ng-template #cedula let-row let-index="index" let-col="colDef">
             
             <mat-slide-toggle [disabled]="spinner" [checked]="row.giro_cedula == 1" color="danger"
-                (click)="onStatusCedula(row.giros_id, row.municipios_id, row.giro_cedula, $event)"></mat-slide-toggle>
+                (change)="onStatusCedula(row.giros_id, row.municipios_id, row.giro_cedula, $event)"></mat-slide-toggle>
         </ng-template>
         <ng-template #impacto let-row let-index="index" let-col="colDef">
             <!-- <mat-form-field appearance="outline" class="w-180"> -->
