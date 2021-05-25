@@ -188,7 +188,7 @@ export class ResumenComponent implements OnInit {
           data: {
               action: 'new',
               data: {folio:this.folio},
-              type:2
+              type_lic:2
           }
       });
       this.dialogRef.afterClosed()

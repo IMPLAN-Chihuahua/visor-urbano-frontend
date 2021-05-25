@@ -95,6 +95,39 @@ export class LicenciasEmitidasListComponent implements OnInit {
             }
         });
     }
+
+    async subirPdfEscaneado(row){
+      const { value: file } = await Swal.fire({
+        title: 'Subir licencia escaneada',
+        text:'En este apartado se sube la licencia con las firmas',
+        icon:'info',
+        input: 'file',
+        inputAttributes: {
+          'aria-label': 'Upload your profile picture'
+        },
+        inputValidator: (value) => {
+          if (!value) {
+            return 'Subir archivo'
+          }
+        },
+      })
+      if (file) {
+        Swal.showLoading();
+        // console.log(file.target.files);
+        const formData = new FormData();
+        formData.append("licencia", file);
+        this._historicoLicencia.licenciaEscaneada(row.id,formData).subscribe(
+          (r: any)=>{
+            row.pdf_escaneado = r.data;
+            window.open(r.data,'_blank')
+            Swal.hideLoading();
+          },
+          e=>{
+            Swal.hideLoading();
+          }
+        )
+      }
+    }
     pagada(row) {
         this.isLoading = true;
         this._historicoLicencia.licenciaPagada(row.id, 1).subscribe(

@@ -36,7 +36,7 @@ export class EmitirLicenciaComponent implements OnInit {
   ) {
     this.action = _data.action;
     this.row = _data.data;
-    this.type = _data.type;
+    this.type = _data.type_lic ?? 1;
     //Type == 1 Emitir en listado admin
     //Type == 2 Emitir en resumen
   }

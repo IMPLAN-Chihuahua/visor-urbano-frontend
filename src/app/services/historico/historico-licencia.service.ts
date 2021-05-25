@@ -68,6 +68,15 @@ export class HistoricoLicenciaService {
 
         return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/baja/${id}`,data,httpOptions);
     }
+    licenciaEscaneada(id,data){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+
+        return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/pdf_firmado/${id}`,data,httpOptions);
+    }
 
 
     storeHistorial(model:Historico,id) {
