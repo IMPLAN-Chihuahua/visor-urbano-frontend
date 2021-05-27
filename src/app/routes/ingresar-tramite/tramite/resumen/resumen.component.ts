@@ -193,7 +193,11 @@ export class ResumenComponent implements OnInit {
       });
       this.dialogRef.afterClosed()
           .subscribe((response) => {
-            this._route.navigate(['/tramites']);
+            console.log(response);
+            if(response.status){
+              this._route.navigate(['/tramites']);
+            }
+            //
           });
   
   }

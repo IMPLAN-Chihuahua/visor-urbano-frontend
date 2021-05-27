@@ -55,8 +55,8 @@
     <button mat-icon-button color="warn" (click)="bajaLicencia(row)" matTooltip="Dar de baja" *ngIf="row.status_baja==0">
         <mat-icon><img src="assets/icons/visor/content_paste_off.svg" alt="" srcset=""></mat-icon>
     </button>
-    <button mat-icon-button  (click)="subirPdfEscaneado(row)"   matTooltip="Subir pdf escaneado" >
-    <!-- <button mat-icon-button  (click)="subirPdfEscaneado(row)" *ngIf="!row.pdf_escaneado" matTooltip="Subir pdf escaneado" > -->
+    <!-- <button mat-icon-button  (click)="subirPdfEscaneado(row)"   matTooltip="Subir pdf escaneado" > -->
+    <button mat-icon-button  (click)="subirPdfEscaneado(row)" *ngIf="!row.pdf_escaneado && row.status_baja==0" matTooltip="Subir pdf escaneado" >
         <mat-icon><img src="assets/images/icons/ico_upload.svg" alt="" srcset=""></mat-icon>
     </button>
 </ng-template>

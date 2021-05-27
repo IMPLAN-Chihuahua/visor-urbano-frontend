@@ -102,11 +102,11 @@ export class EmitirLicenciaComponent implements OnInit {
         Swal.close();
         Swal.fire({
           title: 'Algo ha ocurrido!',
-          text: 'Intentar más tarde!',
+          text: `${e.error.error}`,
           icon: 'error',
           confirmButtonText: 'Ok'
         });
-        this.matDialogRef.close({ status: false });
+        this.matDialogRef.close({ status: false ,message:e});
         // this.error = e.error.error;
         // console.error(e.error.error);
       });
