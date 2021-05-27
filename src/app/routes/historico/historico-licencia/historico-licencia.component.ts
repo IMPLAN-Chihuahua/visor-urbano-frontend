@@ -11,10 +11,12 @@ import { HistoricoLicenciaService } from 'app/services/historico/historico-licen
 import Swal from 'sweetalert2';
 import { HistoricoLicenciaDialogComponent } from '../historico-licencia-dialog/historico-licencia-dialog.component';
 import { environment } from '../../../../environments/environment';
+import { fuseAnimations } from '@fuse/animations';
 @Component({
   selector: 'app-historico-licencia',
   templateUrl: './historico-licencia.component.html',
-  styleUrls: ['./historico-licencia.component.scss']
+  styleUrls: ['./historico-licencia.component.scss'],
+  animations   : fuseAnimations
 })
 export class HistoricoLicenciaComponent implements OnInit {
   columns: MtxGridColumn[] = [];
