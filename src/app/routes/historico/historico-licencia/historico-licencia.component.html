@@ -22,9 +22,9 @@
     <div class="content p-24" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
 
         <mtx-grid [showToolbar]="true"
-[showColumnMenuButton]="false"
- [toolbarTemplate]="toolbarTpl"
- [data]="list"
+            [showColumnMenuButton]="false"
+            [toolbarTemplate]="toolbarTpl"
+            [data]="list"
           noResultText="Sin datos"
           [columns]="columns"
           [length]="total"
@@ -34,12 +34,20 @@
           [pageIndex]="query.page"
           [pageSizeOptions]="[20]"
           pageSize="20">
-    <ng-template #statusTpl let-row let-index="index" let-col="colDef">
-      
-    </ng-template>
-</mtx-grid>
-        
+    
+</mtx-grid>    
 <ng-template #toolbarTpl>
+    <div style="margin-left: 900px;">
+    <button style="background-color:#70CE68"  (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+        <mat-icon>cloud_upload</mat-icon>
+      </button>
+      <button style="background-color:red"  (click)="deleteAll($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+          <mat-icon>delete_forever</mat-icon>
+      </button>
+      <button style="background-color:#70CE68"  (click)="descargarDemo($event)"  mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+          <mat-icon>cloud_download</mat-icon>
+      </button>
+    </div>
     <form name="buscarUsuarioForm"  >
       <div class="example-header pl-24 pt-4" style="
       position: relative;">
@@ -54,21 +62,7 @@
   </form>
          
 
-  <div class="example-header" style="
-  margin-left: 801px;">
-  
-   <button style="background-color:#70CE68"  (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
-     <mat-icon>cloud_upload</mat-icon>
-   </button>
-   <button style="background-color:red"  (click)="deleteAll($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
-       <mat-icon>delete_forever</mat-icon>
-   </button>
-   <button style="background-color:#70CE68"  (click)="descargarDemo($event)"  mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
-       <mat-icon>cloud_download</mat-icon>
-   </button>
 
-
-</div>
 
   </ng-template>
     </div>
