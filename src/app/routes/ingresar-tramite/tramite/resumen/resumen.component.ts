@@ -33,6 +33,7 @@ export class ResumenComponent implements OnInit {
   loading = true;
   loadingCampos = true;
   consultaPDF = '';
+  lic_v = 0;
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
@@ -141,7 +142,7 @@ export class ResumenComponent implements OnInit {
 
   continuar() {
     this._resumenService.tramiteContinuar(this.folio).subscribe((r: any) => {
-      console.log(r);
+      //console.log(r);
       let text, apertura = '', acuse = '';
 
       if (r.data.apertura_provisional_url != false) {
@@ -193,7 +194,7 @@ export class ResumenComponent implements OnInit {
       });
       this.dialogRef.afterClosed()
           .subscribe((response) => {
-            console.log(response);
+            //console.log(response);
             if(response.status){
               this._route.navigate(['/tramites']);
             }
@@ -204,9 +205,10 @@ export class ResumenComponent implements OnInit {
 
 
   loadingOff(event) {
+    //console.log(event);
     this.id_tramite = event.id_tramite;
     this.loading = event.loading;
-
+    this.lic_v = event.lic_v;
     if (event.cadenaFirmada != 0) {
       this.cadena_firmada = event.cadenaFirmada;
     }

@@ -101,7 +101,7 @@ export class EmitirLicenciaComponent implements OnInit {
       }, e => {
         Swal.close();
         Swal.fire({
-          title: 'Algo ha ocurrido!',
+          title: 'No es posible emitir la licencia.',
           text: `${e.error.error}`,
           icon: 'error',
           confirmButtonText: 'Ok'

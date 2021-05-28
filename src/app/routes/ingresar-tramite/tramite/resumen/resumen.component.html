@@ -117,7 +117,7 @@
                             Finalizar
                         </button>
 
-                        <button *ngIf="role > 1 || role <= 5" mat-raised-button class="button-visor-warning ml-8"
+                        <button *ngIf="(role > 1 || role <= 5) && lic_v==1" mat-raised-button class="button-visor-warning ml-8"
                             (click)="continuarGenerar()" fxFlex="30">
                             Finalizar y generar licencia
                         </button>
