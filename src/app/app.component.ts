@@ -22,7 +22,7 @@ import { navigationTec } from 'app/navigation/navigationTec';
 import { TokenService } from './core/authentication/token.service';
 import { Router, NavigationEnd } from '@angular/router'; 
 
-declare let ga: Function;
+// declare let ga: Function;
 
 @Component({
     selector   : 'app',
@@ -62,12 +62,12 @@ export class AppComponent implements OnInit, OnDestroy
         public router: Router
     )
     {
-        this.router.events.subscribe(event => {
-            if (event instanceof NavigationEnd) {
-              ga('set', 'page_title', event.urlAfterRedirects);
-              ga('send', 'pageview');
-            }
-          });
+        // this.router.events.subscribe(event => {
+        //     if (event instanceof NavigationEnd) {
+        //       ga('set', 'page_title', event.urlAfterRedirects);
+        //       ga('send', 'pageview');
+        //     }
+        //   });
         // Get default navigation
        // this.navigation = navigationUser;
         switch (this._token.get<any>().role) {

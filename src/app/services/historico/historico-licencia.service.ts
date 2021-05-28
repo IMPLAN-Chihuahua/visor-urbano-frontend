@@ -37,23 +37,59 @@ export class HistoricoLicenciaService {
         })
       );
     }
+     getLicenciasEmitidas(page: number,filter:string) {
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return this.http.get(environment.SERVER_ORIGIN + `licencias_giro/listado-licencias?page=${page}&filter=${filter}`, httpOptions).pipe(
+        tap((respuesta: any) => {
+          return respuesta;
+        })
+      );
+    }
+
+    licenciaPagada(id,data){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+
+        return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/pagar/${id}`,data,httpOptions);
+    }
+    bajaLicencia(id,data){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+
+        return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/baja/${id}`,data,httpOptions);
+    }
+    licenciaEscaneada(id,data){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+
+        return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/pdf_firmado/${id}`,data,httpOptions);
+    }
 
 
     storeHistorial(model:Historico,id) {
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
       if (id) {
-        const httpOptions = {
-            headers: new HttpHeaders({
-              'Authorization': this._token.get().token,
-            }),
-        };
         return this.http.put<Historico[]>(environment.SERVER_ORIGIN +`editar/${id}`,model,httpOptions);
       }else{ 
         delete model.id;  
-        const httpOptions = {
-          headers: new HttpHeaders({
-            'Authorization': this._token.get().token,
-          }),
-        };
+       
         return this.http.post<Historico[]>(environment.SERVER_ORIGIN +`editar`,model,httpOptions);
       }
     }
