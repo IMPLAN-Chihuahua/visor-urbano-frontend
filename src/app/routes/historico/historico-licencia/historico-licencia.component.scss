@@ -1,32 +1,34 @@
-section {
-    display: table;
-  }
+
+@import "src/@fuse/scss/fuse";
+mat-dialog-container {
+    padding: 0 !important;
+    @include media-breakpoint('xs') {
+        width: 100% !important;
+    }
+    @include media-breakpoint('gt-xs') {
+        width: 400px !important;
+    }
+    .mat-dialog-container {
+        .mat-toolbar {
+            flex: 1 0 auto;
+            min-height: initial;
+        }
+        .toolbar-bottom {
+            height: auto;
+        }
+    }
+    .dialog-content-wrapper {
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+    }
+    .formulario {
+        padding-top: 25px;
+    }
+
   
-  .example-label {
-    display: table-cell;
-    font-size: 14px;
-    margin-left: 8px;
-    min-width: 120px;
-  }
-  
-  .example-button-row {
-    display: table-cell;
-    width: 490px;
-  }
-  
-  .example-button-row .mat-button-base {
-    margin: 8px 8px 8px 0;
-  }
-  
-  .example-flex-container {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-  }
-  
-  .example-button-container {
-    display: flex;
-    justify-content: center;
-    width: 120px;
-  }
-  
+}
+
+.mat-raised-button.mat-accent{
+    margin-left: 20px;
+}

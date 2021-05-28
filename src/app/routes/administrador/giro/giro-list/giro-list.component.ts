@@ -74,14 +74,19 @@ export class GiroListComponent implements OnInit {
     }
     async onStatus(id_giro: number, id_municipio: number, encendido: number,event) {
     
-       
+        console.log(event.checked);
+        if(event.checked){
+            encendido =0;
+        }else{
+            encendido =1;
+        }
         // console.log(encendido);
         this.spinner = true;
-           await this.giroService
+            this.giroService
                 .cedulaConfiguracion(id_giro, id_municipio,encendido)
                 .subscribe((res) => {
-                    this.getAll();
-                    //this.spinner = false;
+                    //this.getAll();
+                    this.spinner = false;
                 });
     }
 
@@ -93,9 +98,9 @@ export class GiroListComponent implements OnInit {
     ) {
       this.spinner = true;
       this.giroService.guardarImpacto(id_giro,id_municipio,event.target.value,impacto).subscribe(r=>{
-        console.log(r);
-        this.getAll();
-        //this.spinner = false;
+       
+        //this.getAll();
+        this.spinner = false;
       },e=>{
         console.error(e);
       })
@@ -107,13 +112,17 @@ export class GiroListComponent implements OnInit {
         encendido: number,
         event
     ) {
-        // console.log(encendido);
+        if(event.checked){
+            encendido =0;
+        }else{
+            encendido =1;
+        }
         this.spinner = true;
         await this.giroService
         .encenderCedulaConfiguracion(id_giro, id_municipio,encendido)
         .subscribe((res) => {
-          this.getAll();
-          //this.spinner = false;
+         // this.getAll();
+          this.spinner = false;
         });
         /*
         if (encendido == null) {

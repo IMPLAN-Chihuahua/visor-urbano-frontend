@@ -47,10 +47,11 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
     
   ) {
             this.action = _data.action;
-            this.dialogTitle = 'Editar usuario';
+            this.dialogTitle = 'Editar Historico';
             this.historico = this._data.user;
-            console.log(this.historico.id);
+            console.log(this.userForm);
             this.userForm = this.editeuserForm();
+
       
    }
   
@@ -62,34 +63,34 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
   {
       return this._formBuilder.group({
                   
-           folio_licencia: [this.historico.folio_licencia,Validators.required], 
-           fecha_emision:  [this.historico.fecha_emision,Validators.required], 
-           giro:  [this.historico.giro,Validators.required], 
-           descripcion_detallada: [this.historico.descripcion_detallada,Validators.required], 
-           codigo_giro: [this.historico.codigo_giro,Validators.required], 
-           superficie_giro: [this.historico.superficie_giro,Validators.required], 
-           calle: [this.historico.calle,Validators.required], 
-           numero_ext: [this.historico.numero_ext,Validators.required], 
-           numero_int:[this.historico.numero_int,Validators.required], 
-           colonia: [this.historico.colonia,Validators.required], 
-           clave_catastral: [this.historico.clave_catastral,Validators.required], 
-           referencia: [this.historico.referencia,Validators.required], 
-           coordonadas_x: [this.historico.coordonadas_x,Validators.required], 
-           coordonadas_y: [this.historico.coordonadas_y,Validators.required], 
-           nombre_titular:[this.historico.nombre_titular,Validators.required], 
-           apellido_p: [this.historico.apellido_p,Validators.required], 
-           rfc:[this.historico.rfc,Validators.required], 
-           apellido_m: [this.historico.apellido_m,Validators.required], 
-           curp: [this.historico.curp,Validators.required], 
-           telefono: [this.historico.telefono,Validators.required], 
-           razon_social: [this.historico.razon_social,Validators.required], 
-           email: [this.historico.email,Validators.required], 
-           calle_titular: [this.historico.calle_titular,Validators.required], 
-           numero_ext_titular: [this.historico.numero_ext_titular,Validators.required], 
-           numero_int_titular: [this.historico.numero_int_titular,Validators.required], 
-           colonia_titular: [this.historico.colonia_titular,Validators.required], 
-           venta_alcohol: [this.historico.venta_alcohol,Validators.required], 
-           horario: [this.historico.horario,Validators.required], 
+           folio_licencia: [this.historico.folio_licencia], 
+           fecha_emision:  [this.historico.fecha_emision], 
+           giro:  [this.historico.giro], 
+           descripcion_detallada: [this.historico.descripcion_detallada], 
+           codigo_giro: [this.historico.codigo_giro], 
+           superficie_giro: [this.historico.superficie_giro], 
+           calle: [this.historico.calle], 
+           numero_ext: [this.historico.numero_ext], 
+           numero_int:[this.historico.numero_int], 
+           colonia: [this.historico.colonia], 
+           clave_catastral: [this.historico.clave_catastral], 
+           referencia: [this.historico.referencia], 
+           coordonadas_x: [this.historico.coordonadas_x], 
+           coordonadas_y: [this.historico.coordonadas_y], 
+           nombre_titular:[this.historico.nombre_titular], 
+           apellido_p: [this.historico.apellido_p], 
+           rfc:[this.historico.rfc], 
+           apellido_m: [this.historico.apellido_m], 
+           curp: [this.historico.curp], 
+           telefono: [this.historico.telefono], 
+           razon_social: [this.historico.razon_social], 
+           email: [this.historico.email], 
+           calle_titular: [this.historico.calle_titular], 
+           numero_ext_titular: [this.historico.numero_ext_titular], 
+           numero_int_titular: [this.historico.numero_int_titular], 
+           colonia_titular: [this.historico.colonia_titular], 
+           venta_alcohol: [this.historico.venta_alcohol], 
+           horario: [this.historico.horario], 
       
       });
   }
@@ -97,34 +98,34 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
   {
       return this._formBuilder.group({
      
-        folio_licencia: [this.historico.folio_licencia,Validators.required], 
-        fecha_emision:  [this.historico.fecha_emision,Validators.required], 
-        giro:  [this.historico.giro,Validators.required], 
-        descripcion_detallada: [this.historico.descripcion_detallada,Validators.required], 
-        codigo_giro: [this.historico.codigo_giro,Validators.required], 
-        superficie_giro: [this.historico.superficie_giro,Validators.required], 
-        calle: [this.historico.calle,Validators.required], 
-        numero_ext: [this.historico.numero_ext,Validators.required], 
-        numero_int:[this.historico.numero_int,Validators.required], 
-        colonia: [this.historico.colonia,Validators.required], 
-        clave_catastral: [this.historico.clave_catastral,Validators.required], 
-        referencia: [this.historico.referencia,Validators.required], 
-        coordonadas_x: [this.historico.coordonadas_x,Validators.required], 
-        coordonadas_y: [this.historico.coordonadas_y,Validators.required], 
-        nombre_titular:[this.historico.nombre_titular,Validators.required], 
-        apellido_p: [this.historico.apellido_p,Validators.required], 
-        rfc:[this.historico.rfc,Validators.required], 
-        apellido_m: [this.historico.apellido_m,Validators.required], 
-        curp: [this.historico.curp,Validators.required], 
-        telefono: [this.historico.telefono,Validators.required], 
-        razon_social: [this.historico.razon_social,Validators.required], 
-        email: [this.historico.email,Validators.required], 
-        calle_titular: [this.historico.calle_titular,Validators.required], 
-        numero_ext_titular: [this.historico.numero_ext_titular,Validators.required], 
+        folio_licencia: [this.historico.folio_licencia], 
+        fecha_emision:  [this.historico.fecha_emision], 
+        giro:  [this.historico.giro], 
+        descripcion_detallada: [this.historico.descripcion_detallada], 
+        codigo_giro: [this.historico.codigo_giro], 
+        superficie_giro: [this.historico.superficie_giro], 
+        calle: [this.historico.calle], 
+        numero_ext: [this.historico.numero_ext], 
+        numero_int:[this.historico.numero_int], 
+        colonia: [this.historico.colonia], 
+        clave_catastral: [this.historico.clave_catastral], 
+        referencia: [this.historico.referencia], 
+        coordonadas_x: [this.historico.coordonadas_x], 
+        coordonadas_y: [this.historico.coordonadas_y], 
+        nombre_titular:[this.historico.nombre_titular], 
+        apellido_p: [this.historico.apellido_p], 
+        rfc:[this.historico.rfc], 
+        apellido_m: [this.historico.apellido_m], 
+        curp: [this.historico.curp], 
+        telefono: [this.historico.telefono], 
+        razon_social: [this.historico.razon_social], 
+        email: [this.historico.email], 
+        calle_titular: [this.historico.calle_titular], 
+        numero_ext_titular: [this.historico.numero_ext_titular], 
         numero_int_titular: [this.historico.numero_int_titular], 
-        colonia_titular: [this.historico.colonia_titular,Validators.required], 
-        venta_alcohol: [this.historico.venta_alcohol,Validators.required], 
-        horario: [this.historico.horario,Validators.required], 
+        colonia_titular: [this.historico.colonia_titular], 
+        venta_alcohol: [this.historico.venta_alcohol], 
+        horario: [this.historico.horario], 
       });
   }
 

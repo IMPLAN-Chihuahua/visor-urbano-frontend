@@ -1,5 +1,3 @@
-
-
 <div class="dialog-content-wrapper">
     <mat-toolbar matDialogTitle class="mat-accent m-0" [ngStyle]="btnCss">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center" >
@@ -9,18 +7,14 @@
             </button>
         </mat-toolbar-row>
     </mat-toolbar>
-
-    
-
-    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar style="max-height: 450px;
-    overflow-y: scroll;">
+    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar style="max-height: 450px; overflow-y: scroll;">
 
         <form [formGroup]="userForm" class="formulario">
 
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Folio Licencia</mat-label>
-                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">info</mat-icon>
                     <input name="folio_licencia" formControlName="folio_licencia" matInput required>
                 </mat-form-field>
             </div>
@@ -28,21 +22,21 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Fecha Emision</mat-label>
-                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">calendar_today</mat-icon>
                     <input name="fecha_emision"  type="date" formControlName="fecha_emision" matInput required>
                 </mat-form-field>
             </div>
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Giro</mat-label>
-                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">description</mat-icon>
                     <input name="giro" formControlName="giro" matInput>
                 </mat-form-field>
             </div>
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Descripcion Detallada</mat-label>
-                    <mat-icon matSuffix class="secondary-text">phone</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">description</mat-icon>
                     <input formControlName="descripcion_detallada" matInput required>
                 </mat-form-field>
             </div>
@@ -50,7 +44,7 @@
             <div fxLayout="row" fxLayoutAlign="start start" >
                 <mat-form-field appearance="outline" fxFlex >
                     <mat-label>Codigo Giro</mat-label>
-                    <mat-icon matSuffix class="secondary-text">email</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">description</mat-icon>
                     <input  name="codigo_giro" formControlName="codigo_giro" matInput required>
                 </mat-form-field>
             </div>
@@ -58,7 +52,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Superficie Giro</mat-label>
-                    <mat-icon matSuffix class="secondary-text">domain</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">description</mat-icon>
                     <input name="superficie_giro" formControlName="superficie_giro" matInput>
                 </mat-form-field>
             </div>
@@ -66,7 +60,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Calle</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="calle" formControlName="calle" matInput required>
                 </mat-form-field>
             </div>
@@ -74,14 +68,14 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Numero Exterior</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="numero_ext" formControlName="numero_ext" matInput required>
                 </mat-form-field>
             </div>
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Numero Interior</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="numero_int" formControlName="numero_int" matInput required>
                 </mat-form-field>
             </div>
@@ -89,7 +83,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Colonia</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="colonia" formControlName="colonia" matInput required>
                 </mat-form-field>
             </div>
@@ -97,7 +91,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Clave Castral</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="clave_catastral" formControlName="clave_catastral" matInput required>
                 </mat-form-field>
             </div>
@@ -114,7 +108,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Coordenadas X</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="coordonadas_x" formControlName="coordonadas_x" matInput required>
                 </mat-form-field>
             </div>
@@ -122,7 +116,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Coordenadas Y</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="coordonadas_y" formControlName="coordonadas_y" matInput required>
                 </mat-form-field>
             </div>
@@ -131,7 +125,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Nombre Titular</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <input name="nombre_titular" formControlName="nombre_titular" matInput required>
                 </mat-form-field>
             </div>
@@ -140,7 +134,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Apellido Paterno</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <input name="apellido_p" formControlName="apellido_p" matInput required>
                 </mat-form-field>
             </div>
@@ -148,7 +142,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Apellido Materno</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
                     <input name="apellido_m" formControlName="apellido_m" matInput required>
                 </mat-form-field>
             </div>
@@ -156,7 +150,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>RFC</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">domain</mat-icon>
                     <input name="rfc" formControlName="rfc" matInput required>
                 </mat-form-field>
             </div>
@@ -164,7 +158,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Curp</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">domain</mat-icon>
                     <input name="curp" formControlName="curp" matInput required>
                 </mat-form-field>
             </div>
@@ -172,7 +166,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Telefono</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">call</mat-icon>
                     <input name="telefono" formControlName="telefono" matInput required>
                 </mat-form-field>
             </div>
@@ -180,14 +174,14 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Razon Social</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">domain</mat-icon>
                     <input name="razon_social" formControlName="razon_social" matInput required>
                 </mat-form-field>
             </div>
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Email</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">email</mat-icon>
                     <input name="email" formControlName="email" matInput required>
                 </mat-form-field>
             </div>
@@ -195,7 +189,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Calle titular</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="calle_titular" formControlName="calle_titular" matInput required>
                 </mat-form-field>
             </div>
@@ -203,7 +197,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Numer Exteriro Titular</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="numero_ext_titular" formControlName="numero_ext_titular" matInput required>
                 </mat-form-field>
             </div>
@@ -211,7 +205,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Numer Interior Titular</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="numero_int_titular" formControlName="numero_int_titular" matInput required>
                 </mat-form-field>
             </div>
@@ -219,7 +213,7 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="outline" fxFlex>
                     <mat-label>Colonia Titular</mat-label>
-                    <mat-icon matSuffix class="secondary-text">work</mat-icon>
+                    <mat-icon matSuffix class="secondary-text">place</mat-icon>
                     <input name="colonia_titular" formControlName="colonia_titular" matInput required>
                 </mat-form-field>
             </div>
@@ -245,7 +239,7 @@
         <button *ngIf="action !== 'edit'" mat-button class="save-button" (click)="saveUser()" [disabled]="userForm.invalid" aria-label="SAVE" [ngStyle]="btnCss">
             Agregar
         </button>
-        <button *ngIf="action !== 'new'"mat-button class="save-button" (click)="saveUser()" [disabled]="userForm.invalid" aria-label="SAVE" [ngStyle]="btnCss">
+        <button *ngIf="action !== 'new'"mat-button class="save-button" (click)="saveUser()" aria-label="SAVE" [ngStyle]="btnCss">
             Editar
         </button>
 
