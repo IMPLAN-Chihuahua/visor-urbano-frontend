@@ -69,7 +69,7 @@
                 </div>
                 <div class="ventanilla mt-44" *ngIf="role > 1" fxLayout="column" fxLayoutAlign="center center">
                     <div fxFlex="100">
-                        <H2>Descargar y adjuntar carta responsiva </H2>
+                        <H2>1. Decargar la carta responsiva, llenarla y que el ciudadano la firme</H2>
                     </div>
                     <button mat-raised-button class="button-visor-download" *ngIf="cartaResponsivaUp == ''"
                         (click)="carta()" fxFlex="30">
@@ -78,7 +78,7 @@
                     </button>
 
                     <div class="file w-300 mt-12" fxFlex="50" *ngIf="cartaResponsivaUp == ''">
-                        <span class="ellipsis">Adjuntar carta responsiva</span><br />
+                        <span class="ellipsis">2. Adjuntar carta responsiva</span><br />
                         <div fxLayout="row">
                             <img fxFlex="10%" src="assets/images/icons/ico_upload.svg" />
                             <label fxFlex="90%">
@@ -114,7 +114,7 @@
                     <!--a class="link" > <img class="iconA" src="assets/images/icons/ico_aceptar1.svg"><span>Guardar</span></a-->
                     <div fxLayout="row" fxLayoutAlign="space-between center">
                         <button mat-raised-button class="button-visor-confirm" (click)="continuar()" fxFlex="30">
-                            Finalizar
+                            Enviar solicitud
                         </button>
 
                         <button *ngIf="role > 1 || role <= 5" mat-raised-button class="button-visor-warning ml-8"
