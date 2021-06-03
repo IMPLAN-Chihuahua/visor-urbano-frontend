@@ -31,6 +31,7 @@ export class ResumenComponent implements OnInit {
     loading = true;
     loadingCampos = true;
     consultaPDF = "";
+    lic_v = 0 ;
     constructor(
         private _campoDinamico: CamposTramiteServiceService,
         private _resumenService: ResumenService,
@@ -241,7 +242,7 @@ export class ResumenComponent implements OnInit {
     loadingOff(event) {
         this.id_tramite = event.id_tramite;
         this.loading = event.loading;
-
+        this.lic_v = event.lic_v;
         if (event.cadenaFirmada != 0) {
             this.cadena_firmada = event.cadenaFirmada;
         }

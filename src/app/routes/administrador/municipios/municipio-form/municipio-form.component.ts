@@ -27,6 +27,7 @@ export class MunicipioFormComponent implements OnInit {
       imagenSubir: File;
       imagenSubirFirma: File;
       municipioForm: FormGroup;
+      firma = [];
       dialogTitle: string;
       list = [];
 
@@ -35,6 +36,7 @@ export class MunicipioFormComponent implements OnInit {
     this.user = this._store.get('usr');
     this.user 
     this.getMunicipio(); 
+    this.getFirmas();
     this.municipioForm = this._formBuilder.group({
       nombre         :['',Validators.required],
       area_encargada :['',Validators.required],
@@ -44,10 +46,36 @@ export class MunicipioFormComponent implements OnInit {
       dias_solventar :['',Validators.required],
       ficha_tramite  :['',Validators.required],
       licencias_enlinea  :['',Validators.required],
+      generar_licencia_ventanilla  :['',Validators.required],
+      restricciones_licencia  :['',[Validators.required,Validators.maxLength(700)]],
+    })
+    this.firma[1] = this._formBuilder.group({
+      nombre_firma         :['',Validators.required],
+      cargo_firma :['',Validators.required],
+      id: 0,
+    })
+    this.firma[2] = this._formBuilder.group({
+      nombre_firma         :['',Validators.required],
+      cargo_firma :['',Validators.required],
+      id: 0,
+    })
+    this.firma[3] = this._formBuilder.group({
+      nombre_firma         :['',Validators.required],
+      cargo_firma :['',Validators.required],
+      id: 0,
+    })
+    this.firma[4] = this._formBuilder.group({
+      nombre_firma         :['',Validators.required],
+      cargo_firma :['',Validators.required],
+      id: 0,
     })
 
   }  
   actualizarMunicipio(){
+    console.log(this.municipioForm);
+    if(this.municipioForm.invalid){
+      return;
+    }
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
     .subscribe(resp=>{   
       Swal.fire({
@@ -73,7 +101,6 @@ export class MunicipioFormComponent implements OnInit {
   getMunicipio(): void {
     let request = this.municipioService.getMunicipio();
     request.subscribe((res: any) => {
-      console.log(res);
       this.list          = res.data;
       this.municipioForm = this._formBuilder.group({
         nombre          :[{value:this.list['nombre'],disabled:true},Validators.required],
@@ -85,10 +112,74 @@ export class MunicipioFormComponent implements OnInit {
         dias_solventar  :[ this.list['dias_solventar'],Validators.required],
         ficha_tramite   :[ this.list['ficha_tramite'],Validators.required],
         licencias_enlinea   :[ this.list['emitir_licencia'],Validators.required],
+        generar_licencia_ventanilla   :[ this.list['generar_licencia_ventanilla'],Validators.required],
+        restricciones_licencia   :[ this.list['restricciones_licencia'],[Validators.required,Validators.maxLength(700)]],
       })
     },
     error => {
     });
   }  
+
+  actualizarFirma(order: any){
+    console.log(order,this.firma[order])
+    if(this.firma[order].valid){
+      let data = this.firma[order].value;
+      let r = this.municipioService.updateFirma(order,data).subscribe((result:any)=>{
+        console.log(result);
+        Swal.fire('¡Éxito!','¡Firma actualizada correctamente!','success')
+        const nombre_firma = result.data.nombre_firmante,cargo_firma = result.data.dependencia, id = result.data.id;
+        if(result.data != 1){
+          let prueba  = this.firma[order].setValue({
+            nombre_firma  :nombre_firma,
+            cargo_firma   :cargo_firma,
+            id            :id,
+          })
+          console.log(this.firma[order]);
+        }
+       
+      },
+      error=>{
+        Swal.fire('Upss.','Algo a pasado, intenta más tarde','warning')
+      })
+    }
+  }
+  deleteFirma(id){
+    let d = Swal.fire({
+      title:'¿Seguro que deseas borrar la firma?',
+      // text:'Estas apunto de borrar la firma',
+      icon:'question',
+      showCancelButton: true,
+      confirmButtonText:'Confirmar',
+      cancelButtonText:'Cancelar',
+    }).then((result)=>{
+      if(result.isConfirmed){
+        this.municipioService.deleteFirma(this.firma[id].value.id).subscribe((r)=>{
+          this.firma[id].reset();
+        })
+      }
+    })
+  }
+
+  getFirmas(){
+    let request = this.municipioService.getFirmas();
+    request.subscribe((res: any) => {
+      console.log(res);
+      let d = res.data;
+      for (let i = 0; i < d.length; i++) {
+        if(i>3){
+          return;
+        }
+        const element = d[i];
+        this.firma[element.orden] = this._formBuilder.group({
+          nombre_firma  :[element.nombre_firmante,Validators.required],
+          cargo_firma   :[element.dependencia,Validators.required],
+          id            :element.id,
+        })
+      }
+    },
+    error => {
+      Swal.fire('Upss.','Algo a pasado, intentar más tarde','warning')
+    });
+  }
 
 }

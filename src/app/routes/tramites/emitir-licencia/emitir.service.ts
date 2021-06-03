@@ -11,8 +11,9 @@ export class EmitirService {
   constructor(private http: HttpClient, private _token: TokenService) { }
 
 
-  generar(folio,data){
-    return this.http.post<any>(environment.SERVER_ORIGIN + `generarLicencia/${btoa(folio)}`, data ,{
+  generar(folio,data,tipo=1){
+    const url =  tipo == 1 ? 'generarLicencia' : 'generarLicenciaContinuar' ;
+    return this.http.post<any>(environment.SERVER_ORIGIN + `${url}/${btoa(folio)}`, data ,{
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       })

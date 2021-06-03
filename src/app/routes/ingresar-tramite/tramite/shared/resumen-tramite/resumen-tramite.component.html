@@ -109,6 +109,9 @@
                 </div>
             </div>
         </div>
+        <div class="m-28" fxLayout="row"  fxLayoutAlign="center center" *ngIf="loadingCampos">
+            <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
+        </div>
         <!-- Inicio información del solicitante -->
         <div id="informacion-solicitante" *ngIf="!loadingCampos">
             <div class="informacion" fxLayout="row">
@@ -157,7 +160,7 @@
                 </div>
                 <div >
                     <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
-                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
+                        <ng-container *ngFor="let item of campos_dinamicos"  >
                             <div *ngIf="
                                     item.step == 1 &&
                                     item.type == 'file'
@@ -228,7 +231,7 @@
                 </div>
                 <div >
                     <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
-                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
+                        <ng-container *ngFor="let item of campos_dinamicos"  >
                             <div *ngIf="
                                     item.step == 2 &&
                                     item.type == 'file'
@@ -296,7 +299,7 @@
                 </div>
                 <div >
                     <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
-                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
+                        <ng-container *ngFor="let item of campos_dinamicos"   >
                             <div *ngIf="
                                     item.step == 3 &&
                                     item.type == 'file'
@@ -376,7 +379,7 @@
                 </div>
                 <div >
                     <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
-                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
+                        <ng-container *ngFor="let item of campos_dinamicos"   >
                             <div *ngIf="
                                     item.step == 4 &&
                                     item.type == 'file'
