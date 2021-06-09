@@ -10,6 +10,7 @@ import {DatosPredio} from '../../../../models/mapa/DatosPredio';
 import {DialogSuccessComponent} from '../../dialog-success/dialog-success.component';
 import * as turf from '@turf/turf';
 import {Router} from '@angular/router';
+import proj4 from 'proj4';
 
 @Component({
     selector: 'app-map-info',
@@ -159,7 +160,31 @@ export class InfoComponent implements OnInit {
 
         }
     }
-
+    ficha_tecnica(){
+        console.log(this.datosPredio);
+        this.guardarPoligono().subscribe(response => {
+            console.log("guardarPoligono response", response)
+            console.log("guardarPoligono response id", response.id)
+            let id = btoa(response.id)
+            console.log("id", id)
+            this.nuevoPoligonoID.emit(response.id)
+            this.datosPredio.vectorial = response;
+            this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', response.id)
+            let c = [];
+            proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
+            proj4('EPSG:32613');
+            this.datosPredio.vectorial.geometry.coordinates[0].forEach(val => {
+                c.push(proj4('EPSG:4326', 'EPSG:32613', val));
+            });
+            console.log(c);
+            let domicilio = btoa(this.datosPredio.domicilio.formatted_address);
+            let metros = btoa(JSON.stringify({ area:this.datosPredio.area_predio,construccion:this.datosPredio.area_construccion }));
+            let img = btoa(this.datosPredio.url_uso);
+            let coords = btoa(JSON.stringify(c))
+            window.open(`http://localhost:8000/ficha_tecnica/${domicilio}/${metros}/${coords}/${img}`,'_blank')
+        })
+        
+    }
     consultarRequisitos() {
         //console.log(this.predioForm,typeof this.actividadSelected);
         if (this.predioForm.valid) {

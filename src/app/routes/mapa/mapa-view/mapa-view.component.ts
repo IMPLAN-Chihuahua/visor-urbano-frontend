@@ -105,6 +105,7 @@ export class MapaViewComponent implements OnInit {
         edificios_gobierno: [],
         espacio_publico: [],
         url_minimapa: "",
+        url_uso: "",
         cuerpos_agua: {},
         nivel_impacto: 0,
     };
@@ -347,6 +348,7 @@ export class MapaViewComponent implements OnInit {
     setNuevoPoligonoID(id): void {
         this.nuevoPoligonoID = id
         this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
+        this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', this.nuevoPoligonoID)
     }
 
     private _filterGiro(value: any) {
@@ -799,7 +801,9 @@ export class MapaViewComponent implements OnInit {
                                 this.getDatosConstruccion(wktstr)
                                 this.getNivelImpacto(wktstr)
                                 this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+                                this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:planparcialdesarrollourbano32613,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
                                 this.cargandoMunicipio = true;
+                                this.datosPredio.vectorial = response.features[0];
                                 this.barraIOpen = true
 
                                 this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
@@ -1149,6 +1153,7 @@ export class MapaViewComponent implements OnInit {
                 padding: [0, 0, 0, 300]
             });
             this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+            this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:planparcialdesarrollourbano32613,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
