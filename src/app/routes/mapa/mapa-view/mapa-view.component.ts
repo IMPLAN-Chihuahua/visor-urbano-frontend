@@ -1147,7 +1147,7 @@ export class MapaViewComponent implements OnInit {
         });
 
         setTimeout(() => {
-            const bbox = turf.bbox(turf.buffer(polygon, 10, {units: 'meters'}))
+            const bbox = turf.bbox(turf.buffer(polygon, 50, {units: 'meters'}))
             this.aolview.instance.fit(bbox, {
                 duration: 500,
                 padding: [0, 0, 0, 300]
