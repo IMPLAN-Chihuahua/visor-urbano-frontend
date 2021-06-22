@@ -57,6 +57,18 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard],
         canActivateChild: [AuthGuard], 
     },
+    { 
+        path: 'licencias-emitidas', 
+        loadChildren: () => import('./routes/licencias-emitidas-giro/licencias-emitidas-giro.module').then(m => m.LicenciasEmitidasGiroModule),
+        canActivate: [AuthGuard, RolesGuard],
+        canActivateChild: [AuthGuard, RolesGuard], 
+    },
+    { 
+        path: 'reportes', 
+        loadChildren: () => import('./routes/reporte/reporte.module').then(m => m.ReporteModule),
+        canActivate: [AuthGuard, RolesGuard],
+        canActivateChild: [AuthGuard, RolesGuard], 
+    },
 
     {
         path: '**',

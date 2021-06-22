@@ -49,12 +49,28 @@ export const navigation: FuseNavigation[] = [
                 typeIcon : 'custom',
             },
             {
+                id       : 'historico_visor',
+                title    : 'Licencias emitidas',
+                type     : 'item',
+                url      : '/licencias-emitidas',
+                icon     : 'history',
+                typeIcon : '',
+            },
+            {
                 id       : 'historico',
-                title    : 'Historico Licencia',
+                title    : 'Histórico de licencias',
                 type     : 'item',
                 url      : '/historico',
                 icon     : 'tramites',
                 typeIcon : 'custom',
+            },
+            {
+                id       : 'reportes',
+                title    : 'Reportes',
+                type     : 'item',
+                url      : '/reportes',
+                icon     : 'assessment',
+                typeIcon : '',
             },
             {
                 id       : 'administrador',
@@ -88,7 +104,7 @@ export const navigation: FuseNavigation[] = [
                         url  : '/administrador/giros'
                     },
                     {
-                        id   : 'municipio',
+                        id   : 'mi-municipio',
                         title: 'Mi municipio',
                         type : 'item',
                         url  : '/administrador/mi-municipio'

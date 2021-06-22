@@ -1,15 +1,8 @@
 
-<form name="buscarUsuarioForm"  *ngIf="role == 4">
-                <div class="example-header">
-                    <mat-form-field>
-                    <input matInput placeholder="Buscar correo electrónico" type="email" [formControl]="filter">
-                    </mat-form-field>
-                    <button mat-raised-button color="accent"  class="submit-button" (click)="buscar()">
-                        Buscar
-                    </button>
-                </div>
-</form>
-<mtx-grid [data]="list"
+
+<mtx-grid [showToolbar]="true"
+[showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl"
+ [data]="list"
           noResultText="Sin datos"
           [columns]="columns"
           [length]="total"
@@ -29,3 +22,15 @@
     </ng-template>
 </mtx-grid>
 
+<ng-template #toolbarTpl>
+    <form name="buscarUsuarioForm"  >
+      <div class="example-header pl-24 pt-4">
+          <mat-form-field>
+          <input matInput placeholder="Buscar correo electrónico" type="email"   [formControl]="filter">
+          </mat-form-field>
+          <button mat-raised-button color="accent"  class="submit-button ml-8" (click)="buscar()">
+              Buscar
+          </button>
+      </div>
+  </form>
+  </ng-template>

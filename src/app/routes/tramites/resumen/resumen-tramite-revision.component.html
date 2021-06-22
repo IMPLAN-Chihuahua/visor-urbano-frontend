@@ -88,6 +88,7 @@
                                             infoTramite.calle
                                         }}</span>
                                     </div>
+                                    <br>
                                     <div class="mt-10">
                                         <p>
                                             <b>Lista de
@@ -155,14 +156,14 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos adjuntos</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos">
+                <div >
+                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
+                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
                             <div *ngIf="
                                     item.step == 1 &&
                                     item.type == 'file'
-                                ">
-                                <div class="arch" style="display: inline-block">
+                                " >
+                                <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -180,7 +181,6 @@
                         </ng-container>
                     </div>
                 </div>
-            </div>
         </div>
         <!-- Inicio informacion del propietario -->
         <div id="informacion-propietario" *ngIf="!loadingCampos">
@@ -226,14 +226,14 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos adjuntos asd</p>
                 </div>
-                <div fxLayout="row wrap"  fxLayoutAlign="space-between">
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos" fxFlex="33">
+                <div >
+                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
+                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
                             <div *ngIf="
                                     item.step == 2 &&
                                     item.type == 'file'
                                 " >
-                                <div class="arch" style="display: inline-block">
+                                <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -294,14 +294,14 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos adjuntos</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos">
+                <div >
+                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
+                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
                             <div *ngIf="
                                     item.step == 3 &&
                                     item.type == 'file'
-                                ">
-                                <div class="arch" style="display: inline-block">
+                                " >
+                                <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -374,14 +374,14 @@
                 <div class="row archivos mt-40 mb-40">
                     <p>Archivos adjuntos</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1">
-                        <ng-container *ngFor="let item of campos_dinamicos">
+                <div >
+                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
+                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
                             <div *ngIf="
                                     item.step == 4 &&
                                     item.type == 'file'
-                                ">
-                                <div class="arch" style="display: inline-block">
+                                " >
+                                <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description

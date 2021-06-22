@@ -35,19 +35,20 @@
         </ng-template>
 
         <ng-template #statusTpl let-row let-index="index" let-col="colDef">
-            <mat-slide-toggle [disabled]="spinner" [checked]="!row.encendido" color="primary" (click)="
-                    onStatus(row.id, row.id_municipio, row.encendido, $event)
+            <mat-slide-toggle [disabled]="spinner" [checked]="row.giro_apagado == 1" color="primary" (change)="
+                    onStatus(row.giros_id, row.municipios_id, row.giro_apagado, $event)
                 "></mat-slide-toggle>
         </ng-template>
         <ng-template #cedula let-row let-index="index" let-col="colDef">
-            <mat-slide-toggle [disabled]="spinner" [checked]="row.encendidocedula" color="danger"
-                (click)="onStatusCedula(row.id, row.id_municipio, row.encendidocedula, $event)"></mat-slide-toggle>
+            
+            <mat-slide-toggle [disabled]="spinner" [checked]="row.giro_cedula == 1" color="danger"
+                (change)="onStatusCedula(row.giros_id, row.municipios_id, row.giro_cedula, $event)"></mat-slide-toggle>
         </ng-template>
         <ng-template #impacto let-row let-index="index" let-col="colDef">
             <!-- <mat-form-field appearance="outline" class="w-180"> -->
             <!-- <mat-label>Impacto</mat-label> -->
-            <select [disabled]="spinner" [(value)]="row.impacto" placeholder="impacto"
-                (change)="updateImpacto(row.id,row.id_municipio,row.impacto,$event)">
+            <select [disabled]="spinner" [(value)]="row.giro_impacto" placeholder="impacto"
+                (change)="updateImpacto(row.giros_id,row.municipios_id,row.giro_impacto,$event)">
                 <option value="1">1: Mínimo</option>
                 <option value="2">2: Bajo</option>
                 <option value="3">3: Medio</option>

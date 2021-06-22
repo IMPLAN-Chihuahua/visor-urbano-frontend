@@ -53,7 +53,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -89,7 +89,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -295,8 +295,10 @@
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step3" class="filter-form w-100-p" (ngSubmit)="Submit(3,$event)">
+                            <mat-card>El domicilio del predio obtenido del mapa es el siguiente: <p>{{calle}}, {{colonia}}</p> </mat-card>
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of camposDinamicos; let i = index">
+                
                                     <div [ngSwitch]="item.type" *ngIf="item.step==3" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
                                         <div *ngSwitchCase="'file'" class="vu">
@@ -304,7 +306,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -368,7 +370,7 @@
                                                 <div fxLayout="row">
 
 
-                                                    <img fxFlex="10%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -437,7 +439,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -471,7 +473,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -518,14 +520,14 @@
                                     </div>
                                 </ng-container>
                             </div>
-                            <button mat-raised-button type="submit" color="primary">Continuar</button>
+                            <button mat-raised-button type="submit" color="primary">Guardar</button>
                         </form>
                     </div>
                 </div>
             </mat-expansion-panel>
         </mat-accordion>
         <div class="terms" *ngIf="formCompleted" fxLayout="row" fxLayoutAlign="center center">
-            <button type="button" mat-button class="button-visor-confirm" (click)="verResumen()">Continuar</button>
+            <button type="button" mat-button class="button-visor-confirm" (click)="verResumen()">Finalizar captura</button>
         </div>
     </div>
     <!-- / CONTENT -->

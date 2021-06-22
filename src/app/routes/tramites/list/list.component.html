@@ -42,6 +42,20 @@
             </div>
 
         </mat-tab>
+        <mat-tab label="En ventanilla" *ngIf="role==3 || role == 4">
+            <div class="pt-24" *ngIf="(role == 4 && tabs==4) || (role == 3 && tabs == 3)">
+                <div class="example-header" *ngIf="role>1">
+                    <mat-form-field>
+                        <input matInput (keyup)="getDataVentanilla($event.target.value)" placeholder="Folio">
+                    </mat-form-field>
+                </div>
+                <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
+                    [columns]="columnsVentanilla" [length]="totalPrev" [loading]="isLoading" (page)="getNextPage($event)"
+                    [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+                </mtx-grid>
+            </div>
+
+        </mat-tab>
         <!-- <mat-tab label="3.Prevenciones">  </mat-tab> -->
     </mat-tab-group>
     <br>

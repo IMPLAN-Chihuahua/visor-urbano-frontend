@@ -7,7 +7,7 @@ export interface DatosPredio  {
         codigo_postal:any,
         
     },
-    domicilio: {},
+    domicilio: any,
     calle: string,
     area_predio: number,
     area_construccion: number,
@@ -16,7 +16,9 @@ export interface DatosPredio  {
     centros_salud: [],
     edificios_gobierno: [],
     url_minimapa: string,
+    url_uso?: string,
     datosPredio: {},
     cuerpos_agua?,
+    vectorial?:any,
 };
 

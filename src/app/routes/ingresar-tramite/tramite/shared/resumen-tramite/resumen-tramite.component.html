@@ -48,7 +48,7 @@
                                             }}
                                             mts<sup>2</sup></span>
                                     </div>
-                                    <div class="mt-10">
+                                    <div class="mt-12">
                                         <p>
                                             <b>Superficie de la
                                                 propiedad:</b>
@@ -69,7 +69,7 @@
                                             infoTramite.tipo_persona
                                         }}</span>
                                     </div>
-                                    <div class="mt-10">
+                                    <div class="mt-12">
                                         <p>
                                             <b>Carácter del
                                                 solicitante:</b>
@@ -88,7 +88,7 @@
                                             infoTramite.calle
                                         }}</span>
                                     </div>
-                                    <div class="mt-10">
+                                    <div class="mt-12" >
                                         <p>
                                             <b>Lista de
                                                 requisitos:</b>
@@ -108,6 +108,9 @@
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="m-28" fxLayout="row"  fxLayoutAlign="center center" *ngIf="loadingCampos">
+            <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
         </div>
         <!-- Inicio información del solicitante -->
         <div id="informacion-solicitante" *ngIf="!loadingCampos">
@@ -155,13 +158,13 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos adjuntos</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class=" file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
-                        <ng-container *ngFor="let item of campos_dinamicos" >
+                <div >
+                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
+                        <ng-container *ngFor="let item of campos_dinamicos"  >
                             <div *ngIf="
                                     item.step == 1 &&
                                     item.type == 'file'
-                                " fxFlex="33" fxFlex.lt-sm="100">
+                                " >
                                 <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
@@ -226,13 +229,13 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos adjuntos</p>
                 </div>
-                <div fxLayout="row wrap"   fxLayoutAlign="space-between">
-                    <div class="row file parte1" fxLayout="row" fxLayout.lt-sm="column">
-                        <ng-container *ngFor="let item of campos_dinamicos" >
+                <div >
+                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
+                        <ng-container *ngFor="let item of campos_dinamicos"  >
                             <div *ngIf="
                                     item.step == 2 &&
                                     item.type == 'file'
-                                " fxFlex="33" fxFlex.lt-sm="100">
+                                " >
                                 <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
@@ -294,13 +297,13 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos adjuntos</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
-                        <ng-container *ngFor="let item of campos_dinamicos" >
+                <div >
+                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
+                        <ng-container *ngFor="let item of campos_dinamicos"   >
                             <div *ngIf="
                                     item.step == 3 &&
                                     item.type == 'file'
-                                " fxFlex="33" fxFlex.lt-sm="100">
+                                " >
                                 <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
@@ -374,13 +377,13 @@
                 <div class="row archivos mt-40 mb-40">
                     <p>Archivos adjuntos</p>
                 </div>
-                <div fxLayout="row" fxLayoutAlign="space-between">
-                    <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column wrap">
-                        <ng-container *ngFor="let item of campos_dinamicos" >
+                <div >
+                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
+                        <ng-container *ngFor="let item of campos_dinamicos"   >
                             <div *ngIf="
                                     item.step == 4 &&
                                     item.type == 'file'
-                                " fxFlex="33" fxFlex.lt-sm="100">
+                                " >
                                 <div class="arch" style="display: inline-block" >
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{

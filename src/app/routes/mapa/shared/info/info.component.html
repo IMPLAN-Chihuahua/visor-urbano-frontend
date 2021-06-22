@@ -68,16 +68,18 @@
                     {{ datosPredio.area_construccion | number: "1.2-2" }} m<sup>2</sup></b>
             </h3>
         </div>
-        <mat-divider></mat-divider>
+        
         <div class="botones-acciones">
-            <button mat-raised-button color="green" (click)="iniciarTramite()" style="margin-bottom: 20px;;">
+            <button mat-raised-button color="green" (click)="ficha_tecnica()" style="margin-bottom: 10px">
+                <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
+                Descargar Ficha Informativa
+            </button>
+            <mat-divider></mat-divider>
+            <button mat-raised-button color="green" (click)="iniciarTramite()" style="margin-top: 10px;">
                 <mat-icon class="mat-icon2" style="margin: 10px">add_circle_outline</mat-icon>
                 Consultar requisitos
             </button>
-            <button mat-raised-button color="green" (click)="openSuccessDialog('0')" *ngIf="false" style="margin-top: 20px">
-                <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
-                Descargar Ficha
-            </button>
+            
         </div>
     </div>
 
@@ -149,6 +151,19 @@
                     </mat-error>
                 </div>
             </div>
+            <div class="input-b mt-8" >
+                <mat-form-field appearance="outline" style="width: 100%; font-size: 12px;">
+                    <mat-label>Venta de alcohol</mat-label>
+                    <mat-select required formControlName="alcohol" [value]="'0'">
+                        <mat-option value="0" selected>No incluye</mat-option>
+                        <mat-option value="1">Bebidas de baja graduación cerrada</mat-option>
+                        <mat-option value="2">Bebidas de baja graduación abierta</mat-option>
+                        <mat-option value="3">Bebidas de alta graduación cerrada</mat-option>
+                        <mat-option value="4">Bebidas de alta graduación abierta</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+            </div>
+            
         </form>
         <mat-divider style="color: green; margin: 20px"></mat-divider>
 
@@ -191,7 +206,7 @@
                     </div>
 
                     <div *ngSwitchCase="d.type=='select'">
-                        <mat-form-field appearance="outline" *ngIf="d.requerido==1">
+                        <mat-form-field appearance="outline" *ngIf="d.requerido==1" style="width: 100%; font-size: 12px;">
                             <mat-label>{{d.description}}</mat-label>
                             <mat-select placeholder="{{d.description}}" [(ngModel)]="datosDinamicosActual[d.name].value" [name]="d.name">
                                 <mat-option *ngFor="let item of d.opciones.split('|'); let i = index" [value]="d.opciones_desc.split('|')[i]">
@@ -252,6 +267,7 @@
                 </li>
             </mat-error>
             <div class="botones-acciones" style="margin-bottom: 70px;">
+                
                 <button mat-raised-button color="green" (click)="consultarRequisitos()">
                     <mat-icon class="mat-icon2" style="margin: 10px">assignment</mat-icon>
                     Consultar requisitos

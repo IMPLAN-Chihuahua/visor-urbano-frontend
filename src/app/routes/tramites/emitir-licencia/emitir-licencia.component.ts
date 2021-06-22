@@ -15,6 +15,7 @@ export class EmitirLicenciaComponent implements OnInit {
   public emitirForm: FormGroup;
   public action: string;
   public row;
+  public type: number = 1;
   public licencia;
   public dialogTitle: string;
   error;
@@ -35,6 +36,9 @@ export class EmitirLicenciaComponent implements OnInit {
   ) {
     this.action = _data.action;
     this.row = _data.data;
+    this.type = _data.type_lic ?? 1;
+    //Type == 1 Emitir en listado admin
+    //Type == 2 Emitir en resumen
   }
 
   ngOnInit(): void {
@@ -56,8 +60,31 @@ export class EmitirLicenciaComponent implements OnInit {
 
   generarLicencia(){
     if(this.generarForm.valid){
-      Swal.showLoading();
-      this._emitir.generar(this.row.folio, this.generarForm.value).subscribe((r: any) => {
+      if(this.type==2){
+        Swal.fire({
+          icon:'question',
+          title: '¿Estás seguro de emitir la licencia?',
+          showCancelButton: true,
+          confirmButtonText: `Emitir`,
+          cancelButtonText: `Cancelar`
+        }).then((result) => {
+          if (result.isConfirmed) {
+            Swal.showLoading();
+            this.generate();
+          } 
+        })
+      }else{
+        this.generate();
+      }
+      
+    }
+    console.log(this.generarForm.valid);
+    console.log(this.generarForm.value);
+  }
+
+  generate(){
+    Swal.showLoading();
+      this._emitir.generar(this.row.folio, this.generarForm.value,this.type).subscribe((r: any) => {
         this.error = '';
   
         Swal.close();
@@ -67,27 +94,23 @@ export class EmitirLicenciaComponent implements OnInit {
           icon: 'success',
           confirmButtonText: 'Ok'
         });
-        console.log(r);
+        window.open(`${r.data}`, '_blank');
         this.matDialogRef.close({ status: true });
   
         console.log(r);
       }, e => {
         Swal.close();
         Swal.fire({
-          title: 'Algo a ocurrido!',
-          text: 'Intentar más tarde!',
+          title: 'No es posible emitir la licencia.',
+          text: `${e.error.error}`,
           icon: 'error',
           confirmButtonText: 'Ok'
         });
-        this.matDialogRef.close({ status: false });
+        this.matDialogRef.close({ status: false ,message:e});
         // this.error = e.error.error;
         // console.error(e.error.error);
       });
-    }
-    console.log(this.generarForm.valid);
-    console.log(this.generarForm.value);
   }
-
   emitirLicencia() {
     if (this.licencia == '') {
       this.error = 'Adjuntar licencia';

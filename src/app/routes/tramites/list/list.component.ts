@@ -17,6 +17,7 @@ import { OrdenPagoComponent } from '../orden-pago/orden-pago.component';
 export class ListComponent implements OnInit {
     columns: MtxGridColumn[] = [];
     columnsPrev: MtxGridColumn[] = [];
+    columnsVentanilla: MtxGridColumn[] = [];
 
     @ViewChild("statusTpl", { static: true }) statusTpl: TemplateRef<any>;
     @ViewChild("statusTplPrev", { static: true }) statusTplPrev: TemplateRef<any>;
@@ -61,19 +62,23 @@ export class ListComponent implements OnInit {
     }
 
     onClick(tab) {
-        console.log(this.role, tab.index + 1)
+        ////console.log(this.role, tab.index + 1)
         // this.tabs = tab.index + 1;
         this.tabs = tab.index + 1;
         if (this.role == 4 && tab.index + 1 == 2) {
-            console.log('if 1 ')
+            //console.log('if 1 ')
             this.getDataRev();
             return
         } else if ((this.role == 2 && tab.index + 1 == 2) || (this.role == 4 && tab.index + 1 == 3)) {
-            console.log('if 2')
+            //console.log('if 2')
             this.getDataSolv();
             return
-        } else {
-            console.log('if 3 ')
+        } else if((this.role == 4 && tab.index + 1 == 4) || (this.role == 3 && tab.index + 1 == 2)){
+            this.getDataVentanilla();
+            return
+        }
+         else {
+            //console.log('if 3 ')
             this.getData();
             return
         }
@@ -81,6 +86,7 @@ export class ListComponent implements OnInit {
 
 
     }
+    
     getNextPage(e: PageEvent) {
         this.page = e.pageIndex + 1;
         this.query.page = e.pageIndex;
@@ -89,6 +95,10 @@ export class ListComponent implements OnInit {
         } else if ((this.role == 2 && this.tabs == 2) || (this.role == 4 && this.tabs == 3)) {
             this.getDataSolv();
         }
+        else if((this.role == 4 && this.tabs == 4) || (this.role == 3 && this.tabs == 2)){
+            this.getDataVentanilla();
+            return
+        }
         else {
             this.getData();
         }
@@ -96,8 +106,8 @@ export class ListComponent implements OnInit {
     }
 
     getStatus(item) {
-        //console.log(item)
-        if (this.role == 2) {
+        ////console.log(item)
+        if ((this.role == 2) || (this.role == 4 && this.tabs == 4)) {
             if (item.aprobado_directo == 1) {
                 return '<li class="text-success">Aprobado</li>'
             } else if (item.enviado_revisores == 1) {
@@ -178,7 +188,26 @@ export class ListComponent implements OnInit {
                 },
                 (error) => {
                     this.isLoading = false;
-                    console.log(error);
+                    //console.log(error);
+                }
+            );
+        }
+    }
+    getDataVentanilla(event = '') {
+        this.filtro = event;
+        if (event == '' || event.length > 3) {
+            this.isLoading = true;
+
+            this._listado.getDataVentanilla(this.page, this.filtro).subscribe(
+                (res: any) => {
+                  
+                    this.total = res.total;
+                    this.list = res.data.data;
+                    this.isLoading = false;
+                },
+                (error) => {
+                    this.isLoading = false;
+                    //console.log(error);
                 }
             );
         }
@@ -197,7 +226,7 @@ export class ListComponent implements OnInit {
                 },
                 (error) => {
                     this.isLoading = false;
-                    console.log(error);
+                    //console.log(error);
                 }
             );
         }
@@ -216,7 +245,7 @@ export class ListComponent implements OnInit {
                 },
                 (error) => {
                     this.isLoadingPrev = false;
-                    console.log(error);
+                    //console.log(error);
                 }
             );
         }
@@ -249,7 +278,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -291,7 +320,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -323,7 +352,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -350,6 +379,49 @@ export class ListComponent implements OnInit {
                         cellTemplate: this.statusTpl,
                     },
                 ];
+                this.columnsVentanilla = [
+                    {
+                        header: "Folio",
+                        field: "folio",
+                        width: '100px'
+                    },
+                    {
+                        header: "Direccion",
+                        field: "calle",
+                        formatter: (item) => {
+                            return `${item.calle}, colonia ${item.colonia}`;
+                        },
+                    },
+                    {
+                        header: "Municipio",
+                        field: "municipio",
+                        // formatter: item => this.getStatus(item.status_actual)
+                    },
+                    {
+                        header: "SCIAN",
+                        field: "nombre_scian",
+                    },
+                    {
+                        header: "Fecha de ingreso",
+                        field: "fecha_inicio_tramite",
+                        formatter: (item) => {
+                            const f = new Date(item.created_at);
+                            return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                        }
+                    },
+                    {
+                        header: "Estatus",
+                        field: "status",
+                        formatter: item => this.getStatus(item)
+                    },
+
+                    {
+                        header: "Acciones",
+                        pinned: "right",
+                        field: "Acciones",
+                        cellTemplate: this.statusTpl,
+                    },
+                ];
                 break
             case 4:
 
@@ -363,7 +435,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -401,7 +473,7 @@ export class ListComponent implements OnInit {
                         header: "Direccion",
                         field: "calle",
                         formatter: (item) => {
-                            return `${item.calle} col - ${item.colonia}`;
+                            return `${item.calle}, colonia ${item.colonia}`;
                         },
                     },
                     {
@@ -424,6 +496,51 @@ export class ListComponent implements OnInit {
                     },
                 ];
 
+                this.columnsVentanilla = [
+                    {
+                        header: "Folio",
+                        field: "folio",
+                        width: '100px'
+                    },
+                    {
+                        header: "Direccion",
+                        field: "calle",
+                        formatter: (item) => {
+                            return `${item.calle}, colonia ${item.colonia}`;
+                        },
+                    },
+                    {
+                        header: "Municipio",
+                        field: "municipio",
+                        // formatter: item => this.getStatus(item.status_actual)
+                    },
+                    {
+                        header: "SCIAN",
+                        field: "nombre_scian",
+                    },
+                    
+                    {
+                        header: "Fecha de ingreso",
+                        field: "fecha_inicio_tramite",
+                        formatter: (item) => {
+                            const f = new Date(item.created_at);
+                            return `${f.getDate()} de ${MESES[f.getMonth()]} de ${f.getFullYear()}`
+                        }
+                    },
+                    {
+                        header: "Estatus",
+                        field: "status",
+                        formatter: item => this.getStatus(item)
+                    },
+
+                    {
+                        header: "Acciones",
+                        pinned: "right",
+                        field: "Acciones",
+                        cellTemplate: this.statusTpl,
+                    },
+                ];
+
                 break
             default:
                 case 3:
@@ -437,7 +554,7 @@ export class ListComponent implements OnInit {
                             header: "Direccion",
                             field: "calle",
                             formatter: (item) => {
-                                return `${item.calle} col - ${item.colonia}`;
+                                return `${item.calle}, colonia ${item.colonia}`;
                             },
                         },
                         {
@@ -469,7 +586,7 @@ export class ListComponent implements OnInit {
                             header: "Direccion",
                             field: "calle",
                             formatter: (item) => {
-                                return `${item.calle} col - ${item.colonia}`;
+                                return `${item.calle}, colonia ${item.colonia}`;
                             },
                         },
                         {

@@ -199,6 +199,25 @@
                 </div>
             </div>
             <mat-divider></mat-divider>
+            <div class="sub-input">
+                <p fxLayout="row">En venta de alcohol, el requisito aplica cuando</p>
+                <div fxLayout="row">
+
+                    <mat-form-field appearance="outline" fxFlex="100">
+                        <mat-label>Condición</mat-label>
+                        <mat-icon matSuffix class="secondary-text">liquor</mat-icon>
+                        <mat-select name="check_alcohol" formControlName="check_alcohol">
+                            <mat-option value="0">No aplica</mat-option>
+                            <mat-option value="1">Bebidas de baja graduación cerrada</mat-option>
+                            <mat-option value="2">Bebidas de baja graduación abierta</mat-option>
+                            <mat-option value="3">Bebidas de alta graduación cerrada</mat-option>
+                            <mat-option value="4">Bebidas de alta graduación abierta</mat-option>
+                            <mat-option value="5">Cualquiera de las anteriores</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                </div>
+            </div>
+            <mat-divider></mat-divider>
 
             <div class="sub-input">
                 <label>Para aplicar este requisito, ¿Se deben de cumplir todas las condiciones o basta con que se cumpla una de ellas? : </label>
@@ -224,6 +243,7 @@
                     </div>
                 </div>
             </div>
+            
 
 
 

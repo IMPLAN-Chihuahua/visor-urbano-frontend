@@ -1,11 +1,11 @@
 import { Component, Input, OnInit, TemplateRef, ViewChild } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { RequisitosService } from '../../../../services/administrador/requisitos/requisitos.service';
 import { RequisitosDialogComponent } from '../requisitos-dialog/requisitos-dialog.component';
-
+import { SettingsService } from '@core/settings.service';
 @Component({
   selector: 'app-requisitos-list',
   templateUrl: './requisitos-list.component.html',
@@ -14,8 +14,9 @@ import { RequisitosDialogComponent } from '../requisitos-dialog/requisitos-dialo
 export class RequisitosListComponent implements OnInit {
   @ViewChild('statusRow', { static: true }) statusRow: TemplateRef<any>;
   columns: MtxGridColumn[] = [];
+  filter = new FormControl('');  
 
-  updateUser = false;
+  myUser ;
   list = [];
   total = 0;
   isLoading = true;
@@ -29,11 +30,15 @@ export class RequisitosListComponent implements OnInit {
   dialogRef;
   constructor(
     private _matDialog: MatDialog,
-    private _requisitos: RequisitosService
-  ) { }
+    private _requisitos: RequisitosService,
+    private _sett: SettingsService
+  ) {
+    this.myUser = this._sett.user;
+   }
 
 
   ngOnInit(): void {
+    console.log(this.statusRow);
     this.columns = [{
       header: 'Título del requisito',
       field: 'description',
@@ -59,9 +64,18 @@ export class RequisitosListComponent implements OnInit {
     this.getData();
   }
 
-  onStatus(id_campo,id_requisito,$event) {
-    //console.log($event);
+  buscar(){
+    console.log(this.filter.value)
+    this.getData();
+  }
+  onStatus(row,$event) {
+  
+    var id_campo     = row.id;
+    var id_requisito = row.id_requi;
+
+
     //return;
+    
     this.disabledCheck=true;
     this._requisitos.postRequisitoChange(id_campo,id_requisito || 0).subscribe(rest=>{
       //console.log(rest);
@@ -291,7 +305,7 @@ export class RequisitosListComponent implements OnInit {
     window.scroll(0, 0);
     this.isLoading = true;
     document.querySelector(`.header`).scrollIntoView();
-    this._requisitos.getRequisitos(this.page).subscribe(
+    this._requisitos.getRequisitos(this.page,this.filter.value).subscribe(
       (res: any) => {
      
         this.total = res.total;

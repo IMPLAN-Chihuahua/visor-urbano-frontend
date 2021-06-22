@@ -72,24 +72,22 @@ export class GiroListComponent implements OnInit {
         this.query.order = e;
         this.getAll();
     }
-    async onStatus(id_giro: number, id_municipio: number, encendido: number) {
+    async onStatus(id_giro: number, id_municipio: number, encendido: number,event) {
+    
+        console.log(event.checked);
+        if(event.checked){
+            encendido =0;
+        }else{
+            encendido =1;
+        }
         // console.log(encendido);
         this.spinner = true;
-        if (encendido == null) {
-           await this.giroService
-                .apagarGiro(id_giro, id_municipio)
+            this.giroService
+                .cedulaConfiguracion(id_giro, id_municipio,encendido)
                 .subscribe((res) => {
-                    this.getAll();
-                    //this.spinner = false;
+                    //this.getAll();
+                    this.spinner = false;
                 });
-        } else {
-            await this.giroService.encenderGiro(encendido).subscribe((res) => {
-                this.getAll();
-                //this.spinner = false;
-            });
-        }
-
-
     }
 
     async updateImpacto(
@@ -100,9 +98,9 @@ export class GiroListComponent implements OnInit {
     ) {
       this.spinner = true;
       this.giroService.guardarImpacto(id_giro,id_municipio,event.target.value,impacto).subscribe(r=>{
-        console.log(r);
-        this.getAll();
-        //this.spinner = false;
+       
+        //this.getAll();
+        this.spinner = false;
       },e=>{
         console.error(e);
       })
@@ -114,8 +112,19 @@ export class GiroListComponent implements OnInit {
         encendido: number,
         event
     ) {
-        // console.log(encendido);
+        if(event.checked){
+            encendido =0;
+        }else{
+            encendido =1;
+        }
         this.spinner = true;
+        await this.giroService
+        .encenderCedulaConfiguracion(id_giro, id_municipio,encendido)
+        .subscribe((res) => {
+         // this.getAll();
+          this.spinner = false;
+        });
+        /*
         if (encendido == null) {
             await this.giroService
                 .encenderCedulaGiro(id_giro, id_municipio)
@@ -130,7 +139,7 @@ export class GiroListComponent implements OnInit {
                   this.getAll();
                   //this.spinner = false;
                 });
-        }
+        }*/
         // await this.getAll();
         // setTimeout(() => {
         //     //<<<---using ()=> syntax
