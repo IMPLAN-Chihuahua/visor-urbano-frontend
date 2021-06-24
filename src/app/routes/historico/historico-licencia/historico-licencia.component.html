@@ -1,3 +1,9 @@
+<style>
+
+
+
+
+</style>
 <div id="users" class="page-layout simple fullwidth">
 
     <!-- HEADER -->
@@ -7,10 +13,10 @@
                 <mat-icon class="secondary-text s-18">home</mat-icon>
                
                 <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
-                <span class="secondary-text">Historico Licencias</span>
+                <span class="secondary-text">Histórico Licencias</span>
             </div>
             <div class="h2 mt-16">
-                <mat-icon class="secondary-text s-18">person</mat-icon> Historico Licencias</div>
+                <mat-icon class="secondary-text s-18">person</mat-icon> Histórico Licencias</div>
         </div>
 
      
@@ -35,9 +41,8 @@
           [pageSizeOptions]="[20]"
           pageSize="20">
     
-</mtx-grid>    
-<ng-template #toolbarTpl>
-    <div style="margin-left: 900px;">
+</mtx-grid>   
+<div class="divButttons">
     <button style="background-color:#70CE68"  (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
         <mat-icon>cloud_upload</mat-icon>
       </button>
@@ -47,12 +52,14 @@
       <button style="background-color:#70CE68"  (click)="descargarDemo($event)"  mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
           <mat-icon>cloud_download</mat-icon>
       </button>
-    </div>
+    </div> 
+<ng-template #toolbarTpl>
+   
     <form name="buscarUsuarioForm"  >
       <div class="example-header pl-24 pt-4" style="
       position: relative;">
           <mat-form-field>
-          <input matInput placeholder="Buscar Historico" type="email"   [formControl]="filter">
+          <input matInput placeholder="Buscar Histórico" type="email"   [formControl]="filter">
           </mat-form-field>
           <button mat-raised-button color="accent"  class="submit-button ml-8" (keyup)="buscar()">
               Buscar

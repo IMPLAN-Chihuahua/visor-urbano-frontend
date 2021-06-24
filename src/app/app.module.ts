@@ -63,6 +63,12 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard, RolesGuard],
         canActivateChild: [AuthGuard, RolesGuard], 
     },
+    { 
+        path: 'reportes', 
+        loadChildren: () => import('./routes/reporte/reporte.module').then(m => m.ReporteModule),
+        canActivate: [AuthGuard, RolesGuard],
+        canActivateChild: [AuthGuard, RolesGuard], 
+    },
 
     {
         path: '**',

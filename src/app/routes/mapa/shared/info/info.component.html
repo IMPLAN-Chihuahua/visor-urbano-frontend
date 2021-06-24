@@ -9,7 +9,7 @@
             </button>
         </div>
     </div>
-    <div class="paso1" *ngIf="pasoT == 1">
+    <div class="paso1" *ngIf="pasoT == 1" @animate @slideInRight>
         <div>
             <h2 style="color:#48494B;">
                 <mat-icon><img class="" src="./assets/icons/visor/ico_busqueda_verde.svg" />
@@ -68,16 +68,18 @@
                     {{ datosPredio.area_construccion | number: "1.2-2" }} m<sup>2</sup></b>
             </h3>
         </div>
-        <mat-divider></mat-divider>
+        
         <div class="botones-acciones">
-            <button mat-raised-button color="green" (click)="iniciarTramite()" style="margin-bottom: 20px;;">
+            <!-- <button mat-raised-button color="green" (click)="ficha_tecnica()" style="margin-bottom: 10px">
+                <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
+                Descargar Ficha Informativa
+            </button> -->
+            <mat-divider></mat-divider>
+            <button mat-raised-button color="green" (click)="iniciarTramite()" style="margin-top: 10px;">
                 <mat-icon class="mat-icon2" style="margin: 10px">add_circle_outline</mat-icon>
                 Consultar requisitos
             </button>
-            <button mat-raised-button color="green" (click)="openSuccessDialog('0')" *ngIf="false" style="margin-top: 20px">
-                <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
-                Descargar Ficha
-            </button>
+            
         </div>
     </div>
 
@@ -86,6 +88,17 @@
     </div>
 
     <div class="paso2" *ngIf="pasoT == 2 && cargandoMunicipio==false" @animate @slideInRight>
+        <div>
+            <div fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
+                <button mat-icon-button aria-label="Cerrar" (click)="pasoT = 1">
+                    <mat-icon class="mat-icon2"> arrow_back</mat-icon>
+                </button>
+            </div>
+            <div fxFlex="0 1 auto" fxLayout="row" fxLayoutAlign="end center">
+                
+            </div>
+        </div>
+        
         <h2><b>Solicitar licencia</b></h2>
         <h3 class="titulo"><b>Información general</b></h3>
         <form [formGroup]="predioForm">
@@ -265,6 +278,7 @@
                 </li>
             </mat-error>
             <div class="botones-acciones" style="margin-bottom: 70px;">
+                
                 <button mat-raised-button color="green" (click)="consultarRequisitos()">
                     <mat-icon class="mat-icon2" style="margin: 10px">assignment</mat-icon>
                     Consultar requisitos

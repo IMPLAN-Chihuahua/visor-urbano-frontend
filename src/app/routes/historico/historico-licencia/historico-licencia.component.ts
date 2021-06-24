@@ -61,18 +61,18 @@ export class HistoricoLicenciaComponent implements OnInit {
       { header :'Giro',
         field  : 'giro'
       },
-      { header :'Descripcion',
+      { header :'Descripción',
         field  : 'descripcion_detallada'
       },
       { header :'Calle',
       field  : 'calle',
     
     },
-    { header :'Numero Int',
+    { header :'Número Int',
       field  : 'numero_int',
     
     },
-      { header :'Codigo Giro',
+      { header :'Código Giro',
         field  : 'codigo_giro'
       },
       { header :'Superficie  Giro',
@@ -103,7 +103,7 @@ export class HistoricoLicenciaComponent implements OnInit {
         { header :'Giro',
           field  : 'giro'
         },
-        { header :'Descripcion',
+        { header :'Descripción',
           field  : 'descripcion_detallada'
         },
         { header :'Codigo Giro',
