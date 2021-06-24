@@ -11,6 +11,7 @@ import {DialogSuccessComponent} from '../../dialog-success/dialog-success.compon
 import * as turf from '@turf/turf';
 import {Router} from '@angular/router';
 import proj4 from 'proj4';
+import { M } from '@angular/cdk/keycodes';
 
 @Component({
     selector: 'app-map-info',
@@ -74,6 +75,7 @@ export class InfoComponent implements OnInit {
 
     predioForm: FormGroup;
     predioForm2: FormGroup;
+    new_pol;
 
     iniciarTramite(): void {
         this.pasoT = 2;
@@ -81,6 +83,7 @@ export class InfoComponent implements OnInit {
             console.log("guardarPoligono response", response)
             console.log("guardarPoligono response id", response.id)
             let id = btoa(response.id)
+            this.new_pol = response.id;
             console.log("id", id)
             this.nuevoPoligonoID.emit(response.id)
         })
@@ -112,13 +115,15 @@ export class InfoComponent implements OnInit {
         this.predioForm.get('nombre').errors
     }
 
-    guardarPoligono(folio = ''): Observable<any> {
+    guardarPoligono(folio = '',giro=null,id=null): Observable<any> {
         const data = {
+            id,
+            giro,
             folio: folio,
             geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
             area: turf.area(turf.polygon([this.predioCoords]))
         }
-        area: turf.area(turf.polygon([this.predioCoords]))
+        // area: turf.area(turf.polygon([this.predioCoords]))
         return this.apivujService.guardarRegistroTramite(data)
     }
 
@@ -286,8 +291,11 @@ export class InfoComponent implements OnInit {
             console.log(x);
             this.cancelarTramite();
             this.openSuccessDialog(x.data.folio,x.data.emitir_licencia,x.data.url);
-
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
+            this.guardarPoligono(x.data.folio,this.actividaddSeleccionada,this.new_pol).subscribe(r=>{
+                console.log(r)
+            });
+            
 
         });
         //  console.log(JSON.stringify(this.dataEnvioPredio));

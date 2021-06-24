@@ -1,5 +1,7 @@
 import { Component, OnInit, Input, SimpleChanges } from "@angular/core";
+import { MatDialog } from '@angular/material/dialog';
 import { BarService } from "./bar.service";
+import { DetalleDialogComponent } from '../detalle-dialog/detalle-dialog.component';
 
 @Component({
     selector: "grafica-bar",
@@ -10,6 +12,8 @@ export class BarComponent implements OnInit {
     loading: boolean = true;
     data = [];
     @Input() extra = null;
+    @Input() muni = null;
+    @Input() fil = null;
     result;
     view: any[] = [1000, 400];
 
@@ -23,13 +27,16 @@ export class BarComponent implements OnInit {
     xAxisLabel = "Mes";
     showYAxisLabel = true;
     yAxisLabel = "Licencias emitidas";
+    dialogRef;
+    
 
     colorScheme = {
         domain: ["#70CE68", "#ABE2F5", "#A0D89B"],
     };
-    constructor(public _bar: BarService) {}
+    constructor(public _bar: BarService,private _matDialog  : MatDialog) {}
 
     ngOnInit(): void {
+      console.log(this.muni,this.fil);
         console.log(this.extra);
         if (this.extra == null) {
             this._bar.getData().subscribe(
@@ -47,7 +54,32 @@ export class BarComponent implements OnInit {
         }
     }
 
-    onSelect(event) {
-        // console.log(event);
+    onSelect(data) {
+       if (!data.extra){
+        data = this.data.find( obj => obj.name == data );
+        if(!data) return;
+      };
+      // console.log(data);
+      let d = {
+        fecha_inicio:this.fil.f_inicio ?? 0,
+        fecha_fin:this.fil.f_fin ?? 0,
+        municipio: this.muni.extra ?? 0,
+        mes:data.extra
+      }
+      this._bar.getListado(d).toPromise().then((res:any)=>{
+        console.log(res);
+        this.dialogRef = this._matDialog.open(DetalleDialogComponent, {
+          panelClass: 'detalle-form-dialog',
+          data      : {
+            data:res,
+            action: 'list'
+          },
+          width:'70%'
+      });
+      this.dialogRef.afterClosed()
+          .subscribe((response: any) => {
+      });
+      }).catch(e=>console.error(e))
+      // console.log(d);
     }
 }

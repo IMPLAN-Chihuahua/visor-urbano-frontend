@@ -27,6 +27,8 @@ export class PieAdminComponent implements OnInit {
     showLabels: boolean = true;
     isDoughnut: boolean = false;
     legendPosition: string = "right";
+    muni = null;
+    fil = null;
     filtro: FormGroup;
 
     colorScheme = {
@@ -55,6 +57,7 @@ export class PieAdminComponent implements OnInit {
     
 
     async onSelect(data) {
+      console.log(data);
         if (!data.extra){
           data = this.data.find( obj => obj.name == data );
           if(!data) return;
@@ -66,6 +69,8 @@ export class PieAdminComponent implements OnInit {
             .toPromise()
             .then((rest: any) => {
                 this.barD = rest.data;
+                this.muni = data;
+                this.fil = this.filtro.value;
             })
             .catch((e) => console.log(e));
         setTimeout(() => {

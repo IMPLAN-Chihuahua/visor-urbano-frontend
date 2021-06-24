@@ -72,5 +72,5 @@
 <mat-divider *ngIf="barD"></mat-divider>
 <div #detail_municipio class="mat-elevation-z2"  id="detail_municipio" *ngIf="barD">
     <h1 class="title">Detalle de {{ act.name }}</h1>
-    <grafica-bar [extra]="barD"></grafica-bar>
+    <grafica-bar [extra]="barD" [muni]="muni" [fil]="fil"></grafica-bar>
 </div>

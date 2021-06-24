@@ -53,6 +53,15 @@ export class MapaService {
     }
 
     guardarRegistroTramite(data) {
+        if(data.id){
+            let d = {
+                folio: data.folio,
+                giro: data.giro,
+            }
+            return this.httpClient.patch<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/${data.id}`,
+            d,
+            {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}});
+        }
         return this.httpClient.post<any>(`${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/`,
             data,
             {headers: {'Authorization': `Token ${environment.DJANGO_AUTH_TOKEN}`}});

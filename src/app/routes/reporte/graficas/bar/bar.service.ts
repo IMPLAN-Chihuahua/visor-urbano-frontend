@@ -19,4 +19,14 @@ export class BarService {
    
     return this.http.get(environment.SERVER_ORIGIN + `graficas/bar`, httpOptions);
   }
+
+  getListado(data){
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+   
+    return this.http.post(environment.SERVER_ORIGIN + `graficas/bar-list`, data, httpOptions);
+  }
 }
