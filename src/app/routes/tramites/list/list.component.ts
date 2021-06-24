@@ -275,7 +275,7 @@ export class ListComponent implements OnInit {
                         width: '100px'
                     },
                     {
-                        header: "Direccion",
+                        header: "Dirección",
                         field: "calle",
                         formatter: (item) => {
                             return `${item.calle}, colonia ${item.colonia}`;
@@ -317,7 +317,7 @@ export class ListComponent implements OnInit {
                         width: '100px'
                     },
                     {
-                        header: "Direccion",
+                        header: "Dirección",
                         field: "calle",
                         formatter: (item) => {
                             return `${item.calle}, colonia ${item.colonia}`;
@@ -349,7 +349,7 @@ export class ListComponent implements OnInit {
                         width: '100px'
                     },
                     {
-                        header: "Direccion",
+                        header: "Dirección",
                         field: "calle",
                         formatter: (item) => {
                             return `${item.calle}, colonia ${item.colonia}`;
@@ -386,7 +386,7 @@ export class ListComponent implements OnInit {
                         width: '100px'
                     },
                     {
-                        header: "Direccion",
+                        header: "Dirección",
                         field: "calle",
                         formatter: (item) => {
                             return `${item.calle}, colonia ${item.colonia}`;
@@ -432,7 +432,7 @@ export class ListComponent implements OnInit {
                         width: '100px'
                     },
                     {
-                        header: "Direccion",
+                        header: "Dirección",
                         field: "calle",
                         formatter: (item) => {
                             return `${item.calle}, colonia ${item.colonia}`;
@@ -470,7 +470,7 @@ export class ListComponent implements OnInit {
                         width: '100px'
                     },
                     {
-                        header: "Direccion",
+                        header: "Dirección",
                         field: "calle",
                         formatter: (item) => {
                             return `${item.calle}, colonia ${item.colonia}`;
@@ -503,7 +503,7 @@ export class ListComponent implements OnInit {
                         width: '100px'
                     },
                     {
-                        header: "Direccion",
+                        header: "Dirección",
                         field: "calle",
                         formatter: (item) => {
                             return `${item.calle}, colonia ${item.colonia}`;
@@ -551,7 +551,7 @@ export class ListComponent implements OnInit {
                             width: '100px'
                         },
                         {
-                            header: "Direccion",
+                            header: "Dirección",
                             field: "calle",
                             formatter: (item) => {
                                 return `${item.calle}, colonia ${item.colonia}`;
@@ -583,7 +583,7 @@ export class ListComponent implements OnInit {
                             width: '100px'
                         },
                         {
-                            header: "Direccion",
+                            header: "Dirección",
                             field: "calle",
                             formatter: (item) => {
                                 return `${item.calle}, colonia ${item.colonia}`;
