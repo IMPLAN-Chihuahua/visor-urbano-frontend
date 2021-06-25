@@ -27,4 +27,13 @@ export class PieAdminService {
    
     return this.http.get(environment.SERVER_ORIGIN + `graficas/bar/${id}?f_inicio=${data.f_inicio}&f_final=${data.f_fin}`, httpOptions);
   }
+  getAdvancedPie(id_municipio=null) {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+   //?id_municipio=${id_municipio}
+    return this.http.get(environment.SERVER_ORIGIN + `graficas/advancedpie-admin`, httpOptions);
+  }
 }
