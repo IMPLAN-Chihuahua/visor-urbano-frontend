@@ -17,7 +17,7 @@ export class AdvancedPieComponent implements OnInit {
             value: 0,
         },
         {
-            name: "Tramites en revisión",
+            name: "Trámites en revisión",
             value: 0,
         },
         {
