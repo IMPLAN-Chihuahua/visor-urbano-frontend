@@ -1180,13 +1180,30 @@ export class MapaViewComponent implements OnInit {
     }
 
     private _filter(nombre: string): Municipio[] {
-        const filterValue = nombre.toLowerCase();
-        return this.municipios.filter(option => option.nombre.toLowerCase().indexOf(filterValue) === 0);
+        const filterValue = this.clearF(nombre);
+        return this.municipios.filter(option => this.clearF(option.nombre).indexOf(filterValue) === 0);
     }
 
     private _mapaBaseFilter(nombre: string): MapaBase[] {
         const filterValue = nombre.toLowerCase();
         return this.mapasBase.filter(option => option.label.toLowerCase().indexOf(filterValue) === 0);
+    }
+
+    clearF(cadena){
+        var specialChars = "!@#$^&%*()+=-[]\/{}|:<>¿?,.´";
+     
+        for (var i = 0; i < specialChars.length; i++) {
+            cadena= cadena.replace(new RegExp("\\" + specialChars[i], 'gi'), '');
+        }   
+        cadena = cadena.toLowerCase();
+        cadena = cadena.replace(/á/gi,"a");
+        cadena = cadena.replace(/é/gi,"e");
+        cadena = cadena.replace(/í/gi,"i");
+        cadena = cadena.replace(/ó/gi,"o");
+        cadena = cadena.replace(/ú/gi,"u");
+        cadena = cadena.replace(/ñ/gi,"n");
+        cadena = cadena.replace(/ /gi,"");
+        return cadena;
     }
 }
 

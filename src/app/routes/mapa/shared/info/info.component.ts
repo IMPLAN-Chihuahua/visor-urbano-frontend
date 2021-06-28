@@ -303,9 +303,26 @@ export class InfoComponent implements OnInit {
     }
 
     private _filterActividades(value) {
-        const filterValue = value.toLowerCase();
-        //console.log(filterValue);
-        return this.actividadesEconomicas.filter(option => option.SCIAN.toLowerCase().includes(filterValue));
+        const filterValue = this.clearF(value);
+        return this.actividadesEconomicas.filter(option => (this.clearF(option.SCIAN).includes(filterValue) || this.clearF(option.palabras_relacion).includes(filterValue)));
+        
+    }
+
+    clearF(cadena){
+        var specialChars = "!@#$^&%*()+=-[]\/{}|:<>¿?,.´";
+     
+        for (var i = 0; i < specialChars.length; i++) {
+            cadena= cadena.replace(new RegExp("\\" + specialChars[i], 'gi'), '');
+        }   
+        cadena = cadena.toLowerCase();
+        cadena = cadena.replace(/á/gi,"a");
+        cadena = cadena.replace(/é/gi,"e");
+        cadena = cadena.replace(/í/gi,"i");
+        cadena = cadena.replace(/ó/gi,"o");
+        cadena = cadena.replace(/ú/gi,"u");
+        cadena = cadena.replace(/ñ/gi,"n");
+        cadena = cadena.replace(/ /gi,"");
+        return cadena;
     }
 
 
