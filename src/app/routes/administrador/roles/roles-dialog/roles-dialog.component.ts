@@ -57,6 +57,13 @@ export class RolesDialogComponent implements OnInit {
             confirmButtonText: 'Ok'
         });
         this.matDialogRef.close()
+      },err=>{
+        Swal.fire({
+          title: 'Upps!',
+          text: err.error.error,
+          icon: 'warning',
+          confirmButtonText: 'Ok'
+      });
       })
     }else{
 
@@ -69,6 +76,13 @@ export class RolesDialogComponent implements OnInit {
             confirmButtonText: 'Ok'
         });
         this.matDialogRef.close()
+      },err=>{
+        Swal.fire({
+          title: 'Upps!',
+          text: err.error.error,
+          icon: 'warning',
+          confirmButtonText: 'Ok'
+      });
       })
     } 
 

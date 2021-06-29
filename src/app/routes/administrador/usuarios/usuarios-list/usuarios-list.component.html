@@ -10,6 +10,7 @@
           [pageOnFront]="false"
           (page)="getNextPage($event)"
           [pageIndex]="query.page"
+          [rowStriped]="true"
           [pageSizeOptions]="[20]"
           pageSize="20">
     <ng-template #statusTpl let-row let-index="index" let-col="colDef">

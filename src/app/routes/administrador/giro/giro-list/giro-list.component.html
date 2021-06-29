@@ -20,7 +20,7 @@
 
 
         <mtx-grid [showToolbar]="true"
-        [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl" [data]="list" noResultText="Sin datos" [columns]="columns"
+        [showColumnMenuButton]="false" [rowStriped]="true" [toolbarTemplate]="toolbarTpl" [data]="list" noResultText="Sin datos" [columns]="columns"
             [length]="total" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)"
             [pageIndex]="query.page" [pageSizeOptions]="[15]" [columns]="columns" sortOnFront="true" sortActive="name"
             sortDirection="asc" sortDisableClear="true" sortDisabled="false" sortStart="asc" (sortChange)="sort($event)"
