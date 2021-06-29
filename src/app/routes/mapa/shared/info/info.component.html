@@ -138,7 +138,7 @@
                 <label for="actividad">Actividad comercial a solicitar</label>
                 <input name="actividad" formControlName="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
                 <mat-autocomplete #actividad="matAutocomplete">
-                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN" (onSelectionChange)="actividadSeleccionada(option)" [matTooltip]="option.SCIAN">
+                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN" (onSelectionChange)="actividadSeleccionada(option)">
                         {{ option.SCIAN }}
                     </mat-option>
                 </mat-autocomplete>
