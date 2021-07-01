@@ -38,12 +38,20 @@ export class MunicipioService {
     return this.http.get(environment.SERVER_ORIGIN +`municipios/firmate`,httpOptions);
   }
   updateFirma(order, data) {
+    const formData = new FormData();
+    if(data.firma_img){
+      formData.append('image',data.firma_img);
+    }
+    formData.append('id',data.id ?? 0);
+    formData.append('nombre_firma',data.nombre_firma);
+    formData.append('cargo_firma',data.cargo_firma);
+
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post(environment.SERVER_ORIGIN +`municipios/firmate/${order}`,data,httpOptions);
+    return this.http.post(environment.SERVER_ORIGIN +`municipios/firmate/${order}`,formData,httpOptions);
   }
   deleteFirma(id) {
     const httpOptions = {
