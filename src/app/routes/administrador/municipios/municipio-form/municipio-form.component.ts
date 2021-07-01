@@ -52,21 +52,25 @@ export class MunicipioFormComponent implements OnInit {
     this.firma[1] = this._formBuilder.group({
       nombre_firma         :['',Validators.required],
       cargo_firma :['',Validators.required],
+      firma_img :[],
       id: 0,
     })
     this.firma[2] = this._formBuilder.group({
       nombre_firma         :['',Validators.required],
       cargo_firma :['',Validators.required],
+      firma_img :[],
       id: 0,
     })
     this.firma[3] = this._formBuilder.group({
       nombre_firma         :['',Validators.required],
       cargo_firma :['',Validators.required],
+      firma_img :[],
       id: 0,
     })
     this.firma[4] = this._formBuilder.group({
       nombre_firma         :['',Validators.required],
       cargo_firma :['',Validators.required],
+      firma_img :[],
       id: 0,
     })
 
@@ -92,8 +96,15 @@ export class MunicipioFormComponent implements OnInit {
      this.uploadFileService.actualizarImagen(this.imagenSubir,this.list['id'])
      .then();
   }
-  uploadFileFirma(file:File){
+  uploadFileFirma(file:File,id){
     console.log(file);
+    setTimeout(f=>{
+      this.firma[id].patchValue({
+        firma_img:file,
+      })
+    },200);
+    
+    return;
      this.imagenSubirFirma = file;
      this.uploadFileService.actualizarImagenFirma(this.imagenSubirFirma,this.list['id'])
      .then();
@@ -113,7 +124,7 @@ export class MunicipioFormComponent implements OnInit {
         ficha_tramite   :[ this.list['ficha_tramite'],Validators.required],
         licencias_enlinea   :[ this.list['emitir_licencia'],Validators.required],
         generar_licencia_ventanilla   :[ this.list['generar_licencia_ventanilla'],Validators.required],
-        restricciones_licencia   :[ this.list['restricciones_licencia'],[Validators.required,Validators.maxLength(700)]],
+        restricciones_licencia   :[ this.list['restricciones_licencia'],[Validators.maxLength(700)]],
       })
     },
     error => {
@@ -122,19 +133,20 @@ export class MunicipioFormComponent implements OnInit {
 
   actualizarFirma(order: any){
     console.log(order,this.firma[order])
+    // return;
     if(this.firma[order].valid){
       let data = this.firma[order].value;
       let r = this.municipioService.updateFirma(order,data).subscribe((result:any)=>{
         console.log(result);
         Swal.fire('¡Éxito!','¡Firma actualizada correctamente!','success')
-        const nombre_firma = result.data.nombre_firmante,cargo_firma = result.data.dependencia, id = result.data.id;
+        const {nombre_firmante, dependencia,id,firma }= result.data;
         if(result.data != 1){
           let prueba  = this.firma[order].setValue({
-            nombre_firma  :nombre_firma,
-            cargo_firma   :cargo_firma,
+            nombre_firma  :nombre_firmante,
+            cargo_firma   :dependencia,
+            firma_img     :firma,
             id            :id,
           })
-          console.log(this.firma[order]);
         }
        
       },
@@ -173,6 +185,7 @@ export class MunicipioFormComponent implements OnInit {
         this.firma[element.orden] = this._formBuilder.group({
           nombre_firma  :[element.nombre_firmante,Validators.required],
           cargo_firma   :[element.dependencia,Validators.required],
+          firma_img   :[element.firma],
           id            :element.id,
         })
       }

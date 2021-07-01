@@ -9,7 +9,7 @@
             </button>
         </div>
     </div>
-    <div class="paso1" *ngIf="pasoT == 1">
+    <div class="paso1" *ngIf="pasoT == 1" @animate @slideInRight>
         <div>
             <h2 style="color:#48494B;">
                 <mat-icon><img class="" src="./assets/icons/visor/ico_busqueda_verde.svg" />
@@ -88,6 +88,17 @@
     </div>
 
     <div class="paso2" *ngIf="pasoT == 2 && cargandoMunicipio==false" @animate @slideInRight>
+        <div>
+            <div fxFlex="1 0 auto" fxLayout="row" fxLayoutAlign="start center">
+                <button mat-icon-button aria-label="Cerrar" (click)="pasoT = 1">
+                    <mat-icon class="mat-icon2"> arrow_back</mat-icon>
+                </button>
+            </div>
+            <div fxFlex="0 1 auto" fxLayout="row" fxLayoutAlign="end center">
+                
+            </div>
+        </div>
+        
         <h2><b>Solicitar licencia</b></h2>
         <h3 class="titulo"><b>Información general</b></h3>
         <form [formGroup]="predioForm">
@@ -127,7 +138,7 @@
                 <label for="actividad">Actividad comercial a solicitar</label>
                 <input name="actividad" formControlName="actividad" [(ngModel)]="actividaddSeleccionada" #actividadComercial matInput [formControl]="controlActividades" [matAutocomplete]="actividad" />
                 <mat-autocomplete #actividad="matAutocomplete">
-                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN" (onSelectionChange)="actividadSeleccionada(option)" [matTooltip]="option.SCIAN">
+                    <mat-option *ngFor="let option of filteredActividades | async" [value]="option.SCIAN" (onSelectionChange)="actividadSeleccionada(option)">
                         {{ option.SCIAN }}
                     </mat-option>
                 </mat-autocomplete>

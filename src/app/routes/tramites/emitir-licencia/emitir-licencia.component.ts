@@ -59,6 +59,7 @@ export class EmitirLicenciaComponent implements OnInit {
   }
 
   generarLicencia(){
+
     if(this.generarForm.valid){
       if(this.type==2){
         Swal.fire({

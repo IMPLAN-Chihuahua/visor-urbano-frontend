@@ -15,7 +15,9 @@ export class PieAdminComponent implements OnInit {
         
     }
     loading: boolean = true;
+    loadingAdvanced: boolean = true;
     data = [];
+    advancedData = [];
     result;
     view: any[] = [700, 400];
     barD = null;
@@ -27,6 +29,8 @@ export class PieAdminComponent implements OnInit {
     showLabels: boolean = true;
     isDoughnut: boolean = false;
     legendPosition: string = "right";
+    muni = null;
+    fil = null;
     filtro: FormGroup;
 
     colorScheme = {
@@ -39,6 +43,20 @@ export class PieAdminComponent implements OnInit {
         f_inicio: [`${d.getFullYear()}-01-01`, Validators.required],
         f_fin: [`${d.getFullYear()}-12-31`, Validators.required]});
         this.getData();
+        this.getAdvancedpie();
+    }
+    getAdvancedpie(){
+        this._pie_admin.getAdvancedPie().subscribe(
+            (resp: any) => {
+                console.log(resp);
+                if (resp.data) {
+                    this.advancedData = resp;
+                    this.loadingAdvanced = false;
+                }
+            },
+            (e) => console.error(e)
+        );
+        
     }
     getData(){
       this.barD = null;
@@ -55,6 +73,7 @@ export class PieAdminComponent implements OnInit {
     
 
     async onSelect(data) {
+      console.log(data);
         if (!data.extra){
           data = this.data.find( obj => obj.name == data );
           if(!data) return;
@@ -66,6 +85,8 @@ export class PieAdminComponent implements OnInit {
             .toPromise()
             .then((rest: any) => {
                 this.barD = rest.data;
+                this.muni = data;
+                this.fil = this.filtro.value;
             })
             .catch((e) => console.log(e));
         setTimeout(() => {

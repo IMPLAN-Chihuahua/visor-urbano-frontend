@@ -18,7 +18,7 @@
     <div class="content p-24">
 
         <div class="m-28" fxLayout="row" fxLayoutAlign="center center">
-            <mtx-grid [data]="list" [showToolbar]="true" [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl"
+            <mtx-grid [data]="list" [showToolbar]="true" [rowStriped]="true" [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl"
                 noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading"
                 [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[10]"
                 pageSize="10">

@@ -81,9 +81,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
             icon: "question",
             showCancelButton: true,
             confirmButtonColor: "#70CE68",
-            cancelButtonColor: "#d33",
+            cancelButtonColor: "#757575",
             confirmButtonText: "Confirmar",
-            cancelButtonText: "Cencelar",
+            cancelButtonText: "Cancelar",
         }).then((result) => {
             if (result.isConfirmed) {
                 $event.returnValue = true;
@@ -148,7 +148,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   async   bajaLicencia(row){
       const { value: text } = await Swal.fire({
         icon:'question',
-        text:'Una indica el motivo de baja de la licencia, esto no afectara el tramite en general, solo la licencia emitida',
+        text:'Indica el motivo de baja de la licencia. Esto no afectará el trámite en general, solo la licencia emitida',
         input: 'textarea',
         inputLabel: 'Motivo baja',
         inputPlaceholder: 'Indica el motivo de la baja de la licencia',
@@ -159,9 +159,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
         },
         showCancelButton: true,
             confirmButtonColor: "#70CE68",
-            cancelButtonColor: "#d33",
+            cancelButtonColor: "#757575",
             confirmButtonText: "Confirmar",
-            cancelButtonText: "Cencelar",
+            cancelButtonText: "Cancelar",
       })
       
       if (text) {

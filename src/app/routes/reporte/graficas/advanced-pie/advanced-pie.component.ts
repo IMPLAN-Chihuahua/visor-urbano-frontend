@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, Input, OnInit } from "@angular/core";
 import { AdvancedPieService } from "./advanced-pie.service";
 
 @Component({
@@ -17,7 +17,7 @@ export class AdvancedPieComponent implements OnInit {
             value: 0,
         },
         {
-            name: "Tramites en revisión",
+            name: "Trámites en revisión",
             value: 0,
         },
         {
@@ -32,28 +32,47 @@ export class AdvancedPieComponent implements OnInit {
     showLabels: boolean = true;
     isDoughnut: boolean = true;
 
+    @Input() extra = null;
+    @Input() muni = null;
+    @Input() fil = null;
+
     colorScheme = {
         domain: ["#878E90", "#ABE2F5", "#FFD138", "#70CE68"],
     };
 
-    constructor(public _advancedService: AdvancedPieService) {
-        this._advancedService.advancedPie().subscribe(
-            (rest:any) => {
-                this.result = rest;
-                if(rest.data){
-                  const {consulta,emitidas,inicio,revision} = rest.data;
-                  this.values[0].value = consulta;
-                  this.values[1].value = inicio;
-                  this.values[2].value = revision;
-                  this.values[3].value = emitidas;
-                  this.loading = false;
-                }
-            },
-            (e) => {}
-        );
-    }
+    constructor(public _advancedService: AdvancedPieService) {}
 
-    ngOnInit(): void {}
+    ngOnInit(): void {
+        if (this.extra == null) {
+            this._advancedService.advancedPie().subscribe(
+                (rest: any) => {
+                    this.result = rest;
+                    if (rest.data) {
+                        const {
+                            consulta,
+                            emitidas,
+                            inicio,
+                            revision,
+                        } = rest.data;
+                        this.values[0].value = consulta;
+                        this.values[1].value = inicio;
+                        this.values[2].value = revision;
+                        this.values[3].value = emitidas;
+                        this.loading = false;
+                    }
+                },
+                (e) => {}
+            );
+        } else {
+            console.log(this.extra);
+            const { consulta, emitidas, inicio, revision } = this.extra.data;
+            this.values[0].value = consulta;
+            this.values[1].value = inicio;
+            this.values[2].value = revision;
+            this.values[3].value = emitidas;
+            this.loading = false;
+        }
+    }
 
     onSelect(data): void {
         // console.log("Item clicked", JSON.parse(JSON.stringify(data)));
