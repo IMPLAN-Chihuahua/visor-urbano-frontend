@@ -74,7 +74,7 @@ export class GiroListComponent implements OnInit {
     }
     async onStatus(id_giro: number, id_municipio: number, encendido: number,event) {
     
-        console.log(event.checked);
+        // console.log(event.checked);
         if(event.checked){
             encendido =0;
         }else{
@@ -104,7 +104,7 @@ export class GiroListComponent implements OnInit {
       },e=>{
         console.error(e);
       })
-        console.log(id_giro,id_municipio,impacto,event.target.value);
+        // console.log(id_giro,id_municipio,impacto,event.target.value);
     }
     async onStatusCedula(
         id_giro: number,

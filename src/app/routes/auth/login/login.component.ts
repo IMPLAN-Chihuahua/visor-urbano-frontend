@@ -74,8 +74,8 @@ export class LoginComponent implements OnInit {
             email: ['', [Validators.required, Validators.email]],
             password: ['', Validators.required]
         });
-        console.log(this.router);
-        console.log(this.routerA);
+        // console.log(this.router);
+        // console.log(this.routerA);
        
 
         //  this.routerA.queryParams.filter(params=>{params.p}).subscribe(params=>{
@@ -83,7 +83,7 @@ export class LoginComponent implements OnInit {
         //  })
        this.routerA.queryParams.subscribe(e=>{
         this.routeAnterior= e.p;
-         console.log(this.routeAnterior);
+        //  console.log(this.routeAnterior);
         //  console.log(atob(this.routeAnterior));
         })
     }
@@ -123,7 +123,7 @@ export class LoginComponent implements OnInit {
                 }
             this.cargando = false;
         }, e => {
-            console.log(e, 'error');
+            //console.log(e, 'error');
             this.cargando = false;
             this._splash.hide();
             // this._prelo.hide();

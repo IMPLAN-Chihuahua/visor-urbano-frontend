@@ -64,7 +64,7 @@ export class AdvancedPieComponent implements OnInit {
                 (e) => {}
             );
         } else {
-            console.log(this.extra);
+            // console.log(this.extra);
             const { consulta, emitidas, inicio, revision } = this.extra.data;
             this.values[0].value = consulta;
             this.values[1].value = inicio;

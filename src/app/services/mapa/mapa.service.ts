@@ -65,10 +65,10 @@ export class MapaService {
     guardarRegistroTramite(data) {
         if (data.id) {
             let d = {
-                properties: { folio: data.folio, giro: data.giro },
+                properties: { folio: data.folio, giro: data.giro,area : data.area },
             };
-            return this.httpClient.put<any>(
-                `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/${data.id}`,
+            return this.httpClient.patch<any>(
+                `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/${data.id}/`,
                 d,
                 {
                     headers: {

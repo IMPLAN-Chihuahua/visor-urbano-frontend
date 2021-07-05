@@ -76,7 +76,7 @@ export class MunicipioFormComponent implements OnInit {
 
   }  
   actualizarMunicipio(){
-    console.log(this.municipioForm);
+    // console.log(this.municipioForm);
     if(this.municipioForm.invalid){
       return;
     }
@@ -97,7 +97,7 @@ export class MunicipioFormComponent implements OnInit {
      .then();
   }
   uploadFileFirma(file:File,id){
-    console.log(file);
+    // console.log(file);
     setTimeout(f=>{
       this.firma[id].patchValue({
         firma_img:file,
@@ -132,12 +132,12 @@ export class MunicipioFormComponent implements OnInit {
   }  
 
   actualizarFirma(order: any){
-    console.log(order,this.firma[order])
+    // console.log(order,this.firma[order])
     // return;
     if(this.firma[order].valid){
       let data = this.firma[order].value;
       let r = this.municipioService.updateFirma(order,data).subscribe((result:any)=>{
-        console.log(result);
+        // console.log(result);
         Swal.fire('¡Éxito!','¡Firma actualizada correctamente!','success')
         const {nombre_firmante, dependencia,id,firma }= result.data;
         if(result.data != 1){
@@ -175,7 +175,7 @@ export class MunicipioFormComponent implements OnInit {
   getFirmas(){
     let request = this.municipioService.getFirmas();
     request.subscribe((res: any) => {
-      console.log(res);
+      // console.log(res);
       let d = res.data;
       for (let i = 0; i < d.length; i++) {
         if(i>3){
