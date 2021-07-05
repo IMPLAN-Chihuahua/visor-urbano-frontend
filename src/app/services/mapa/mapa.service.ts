@@ -5,7 +5,6 @@ import { MapaBase } from "app/models/mapa/MapaBase";
 import { Municipio } from "app/models/mapa/Muinicipio";
 import { environment } from "@env/environment";
 import { map } from "rxjs/operators";
-import { from } from 'rxjs';
 
 @Injectable({
     providedIn: "root",
@@ -65,32 +64,18 @@ export class MapaService {
 
     guardarRegistroTramite(data) {
         if (data.id) {
-            let myHeaders = new Headers();
-            myHeaders.append(
-                "Authorization", `Token ${environment.DJANGO_AUTH_TOKEN}`,
-            );
-            myHeaders.append("Content-Type", "application/json");
-            let raw = JSON.stringify({
-                properties: {
-                    folio: data.folio,
-                    giro: data.giro,
-                    area: data.area,
-                },
-            });
-            let requestOptions = {
-                method: "PATCH",
-                headers: myHeaders,
-                body: raw,
+            let d = {
+                properties: { folio: data.folio, giro: data.giro,area : data.area },
             };
-            let promise = fetch(
-                `https://django.iux.com.mx/rest/v1/registros-tramite-geom/${data.id}/`,
-                requestOptions
-            )
-                .then((response) => response.json())
-                .then((result) => console.log(result))
-                .catch((error) => console.log("error", error)) ;
-            const observable = from(promise);
-            return  observable
+            return this.httpClient.patch<any>(
+                `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/${data.id}/`,
+                d,
+                {
+                    headers: {
+                        Authorization: `Token ${environment.DJANGO_AUTH_TOKEN}`,
+                    },
+                }
+            );
         }
         return this.httpClient.post<any>(
             `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/`,
