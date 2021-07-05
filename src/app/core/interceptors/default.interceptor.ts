@@ -92,7 +92,7 @@ export class DefaultInterceptor implements HttpInterceptor {
           });
         }
         this.token.clear();
-        console.log(this.router);
+        // console.log(this.router);
         //let rou: any = this.routeActive;
         //this.router.navigate([url],{queryParams:{p:btoa(route._routerState.url)}});
         setTimeout(() => window.location.href = `/ingresar?p=${btoa(this.router.routerState.snapshot.url)}`);
