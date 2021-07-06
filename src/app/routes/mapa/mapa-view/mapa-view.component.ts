@@ -730,6 +730,9 @@ export class MapaViewComponent implements OnInit {
                     })
                     if (urlsInfo.length) {
                         urlsInfo.forEach(url => {
+                            if(url[0]=='licencias'){
+                                url[1] += `&cql_filter=giro IS NOT NULL`;
+                            }
                             this.apivujService.getWFSFeature(url[1]).subscribe(response => {
                                 if (response.numberReturned > 0) {
                                     // filtrar solo vectores

@@ -33,6 +33,8 @@ botones-acciones .mat-icon2 {
         bottom: 12px;
         left: -50px;
         min-width: 280px;
+        max-height: 400px;
+        overflow: auto; 
 }
 
 .ol-popup {
