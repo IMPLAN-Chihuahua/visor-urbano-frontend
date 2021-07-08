@@ -186,7 +186,7 @@ export class InfoComponent implements OnInit {
             let metros = btoa(JSON.stringify({ area:this.datosPredio.area_predio,construccion:this.datosPredio.area_construccion }));
             let img = btoa(this.datosPredio.url_uso);
             let coords = btoa(JSON.stringify(c))
-            window.open(`http://localhost:8000/ficha_tecnica/${domicilio}/${metros}/${coords}/${img}`,'_blank')
+            window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${domicilio}/${metros}/${coords}/${img}`,'_blank')
         })
         
     }
