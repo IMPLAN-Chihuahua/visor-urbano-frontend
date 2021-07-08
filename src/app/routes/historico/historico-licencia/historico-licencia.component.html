@@ -25,6 +25,7 @@
     <!-- / HEADER -->
 
     <!-- CONTENT -->
+  
     <div class="content p-24" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
 
         <mtx-grid [showToolbar]="true"
@@ -42,7 +43,14 @@
           pageSize="20">
     
 </mtx-grid>   
-<div class="divButttons">
+
+
+<div class="" style="align-items: center;
+display: flex;
+justify-content: flex-end;
+min-height: 48px;
+padding: 8px;
+margin-top: -260px;">
     <button style="background-color:#70CE68"  (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
         <mat-icon>cloud_upload</mat-icon>
       </button>
@@ -53,8 +61,12 @@
           <mat-icon>cloud_download</mat-icon>
       </button>
     </div> 
-<ng-template #toolbarTpl>
+
+ 
    
+
+<ng-template #toolbarTpl>
+
     <form name="buscarUsuarioForm"  >
       <div class="example-header pl-24 pt-4" style="
       position: relative;">

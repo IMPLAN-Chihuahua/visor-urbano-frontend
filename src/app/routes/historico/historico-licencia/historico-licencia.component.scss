@@ -1,6 +1,49 @@
 
 @import "src/@fuse/scss/fuse";
 
+* {
+    box-sizing: border-box;
+  }
+  
+
+  .mtx-grid .mtx-grid-toolbar {
+    /* align-items: center; */
+    /* display: flex; */
+    justify-content: space-between;
+    /* min-height: 48px; */
+    padding: 8px;
+}
+
+  .flex-container {
+    display: flex;
+    flex-direction: row;
+    font-size: 30px;
+    text-align: center;
+  }
+  
+  .flex-item-left {
+    background-color: #f1f1f1;
+    padding: 10px;
+    flex: 50%;
+  }
+  
+  .flex-item-right {
+    background-color: dodgerblue;
+    padding: 10px;
+    flex: 50%;
+  }
+  
+  /* Responsive layout - makes a one column-layout instead of two-column layout */
+  @media (max-width: 800px) {
+    .flex-container {
+      flex-direction: column;
+    }
+  }
+
+.video-title > ::ng-deep figure {
+    justify-content: flex-start !important;
+}
+
 mat-dialog-container {
     padding: 0 !important;
     @include media-breakpoint('xs') {
@@ -66,6 +109,7 @@ mat-dialog-container {
          }
 
 }  
+
 
 @media(max-width: 950px) and (min-width: 866px)  {
     .divButttons { 
