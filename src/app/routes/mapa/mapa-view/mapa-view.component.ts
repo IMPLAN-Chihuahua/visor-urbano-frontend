@@ -1184,7 +1184,7 @@ export class MapaViewComponent implements OnInit {
 
     private _filter(nombre: string): Municipio[] {
         const filterValue = this.clearF(nombre);
-        return this.municipios.filter(option => this.clearF(option.nombre).indexOf(filterValue) === 0);
+        return this.municipios.filter(option => this.clearF(option.nombre).includes(filterValue));
     }
 
     private _mapaBaseFilter(nombre: string): MapaBase[] {
