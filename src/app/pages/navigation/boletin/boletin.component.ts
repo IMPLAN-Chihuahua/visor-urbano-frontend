@@ -94,7 +94,7 @@ export class BoletinComponent implements OnInit {
             .getData(this.page)
             .toPromise()
             .then((res: any) => {
-                this.total = res.total;
+                this.total = res.data.total;
                 this.list = res.data.data;
                 this.isLoading = false;
             });
