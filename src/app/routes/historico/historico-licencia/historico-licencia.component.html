@@ -25,6 +25,7 @@
     <!-- / HEADER -->
 
     <!-- CONTENT -->
+  
     <div class="content p-24" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
 
         <mtx-grid [showToolbar]="true"
@@ -42,19 +43,33 @@
           pageSize="20">
     
 </mtx-grid>   
-<div class="divButttons">
-    <button style="background-color:#70CE68"  (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
-        <mat-icon>cloud_upload</mat-icon>
-      </button>
-      <button style="background-color:red"  (click)="deleteAll($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
-          <mat-icon>delete_forever</mat-icon>
-      </button>
-      <button style="background-color:#70CE68"  (click)="descargarDemo($event)"  mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
-          <mat-icon>cloud_download</mat-icon>
-      </button>
-    </div> 
-<ng-template #toolbarTpl>
+
+
+
+
+ 
    
+
+<ng-template #toolbarTpl style="width:100%;
+height: 100%; 
+ display: flex; 
+flex-direction: row-reverse;">
+    <div class="" style="flex-direction: revert;
+    display: flex;
+    width: 100%;
+    position: absolute;
+    left: 80%;" >
+        <button style="background-color:#70CE68"  (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+            <mat-icon>cloud_upload</mat-icon>
+          </button>
+          <button style="background-color:red"  (click)="deleteAll($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+              <mat-icon>delete_forever</mat-icon>
+          </button>
+          <button style="background-color:#70CE68"  (click)="descargarDemo($event)"  mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+              <mat-icon>cloud_download</mat-icon>
+          </button>
+        </div> 
+
     <form name="buscarUsuarioForm"  >
       <div class="example-header pl-24 pt-4" style="
       position: relative;">
@@ -67,10 +82,7 @@
       </div>
    
   </form>
-         
-
-
-
+ 
   </ng-template>
     </div>
 </div>

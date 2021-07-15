@@ -19,6 +19,8 @@ import { DialogContactosComponent } from './dialogs/dialog-contactos/dialog-cont
 import { DialogVUComponent } from './dialogs/dialog-vu/dialog-vu.component';
 import { DialogAvisosPrivacidadComponent } from './dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component';
 import { DialogScianComponent } from './dialogs/dialog-scian/dialog-scian.component';
+import { BoletinComponent } from './navigation/boletin/boletin.component';
+import { MtxGridModule } from '@ng-matero/extensions';
 
 
 
@@ -34,6 +36,10 @@ const routes = [
     path      : 'vu',
     component: VuComponent
   },
+  {
+    path      : 'boletin',
+    component: BoletinComponent
+  },
 ]
 
 @NgModule({
@@ -46,6 +52,7 @@ const routes = [
     DialogAvisosPrivacidadComponent,
     DialogScianComponent,
     VuComponent,
+    BoletinComponent,
 
   ],
   imports: [
@@ -55,7 +62,7 @@ const routes = [
     MatButtonModule,
     MatIconModule,
     MatGridListModule,
-
+    MtxGridModule,
     BrowserAnimationsModule,
     FlexLayoutModule,
     MaterialModule,
