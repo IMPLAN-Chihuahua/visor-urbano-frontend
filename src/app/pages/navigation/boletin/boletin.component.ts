@@ -27,6 +27,11 @@ export class BoletinComponent implements OnInit {
     total = 0;
     isLoading = true;
     page = 0;
+    query = {
+      order: "desc",
+      page: 0,
+      filter: "",
+  };
 
     constructor(
         private _fuseConfigService: FuseConfigService,
@@ -94,6 +99,8 @@ export class BoletinComponent implements OnInit {
             .getData(this.page)
             .toPromise()
             .then((res: any) => {
+              console.log(res);
+              console.log(res.data.total);
                 this.total = res.data.total;
                 this.list = res.data.data;
                 this.isLoading = false;
@@ -101,6 +108,7 @@ export class BoletinComponent implements OnInit {
     }
     getNextPage(e: PageEvent) {
         this.page = e.pageIndex + 1;
+        this.query.page = e.pageIndex;
         this.getData();
     }
 }

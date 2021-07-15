@@ -12,10 +12,6 @@ export class BoletinService {
 
   getData(page: number) {
 
-    return this.http.get(environment.SERVER_ORIGIN + `boletin/?page=${page}`).pipe(
-      tap((respuesta: any) => {
-        return respuesta;
-      })
-    );
+    return this.http.get(environment.SERVER_ORIGIN + `boletin/?page=${page}`);
   }
 }

@@ -1,37 +1,17 @@
 <app-header [deviceXs]="deviceXs"></app-header>
 
-<article
-    [class.content]="!deviceXs"
-    [class.content-mob]="deviceXs"
-    (scroll)="onScroll($event)"
->
+<article [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
     <mat-drawer-container class="cont">
-        <mat-drawer-content
-            fxLayout="column wrap"
-            layout="column"
-            layout-xs="row"
-            @animate
-            @slideIn
-        >
+        <mat-drawer-content fxLayout="column wrap" layout="column" layout-xs="row" @animate @slideIn>
             <div>
                 <h1 fxLayout="row" fxLayoutAlign="space-around center">
                     Seguimiento de licencias
                 </h1>
 
                 <div style="margin-top: 120px;">
-                    <mtx-grid
-                        [data]="list"
-                        [rowHover]="true"
-                        [rowStriped]="true"
-                        noResultText="Sin datos"
-                        [columns]="columns"
-                        [length]="total"
-                        [loading]="isLoading"
-                        (page)="getNextPage($event)"
-                        [pageIndex]="page"
-                        [pageSizeOptions]="[20]"
-                        pageSize="20"
-                    >
+                    <mtx-grid [rowStriped]="true" [data]="list" noResultText="Sin datos" [columns]="columns"
+                        [length]="total" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)"
+                        [pageIndex]="query.page" [pageSizeOptions]="[20]" [columns]="columns" pageSize="20">
                     </mtx-grid>
                 </div>
             </div>
