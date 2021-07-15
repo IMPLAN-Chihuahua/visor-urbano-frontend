@@ -89,6 +89,7 @@ export class LoginComponent implements OnInit {
     }
 
      async login() {
+        if(!this.loginForm.valid)return;
         const user = this.loginForm.value;
         this._splash.show();
           await this._auth.login(user.email, user.password).subscribe( async (respuesta: any) => {
@@ -130,6 +131,13 @@ export class LoginComponent implements OnInit {
             this._snackBar.open('Usuario o contraseña incorrectos', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
         }
         );
+    }
+    verPss(e:Event){
+        console.log(e.target)
+        console.log(e);
+        console.log(e.AT_TARGET)
+        e.preventDefault()
+        this.hide = !this.hide
     }
 
     goto(role){
