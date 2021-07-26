@@ -22,6 +22,7 @@
                         <li><a matRipple   class="button-b" routerLink="/inicio" routerLinkActive="active">Inicio</a></li>
                         <!-- <li><a matRipple  (click)="openDialogVU()" class="button-b">¿Qué es VU?</a></li> -->
                         <li><a matRipple routerLink="/vu" routerLinkActive="active"  class="button-b">¿Qué es VU?</a></li>
+                        <li><a matRipple routerLink="/boletin" routerLinkActive="active"  class="button-b">Boletín</a></li>
                         <li><a matRipple class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a></li>
                         <li><a matRipple class="button-b" (click)="sectionView('tutoriales')">Tutoriales</a></li>
                         <li><a matRipple class="button-b"  (click)="sectionView('noticias')">Noticias</a></li>
@@ -42,7 +43,8 @@
 <!-- Menu Items -->
 <mat-menu #menu="matMenu" fxLayoutAlign="end">
     <button mat-button class="button-b" routerLink="/" routerLinkActive="active">Inicio</button>
-    <a mat-button class="button-b" href="/VU/" routerLinkActive="active">¿Qué es VU?</a>
+    <a mat-button class="button-b" href="/vu" routerLinkActive="active">¿Qué es VU?</a>
+    <a mat-button class="button-b" href="/boletin" routerLinkActive="active">Seguimiento licencias</a>
     <!--button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button-->
     <a mat-button class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a>
     <button mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</button>

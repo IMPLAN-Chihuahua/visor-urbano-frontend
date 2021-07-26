@@ -109,15 +109,27 @@ export class DialogUserComponent implements OnInit {
     }else{
 
       this.userService.storeUsers(this.userForm.value)
-      .subscribe(resp=>{   
-        Swal.fire({
+      .subscribe(
+        result => {
+          Swal.fire({
             title: '¡Éxito!',
             text: 'Guardado Correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });
-        this.matDialogRef.close()
-      })
+
+        },
+        error => {
+          this.errors = error;
+          Swal.fire({
+            title: 'Ops',
+            text: this.errors.error.error,
+            icon: 'warning',
+            confirmButtonText: 'Ok'
+        });
+          console.log()
+        }
+       )
     } 
 
   }
