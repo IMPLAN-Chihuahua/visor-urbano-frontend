@@ -171,7 +171,7 @@ export class MapaViewComponent implements OnInit {
                 this.mapZoom = e.map.getView().getZoom()
                 const center = e.map.getView().getCenter()
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
-                if (this.mapZoom < 18) {
+                if (this.mapZoom < 16) {
                     this.barraIOpen = false
                 }
                 if (this.mapZoom < 14) {

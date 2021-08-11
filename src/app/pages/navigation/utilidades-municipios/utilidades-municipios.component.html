@@ -1,0 +1,125 @@
+<app-header [deviceXs]="deviceXs"></app-header>
+
+<article [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
+    <mat-drawer-container>
+        <mat-drawer-content>
+            <div fxLayout="row wrap" class="reconocimiento" fxLayoutAlign="center center" fxLayout.xs="column"
+                fxLayout.sm="column" style="margin-top:40px; margin-bottom:40px;
+        margin-left: 10%; margin-right: 10%;">
+                <div fxLayout="row" class="title" fxLayoutAlign="center center">
+                    <!-- <img src="assets/images/landing/reconocimientos.svg"> -->
+                    <h1> Sistema de Apertura Rápida de Empresas (SARE) </h1>
+                </div>
+                <div fxLayout="column" fxLayoutAlign="">
+                    <p>¿Qué es el SARE?</p>
+                    <div class="textsare">
+                        El Sistema de Apertura Rápida de Empresas (SARE) es un certificado que expide la Comisión
+                        Nacional de Mejora Regulatoria (CONAMER) a los municipios que por sus buenas prácticas y
+                        celeridad en su procedimiento de emisión de licencias de negocio, autorizan la apertura e inicio
+                        de operaciones de un negocio de bajo riesgo (abarroteras, papelerías, cremerías, y similares) en
+                        máximo 3 días hábiles.
+                        <br>
+                        <a href="https://conamer.gob.mx/certificaciones/Certificaciones/?filter=SARE&valIsFilter=1">Ver
+                            página oficial SARE.</a>
+                    </div>
+                    <p>¿Qué beneficios implica obtener el Certificado SARE?</p>
+                    <ul>
+                        <li>Generar confianza en los ciudadanos para iniciar un negocio formal.</li>
+                        <li>Tener buenas prácticas y celeridad en el proceso de licencias de negocio</li>
+                        <li>Cumplir con los estándares de mejora regulatoria.</li>
+                        <li>Ser un municipio transparente que define reglas claras.</li>
+                        <li>En general, ser un municipio más competitivo por incentivar la inversión a través de las
+                            reglas claras y procedimientos sencillos y expeditos.</li>
+                    </ul>
+                    <br>
+                    <p>¿Qué hacer para obtener el SARE?</p>
+                    <div class="textsare">Los municipios interesados en obtener el SARE deberán realizar lo siguiente:
+                    </div>
+                    <ul class="list-sare">
+                        <li>
+                            Aprobar en cabildo un Reglamento que prevea la ventanilla única, el Formato Único de
+                            Apertura, ya sea físico o digital; y, la resolución en un plazo no mayor a tres días hábiles
+                            y máximo dos visitas. <a>(Descargar modelo de reglamento a aprobar en cabildo)</a>
+                            <br>
+                        </li>
+                        <li>
+                            Aprobar y reconocer el catálogo de actividades de bajo riesgo de bajo riesgo
+                            denominado SCIAN (Sistema de Clasificación Industrial de América del Norte).
+                            <a href="">(Descargar Catalogo SCIAN de actividades de bajo riesgo para aprobar en
+                                cabildo)</a>
+                        </li>
+                        <li>
+                            Presentar un Manual de operación de la ventanilla única SARE. <a href="">(Descargar modelo
+                                de Manual de Operaciones)</a>
+                        </li>
+                    </ul>
+                </div>
+                <br>
+                <br>
+
+
+            </div>
+        </mat-drawer-content>
+
+
+
+
+        <mat-drawer-content>
+
+            <div fxLayout="row" *ngIf="!deviceXs" class="footer" fxLayoutAlign="center center"
+                fxLayoutAlign.gt-xs="space-between center" fxFlex>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+
+                    <p (click)="openDialogAvisos()">Aviso de Privacidad</p>
+                    <p (click)="openDialogScian()"> SCIAN</p>
+                    <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-imagef">
+                </div>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm"
+                            target="_blank">Normatividad</a> </p>
+                    <p>
+                        <a href="https://datos.jalisco.gob.mx/" target="_blank">Datos Abiertos</a> </p>
+                    <img src="assets/images/jalisco.svg" class="over-imagef">
+                </div>
+
+                <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
+                    <img src="assets/images/logo.svg" class="over-imagef1">
+                </div>
+            </div>
+
+
+        </mat-drawer-content>
+
+
+        <mat-drawer-content>
+
+            <div fxLayout="column" *ngIf="deviceXs" class="footer" fxLayoutAlign="center center"
+                fxLayoutAlign.gt-xs="space-between center" fxFlex>
+                <div fxFlex="50" fxLayout="column" fxLayoutAlign="center center">
+
+                    <p (click)="openDialogAvisos()">Aviso de Privacidad</p>
+                    <p (click)="openDialogScian()"> SCIAN</p>
+                </div>
+
+                <div fxFlex="50" fxLayout="column" fxLayoutAlign="center center">
+                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm"
+                            target="_blank">Normatividad</a> </p>
+                    <p>
+                        <a href="https://datos.jalisco.gob.mx/" target="_blank">Datos Abiertos</a> </p>
+
+                </div>
+
+                <div fxLayout="column" fxLayoutAlign="center center">
+                    <img src="assets/images/logo.svg" class="over-imagef1">
+                </div>
+            </div>
+
+
+        </mat-drawer-content>
+
+
+
+    </mat-drawer-container>
+</article>

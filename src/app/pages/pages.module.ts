@@ -21,6 +21,7 @@ import { DialogAvisosPrivacidadComponent } from './dialogs/dialog-avisos-privaci
 import { DialogScianComponent } from './dialogs/dialog-scian/dialog-scian.component';
 import { BoletinComponent } from './navigation/boletin/boletin.component';
 import { MtxGridModule } from '@ng-matero/extensions';
+import { UtilidadesMunicipiosComponent } from './navigation/utilidades-municipios/utilidades-municipios.component';
 
 
 
@@ -40,6 +41,10 @@ const routes = [
     path      : 'boletin',
     component: BoletinComponent
   },
+  {
+    path      : 'descargas',
+    component: UtilidadesMunicipiosComponent
+  },
 ]
 
 @NgModule({
@@ -53,6 +58,7 @@ const routes = [
     DialogScianComponent,
     VuComponent,
     BoletinComponent,
+    UtilidadesMunicipiosComponent,
 
   ],
   imports: [
