@@ -42,7 +42,7 @@ const routes = [
     component: BoletinComponent
   },
   {
-    path      : 'descargas',
+    path      : 'sare',
     component: UtilidadesMunicipiosComponent
   },
 ]
