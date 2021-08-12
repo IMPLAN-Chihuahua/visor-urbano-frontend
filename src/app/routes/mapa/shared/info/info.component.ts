@@ -180,7 +180,10 @@ export class InfoComponent implements OnInit {
             let c = [];
             proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
             proj4('EPSG:32613');
-            this.datosPredio.vectorial.geometry.coordinates[0].forEach(val => {
+
+            let co = turf.simplify(this.datosPredio.vectorial,{tolerance: 2, highQuality: false});
+            
+            co.geometry.coordinates[0].forEach(val => {
                 c.push(proj4('EPSG:4326', 'EPSG:32613', val));
             });
             console.log(c);

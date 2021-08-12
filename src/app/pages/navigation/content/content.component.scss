@@ -82,40 +82,7 @@
     body.theme-default .mat-raised-button.mat-accent {
         background-color: #70CE68 0% 0% no-repeat padding-box !important;
     }
-    .footer {
-        font-size: 18px;
-        font-weight: bold;
-        background-image: url('/assets/images/landing/img_footer.svg');
-        background-repeat: no-repeat, no-repeat, no-repeat;
-        height: 323px;
-        background-size: cover;
-        font-weight: bold;
-        padding-top: 100px;
-        margin-top: 80px;
-        color: #70CE68;
-        @include media-breakpoint('xs') {
-            padding-bottom: 20px;
-           
-        }
-    }
-    .footer {
-        overflow-y: hidden;
 
-        .over-imagef {
-            width: 150px;
-        }
-        .over-imagef1 {
-            width: 240px;
-            height: 114px;
-        }
-    }
-    .footer p {
-        text-align: left;
-        cursor: pointer;
-        a {
-            color: #70CE68!important;
-        }
-    }
     .videos {
         background: #F6FAFA 0% 0% no-repeat padding-box;
         padding-bottom: 10px;
