@@ -186,4 +186,13 @@ export class MapaService {
                 })
             );
     }
+
+    registrarFicha(data){
+
+        return this.httpClient.post(
+            `${environment.SERVER_ORIGIN}/ficha_tecnica`,
+            data
+        );
+
+    }
 }

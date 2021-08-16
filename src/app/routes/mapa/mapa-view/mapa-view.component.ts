@@ -169,7 +169,7 @@ export class MapaViewComponent implements OnInit {
                 this.mapZoom = e.map.getView().getZoom()
                 const center = e.map.getView().getCenter()
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
-                if (this.mapZoom < 18) {
+                if (this.mapZoom < 16) {
                     this.barraIOpen = false
                 }
                 if (this.mapZoom < 14) {
@@ -936,7 +936,7 @@ export class MapaViewComponent implements OnInit {
                         `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/uso-suelo/?municipio=${feat.properties.municipio_id}&clave=${feat.properties.clave_de_zonificacion_primaria}&distrito=${feat.properties.distrito}`
                     ).subscribe(usoSueloResponse => {
                         if (usoSueloResponse.length > 0) {
-                            features[idx].properties.detalles_uso_suelo = usoSueloResponse[0]
+                            features[idx].properties.detalles_uso_suelo = usoSueloResponse[0].filter(([k, v]) => v != null)
                         }
                     })
                 })

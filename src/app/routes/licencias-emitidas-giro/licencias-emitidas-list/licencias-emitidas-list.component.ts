@@ -54,7 +54,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
                 field: "fecha_emision",
                 formatter: (data) => {
                     let f = new Date(data.fecha_emision);
-                    return `${f.getDate()}/${f.getMonth()}/${f.getFullYear()}`;
+                    return `${f.getDate()}/${f.getMonth()+1}/${f.getFullYear()}`;
                 },
             },
             { header: "Año de la licencia", field: "anio_licencia" },

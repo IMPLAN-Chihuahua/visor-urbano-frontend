@@ -1,6 +1,6 @@
 <div class="article" [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
     <mat-drawer-container>
-        <mat-drawer-content fxLayout="column wrap" layout="column" class="inicio-banner" layout-xs="row" @animate @slideIn>
+        <mat-drawer-content fxLayout="column wrap" layout="column" class="inicio-banner" id="inicio" layout-xs="row" @animate @slideIn>
             <div class="row parte1" fxLayout fxLayout="row" fxLayoutAlign="center" fxLayoutGap.xs="0" fxLayout.xs="column">
                 <div class="" fxFlex="45">
 
@@ -114,31 +114,61 @@
             </div>
             <div class="noticias" fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="space-evenly center">
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href="https://www.jalisco.gob.mx/es/prensa/noticias/122445" target="_blank" rel="noopener noreferrer">
-                        <img mat-card-image src="assets/images/landing/gob.jpg" alt="Photo of Visor">
+                    <a class="img-hover-zoom" href="https://issuu.com/carloscastanedagiron/docs/u-gob_031_digital_1_" target="_blank" rel="noopener noreferrer">
+                        <img mat-card-image src="assets/images/noticias/ugob.png" alt="Photo of Visor">
                     </a>
-                    <h2>Jalisco avanza en la implementación de VisorUrbano</h2>
-                    <span>Marzo 12, 2021</span>
-                    <p>La plataforma que tiene como fin agilizar la apertura de negocios, continúa presentando avances tangibles en todo el estado</p>
-                    <a mat-raised-button href="https://www.jalisco.gob.mx/es/prensa/noticias/122445" target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                    <h2>Tecnología para impulsar el bienestar social </h2>
+                    <span>Julio, 2021</span>
+                    <p>Visor Urbano se han constituido como una de las iniciativas por excelencia que apuestan por un mejor y más transparente Gobierno Abierto.</p>
+                    <a mat-raised-button href="https://issuu.com/carloscastanedagiron/docs/u-gob_031_digital_1_" target="_blank" rel="noopener noreferrer">Ver detalle</a>
 
                 </div>
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href="https://www.facebook.com/EnriqueAlfaroR/videos/720336435258961" target="_blank" rel="noopener noreferrer">
-                        <img mat-card-image src="assets/images/landing/rueda_p.jpg" alt="Photo of Visor">
+                    <a class="img-hover-zoom" href="https://www.facebook.com/impulsocuaadsomos/videos/506641780408438 " target="_blank" rel="noopener noreferrer">
+                        <img mat-card-image src="assets/images/noticias/dgtc.png" alt="Photo of Visor">
                     </a>
-                    <h2 matTooltip="Lanzamiento oficial de Visor Urbano Jalisco">Lanzamiento oficial de Visor Urbano Jalisco</h2>
-                    <span>Diciembre 02, 2020</span>
-                    <p> El Gobernador, Enrique Alfaro presentó el proyecto de expansión del programa pionero Visor Urbano Jalisco</p>
-                    <a mat-raised-button href="https://www.facebook.com/EnriqueAlfaroR/videos/720336435258961" target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                    <h2>Visor Urbano: digitalizando la ciudad</h2>
+                    <span>Julio, 2021</span>
+                    <p>Taller para estudiantes del Centro Universitario de Arte, Arquitectura y Diseño de la Universidad de Guadalajara, en colaboración con la asociación Impulso CUAAD.</p>
+                    <a mat-raised-button href="https://www.facebook.com/impulsocuaadsomos/videos/506641780408438 " target="_blank" rel="noopener noreferrer">Ver detalle</a>
+
                 </div>
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href=" https://www.facebook.com/watch/live/?v=262389338527937&ref=watch_permalink" target="_blank" rel="noopener noreferrer">
-                        <img mat-card-image src="assets/images/landing/Colombia.jpg" alt="Photo of Visor"></a>
-                    <h2>Llega Visor Urbano a Colombia</h2>
-                    <span>Octubre 20, 2020</span>
-                    <p> Se lleva a cabo la firma de convenio entre el Gobierno de Jalisco y la Corporación Autónoma Regional de Santander para replicar Visor Urbano.</p>
-                    <a mat-raised-button href=" https://www.facebook.com/watch/live/?v=262389338527937&ref=watch_permalink" target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                    <a class="img-hover-zoom" href="https://www.facebook.com/watch/live/?v=156748856425351&ref=watch_permalink " target="_blank" rel="noopener noreferrer">
+                        <img mat-card-image src="assets/images/noticias/sanjuan.jpg" alt="Photo of Visor">
+                    </a>
+                    <h2>Lanzamiento en San Juan de los Lagos</h2>
+                    <span>Julio, 2021</span>
+                    <p>El gobierno municipal inició con la plataforma digital de Visor Urbano para abrir negocios y tramitar licencias totalmente en línea.</p>
+                    <a mat-raised-button href="https://www.facebook.com/watch/live/?v=156748856425351&ref=watch_permalink " target="_blank" rel="noopener noreferrer">Ver detalle</a>
+
+                </div>
+                <div fxLayout="column" class="img1" fxLayoutAlign="center center">
+                    <a class="img-hover-zoom" href="https://drive.google.com/file/d/1SkTCMMps3iJY951ih7CPiJHumkCfO4rG/view?usp=sharing " target="_blank" rel="noopener noreferrer">
+                        <img mat-card-image src="assets/images/noticias/cguzman.jpg" alt="Photo of Visor">
+                    </a>
+                    <h2>Visor Urbano Jalisco llegó a Zapotlán el Grande </h2>
+                    <span>Junio, 2021</span>
+                    <p>La plataforma llegó a Zapotlán el Grande para agilizar el trámite de licencias de negocio del municipio, y así hacerlo más competitivo en emisiones y tiempos de entrega.</p>
+                    <a mat-raised-button href="https://drive.google.com/file/d/1SkTCMMps3iJY951ih7CPiJHumkCfO4rG/view?usp=sharing " target="_blank" rel="noopener noreferrer">Ver detalle</a>
+
+                </div>
+                <div fxLayout="column" class="img1" fxLayoutAlign="center center">
+                    <a class="img-hover-zoom" href="https://www.mural.com.mx/tecnologia-para-atacar-la-corrupcion-2021-02-28/op200221" target="_blank" rel="noopener noreferrer">
+                        <img mat-card-image src="assets/images/noticias/corrup.png" alt="Photo of Visor">
+                    </a>
+                    <h2 matTooltip="Tecnología para atacar la corrupción">Tecnología para atacar la corrupción</h2>
+                    <span>Febrero, 2021</span>
+                    <p>La digitalización en los procesos de gobierno es un apartado necesario para el combate a la corrupción y Visor Urbano es uno de los casos de éxito más representativo a nivel nacional.</p>
+                    <a mat-raised-button href="https://www.mural.com.mx/tecnologia-para-atacar-la-corrupcion-2021-02-28/op200221" target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                </div>
+                <div fxLayout="column" class="img1" fxLayoutAlign="center center">
+                    <a class="img-hover-zoom" href="https://issuu.com/carloscastanedagiron/docs/u-gob_029_digital/10?ff" target="_blank" rel="noopener noreferrer">
+                        <img mat-card-image src="assets/images/noticias/ugob1.png" alt="Photo of Visor"></a>
+                    <h2>Visor Urbano: Combatiendo la corrupción</h2>
+                    <span>Febrero, 2021</span>
+                    <p> La plataforma desarrollada por Jalisco ha sido galardonada en varias ocasiones por tratarse de una excelente herramienta para combatir la corrupción burocrática y política.</p>
+                    <a mat-raised-button href="https://issuu.com/carloscastanedagiron/docs/u-gob_029_digital/10?ff" target="_blank" rel="noopener noreferrer">Ver detalle</a>
 
                 </div>
                 

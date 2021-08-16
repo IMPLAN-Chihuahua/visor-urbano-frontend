@@ -1,9 +1,6 @@
 import { Component, OnInit,ViewEncapsulation,Input, ViewChild } from '@angular/core';
 import { FuseConfigService } from '@fuse/services/config.service';
 import { MatDialog } from '@angular/material/dialog';
-import { DialogContactosComponent } from '../../dialogs/dialog-contactos/dialog-contactos.component';
-import { DialogVUComponent } from 'app/pages/dialogs/dialog-vu/dialog-vu.component';
-import { animation } from '@angular/animations';
 
 
 @Component({
@@ -41,15 +38,7 @@ export class HeaderComponent implements OnInit {
     };
 }
 
-openDialog(){
-    this.dialog.open(DialogContactosComponent);
-}
 
-openDialogVU(){
-    this.dialog.open(DialogVUComponent,{
- 
-    });
-}
   ngOnInit(): void {
   }
 

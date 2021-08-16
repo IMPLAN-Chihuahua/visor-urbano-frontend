@@ -12,6 +12,7 @@ import * as turf from '@turf/turf';
 import {Router} from '@angular/router';
 import proj4 from 'proj4';
 import { M } from '@angular/cdk/keycodes';
+import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 
 @Component({
     selector: 'app-map-info',
@@ -54,7 +55,8 @@ export class InfoComponent implements OnInit {
     constructor(private apivujService: MapaService,
                 private _formBuilder: FormBuilder,
                 private dialog: MatDialog,
-                private route: Router) {
+                private route: Router,
+                private _splash: FuseSplashScreenService,) {
     }
 
     ngOnInit(): void {
@@ -178,15 +180,34 @@ export class InfoComponent implements OnInit {
             let c = [];
             proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
             proj4('EPSG:32613');
-            this.datosPredio.vectorial.geometry.coordinates[0].forEach(val => {
+
+            let co = turf.simplify(this.datosPredio.vectorial,{tolerance: 2, highQuality: false});
+            
+            co.geometry.coordinates[0].forEach(val => {
                 c.push(proj4('EPSG:4326', 'EPSG:32613', val));
             });
             console.log(c);
-            let domicilio = btoa(this.datosPredio.domicilio.formatted_address);
-            let metros = btoa(JSON.stringify({ area:this.datosPredio.area_predio,construccion:this.datosPredio.area_construccion }));
-            let img = btoa(this.datosPredio.url_uso);
+            let domicilio = (this.datosPredio.domicilio.formatted_address);
+            let metros = (JSON.stringify({ area:this.datosPredio.area_predio,construccion:this.datosPredio.area_construccion }));
+            let img = (this.datosPredio.url_uso);
             let coords = btoa(JSON.stringify(c))
-            window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${domicilio}/${metros}/${coords}/${img}`,'_blank')
+            let data = {
+                direccion:domicilio,
+                metros,
+                img,
+                coordenadas:coords,
+                municipio_id:this.municipio.id
+            }
+            this._splash.show();
+            this.apivujService.registrarFicha(data).subscribe((r:any)=>{
+                this._splash.hide();
+                if(r.data.uuid){
+                    window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${r.data.uuid}`,'_blank')
+                }
+            },err=>{
+                this._splash.hide();
+            })
+            // 
         })
         
     }
