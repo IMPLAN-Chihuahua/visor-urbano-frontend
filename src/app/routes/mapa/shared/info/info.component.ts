@@ -63,6 +63,7 @@ export class InfoComponent implements OnInit {
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
+        console.log(this.municipio);
             // console.log(this.datosPredio);
             // console.log(this.datosPredio.cuerpos_agua==="");
             // console.log(this.datosPredio.cuerpos_agua ? "con info":"sin info");

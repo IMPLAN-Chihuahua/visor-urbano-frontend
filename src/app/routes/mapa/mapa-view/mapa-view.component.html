@@ -160,7 +160,13 @@
             </aol-source-tilewms>
 
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16" [url]="capa.url" [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"></aol-source-xyz>
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url" [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"></aol-source-xyz>
+
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.value === 'vuelo2020'" [url]="capa.url"
+                            [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
+                            [maxZoom]="21">
+            </aol-source-xyz>
+
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url" [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution" [maxZoom]="21"></aol-source-xyz>
 
         </aol-layer-tile>
 
