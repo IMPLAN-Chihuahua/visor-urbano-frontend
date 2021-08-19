@@ -24,6 +24,7 @@ export class ContentComponent  {
 
   @Input() deviceXs: boolean;
   topVal = 0;
+  dataModel:any;
   onScroll(e) {
     let scrollXs = this.deviceXs ? 55 : 73;
     if (e.srcElement.scrollTop < scrollXs) {
@@ -41,5 +42,8 @@ export class ContentComponent  {
   }
   openDialogScian(){
     this.dialog.open(DialogScianComponent);
+  }
+  prueba(){
+    console.log(this.dataModel);
   }
 }

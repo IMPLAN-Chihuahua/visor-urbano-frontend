@@ -22,6 +22,11 @@ import { DialogScianComponent } from './dialogs/dialog-scian/dialog-scian.compon
 import { BoletinComponent } from './navigation/boletin/boletin.component';
 import { MtxGridModule } from '@ng-matero/extensions';
 import { UtilidadesMunicipiosComponent } from './navigation/utilidades-municipios/utilidades-municipios.component';
+import { EditorModule } from '@tinymce/tinymce-angular';
+import { FormsModule } from '@angular/forms';
+import { SafeHtmlPipe } from './shared/safe-html.pipe';
+import { BlogComponent } from './navigation/blog/blog.component';
+import { ManagerComponent } from './navigation/manager/manager.component';
 
 
 
@@ -45,6 +50,14 @@ const routes = [
     path      : 'sare',
     component: UtilidadesMunicipiosComponent
   },
+  {
+    path      : 'blog/:id',
+    component: BlogComponent
+  },
+  {
+    path      : 'manager',
+    component: ManagerComponent
+  },
 ]
 
 @NgModule({
@@ -59,6 +72,9 @@ const routes = [
     VuComponent,
     BoletinComponent,
     UtilidadesMunicipiosComponent,
+    SafeHtmlPipe,
+    BlogComponent,
+    ManagerComponent,
 
   ],
   imports: [
@@ -72,7 +88,9 @@ const routes = [
     BrowserAnimationsModule,
     FlexLayoutModule,
     MaterialModule,
-    MatListModule
+    MatListModule,
+    EditorModule,
+    FormsModule
   
   ],
   exports: [

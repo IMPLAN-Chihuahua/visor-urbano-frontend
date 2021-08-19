@@ -1,31 +1,35 @@
 <mat-toolbar color="basic" class="sticky">
-    <mat-toolbar-row  fxLayout="row" fxLayoutAlign="space-between center" >
+    <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
         <button *ngIf="deviceXs" mat-icon-button [matMenuTriggerFor]="menu">
             <mat-icon>more_vert</mat-icon>
         </button>
-        <div >
+        <div>
             <div class="logo">
                 <a routerLink="/">
                     <img class="logo" src="assets/images/logo.svg">
-                    <span class="logo-text secondary-text ">Visor Urbano</span></a>
+                    <span class="logo-text secondary-text ">Visor Urbano</span>
+                </a>
             </div>
 
         </div>
         <div>
-            
+
             <a *ngIf="deviceXs" mat-button href="/ingresar" matTooltip="Ingresar a tu cuenta">
                 <mat-icon><img src="assets/icons/visor/ico_login.svg" alt=""> </mat-icon>
             </a>
             <div *ngIf="!deviceXs" fxLayout="row">
                 <nav>
                     <ul>
-                        <li><a matRipple   class="button-b" href="/inicio#home" routerLinkActive="active">Inicio</a></li>
+                        <li><a matRipple class="button-b" href="/inicio#home" routerLinkActive="active">Inicio</a></li>
                         <!-- <li><a matRipple  (click)="openDialogVU()" class="button-b">¿Qué es VU?</a></li> -->
-                        <li><a matRipple routerLink="/vu" routerLinkActive="active"  class="button-b">¿Qué es VU?</a></li>
-                        <li><a matRipple routerLink="/boletin" routerLinkActive="active"  class="button-b">Boletín</a></li>
+                        <li><a matRipple routerLink="/vu" routerLinkActive="active" class="button-b">¿Qué es VU?</a>
+                        </li>
+                        <li><a matRipple routerLink="/boletin" routerLinkActive="active" class="button-b">Boletín</a>
+                        </li>
                         <li><a matRipple class="button-b" href="/mapa/" routerLinkActive="active">Mapa</a></li>
                         <li><a matRipple class="button-b" href="/inicio#tutoriales">Tutoriales</a></li>
                         <li><a matRipple class="button-b" href="/inicio#noticias">Noticias</a></li>
+                        <li><a matRipple class="button-b" href="/blog/1">blog</a></li>
                         <!-- <li><a matRipple class="button-b" href="#tutoriales" >Noticias</a></li> -->
                         <!-- <li><a matRipple (click)="openDialog()" class="button-b">Contacto</a></li> -->
                         <li>

@@ -1,6 +1,8 @@
 import { Component, OnInit,ViewEncapsulation,Input, ViewChild } from '@angular/core';
 import { FuseConfigService } from '@fuse/services/config.service';
 import { MatDialog } from '@angular/material/dialog';
+import { Subscription } from 'rxjs';
+import { MediaChange, MediaObserver } from '@angular/flex-layout';
 
 
 @Component({
@@ -11,11 +13,13 @@ import { MatDialog } from '@angular/material/dialog';
 
 })
 export class HeaderComponent implements OnInit {
-  @Input() deviceXs: boolean;
+    private mediaSub: Subscription;
+  deviceXs: boolean;
   private section: string;
   constructor(
     private _fuseConfigService: FuseConfigService ,
     public dialog: MatDialog,
+    public mediaObserver: MediaObserver,
 
     
 ) {
@@ -40,6 +44,11 @@ export class HeaderComponent implements OnInit {
 
 
   ngOnInit(): void {
+    this.mediaSub = this.mediaObserver.media$.subscribe((res: MediaChange) => {
+        this.deviceXs = res.mqAlias === "xs" ? true : false;
+        console.log(this.deviceXs);
+      })
+      
   }
 
   sectionView(section){

@@ -92,6 +92,7 @@ const appRoutes: Routes = [
         TranslateModule.forRoot(),
         // Material moment date module
         MatMomentDateModule,
+        
         // Material
         MaterialModule,
         // Fuse modules

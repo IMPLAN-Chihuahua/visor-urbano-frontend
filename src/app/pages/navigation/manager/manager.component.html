@@ -1,0 +1,90 @@
+<app-header></app-header>
+
+<article [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
+    <mat-drawer-container>
+        <mat-drawer-content>
+            <div fxLayout="column wrap" class="reconocimiento"  style="
+                    margin-top: 40px;
+                    margin-bottom: 40px;
+                    margin-left: 10%;
+                    margin-right: 10%;
+                ">
+
+<!-- fxLayoutAlign="center center" fxLayout.xs="column"
+fxLayout.sm="column" -->
+
+                <div fxLayout="row" fxLayoutAlign="center center">
+
+                    <div class="form" *ngIf="!ingreso">
+                        <mat-form-field class="full-width" appearance="outline">
+                            <mat-label>Ingresar key</mat-label>
+                            <input matInput placeholder="Key" [(ngModel)]="key" type="password">
+                        </mat-form-field>
+                        <button mat-button class="button-visor-confirm" (click)="getData()">Ingresar</button>
+                    </div>
+
+                    <ng-container *ngIf="ingreso">
+
+                        <div class="form">
+                            <h2>Registrar nueva noticia</h2>
+                            <mat-form-field class="full-width" appearance="outline">
+                                <mat-label>Titulo</mat-label>
+                                <input matInput type="text">
+                            </mat-form-field>
+                            <mat-form-field class="full-width" appearance="outline">
+                                <mat-label>link de la noticia</mat-label>
+                                <input matInput placeholder="link"  type="text">
+                            </mat-form-field>
+                            <mat-form-field class="full-width" appearance="outline">
+                                <textarea matInput  required
+                                          placeholder="Resumen"></textarea>
+                            </mat-form-field>
+
+                            <div style="padding: 50px; width: 90%;">
+                                <editor apiKey="j3iryv8uh37b0wtxtehyiw1yugobhpt6sfckoyj1ujbz6sjk" name="dataModel" [(ngModel)]="dataModel"
+                                     [init]="{
+                         height: 500,
+                         menubar: true,
+                         plugins: [
+                         'advlist autolink lists link image charmap print preview anchor',
+                         'searchreplace visualblocks code fullscreen',
+                         'insertdatetime media table paste imagetools wordcount'
+                         ],
+                         toolbar:
+                          [  'undo redo | formatselect | fontsizeselect | lineheight | bold italic backcolor | \ '
+                          ,'alignleft aligncenter alignright alignjustify | \
+                           bullist numlist outdent indent | removeformat | link | image | help fontsize_formats'],
+                           fontsize_formats: '8pt 10pt 12pt 14pt 16pt 18pt 24pt 36pt 48pt'
+                       }"></editor>
+     
+     
+                                 <!-- <button (click)="prueba()" style="margin:5px">prueba</button> -->
+                             </div>
+
+                             
+                            </div>
+
+
+
+                        
+                    </ng-container>
+
+                    
+
+
+
+
+                </div>
+
+                <ng-container *ngIf="ingreso && dataModel !=''" >
+                    <h1>Resultado</h1>
+                    <div style=" width: 90%; padding: 50px; margin:25px; background-color: white; border: solid 1px #70CE68; border-radius: 25px;" [innerHTML]="dataModel | safeHtml">
+
+                    </div>
+                </ng-container>
+                
+            </div>
+        </mat-drawer-content>
+    </mat-drawer-container>
+</article>
+
