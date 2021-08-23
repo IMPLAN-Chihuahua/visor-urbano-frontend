@@ -46,14 +46,12 @@ export class HeaderComponent implements OnInit {
   ngOnInit(): void {
     this.mediaSub = this.mediaObserver.media$.subscribe((res: MediaChange) => {
         this.deviceXs = res.mqAlias === "xs" ? true : false;
-        console.log(this.deviceXs);
       })
       
   }
 
   sectionView(section){
     try {
-        
         document.querySelector(`#${section}`).scrollIntoView();
       } catch (e) {
        // console.log(e);

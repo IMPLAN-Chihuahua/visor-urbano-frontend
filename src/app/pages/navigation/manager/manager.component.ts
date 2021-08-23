@@ -21,6 +21,8 @@ export class ManagerComponent implements OnInit, OnDestroy {
   ingreso: boolean = false;
   dataModel:string = '';
   key:string='';
+  dataGet:any;
+  agregar:false;
   constructor(
     private _fuseConfigService: FuseConfigService ,
     public mediaObserver: MediaObserver,
@@ -68,6 +70,7 @@ export class ManagerComponent implements OnInit, OnDestroy {
     this._managerService.getAll(this.key).subscribe((r:any)=>{
       console.log(r);
       this.ingreso=true;
+      this.dataGet = r.data;
     },e=>{
       console.error(e);
     })
