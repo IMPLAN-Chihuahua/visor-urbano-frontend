@@ -14,7 +14,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgxCopilotModule } from  'ngx-copilot';
 import { NgxDatatableModule } from '@swimlane/ngx-datatable';
 import { MtxGridModule } from '@ng-matero/extensions/data-grid';
-import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
+// import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 
 // import { PdfViewerModule } from 'ng2-pdf-viewer';
 
@@ -58,7 +58,7 @@ const routes = [
     FlexLayoutModule,
     MaterialModule,
     MatListModule,
-    ScrollToModule.forRoot(),
+    // ScrollToModule.forRoot(),
     // PdfViewerModule
 
   ],

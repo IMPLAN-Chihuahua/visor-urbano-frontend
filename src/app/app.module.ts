@@ -6,7 +6,7 @@ import { RouterModule, Routes, ExtraOptions } from "@angular/router";
 import { MatMomentDateModule } from "@angular/material-moment-adapter";
 import { TranslateModule } from "@ngx-translate/core";
 import { MaterialExtensionsModule } from "@ng-matero/extensions";
-import { ScrollToModule } from "@nicky-lenaers/ngx-scroll-to";
+// import { ScrollToModule } from "@nicky-lenaers/ngx-scroll-to";
 
 import { PagesModule } from "app/pages/pages.module";
 import { FuseModule } from "@fuse/fuse.module";
@@ -133,7 +133,7 @@ const appRoutes: Routes = [
 
         //extensions
         MaterialExtensionsModule,
-        ScrollToModule.forRoot(),
+        // ScrollToModule.forRoot(),
         NotificacionesModule,
 
         // PdfViewerModule

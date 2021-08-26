@@ -12,7 +12,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { CommonModule } from '@angular/common';
-import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
+// import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 
 import { TramitesComponent } from './tramites.component';
 import { ListComponent } from './list/list.component';
@@ -46,7 +46,7 @@ const routes = [
     MatInputModule,
     NgxCopilotModule,
     SharedModule,
-    ScrollToModule.forRoot(),
+    // ScrollToModule.forRoot(),
     RouterModule.forChild(routes)
   ]
 })
