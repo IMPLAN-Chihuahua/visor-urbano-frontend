@@ -90,7 +90,12 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard, RolesGuard],
         canActivateChild: [AuthGuard, RolesGuard],
     },
-
+    { 
+        path: 'logs', 
+        loadChildren: () => import('./routes/logs/log/log.module').then(m => m.LogModule),
+        canActivate: [AuthGuard, RolesGuard],
+        canActivateChild: [AuthGuard, RolesGuard], 
+    },
     {
         path: "**",
         redirectTo: "inicio",

@@ -15,6 +15,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { ChangePasswordComponent } from './change-password/change-password.component';
 import { DialogCambiarContrasenaComponent } from './dialog-cambiar-contrasena/dialog-cambiar-contrasena.component';
+import { LogModule } from '../logs/log/log.module';
 
 const routes = [
     {
@@ -56,6 +57,7 @@ const routes = [
         MatFormFieldModule,
         MatIconModule,
         MatInputModule,
+        LogModule,
     ],
     exports     : [
         RegisterComponent,  
