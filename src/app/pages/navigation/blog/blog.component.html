@@ -2,25 +2,16 @@
 
 <article [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
     <mat-drawer-container>
-        <mat-drawer-content>
-            <div fxLayout="row wrap" class="reconocimiento" fxLayoutAlign="center center" fxLayout.xs="column"
-                fxLayout.sm="column" style="margin-top:40px; margin-bottom:40px;
+        <mat-drawer-content *ngIf="!loading">
+            <div fxLayout="column wrap" class="reconocimiento" fxLayout.xs="column" fxLayout.sm="column" style="margin-top:40px; margin-bottom:40px;
         margin-left: 10%; margin-right: 10%;">
                 <div fxLayout="row" class="title" fxLayoutAlign="center center">
                     <!-- <img src="assets/images/landing/reconocimientos.svg"> -->
-       
+                    <h1> {{blog.titulo}} </h1>
                 </div>
-                <div fxLayout="column" fxLayoutAlign="">
-
-                </div>
+                <div class="resultado-noticia" [innerHTML]="blog.body | safeHtml"></div>
             </div>
         </mat-drawer-content>
-
-
-
-
-
-        
 
         <mat-drawer-content>
 

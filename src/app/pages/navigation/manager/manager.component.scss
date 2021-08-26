@@ -174,9 +174,9 @@
     border: 2px solid #DBF0D9;
     border-radius: 25px;
     margin-top: 40px;
-                    margin-bottom: 40px;
-                    margin-left: 10%;
-                    margin-right: 10%;
+    margin-bottom: 40px;
+    margin-left: 10%;
+    margin-right: 10%;
 
     .title {
         padding-bottom: 10px;
@@ -253,15 +253,17 @@
 }
 
 .div_editor {
-    padding: 50px;
+    padding:0 50px 50px 0px;
     width: 95%;
 }
 
 .blog-card {
     max-width: 400px;
-    img{
+
+    img {
         max-height: 260px;
     }
+
     margin: 5px;
 }
 
@@ -288,3 +290,18 @@
     max-width: 1500px;
     width: 100%;
 }
+
+.resultado-noticia {
+    width: 90%;
+    padding: 50px;
+    margin: 25px;
+    background-color: white;
+    border: solid 1px #70ce68;
+    border-radius: 25px;
+}
+
+.radio-select{
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+  }

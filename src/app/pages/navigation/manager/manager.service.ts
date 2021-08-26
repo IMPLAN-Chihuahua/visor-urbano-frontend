@@ -10,8 +10,25 @@ export class ManagerService {
   constructor(private httpClient: HttpClient) {}
 
   getAll(key) {
-    return this.httpClient.get(`${environment.SERVER_ORIGIN}/blog/user/${key}`);
+    return this.httpClient.get(`${environment.SERVER_ORIGIN}blog/user/${key}`);
 }
+
+  send(item,type=1){
+    console.log(item);
+    if(item.id){
+      return this.httpClient.post(`${environment.SERVER_ORIGIN}blog/${item.id}`,item);
+    }else{
+      return this.httpClient.post(`${environment.SERVER_ORIGIN}blog`,item);
+    }
+    // if(type==1){
+    //   delete item.id;
+    // }
+    // console.log(type);
+  }
+
+  delete(item){
+    return this.httpClient.delete(`${environment.SERVER_ORIGIN}blog/${item.id}/${atob(item.password)}`);
+  }
 
 
 }
