@@ -9,7 +9,7 @@ import { MtxGridModule } from '@ng-matero/extensions';
 ;
 const routes = [
   {
-      path: "",
+      path: "log",
       component: HistorialComponent,
   },
 ];
