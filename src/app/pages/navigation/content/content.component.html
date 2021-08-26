@@ -130,7 +130,7 @@
                                 <img mat-card-image [src]="item.img" [alt]="item.titulo"></a>
                         </ng-template>
                         <h2> {{item.titulo}} </h2>
-                        <span> {{item.fecha_noticia}} </span>
+                        <span> {{item.fecha_noticia | date:'dd/MM/yyyy'}} </span>
                         <p> {{item.resumen}} </p>
                         <ng-container *ngIf="item.type==1; else elseTemplate2">
                             <a mat-raised-button [href]="item.link" target="_blank">Ver detalle</a>
