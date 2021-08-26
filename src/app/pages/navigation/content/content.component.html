@@ -1,12 +1,15 @@
 <div class="article" [class.content]="!deviceXs" [class.content-mob]="deviceXs" (scroll)="onScroll($event)">
     <mat-drawer-container>
-        <mat-drawer-content fxLayout="column wrap" layout="column" class="inicio-banner" id="inicio" layout-xs="row" @animate @slideIn>
-            <div class="row parte1" fxLayout fxLayout="row" fxLayoutAlign="center" fxLayoutGap.xs="0" fxLayout.xs="column">
+        <mat-drawer-content fxLayout="column wrap" layout="column" class="inicio-banner" id="inicio" layout-xs="row"
+            @animate @slideIn>
+            <div class="row parte1" fxLayout fxLayout="row" fxLayoutAlign="center" fxLayoutGap.xs="0"
+                fxLayout.xs="column">
                 <div class="" fxFlex="45">
 
                     <h1 class="jalisco">Visor Urbano Jalisco</h1>
                     <p class="description">
-                        Aquí podrás conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia totalmente en línea.
+                        Aquí podrás conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia
+                        totalmente en línea.
                     </p>
                     <a mat-raised-button color="accent" class="submit-button" href="/mapa">
                         Conoce los requisitos
@@ -71,7 +74,8 @@
 
         <mat-drawer-content style="width: 100%;">
 
-            <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayout.xs="column" fxLayout.sm="column" class="beneficio" style="margin-top:50px;
+            <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayout.xs="column" fxLayout.sm="column"
+                class="beneficio" style="margin-top:50px;
               margin-left: 10%; margin-right: 10%; margin-bottom: 50px;">
                 <div fxFlex="60" class="">
                     <img src="assets/images/landing/iphone.png" class="over-image">
@@ -97,9 +101,11 @@
             <div fxLayout="row" class="videos" fxLayoutAlign="center center">
                 <div fxLayout="column" fxLayoutAlign="center center">
                     <h1>¿Como se utiliza Visor Urbano?</h1>
-                    <iframe width="900" height="450" style="border-radius: 20px;" src="https://www.youtube.com/embed/yfJboo5Qkoo">
+                    <iframe width="900" height="450" style="border-radius: 20px;"
+                        src="https://www.youtube.com/embed/yfJboo5Qkoo">
                     </iframe>
-                    <button mat-raised-button color="accent" class="submit-button" *ngIf="false" style="margin-top: 25px;">
+                    <button mat-raised-button color="accent" class="submit-button" *ngIf="false"
+                        style="margin-top: 25px;">
                         Ver mas tutoriales
                     </button>
                 </div>
@@ -113,67 +119,118 @@
                 <h1 class="noticias2">Noticias</h1>
             </div>
             <div class="noticias" fxLayout="row wrap" fxLayout.xs="column" fxLayoutAlign="space-evenly center">
-                <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href="https://www.tepatitlan.gob.mx/comunicacion/nota.php?idNota=70571" target="_blank" rel="noopener noreferrer">
-                        <img mat-card-image src="assets/images/noticias/tepa.jpg" alt="Visor Urbano Tepatitlán crece lista de trámites gratuitos"></a>
+                <ng-container *ngIf="!isLoading">
+                    <div fxLayout="column" class="img1" fxLayoutAlign="center center" *ngFor="let item of noti.data">
+                        <ng-container *ngIf="item.type==1; else elseTemplate3">
+                            <a class="img-hover-zoom" [href]="item.link" target="_blank">
+                                <img mat-card-image [src]="item.img" [alt]="item.titulo"></a>
+                        </ng-container>
+                        <ng-template #elseTemplate3>
+                            <a class="img-hover-zoom" href="blog/{{item.id}}" target="_blank">
+                                <img mat-card-image [src]="item.img" [alt]="item.titulo"></a>
+                        </ng-template>
+                        <h2> {{item.titulo}} </h2>
+                        <span> {{item.fecha_noticia}} </span>
+                        <p> {{item.resumen}} </p>
+                        <ng-container *ngIf="item.type==1; else elseTemplate2">
+                            <a mat-raised-button [href]="item.link" target="_blank">Ver detalle</a>
+                        </ng-container>
+                        <ng-template #elseTemplate2>
+                            <a mat-raised-button href="blog/{{item.id}}" target="_blank">Ver detalle</a>
+                        </ng-template>
+                        
+                        
+                    </div>
+                </ng-container>
+
+
+
+                <!-- <div fxLayout="column" class="img1" fxLayoutAlign="center center">
+                    <a class="img-hover-zoom" href="https://www.tepatitlan.gob.mx/comunicacion/nota.php?idNota=70571"
+                        target="_blank" rel="noopener noreferrer">
+                        <img mat-card-image src="assets/images/noticias/tepa.jpg"
+                            alt="Visor Urbano Tepatitlán crece lista de trámites gratuitos"></a>
                     <h2>Tepatitlán crece lista de trámites gratuitos</h2>
                     <span>Agosto, 2021</span>
-                    <p>Con Visor Urbano Tepatitlán se tendrá más accesibilidad ciudadana para ofrecer trámites gratitos, así como información pública de gestión de territorio.</p>
-                    <a mat-raised-button href="https://www.tepatitlan.gob.mx/comunicacion/nota.php?idNota=70571" target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                    <p>Con Visor Urbano Tepatitlán se tendrá más accesibilidad ciudadana para ofrecer trámites gratitos,
+                        así como información pública de gestión de territorio.</p>
+                    <a mat-raised-button href="https://www.tepatitlan.gob.mx/comunicacion/nota.php?idNota=70571"
+                        target="_blank" rel="noopener noreferrer">Ver detalle</a>
 
                 </div>
 
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href="https://issuu.com/carloscastanedagiron/docs/u-gob_031_digital_1_" target="_blank" rel="noopener noreferrer">
+                    <a class="img-hover-zoom" href="https://issuu.com/carloscastanedagiron/docs/u-gob_031_digital_1_"
+                        target="_blank" rel="noopener noreferrer">
                         <img mat-card-image src="assets/images/noticias/ugob.png" alt="Photo of Visor">
                     </a>
                     <h2>Tecnología para impulsar el bienestar social </h2>
                     <span>Julio, 2021</span>
-                    <p>Visor Urbano se han constituido como una de las iniciativas por excelencia que apuestan por un mejor y más transparente Gobierno Abierto.</p>
-                    <a mat-raised-button href="https://issuu.com/carloscastanedagiron/docs/u-gob_031_digital_1_" target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                    <p>Visor Urbano se han constituido como una de las iniciativas por excelencia que apuestan por un
+                        mejor y más transparente Gobierno Abierto.</p>
+                    <a mat-raised-button href="https://issuu.com/carloscastanedagiron/docs/u-gob_031_digital_1_"
+                        target="_blank" rel="noopener noreferrer">Ver detalle</a>
 
                 </div>
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href="https://www.facebook.com/impulsocuaadsomos/videos/506641780408438 " target="_blank" rel="noopener noreferrer">
+                    <a class="img-hover-zoom" href="https://www.facebook.com/impulsocuaadsomos/videos/506641780408438 "
+                        target="_blank" rel="noopener noreferrer">
                         <img mat-card-image src="assets/images/noticias/dgtc.png" alt="Photo of Visor">
                     </a>
                     <h2>Visor Urbano: digitalizando la ciudad</h2>
                     <span>Julio, 2021</span>
-                    <p>Taller para estudiantes del Centro Universitario de Arte, Arquitectura y Diseño de la Universidad de Guadalajara, en colaboración con la asociación Impulso CUAAD.</p>
-                    <a mat-raised-button href="https://www.facebook.com/impulsocuaadsomos/videos/506641780408438 " target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                    <p>Taller para estudiantes del Centro Universitario de Arte, Arquitectura y Diseño de la Universidad
+                        de Guadalajara, en colaboración con la asociación Impulso CUAAD.</p>
+                    <a mat-raised-button href="https://www.facebook.com/impulsocuaadsomos/videos/506641780408438 "
+                        target="_blank" rel="noopener noreferrer">Ver detalle</a>
 
                 </div>
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href="https://www.facebook.com/watch/live/?v=156748856425351&ref=watch_permalink " target="_blank" rel="noopener noreferrer">
+                    <a class="img-hover-zoom"
+                        href="https://www.facebook.com/watch/live/?v=156748856425351&ref=watch_permalink "
+                        target="_blank" rel="noopener noreferrer">
                         <img mat-card-image src="assets/images/noticias/sanjuan.jpg" alt="Photo of Visor">
                     </a>
                     <h2>Lanzamiento en San Juan de los Lagos</h2>
                     <span>Julio, 2021</span>
-                    <p>El gobierno municipal inició con la plataforma digital de Visor Urbano para abrir negocios y tramitar licencias totalmente en línea.</p>
-                    <a mat-raised-button href="https://www.facebook.com/watch/live/?v=156748856425351&ref=watch_permalink " target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                    <p>El gobierno municipal inició con la plataforma digital de Visor Urbano para abrir negocios y
+                        tramitar licencias totalmente en línea.</p>
+                    <a mat-raised-button
+                        href="https://www.facebook.com/watch/live/?v=156748856425351&ref=watch_permalink "
+                        target="_blank" rel="noopener noreferrer">Ver detalle</a>
 
                 </div>
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href="https://drive.google.com/file/d/1SkTCMMps3iJY951ih7CPiJHumkCfO4rG/view?usp=sharing " target="_blank" rel="noopener noreferrer">
+                    <a class="img-hover-zoom"
+                        href="https://drive.google.com/file/d/1SkTCMMps3iJY951ih7CPiJHumkCfO4rG/view?usp=sharing "
+                        target="_blank" rel="noopener noreferrer">
                         <img mat-card-image src="assets/images/noticias/cguzman.jpg" alt="Photo of Visor">
                     </a>
                     <h2>Visor Urbano Jalisco llegó a Zapotlán el Grande </h2>
                     <span>Junio, 2021</span>
-                    <p>La plataforma llegó a Zapotlán el Grande para agilizar el trámite de licencias de negocio del municipio, y así hacerlo más competitivo en emisiones y tiempos de entrega.</p>
-                    <a mat-raised-button href="https://drive.google.com/file/d/1SkTCMMps3iJY951ih7CPiJHumkCfO4rG/view?usp=sharing " target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                    <p>La plataforma llegó a Zapotlán el Grande para agilizar el trámite de licencias de negocio del
+                        municipio, y así hacerlo más competitivo en emisiones y tiempos de entrega.</p>
+                    <a mat-raised-button
+                        href="https://drive.google.com/file/d/1SkTCMMps3iJY951ih7CPiJHumkCfO4rG/view?usp=sharing "
+                        target="_blank" rel="noopener noreferrer">Ver detalle</a>
 
                 </div>
                 <div fxLayout="column" class="img1" fxLayoutAlign="center center">
-                    <a class="img-hover-zoom" href="https://www.mural.com.mx/tecnologia-para-atacar-la-corrupcion-2021-02-28/op200221" target="_blank" rel="noopener noreferrer">
+                    <a class="img-hover-zoom"
+                        href="https://www.mural.com.mx/tecnologia-para-atacar-la-corrupcion-2021-02-28/op200221"
+                        target="_blank" rel="noopener noreferrer">
                         <img mat-card-image src="assets/images/noticias/corrup.png" alt="Photo of Visor">
                     </a>
                     <h2 matTooltip="Tecnología para atacar la corrupción">Tecnología para atacar la corrupción</h2>
                     <span>Febrero, 2021</span>
-                    <p>La digitalización en los procesos de gobierno es un apartado necesario para el combate a la corrupción y Visor Urbano es uno de los casos de éxito más representativo a nivel nacional.</p>
-                    <a mat-raised-button href="https://www.mural.com.mx/tecnologia-para-atacar-la-corrupcion-2021-02-28/op200221" target="_blank" rel="noopener noreferrer">Ver detalle</a>
-                </div>
-                
-                
+                    <p>La digitalización en los procesos de gobierno es un apartado necesario para el combate a la
+                        corrupción y Visor Urbano es uno de los casos de éxito más representativo a nivel nacional.</p>
+                    <a mat-raised-button
+                        href="https://www.mural.com.mx/tecnologia-para-atacar-la-corrupcion-2021-02-28/op200221"
+                        target="_blank" rel="noopener noreferrer">Ver detalle</a>
+                </div> -->
+
+
 
             </div>
 
@@ -184,7 +241,8 @@
 
         <mat-drawer-content>
 
-            <div fxLayout="row" *ngIf="!deviceXs" class="footer" fxLayoutAlign="center center" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+            <div fxLayout="row" *ngIf="!deviceXs" class="footer" fxLayoutAlign="center center"
+                fxLayoutAlign.gt-xs="space-between center" fxFlex>
 
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
 
@@ -194,7 +252,8 @@
                 </div>
 
                 <div fxFlex="33" fxLayout="column" fxLayoutAlign="center center">
-                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm" target="_blank">Normatividad</a> </p>
+                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm"
+                            target="_blank">Normatividad</a> </p>
                     <p>
                         <a href="https://datos.jalisco.gob.mx/" target="_blank">Datos Abiertos</a> </p>
                     <img src="assets/images/jalisco.svg" class="over-imagef">
@@ -211,7 +270,8 @@
 
         <mat-drawer-content>
 
-            <div fxLayout="column" *ngIf="deviceXs" class="footer" fxLayoutAlign="center center" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+            <div fxLayout="column" *ngIf="deviceXs" class="footer" fxLayoutAlign="center center"
+                fxLayoutAlign.gt-xs="space-between center" fxFlex>
                 <div fxFlex="50" fxLayout="column" fxLayoutAlign="center center">
 
                     <p (click)="openDialogAvisos()">Aviso de Privacidad</p>
@@ -219,7 +279,8 @@
                 </div>
 
                 <div fxFlex="50" fxLayout="column" fxLayoutAlign="center center">
-                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm" target="_blank">Normatividad</a> </p>
+                    <p> <a href="https://congresoweb.congresojal.gob.mx/BibliotecaVirtual/LeyesEstatales.cfm"
+                            target="_blank">Normatividad</a> </p>
                     <p>
                         <a href="https://datos.jalisco.gob.mx/" target="_blank">Datos Abiertos</a> </p>
 
