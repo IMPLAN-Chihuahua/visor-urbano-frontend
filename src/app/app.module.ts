@@ -96,6 +96,10 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard, RolesGuard],
         canActivateChild: [AuthGuard, RolesGuard], 
     },
+    { 
+        path: '', 
+        redirectTo: "inicio",
+    },
     {
         path: "**",
         redirectTo: "inicio",
