@@ -61,7 +61,9 @@
     <br>
 
     <ng-template #statusTplPrev let-row let-index="index" let-col="colDefPrev">
-      
+        <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle" >
+            <mat-icon>visibility</mat-icon>
+        </button>
         <button mat-icon-button color="accent" routerLink="/notificaciones/detalle/{{btoaf(row.folio)}}/{{btoaf(2)}}/{{btoaf(row.noti_id)}}" matTooltip="Agregar archivos">
                 <mat-icon>assignment_return</mat-icon>
             </button>
