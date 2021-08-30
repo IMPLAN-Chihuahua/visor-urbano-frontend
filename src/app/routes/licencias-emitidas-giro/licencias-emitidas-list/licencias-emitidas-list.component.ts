@@ -189,9 +189,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
             .getLicenciasEmitidas(this.page, this.filter.value)
             .subscribe(
                 (res: any) => {
-                    this.total = res.total;
+                    this.total = res.data.total;
                     this.list = res.data["data"];
-                    //console.log(this.list);
+                    console.log(res);
                     this.isLoading = false;
                 },
                 (error) => {

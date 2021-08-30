@@ -110,7 +110,7 @@ export class ListComponent implements OnInit {
         if ((this.role == 2) || (this.role == 4 && this.tabs == 4)) {
             if (item.aprobado_directo == 1) {
                 return '<li class="text-success">Aprobado</li>'
-            } else if (item.enviado_revisores == 1) {
+            }else if (item.enviado_revisores == 1) {
                 return '<li class="text-warning">En revision</li>';
             } else {
                 return '<li class="text-default">Nuevo</li>';
@@ -128,7 +128,7 @@ export class ListComponent implements OnInit {
                     return '<li class="text-warning">Prevención</li>';
                     break;
                 case 4:
-                    return '<li class="text-warning">Aprobado por director</li>';
+                    return '<li class="text-success">Aprobado por director</li>';
                     break;
                 default:
                     return '<li class="text-default">Nuevo</li>';
