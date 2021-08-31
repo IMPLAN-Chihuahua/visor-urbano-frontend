@@ -182,7 +182,7 @@ export class ListComponent implements OnInit {
             this._listado.getData(this.page, this.filtro).subscribe(
                 (res: any) => {
                   
-                    this.total = res.total;
+                    this.total = res.data.total;
                     this.list = res.data.data;
                     this.isLoading = false;
                 },
@@ -201,7 +201,7 @@ export class ListComponent implements OnInit {
             this._listado.getDataVentanilla(this.page, this.filtro).subscribe(
                 (res: any) => {
                   
-                    this.total = res.total;
+                    this.total = res.data.total;
                     this.list = res.data.data;
                     this.isLoading = false;
                 },
@@ -220,7 +220,7 @@ export class ListComponent implements OnInit {
             this._listado.getDataDir(this.page, this.filtro).subscribe(
                 (res: any) => {
                 
-                    this.total = res.total;
+                    this.total = res.data.total;
                     this.list = res.data.data;
                     this.isLoading = false;
                 },
@@ -239,7 +239,7 @@ export class ListComponent implements OnInit {
             this._listado.getDataSolv(this.page, this.filtro).subscribe(
                 (res: any) => {
                 
-                    this.totalPrev = res.total;
+                    this.totalPrev = res.data.total;
                     this.listPrev = res.data.data;
                     this.isLoadingPrev = false;
                 },
