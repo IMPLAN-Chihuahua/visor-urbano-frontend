@@ -21,8 +21,8 @@
                         <input matInput (keyup)="getDataRev($event.target.value)" placeholder="Folio">
                     </mat-form-field>
                 </div>
-                <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
-                    [columns]="columns" [length]="total" [loading]="isLoading" (page)="getNextPage($event)"
+                <mtx-grid [data]="listRev" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
+                    [columns]="columns" [length]="totalRev" [loading]="isLoading" (page)="getNextPage($event)"
                     [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
                 </mtx-grid>
             </div>

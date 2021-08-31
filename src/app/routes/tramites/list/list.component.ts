@@ -26,6 +26,8 @@ export class ListComponent implements OnInit {
     filtro = '';
     list = [];
     total = 0;
+    listRev = [];
+    totalRev = 0;
     isLoading = true;
     page = 0;
     editId = 0;
@@ -222,8 +224,8 @@ export class ListComponent implements OnInit {
             this._listado.getDataDir(this.page, this.filtro).subscribe(
                 (res: any) => {
                 
-                    this.total = res.data.total;
-                    this.list = res.data.data;
+                    this.totalRev = res.data.total;
+                    this.listRev = res.data.data;
                     this.isLoading = false;
                 },
                 (error) => {
