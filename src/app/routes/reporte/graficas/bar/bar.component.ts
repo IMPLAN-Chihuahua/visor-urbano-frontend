@@ -2,6 +2,7 @@ import { Component, OnInit, Input, SimpleChanges } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { BarService } from "./bar.service";
 import { DetalleDialogComponent } from "../detalle-dialog/detalle-dialog.component";
+import { SettingsService } from '@core/settings.service';
 
 @Component({
     selector: "grafica-bar",
@@ -13,7 +14,8 @@ export class BarComponent implements OnInit {
     data = [];
     @Input() extra = null;
     @Input() muni = null;
-    @Input() fil = null;
+    @Input() fil = {f_inicio: `${new Date().getFullYear()}-01-01`,
+    f_fin: `${new Date().getFullYear()}-12-31`};
     result;
     view: any[] = [1000, 400];
 
@@ -32,7 +34,7 @@ export class BarComponent implements OnInit {
     colorScheme = {
         domain: ["#70CE68", "#ABE2F5", "#A0D89B"],
     };
-    constructor(public _bar: BarService, private _matDialog: MatDialog) {}
+    constructor(public _bar: BarService, private _matDialog: MatDialog,private _settings: SettingsService) {}
 
     ngOnInit(): void {
         if (this.extra == null) {
@@ -52,17 +54,22 @@ export class BarComponent implements OnInit {
     }
 
     onSelect(data) {
+        console.log(data);
         if (!data.extra) {
             data = this.data.find((obj) => obj.name == data);
             if (!data) return;
         }
-        // console.log(data);
         let d = {
             fecha_inicio: this.fil.f_inicio ?? 0,
             fecha_fin: this.fil.f_fin ?? 0,
-            municipio: this.muni.extra ?? 0,
             mes: data.extra,
+            municipio:0,
         };
+        if(this.muni){
+            d.municipio = this.muni.extra;
+        }else{
+            d.municipio = this._settings.user.id_municipio
+        }
         this._bar
             .getListado(d)
             .toPromise()
