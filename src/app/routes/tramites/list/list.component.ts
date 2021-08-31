@@ -182,7 +182,9 @@ export class ListComponent implements OnInit {
             this._listado.getData(this.page, this.filtro).subscribe(
                 (res: any) => {
                   console.log(res);
+                  console.log(res.data.total);
                     this.total = res.data.total;
+                    console.log(this.total);
                     this.list = res.data.data;
                     this.isLoading = false;
                 },
