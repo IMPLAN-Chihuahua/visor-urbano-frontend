@@ -178,7 +178,7 @@ export class ListComponent implements OnInit {
         this.filtro = event;
         if (event == '' || event.length > 3) {
             this.isLoading = true;
-
+            this.total = 0;
             this._listado.getData(this.page, this.filtro).subscribe(
                 (res: any) => {
                   console.log(res);
@@ -199,7 +199,7 @@ export class ListComponent implements OnInit {
         this.filtro = event;
         if (event == '' || event.length > 3) {
             this.isLoading = true;
-
+            this.total = 0;
             this._listado.getDataVentanilla(this.page, this.filtro).subscribe(
                 (res: any) => {
                   
@@ -237,7 +237,7 @@ export class ListComponent implements OnInit {
         this.filtro = event;
         if (event == '' || event.length > 3) {
             this.isLoadingPrev = true;
-
+            this.totalPrev = 0;
             this._listado.getDataSolv(this.page, this.filtro).subscribe(
                 (res: any) => {
                 
