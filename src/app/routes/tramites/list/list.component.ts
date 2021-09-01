@@ -29,7 +29,7 @@ export class ListComponent implements OnInit {
     listRev = [];
     totalRev = 0;
     isLoading = true;
-    page = 0;
+    page = 1;
     editId = 0;
     listPrev = [];
     totalPrev = 0;

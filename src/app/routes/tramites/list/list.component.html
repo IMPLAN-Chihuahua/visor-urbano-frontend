@@ -10,7 +10,7 @@
                 </div>
                 <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
                     [columns]="columns" [length]="total" [loading]="isLoading" (page)="getNextPage($event)"
-                    [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+                    [pageIndex]="query.page" [pageSizeOptions]="[10]" pageSize="10">
                 </mtx-grid>
             </div>
         </mat-tab>
