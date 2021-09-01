@@ -9,18 +9,17 @@
                     </mat-form-field>
                 </div>
                 <ng-container *ngIf="!isLoading">
-                <!-- <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
+                    <!-- <mtx-grid [data]="list" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
                     [columns]="columns" [length]="total" [loading]="isLoading" (page)="getNextPage($event)"
                     [pageIndex]="query.page" [pageSizeOptions]="[10]" pageSize="10">
                 </mtx-grid> -->
 
-                <mtx-grid 
-                [showColumnMenuButton]="false" [rowStriped]="true"  [data]="list" 
-                nextPageLabel="Siguiente" noResultText="Sin datos" [columns]="columns"
-            [length]="total" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page"
-            [pageSizeOptions]="[10]" pageSize="10">
-        </mtx-grid>
-            </ng-container>
+                    <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="list" nextPageLabel="Siguiente"
+                        noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading"
+                        [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page"
+                        [pageSizeOptions]="[10]" pageSize="10">
+                    </mtx-grid>
+                </ng-container>
             </div>
         </mat-tab>
         <mat-tab label="En revisiones" *ngIf="role==4">
@@ -31,12 +30,17 @@
                     </mat-form-field>
                 </div>
                 <ng-container *ngIf="!isLoading">
-                
-                <mtx-grid [data]="listRev" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
+
+                    <!-- <mtx-grid [data]="listRev" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
                     [columns]="columns" [length]="totalRev" [loading]="isLoading" (page)="getNextPage($event)"
                     [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
-                </mtx-grid>
-            </ng-container>
+                </mtx-grid> -->
+                    <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listRev"
+                        nextPageLabel="Siguiente" noResultText="Sin datos" [columns]="columns" [length]="totalRev"
+                        [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)"
+                        [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+                    </mtx-grid>
+                </ng-container>
             </div>
 
         </mat-tab>
@@ -47,9 +51,14 @@
                         <input matInput (keyup)="getDataSolv($event.target.value)" placeholder="Folio">
                     </mat-form-field>
                 </div>
-                <mtx-grid [data]="listPrev" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
+                <!-- <mtx-grid [data]="listPrev" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
                     [columns]="columnsPrev" [length]="totalPrev" [loading]="isLoadingPrev" (page)="getNextPage($event)"
                     [pageIndex]="queryPrev.page" [pageSizeOptions]="[20]" pageSize="20">
+                </mtx-grid> -->
+                <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listPrev" nextPageLabel="Siguiente"
+                    noResultText="Sin datos" [columns]="columnsPrev" [length]="totalPrev" [loading]="isLoading"
+                    [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]"
+                    pageSize="20">
                 </mtx-grid>
             </div>
 
@@ -61,10 +70,14 @@
                         <input matInput (keyup)="getDataVentanilla($event.target.value)" placeholder="Folio">
                     </mat-form-field>
                 </div>
-                <mtx-grid [data]="listV" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
+                <!-- <mtx-grid [data]="listV" [rowHover]="true" [rowStriped]="true" noResultText="Sin datos"
                     [columns]="columnsVentanilla" [length]="totalV" [loading]="isLoading" (page)="getNextPage($event)"
                     [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
-                </mtx-grid>
+                </mtx-grid> -->
+                <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listV" nextPageLabel="Siguiente"
+                    noResultText="Sin datos" [columns]="columnsVentanilla" [length]="totalV" [loading]="isLoading"
+                    [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]"
+                    pageSize="20"></mtx-grid>
             </div>
 
         </mat-tab>
@@ -73,27 +86,31 @@
     <br>
 
     <ng-template #statusTplPrev let-row let-index="index" let-col="colDefPrev">
-        <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle" >
+        <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
             <mat-icon>visibility</mat-icon>
         </button>
-        <button mat-icon-button color="accent" routerLink="/notificaciones/detalle/{{btoaf(row.folio)}}/{{btoaf(2)}}/{{btoaf(row.noti_id)}}" matTooltip="Agregar archivos">
-                <mat-icon>assignment_return</mat-icon>
-            </button>
+        <button mat-icon-button color="accent"
+            routerLink="/notificaciones/detalle/{{btoaf(row.folio)}}/{{btoaf(2)}}/{{btoaf(row.noti_id)}}"
+            matTooltip="Agregar archivos">
+            <mat-icon>assignment_return</mat-icon>
+        </button>
     </ng-template>
     <ng-template #statusTpl let-row let-index="index" let-col="colDef">
         <!-- <button mat-raised-button class="button-visor-new" routerLink="revision/{{btoaf(row.folio)}}" style="width: 60px !important; height: 40px !important;" fxFlex="100">
 
             <mat-icon>visibility</mat-icon>
         </button> -->
-        <div class="ciudadano" *ngIf="role==1"> 
-            <p *ngIf="row.enviado_revisores==null && row.tengo_firma==0"> Pendiente - favor de ir a ventanilla municipal</p>
-            
+        <div class="ciudadano" *ngIf="role==1">
+            <p *ngIf="row.enviado_revisores==null && row.tengo_firma==0"> Pendiente - favor de ir a ventanilla municipal
+            </p>
+
             <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle"
                 *ngIf="row.enviado_revisores || row.tengo_firma==0">
                 <mat-icon>visibility</mat-icon>
             </button>
             <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}"
-                matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null && row.tengo_firma==null">
+                matTooltip="Continuar llenado de información"
+                *ngIf="row.enviado_revisores==null && row.tengo_firma==null">
                 <mat-icon>assignment_return</mat-icon>
             </button>
             <button mat-icon-button color="accent" (click)="ordenDialog(row)"
@@ -120,7 +137,9 @@
             <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
             </button>
-            <button  *ngIf="(row.status_actual==0 || row.status_actual==null || row.status_actual==3) && (row.aprobado_director==0 || row.aprobado_director==null)" mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
+            <button
+                *ngIf="(row.status_actual==0 || row.status_actual==null || row.status_actual==3) && (row.aprobado_director==0 || row.aprobado_director==null)"
+                mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
                 matTooltip="Elaborar resolución">
                 <mat-icon *ngIf="row.solventacion_ciudadano>0" color="primary" [matBadge]="row.solventacion_ciudadano"
                     matBadgePosition="above after" matBadgeColor="accent">
