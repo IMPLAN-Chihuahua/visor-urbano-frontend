@@ -26,6 +26,8 @@ export class ListComponent implements OnInit {
     filtro = '';
     list = [];
     total = 0;
+    listV = [];
+    totalV = 0;
     listRev = [];
     totalRev = 0;
     isLoading = true;
@@ -204,9 +206,9 @@ export class ListComponent implements OnInit {
             this.total = 0;
             this._listado.getDataVentanilla(this.page, this.filtro).subscribe(
                 (res: any) => {
-                  
-                    this.total = res.data.total;
-                    this.list = res.data.data;
+                  console.log(res);
+                    this.totalV = res.data.total;
+                    this.listV = res.data.data;
                     this.isLoading = false;
                 },
                 (error) => {
@@ -223,7 +225,7 @@ export class ListComponent implements OnInit {
 
             this._listado.getDataDir(this.page, this.filtro).subscribe(
                 (res: any) => {
-                
+                    console.log(res);
                     this.totalRev = res.data.total;
                     this.listRev = res.data.data;
                     this.isLoading = false;
@@ -242,7 +244,7 @@ export class ListComponent implements OnInit {
             this.totalPrev = 0;
             this._listado.getDataSolv(this.page, this.filtro).subscribe(
                 (res: any) => {
-                
+                    console.log(res);
                     this.totalPrev = res.data.total;
                     this.listPrev = res.data.data;
                     this.isLoadingPrev = false;
