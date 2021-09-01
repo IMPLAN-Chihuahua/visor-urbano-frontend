@@ -69,6 +69,11 @@ export class ListComponent implements OnInit {
         ////console.log(this.role, tab.index + 1)
         // this.tabs = tab.index + 1;
         this.tabs = tab.index + 1;
+        this.page = 1;
+        this.query = {
+            order: "desc",
+            page: 0,
+        };
         if (this.role == 4 && tab.index + 1 == 2) {
             //console.log('if 1 ')
             this.getDataRev();
