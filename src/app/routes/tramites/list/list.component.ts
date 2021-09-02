@@ -26,8 +26,12 @@ export class ListComponent implements OnInit {
     filtro = '';
     list = [];
     total = 0;
+    listV = [];
+    totalV = 0;
+    listRev = [];
+    totalRev = 0;
     isLoading = true;
-    page = 0;
+    page = 1;
     editId = 0;
     listPrev = [];
     totalPrev = 0;
@@ -65,6 +69,11 @@ export class ListComponent implements OnInit {
         ////console.log(this.role, tab.index + 1)
         // this.tabs = tab.index + 1;
         this.tabs = tab.index + 1;
+        this.page = 1;
+        this.query = {
+            order: "desc",
+            page: 0,
+        };
         if (this.role == 4 && tab.index + 1 == 2) {
             //console.log('if 1 ')
             this.getDataRev();
@@ -110,7 +119,7 @@ export class ListComponent implements OnInit {
         if ((this.role == 2) || (this.role == 4 && this.tabs == 4)) {
             if (item.aprobado_directo == 1) {
                 return '<li class="text-success">Aprobado</li>'
-            } else if (item.enviado_revisores == 1) {
+            }else if (item.enviado_revisores == 1) {
                 return '<li class="text-warning">En revision</li>';
             } else {
                 return '<li class="text-default">Nuevo</li>';
@@ -128,7 +137,7 @@ export class ListComponent implements OnInit {
                     return '<li class="text-warning">Prevención</li>';
                     break;
                 case 4:
-                    return '<li class="text-warning">Aprobado por director</li>';
+                    return '<li class="text-success">Aprobado por director</li>';
                     break;
                 default:
                     return '<li class="text-default">Nuevo</li>';
@@ -178,11 +187,13 @@ export class ListComponent implements OnInit {
         this.filtro = event;
         if (event == '' || event.length > 3) {
             this.isLoading = true;
-
+            this.total = 0;
             this._listado.getData(this.page, this.filtro).subscribe(
                 (res: any) => {
-                  
-                    this.total = res.total;
+                  console.log(res);
+                  console.log(res.data.total);
+                    this.total = res.data.total;
+                    console.log(this.total);
                     this.list = res.data.data;
                     this.isLoading = false;
                 },
@@ -197,12 +208,12 @@ export class ListComponent implements OnInit {
         this.filtro = event;
         if (event == '' || event.length > 3) {
             this.isLoading = true;
-
+            this.total = 0;
             this._listado.getDataVentanilla(this.page, this.filtro).subscribe(
                 (res: any) => {
-                  
-                    this.total = res.total;
-                    this.list = res.data.data;
+                  console.log(res);
+                    this.totalV = res.data.total;
+                    this.listV = res.data.data;
                     this.isLoading = false;
                 },
                 (error) => {
@@ -219,9 +230,9 @@ export class ListComponent implements OnInit {
 
             this._listado.getDataDir(this.page, this.filtro).subscribe(
                 (res: any) => {
-                
-                    this.total = res.total;
-                    this.list = res.data.data;
+                    console.log(res);
+                    this.totalRev = res.data.total;
+                    this.listRev = res.data.data;
                     this.isLoading = false;
                 },
                 (error) => {
@@ -235,11 +246,11 @@ export class ListComponent implements OnInit {
         this.filtro = event;
         if (event == '' || event.length > 3) {
             this.isLoadingPrev = true;
-
+            this.totalPrev = 0;
             this._listado.getDataSolv(this.page, this.filtro).subscribe(
                 (res: any) => {
-                
-                    this.totalPrev = res.total;
+                    console.log(res);
+                    this.totalPrev = res.data.total;
                     this.listPrev = res.data.data;
                     this.isLoadingPrev = false;
                 },

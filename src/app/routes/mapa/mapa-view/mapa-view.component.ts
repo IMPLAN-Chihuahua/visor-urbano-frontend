@@ -183,7 +183,10 @@ export class MapaViewComponent implements OnInit {
                         if (response.numberMatched === 1) {
                             const mun = response.features[0]
                             if (mun.properties.id !== this.municipio.id) {
-                                this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
+                                let idActualIngresado = mun.properties.id.toString().replace(/-/g, " ")
+                                let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
+                                this.municipio = i[0];
+                                // this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
                                 this.municipioId = mun.properties.id
                                 this.municipioSelected(false)
                             }
@@ -814,10 +817,13 @@ export class MapaViewComponent implements OnInit {
                 `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
             ).subscribe(response => {
                 if (response.numberMatched === 1) {
-                    this.municipio = {
-                        id: response.features[0].properties.id,
-                        nombre: response.features[0].properties.nombre
-                    }
+                    let idActualIngresado = response.features[0].properties.id.toString().replace(/-/g, " ")
+                    let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
+                    this.municipio = i[0];
+                    // this.municipio = {
+                    //     id: response.features[0].properties.id,
+                    //     nombre: response.features[0].properties.nombre
+                    // }
                     this.municipioId = response.features[0].properties.id
                     this.municipioSelected(true)
                 }

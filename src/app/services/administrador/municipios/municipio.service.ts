@@ -29,6 +29,14 @@ export class MunicipioService {
     };
     return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/auth`,httpOptions);
   }
+  getMunicipios(): Observable<MunicipioModel[]> {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/all`,httpOptions);
+  }
   getFirmas() {
     const httpOptions = {
       headers: new HttpHeaders({
