@@ -43,9 +43,23 @@ export class LicenciasEmitidasListComponent implements OnInit {
         this.columns = [
             {
                 header: "Folio Licencia",
+                field: "numero_lic",
+                formatter:(data)=>{
+                  let d =  data.numero_lic.toString();
+                  return  d.padStart(5, "0");
+                }
+            },
+            {
+                header: "Folio consulta requisitos",
                 field: "folio",
             },
             { header: "Actividad comercial", field: "actividad_comercial" },
+            {
+               header: "Solicitantes", field: "dueno",
+               formatter:(data)=>{
+                 return data.dueno +' '+ (data.apellido_p ?? '') +' '+ (data.apellido_m ?? '');
+               }
+           },
             { header: "Dirección", field: "calle" },
             { header: "Código Giro", field: "codigo_scian" },
             
@@ -57,7 +71,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
                     return `${f.getDate()}/${f.getMonth()+1}/${f.getFullYear()}`;
                 },
             },
-            { header: "Año de la licencia", field: "anio_licencia" },
+            { header: "Año últ. emitida", field: "anio_licencia" },
             {
                 header: "Estatus pago",
                 field: "status_pago",
