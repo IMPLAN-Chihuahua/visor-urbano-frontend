@@ -1,8 +1,6 @@
 import { Component, OnInit, Input } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
 import { fuseAnimations } from "@fuse/animations";
-import { DialogAvisosPrivacidadComponent } from "app/pages/dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component";
-import { DialogScianComponent } from "app/pages/dialogs/dialog-scian/dialog-scian.component";
 import { ContentService } from "./content.service";
 
 @Component({
@@ -42,12 +40,7 @@ export class ContentComponent {
         let e = this.deviceXs ? 160 : 130;
         return e - this.topVal;
     }
-    openDialogAvisos() {
-        this.dialog.open(DialogAvisosPrivacidadComponent);
-    }
-    openDialogScian() {
-        this.dialog.open(DialogScianComponent);
-    }
+
     prueba() {
         console.log(this.dataModel);
     }

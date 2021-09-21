@@ -27,6 +27,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { SafeHtmlPipe } from "./shared/safe-html.pipe";
 import { BlogComponent } from "./navigation/blog/blog.component";
 import { ManagerComponent } from "./navigation/manager/manager.component";
+import { FootComponent } from './shared/foot/foot.component';
 
 const routes = [
     {
@@ -70,6 +71,7 @@ const routes = [
         SafeHtmlPipe,
         BlogComponent,
         ManagerComponent,
+        FootComponent,
     ],
     imports: [
         RouterModule.forChild(routes),
