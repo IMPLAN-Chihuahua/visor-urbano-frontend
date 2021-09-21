@@ -2,6 +2,8 @@ import { Component, OnInit,ViewEncapsulation,Input, OnDestroy } from '@angular/c
 import { FuseConfigService } from '@fuse/services/config.service';
 import { MediaObserver, MediaChange } from '@angular/flex-layout';
 import { Subscription } from 'rxjs';
+import { MatDialog } from '@angular/material/dialog';
+import { NoticiaPopComponent } from '../shared/noticia-pop/noticia-pop.component';
 
 @Component({
   selector: 'landing',
@@ -18,8 +20,8 @@ export class LandingComponent implements OnInit, OnDestroy
 
       constructor(
     
-        private _fuseConfigService: FuseConfigService, public mediaObserver: MediaObserver
-        
+        private _fuseConfigService: FuseConfigService, public mediaObserver: MediaObserver,
+        public dialog: MatDialog
     ) {
         // Configure the layout
         this._fuseConfigService.config = {
@@ -47,11 +49,19 @@ export class LandingComponent implements OnInit, OnDestroy
         this.mediaSub = this.mediaObserver.media$.subscribe((res: MediaChange) => {
           //console.log(res.mqAlias);
           this.deviceXs = res.mqAlias === "xs" ? true : false;
+          
         })
+        if(!this.deviceXs){
+          this.openDialog()
+        }
       }
 
   ngOnDestroy() {
     this.mediaSub.unsubscribe();
+  }
+
+  openDialog() {
+    this.dialog.open(NoticiaPopComponent);
   }
 
 }

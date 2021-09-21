@@ -28,6 +28,7 @@ import { SafeHtmlPipe } from "./shared/safe-html.pipe";
 import { BlogComponent } from "./navigation/blog/blog.component";
 import { ManagerComponent } from "./navigation/manager/manager.component";
 import { FootComponent } from './shared/foot/foot.component';
+import { NoticiaPopComponent } from './shared/noticia-pop/noticia-pop.component';
 
 const routes = [
     {
@@ -72,6 +73,7 @@ const routes = [
         BlogComponent,
         ManagerComponent,
         FootComponent,
+        NoticiaPopComponent,
     ],
     imports: [
         RouterModule.forChild(routes),
