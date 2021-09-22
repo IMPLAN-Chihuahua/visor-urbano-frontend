@@ -78,7 +78,6 @@ export class MapaViewComponent implements OnInit {
     municipioControl = new FormControl();
     mapaBaseControl = new FormControl();
     municipios: Municipio[] = [];
-    mapasBase: MapaBase[] = [];
     municipioCoords = [];
     busquedaDomicilioCoords = [];
     estadoCoords = [];
@@ -118,7 +117,6 @@ export class MapaViewComponent implements OnInit {
     buscar_domicilio = "";
     filteredOptions: Observable<Municipio[]>;
     filteredActividades: Observable<any[]>;
-    mapasBasefilteredOptions: Observable<MapaBase[]>;
     panelHerramientas = false;
     herramientaActiva: string = 'capas'
     actividadesEconomicas: any;
@@ -234,19 +232,7 @@ export class MapaViewComponent implements OnInit {
                     this.municipio = i[0];
                     this.municipioSelected(true);
                 }
-            },
-            error => {
-                ////console.log(error)
-            }
-        );
-        this.apivujService.getMapasBase().subscribe(
-            response => {
-                this.mapasBase = response;
-            },
-            error => {
-                // //console.log(error)
-            }
-        );
+            });
 
         this.apivujService.getWFSFeature(
             `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
@@ -270,11 +256,6 @@ export class MapaViewComponent implements OnInit {
             map(nombre => nombre ? this._filter(nombre) : this.municipios.slice())
         );
 
-        this.mapasBasefilteredOptions = this.mapaBaseControl.valueChanges.pipe(
-            startWith(''),
-            map(value => typeof value === 'string' ? value : value.label),
-            map(label => label ? this._mapaBaseFilter(label) : this.mapasBase.slice())
-        );
     }
 
     pointerMoveHandler(evt) {
@@ -733,7 +714,7 @@ export class MapaViewComponent implements OnInit {
                     })
                     if (urlsInfo.length) {
                         urlsInfo.forEach(url => {
-                            if(url[0]=='licencias'){
+                            if (url[0] == 'licencias') {
                                 url[1] += `&cql_filter=giro IS NOT NULL`;
                             }
                             this.apivujService.getWFSFeature(url[1]).subscribe(response => {
@@ -1193,25 +1174,20 @@ export class MapaViewComponent implements OnInit {
         return this.municipios.filter(option => this.clearF(option.nombre).includes(filterValue));
     }
 
-    private _mapaBaseFilter(nombre: string): MapaBase[] {
-        const filterValue = nombre.toLowerCase();
-        return this.mapasBase.filter(option => option.label.toLowerCase().indexOf(filterValue) === 0);
-    }
-
-    clearF(cadena){
+    clearF(cadena) {
         var specialChars = "!@#$^&%*()+=-[]\/{}|:<>¿?,.´";
-     
+
         for (var i = 0; i < specialChars.length; i++) {
-            cadena= cadena.replace(new RegExp("\\" + specialChars[i], 'gi'), '');
-        }   
+            cadena = cadena.replace(new RegExp("\\" + specialChars[i], 'gi'), '');
+        }
         cadena = cadena.toLowerCase();
-        cadena = cadena.replace(/á/gi,"a");
-        cadena = cadena.replace(/é/gi,"e");
-        cadena = cadena.replace(/í/gi,"i");
-        cadena = cadena.replace(/ó/gi,"o");
-        cadena = cadena.replace(/ú/gi,"u");
-        cadena = cadena.replace(/ñ/gi,"n");
-        cadena = cadena.replace(/ /gi,"");
+        cadena = cadena.replace(/á/gi, "a");
+        cadena = cadena.replace(/é/gi, "e");
+        cadena = cadena.replace(/í/gi, "i");
+        cadena = cadena.replace(/ó/gi, "o");
+        cadena = cadena.replace(/ú/gi, "u");
+        cadena = cadena.replace(/ñ/gi, "n");
+        cadena = cadena.replace(/ /gi, "");
         return cadena;
     }
 }

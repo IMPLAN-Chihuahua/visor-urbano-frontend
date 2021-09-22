@@ -112,7 +112,6 @@ export class InfoComponent implements OnInit {
     }
 
     actividadSeleccionada(v) {
-        //console.log(v);
         this.actividadSelected = v.codigo;
         this.actividaddSeleccionada = v.SCIAN;
         this.predioForm.get('nombre').errors
@@ -200,6 +199,7 @@ export class InfoComponent implements OnInit {
                 municipio_id:this.municipio.id
             }
             this._splash.show();
+            console.log(data)
             this.apivujService.registrarFicha(data).subscribe((r:any)=>{
                 this._splash.hide();
                 if(r.data.uuid){

@@ -146,7 +146,7 @@
         </aol-layer-tile>
 
         <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index" [opacity]="capa.opacity">
-            <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms'" [url]="capa.url"  [projection]="capa.projection"
+            <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms' && capa.value !== 'ppdu-jal'" [url]="capa.url" [projection]="capa.projection"
                                 [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
                                 [params]="{
                                     FORMAT: capa.format,
@@ -156,6 +156,18 @@
                                     VERSION: capa.version,
                                     TILED: true,
                                     CQL_FILTER: capa.cql_filter
+                                }" #SourceWMS>
+            </aol-source-tilewms>
+            <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms' && capa.value === 'ppdu-jal'" [url]="capa.url"  [projection]="capa.projection"
+                                [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
+                                [params]="{
+                                    FORMAT: capa.format,
+                                    LAYERS: capa.layers,
+                                    SRS: capa.projection,
+                                    CRS: capa.projection,
+                                    VERSION: capa.version,
+                                    TILED: true,
+                                    CQL_FILTER: 'municipio_id=' + this.municipioId
                                 }" #SourceWMS>
             </aol-source-tilewms>
 
