@@ -56,6 +56,7 @@ export class ResumenComponent implements OnInit {
         );
     }
     cartaUpload() {
+        console.log(this.cartaResponsivaUp);
         window.open(
             `${environment.SERVER_ORIGIN}/${this.cartaResponsivaUp}`,
             "_blank"
@@ -240,6 +241,7 @@ export class ResumenComponent implements OnInit {
     }
 
     loadingOff(event) {
+        console.log(event);
         this.id_tramite = event.id_tramite;
         this.loading = event.loading;
         this.lic_v = event.lic_v;
@@ -247,7 +249,7 @@ export class ResumenComponent implements OnInit {
             this.cadena_firmada = event.cadenaFirmada;
         }
         if (event.cartaResponsiva != 0) {
-            this.cartaResponsivaUp = event.carta_responsiva;
+            this.cartaResponsivaUp = event.cartaResponsiva;
         }
     }
 }
