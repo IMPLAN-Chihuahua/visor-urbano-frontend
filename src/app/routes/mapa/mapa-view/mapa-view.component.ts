@@ -322,10 +322,14 @@ export class MapaViewComponent implements OnInit {
     herramientaSeleccionada(event): void {
         this.herramientaActiva = event
         if (this.herramientaActiva === 'analisis-comercial' && this.mapZoom < 15) {
-            this.mapZoom = 15
+            this.aolview.instance.animate({zoom: 15, duration: 500})
         }
         if (this.herramientaActiva === 'herramientas-seleccion' && this.mapZoom < 18) {
-            this.mapZoom = 18
+            this.aolview.instance.animate({zoom: 18, duration: 500})
+        }
+        if (this.herramientaActiva === 'info' && this.mapZoom < 18) {
+            //this.mapZoom = 18
+            this.aolview.instance.animate({zoom: 18, duration: 500})
         }
     }
 

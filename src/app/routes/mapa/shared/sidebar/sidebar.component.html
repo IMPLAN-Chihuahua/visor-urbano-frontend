@@ -43,6 +43,18 @@
                 <br><b>Medición y selección</b>
             </button>
         </div>
+        <div class="{{ mapZoom < 18 ? 'item-menu-disabled' : 'item-menu'}}" *ngIf="municipioId > 0"
+             matTooltip="{{ mapZoom < 18 ? 'Necesita zoom >= 18 (actual: ' + mapZoom + ')' : '' }}">
+            <button mat-button class="margin"
+                    style="padding: 0 6px;" color="primary"
+                    [disabled]="mapZoom < 18 && 1 == 2"
+                    (click)="setHerramientaActiva('info')">
+                <mat-icon style="color: rgba(0,0,0,0.28)">
+                    info
+                </mat-icon>
+                <br><b>Identifica</b>
+            </button>
+        </div>
 
 
         <!--

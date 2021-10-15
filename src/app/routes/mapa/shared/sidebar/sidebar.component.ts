@@ -46,9 +46,11 @@ export class SidebarComponent implements OnInit {
     }
 
     panelHerramientasButton(value): void {
-        // this.panelHerramientasIsOpen = !this.panelHerramientasIsOpen
-        //this.panelHerramientasIsOpen = true
         this.panelHerramientasStatus.emit(true);
         this.herramientaActivaSeleccionada.emit(value);
+    }
+
+    setHerramientaActiva(value): void {
+        this.herramientaActivaSeleccionada.emit('info')
     }
 }
