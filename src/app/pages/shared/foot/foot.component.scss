@@ -10,6 +10,8 @@
     padding-top: 100px;
     margin-top: 80px;
     color: #70CE68;
+    width: 100%;
+    bottom: 0;  
     @include media-breakpoint('xs') {
         padding-bottom: 20px;
        
