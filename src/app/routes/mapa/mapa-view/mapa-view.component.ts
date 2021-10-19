@@ -77,13 +77,13 @@ export class MapaViewComponent implements OnInit {
     barraOpen = false;
     barraIOpen = false;
     municipioControl = new FormControl();
-    mapaBaseControl = new FormControl();
     municipios: Municipio[] = [];
     municipioCoords = [];
     busquedaDomicilioCoords = [];
     estadoCoords = [];
     predioCoords = [];
     aolInteraction = 'seleccionar_predio';
+    helpMsg = '';
     WMSInfo = {mostrar: false, contenido: []};
     girosSeleccionados: string[] = [];
     nombresGirosSeleccionados: string[] = [];
@@ -166,6 +166,12 @@ export class MapaViewComponent implements OnInit {
 
     ngOnInit(): void {
         setTimeout(() => {
+            setTimeout(() => {
+                this.createMeasureTooltip();
+                this.createHelpTooltip();
+            }, 100)
+
+
             this.aolmap.instance.on('moveend', (e) => {
                 this.mapZoom = e.map.getView().getZoom()
                 const center = e.map.getView().getCenter()
@@ -199,6 +205,12 @@ export class MapaViewComponent implements OnInit {
                         this.municipioUnselected();
                 }
             });
+
+            this.aolmap.instance.on('pointermove', (evt) => {
+                console.log("jejej", evt)
+                this.pointerMoveHandler(evt);
+            })
+
             this.sourceMediciones = new ol.source.Vector();
             this.capaMediciones = new ol.layer.Vector({
                 source: this.sourceMediciones,
@@ -260,24 +272,26 @@ export class MapaViewComponent implements OnInit {
     }
 
     pointerMoveHandler(evt) {
+        console.log("pointerMoveHandler evt", evt)
+        console.log("this.aolInteraction", this.aolInteraction)
         if (evt.dragging) {
             return;
         }
         /** @type {string} */
-        let helpMsg = 'Click para empezar a dibujar';
+        this.helpMsg = 'Click para seleccionar';
 
         if (this.aolInteraction === 'seleccionar_predio') {
-            helpMsg = 'Click sobre un predio para seleccionarlo';
+            this.helpMsg = 'Click sobre un predio para seleccionarlo';
         }
 
         if (this.aolInteraction === 'obtener_info') {
-            helpMsg = 'Click sobre algún objeto para obtener su información';
+            this.helpMsg = 'Click sobre algún objeto para obtener su información';
         }
 
         if (this.aolInteraction === 'dibujar_predio') {
-            helpMsg = 'Click para empezar a dibujar';
+            this.helpMsg = 'Click para empezar a dibujar';
             if (this.predioCoords.length > 0) {
-                helpMsg = 'Click para seguir a dibujando';
+                this.helpMsg = 'Click para seguir a dibujando';
             }
         }
 
@@ -285,13 +299,13 @@ export class MapaViewComponent implements OnInit {
         if (this.sketch) {
             var geom = this.sketch.getGeometry();
             if (geom instanceof ol.geom.Polygon) {
-                helpMsg = this.continuePolygonMsg;
+                this.helpMsg = this.continuePolygonMsg;
             } else if (geom instanceof ol.geom.LineString) {
-                helpMsg = this.continueLineMsg;
+                this.helpMsg = this.continueLineMsg;
             }
         }
 
-        this.helpTooltipElement.innerHTML = helpMsg;
+        this.helpTooltipElement.innerHTML = this.helpMsg;
         this.helpTooltip.setPosition(evt.coordinate);
 
         this.helpTooltipElement.classList.remove('hidden');
@@ -481,11 +495,13 @@ export class MapaViewComponent implements OnInit {
     }
 
     setMapaInteraccion(event) {
+
         this.aolmap.instance.removeInteraction(this.drawMedicion);
         this.aolInteraction = event
 
         if (this.aolInteraction === 'seleccionar_predio') {
             this.quitarOverlays()
+
         }
 
         if (this.aolInteraction === 'dibujar_predio') {
@@ -498,10 +514,7 @@ export class MapaViewComponent implements OnInit {
         }
 
 
-        if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
-            this.aolmap.instance.on('pointermove', (evt) => {
-                this.pointerMoveHandler(evt);
-            })
+        if (this.aolInteraction != '') {
 
             let tipo
             if (this.aolInteraction === 'medir_distancia')
@@ -534,8 +547,7 @@ export class MapaViewComponent implements OnInit {
             });
             this.aolmap.instance.addInteraction(this.drawMedicion);
 
-            this.createMeasureTooltip();
-            this.createHelpTooltip();
+
 
             let listener;
             this.drawMedicion.on('drawstart', (e) => {
