@@ -7,6 +7,7 @@
 <app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen"
                  (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
                  (herramientaActivaSeleccionada)="herramientaSeleccionada($event)" [mapZoom]="mapZoom"
+                 (mapaInteraccionSeleccionado)="setMapaInteraccion($event)"
                  (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
 </app-map-sidebar>
 
@@ -41,7 +42,7 @@
         </mat-autocomplete>
         <mat-icon style="margin-left: 10px; margin-right: 10px; color: white; cursor: pointer;"
                   matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
-            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg"/>
+            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg" alt=""/>
         </mat-icon>
     </div>
 </div>
@@ -51,7 +52,7 @@
                [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)"/>
         <mat-icon style="margin-left: 10px; margin-right: 10px; color: white; cursor: pointer;"
                   matTooltip="Ingresa el domicilio" (click)="ubicar_domicilio(buscar_domicilio)">
-            <img class="" src="./assets/icons/visor/Ico_busqueda.svg"/>
+            <img class="" src="./assets/icons/visor/Ico_busqueda.svg" alt=""/>
         </mat-icon>
     </div>
 </div>
@@ -398,7 +399,7 @@
                             </div>
                             <div *ngIf="info.datos.features.length > 1">
                                 <mat-accordion multi="false">
-                                    <mat-expansion-panel multiple="false" hideToggle
+                                    <mat-expansion-panel hideToggle
                                                          *ngFor="let feature of info.datos.features">
                                         <mat-expansion-panel-header class="green-30-bg">
                                             <mat-panel-title class="white-50">

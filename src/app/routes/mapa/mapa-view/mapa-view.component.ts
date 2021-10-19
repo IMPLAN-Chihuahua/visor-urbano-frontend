@@ -24,6 +24,7 @@ import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {MatChipInputEvent} from "@angular/material/chips";
 import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
+import {values} from "lodash";
 
 
 @Component({
@@ -320,6 +321,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     herramientaSeleccionada(event): void {
+        console.log("herramientaSeleccionada", event)
         this.herramientaActiva = event
         if (this.herramientaActiva === 'analisis-comercial' && this.mapZoom < 15) {
             this.aolview.instance.animate({zoom: 15, duration: 500})
@@ -327,7 +329,7 @@ export class MapaViewComponent implements OnInit {
         if (this.herramientaActiva === 'herramientas-seleccion' && this.mapZoom < 18) {
             this.aolview.instance.animate({zoom: 18, duration: 500})
         }
-        if (this.herramientaActiva === 'info' && this.mapZoom < 18) {
+        if (this.herramientaActiva === 'obtener_info' && this.mapZoom < 18) {
             //this.mapZoom = 18
             this.aolview.instance.animate({zoom: 18, duration: 500})
         }
@@ -485,6 +487,7 @@ export class MapaViewComponent implements OnInit {
         if (this.aolInteraction === 'seleccionar_predio') {
             this.quitarOverlays()
         }
+
         if (this.aolInteraction === 'dibujar_predio') {
             this.quitarOverlays()
         }
