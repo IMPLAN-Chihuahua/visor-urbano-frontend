@@ -7,7 +7,7 @@
 <app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen"
                  (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
                  (herramientaActivaSeleccionada)="herramientaSeleccionada($event)" [mapZoom]="mapZoom"
-                 (mapaInteraccionSeleccionado)="setMapaInteraccion($event)"
+                 (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
                  (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
 </app-map-sidebar>
 
@@ -26,7 +26,12 @@
         <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva"
                    (dibujoAnalisisComercial)="dibujarAnalisis($event)" [mapaInteraccion]="aolInteraction"
                    [sourceMediciones]="sourceMediciones"
-                   (mapaInteraccionSeleccionado)="setMapaInteraccion($event)"></app-capas>
+                   [sourceDibujoPredio]="dibujoPredio.instance"
+                   [sourcePredio]="predioMunicipio.instance"
+                   [WMSInfo]="WMSInfo"
+                   (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
+                   (limpiarMapa)="limpiarMapa($event)" >
+        ></app-capas>
     </div>
 </div>
 
@@ -118,34 +123,6 @@
             </aol-content>
         </aol-control>
 
-        <!-- <aol-control class="ol-unselectable ol-control ol-comercial" *ngIf="mapZoom >= 14">
-            <aol-content>
-                <button type="button" title="Análisis comercial por círculo" (click)="dibujarAnalisis('dibujar_analisis_circulo')">
-                    <mat-icon>radio_button_unchecked</mat-icon>
-                </button>
-                <button type="button" title="Análisis comercial por rectangulo" (click)="dibujarAnalisis('dibujar_analisis_caja')">
-                    <mat-icon>crop_3_2</mat-icon>
-                </button>
-                <button type="button" title="Análisis comercial por poligono" (click)="dibujarAnalisis('dibujar_analisis_poligono')">
-                    <mat-icon>star_border</mat-icon>
-                </button>
-            </aol-content>
-        </aol-control>
-
-        <aol-control class="ol-unselectable ol-control ol-predio" *ngIf="mapZoom >= 18">
-            <aol-content>
-                <button type="button" title="Seleccionar predio" (click)="seleccionarPredio()">
-                    <mat-icon>location_on</mat-icon>
-                </button>
-                <button type="button" title="Dibujar predio" (click)="dibujarPredio()">
-                    <mat-icon>edit_location</mat-icon>
-                </button>
-                <button type="button" title="Información de objetos espaciales" (click)="obtenerInfo()">
-                    <mat-icon>info</mat-icon>
-                </button>
-            </aol-content>
-        </aol-control>
-        -->
 
         <aol-interaction-default></aol-interaction-default>
 
@@ -217,7 +194,7 @@
         </aol-layer-tile>
 
         <aol-layer-vector zIndex="20">
-            <aol-source-vector>
+            <aol-source-vector #predioMunicipio>
                 <aol-feature #aolfeatureMunicipio>
                     <aol-geometry-polygon>
                         <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'" [id]="coord">

@@ -83,7 +83,6 @@ export class MapaViewComponent implements OnInit {
     estadoCoords = [];
     predioCoords = [];
     aolInteraction = 'seleccionar_predio';
-    helpMsg = '';
     WMSInfo = {mostrar: false, contenido: []};
     girosSeleccionados: string[] = [];
     nombresGirosSeleccionados: string[] = [];
@@ -127,7 +126,6 @@ export class MapaViewComponent implements OnInit {
     cargandoMunicipio = false;
     capaAnalisisComercial: Object;
     capaAnalisisComercialURL: string = '';
-    controlActividades = new FormControl();
     filteredGiros: Observable<any[]>;
     separatorKeysCodes: number[] = [ENTER, COMMA];
     girosCtrl = new FormControl();
@@ -138,8 +136,10 @@ export class MapaViewComponent implements OnInit {
     helpTooltip: any;
     measureTooltipElement: any;
     measureTooltip: any;
-    continuePolygonMsg: string = 'Click para continuar dibujando el polígono';
-    continueLineMsg: string = 'Click para continuar dibujando la línea';
+    helpMsg = 'Click sobre un predio para seleccionarlo';
+    startDrawMsg: string = 'Click para empezar a dibujar';
+    continuePolygonMsg: string = 'Click para continuar dibujando el polígono<br>Doble click para finalizar';
+    continueLineMsg: string = 'Click para continuar dibujando la línea<br>Doble click para finalizar';
 
     drawMedicion: ol.interaction.Draw;
     capaMediciones: ol.layer.Vector;
@@ -156,6 +156,7 @@ export class MapaViewComponent implements OnInit {
     @ViewChild('mediciones') mediciones: any;
     @ViewChild('aolfeaturePredio') aolfeaturePredio: any;
     @ViewChild('dibujoPredio') dibujoPredio: any;
+    @ViewChild('predioMunicipio') predioMunicipio: any;
     @ViewChild('dibujoComercial') dibujoComercial: any;
     @ViewChild('municipios') searchElement: ElementRef;
     @ViewChild('tramiteList') tramiteList: ElementRef;
@@ -272,44 +273,38 @@ export class MapaViewComponent implements OnInit {
     }
 
     pointerMoveHandler(evt) {
-        console.log("pointerMoveHandler evt", evt)
-        console.log("this.aolInteraction", this.aolInteraction)
-        if (evt.dragging) {
-            return;
-        }
-        /** @type {string} */
-        this.helpMsg = 'Click para seleccionar';
-
-        if (this.aolInteraction === 'seleccionar_predio') {
-            this.helpMsg = 'Click sobre un predio para seleccionarlo';
-        }
-
-        if (this.aolInteraction === 'obtener_info') {
-            this.helpMsg = 'Click sobre algún objeto para obtener su información';
-        }
-
-        if (this.aolInteraction === 'dibujar_predio') {
-            this.helpMsg = 'Click para empezar a dibujar';
-            if (this.predioCoords.length > 0) {
-                this.helpMsg = 'Click para seguir a dibujando';
+        if (this.mapZoom > 17) {
+            console.log("pointerMoveHandler evt", evt)
+            console.log("this.aolInteraction", this.aolInteraction)
+            if (evt.dragging) {
+                return;
             }
-        }
 
 
-        if (this.sketch) {
-            var geom = this.sketch.getGeometry();
-            if (geom instanceof ol.geom.Polygon) {
-                this.helpMsg = this.continuePolygonMsg;
-            } else if (geom instanceof ol.geom.LineString) {
-                this.helpMsg = this.continueLineMsg;
+            if (this.sketch) {
+                this.helpMsg = this.startDrawMsg
+                var geom = this.sketch.getGeometry();
+                if (geom instanceof ol.geom.Polygon) {
+                    this.helpMsg = this.continuePolygonMsg;
+                } else if (geom instanceof ol.geom.LineString) {
+                    this.helpMsg = this.continueLineMsg;
+                }
             }
+
+            if (this.aolInteraction !== 'obtener_info') {
+                this.helpTooltipElement.innerHTML = this.helpMsg;
+                this.helpTooltip.setPosition(evt.coordinate);
+                this.helpTooltipElement.classList.remove('hidden');
+            }
+
+        } else {
+            if (this.helpTooltipElement.innerHTML) {
+                this.helpTooltipElement.innerHTML = ''
+            }
+            this.sketch = null;
         }
-
-        this.helpTooltipElement.innerHTML = this.helpMsg;
-        this.helpTooltip.setPosition(evt.coordinate);
-
-        this.helpTooltipElement.classList.remove('hidden');
     };
+
 
     quitarPopupInfo(): void {
         this.WMSInfo = {mostrar: false, contenido: []};
@@ -374,7 +369,7 @@ export class MapaViewComponent implements OnInit {
             }
             this.aolInteraction = res;
             if (res === 'dibujar_predio') {
-                this.limpiarMapa()
+                this.limpiarMapa('dibujar_predio')
                 this.aolInteraction = 'dibujar_predio'
             } else {
                 this.aolInteraction = 'seleccionar_predio'
@@ -384,16 +379,23 @@ export class MapaViewComponent implements OnInit {
         })
     }
 
-    limpiarMapa() {
+    limpiarMapa(event) {
         this.girosSeleccionados = []
         this.nombresGirosSeleccionados = []
         this.predioCoords = []
         this.dibujoPredio.instance.clear()
+        this.predioMunicipio.instance.clear()
         this.dibujoComercial.instance.clear()
         this.capaAnalisisComercialURL = ''
         this.barraIOpen = false
         this.denueFilter = '';
-        this.aolInteraction = 'seleccionar_predio'
+        //this.aolInteraction = 'seleccionar_predio'
+        setTimeout(() => {
+            console.log("Seleccionar PREDIO", event)
+            if (event) {
+                this.aolInteraction = event
+            }
+        }, 100)
     }
 
 
@@ -432,7 +434,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     dibujarAnalisis(tipo) {
-        this.limpiarMapa()
+        this.limpiarMapa(null)
         this.mostrarDialogActividadesEconomicas()
         this.aolInteraction = tipo;
     }
@@ -495,113 +497,143 @@ export class MapaViewComponent implements OnInit {
     }
 
     setMapaInteraccion(event) {
+        console.log("setMapaInteraccion", event)
 
         this.aolmap.instance.removeInteraction(this.drawMedicion);
-        this.aolInteraction = event
-
-        if (this.aolInteraction === 'seleccionar_predio') {
-            this.quitarOverlays()
-
-        }
-
-        if (this.aolInteraction === 'dibujar_predio') {
-            this.quitarOverlays()
-        }
-
-        if (this.aolInteraction === 'limpiar_medicion') {
-            this.quitarOverlays()
-            this.aolInteraction = 'seleccionar_predio'
-        }
+        if (event === 'limpiar_mapa') {
+            console.log("setMapaInteraccion limpiar_mapa")
+            this.limpiarMapa(event)
 
 
-        if (this.aolInteraction != '') {
+        } else {
 
-            let tipo
-            if (this.aolInteraction === 'medir_distancia')
-                tipo = 'LineString'
-            if (this.aolInteraction === 'medir_area')
-                tipo = 'Polygon'
+            this.aolInteraction = event
 
-            this.drawMedicion = new ol.interaction.Draw({
-                source: this.sourceMediciones,
-                type: tipo,
-                style: new ol.style.Style({
-                    fill: new ol.style.Fill({
-                        color: 'rgba(255, 255, 255, 0.2)',
-                    }),
-                    stroke: new ol.style.Stroke({
-                        color: 'rgba(0, 0, 0, 0.5)',
-                        lineDash: [10, 10],
-                        width: 2,
-                    }),
-                    image: new ol.style.Circle({
-                        radius: 5,
-                        stroke: new ol.style.Stroke({
-                            color: 'rgba(0, 0, 0, 0.7)',
-                        }),
+            if (this.aolInteraction === 'seleccionar_predio') {
+                //this.quitarOverlays()
+                this.helpMsg = 'Click sobre un predio para seleccionarlo';
+            }
+
+            if (this.aolInteraction === 'obtener_info') {
+                //this.quitarOverlays()
+                this.helpMsg = 'Click sobre algún objeto para obtener su información';
+            }
+
+
+            if (this.aolInteraction === 'medir_distancia') {
+                //this.quitarOverlays()
+                this.helpMsg = this.startDrawMsg
+            }
+
+            if (this.aolInteraction === 'medir_area') {
+                //this.quitarOverlays()
+                this.helpMsg = this.startDrawMsg
+            }
+
+            if (this.aolInteraction === 'dibujar_predio') {
+                this.helpMsg = 'Click para empezar a dibujar';
+                //if (this.predioCoords.length > 0) {
+                //    this.helpMsg = 'Click para seguir a dibujando';
+                //}
+            }
+
+            if (this.aolInteraction === 'limpiar_medicion') {
+                //this.quitarOverlays()
+                this.capaMediciones.getSource().clear()
+
+                this.aolmap.instance.getOverlays().getArray().slice(0).forEach(overlay => {
+                    // this.aolmap.instance.removeOverlay(overlay);
+
+                    console.log("overlay: ", overlay)
+                })
+
+                this.aolInteraction = 'seleccionar_predio'
+                this.helpMsg = 'Click sobre un predio para seleccionarlo';
+            }
+
+
+            if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
+
+                this.helpMsg = this.startDrawMsg
+
+                let tipo
+                if (this.aolInteraction === 'medir_distancia')
+                    tipo = 'LineString'
+                if (this.aolInteraction === 'medir_area')
+                    tipo = 'Polygon'
+
+                this.drawMedicion = new ol.interaction.Draw({
+                    source: this.sourceMediciones,
+                    type: tipo,
+                    style: new ol.style.Style({
                         fill: new ol.style.Fill({
                             color: 'rgba(255, 255, 255, 0.2)',
                         }),
+                        stroke: new ol.style.Stroke({
+                            color: 'rgba(0, 0, 0, 0.5)',
+                            lineDash: [10, 10],
+                            width: 2,
+                        }),
+                        image: new ol.style.Circle({
+                            radius: 5,
+                            stroke: new ol.style.Stroke({
+                                color: 'rgba(0, 0, 0, 0.7)',
+                            }),
+                            fill: new ol.style.Fill({
+                                color: 'rgba(255, 255, 255, 0.2)',
+                            }),
+                        }),
                     }),
-                }),
-            });
-            this.aolmap.instance.addInteraction(this.drawMedicion);
+                });
+                this.aolmap.instance.addInteraction(this.drawMedicion);
 
 
+                let listener;
+                this.drawMedicion.on('drawstart', (e) => {
+                    // set sketch
+                    this.sketch = e.feature;
 
-            let listener;
-            this.drawMedicion.on('drawstart', (e) => {
-                // set sketch
-                this.sketch = e.feature;
+                    /** @type {import("../src/ol/coordinate.js").Coordinate|undefined} */
+                    let tooltipCoord = e.coordinate;
 
-                /** @type {import("../src/ol/coordinate.js").Coordinate|undefined} */
-                let tooltipCoord = e.coordinate;
-
-                listener = this.sketch.getGeometry().on('change', (evt) => {
-                    let geom = evt.target;
-                    let output;
-                    if (this.aolInteraction === 'medir_area') {
-                        output = this.formatArea(geom);
-                        try {
-                            tooltipCoord = geom.getInteriorPoint().getCoordinates();
-                        } catch {
+                    listener = this.sketch.getGeometry().on('change', (evt) => {
+                        let geom = evt.target;
+                        let output;
+                        if (this.aolInteraction === 'medir_area') {
+                            output = this.formatArea(geom);
+                            try {
+                                tooltipCoord = geom.getInteriorPoint().getCoordinates();
+                            } catch {
+                                tooltipCoord = geom.getLastCoordinate();
+                            }
+                        }
+                        if (this.aolInteraction === 'medir_distancia') {
+                            output = this.formatLength(geom);
                             tooltipCoord = geom.getLastCoordinate();
                         }
-                    }
-                    if (this.aolInteraction === 'medir_distancia') {
-                        output = this.formatLength(geom);
-                        tooltipCoord = geom.getLastCoordinate();
-                    }
-                    this.measureTooltipElement.innerHTML = output;
-                    this.measureTooltip.setPosition(tooltipCoord);
+                        this.measureTooltipElement.innerHTML = output;
+                        this.measureTooltip.setPosition(tooltipCoord);
+                    });
                 });
-            });
 
-            this.drawMedicion.on('drawend', () => {
-                if (this.sketch) {
-                    this.measureTooltipElement.className = 'ol-tooltip-medir ol-tooltip-medir-static';
-                    this.measureTooltip.setOffset([0, -7]);
-                    // unset sketch
-                    this.sketch = null;
-                    // unset tooltip so that a new one can be created
-                    this.measureTooltipElement = null;
-                    this.createMeasureTooltip();
-                    ol.Observable.unByKey(listener);
-                }
-            })
-
-
+                this.drawMedicion.on('drawend', () => {
+                    if (this.sketch) {
+                        this.measureTooltipElement.className = 'ol-tooltip-medir ol-tooltip-medir-static';
+                        this.measureTooltip.setOffset([0, -7]);
+                        // unset sketch
+                        this.sketch = null;
+                        // unset tooltip so that a new one can be created
+                        this.measureTooltipElement = null;
+                        this.createMeasureTooltip();
+                        ol.Observable.unByKey(listener);
+                    }
+                })
+            }
         }
-
-
     }
 
     dibujoCaja = ol.interaction.Draw.createBox()
 
-    obtenerInfo() {
-        this.limpiarMapa()
-        this.aolInteraction = 'obtener_info';
-    }
 
     municipioUnselected(): void {
         this.direccionInput = false;
@@ -614,11 +646,11 @@ export class MapaViewComponent implements OnInit {
         this.municipioCoords = [];
         this.capasMunicipio = undefined;
         this.pasoT = 1;
-        this.limpiarMapa()
+        this.limpiarMapa(null)
     }
 
     municipioSelected(pan): void {
-        this.limpiarMapa()
+        this.limpiarMapa(null)
 
         this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
             this.girosDisponibles = r;
@@ -761,7 +793,7 @@ export class MapaViewComponent implements OnInit {
                 ).subscribe(
                     response => {
                         if (response.numberMatched > 0) {
-                            this.limpiarMapa()
+                            this.limpiarMapa('seleccionar_predio')
                             if (response.features[0].properties.municipio_id === this.municipio.id) {
                                 this.datosPredio.area_construccion = 0;
                                 this.datosPredio.nivel_impacto = 0;
@@ -817,16 +849,13 @@ export class MapaViewComponent implements OnInit {
                                     this.cargandoMunicipio = false;
                                 });
                             } else {
-                                this.limpiarMapa()
-                                this.aolInteraction = 'seleccionar_predio'
+                                this.limpiarMapa('seleccionar_predio')
+                                //this.aolInteraction = 'seleccionar_predio'
                             }
                             this.aolInteraction = 'seleccionar_predio'
                         } else {
                             this.openBottomSheet()
                         }
-                    },
-                    error => {
-                        // //console.log(error)
                     }
                 );
             }
@@ -1181,7 +1210,7 @@ export class MapaViewComponent implements OnInit {
             });
             this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
-            this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
+            //this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
             //console.log("datosPredio", this.datosPredio)
