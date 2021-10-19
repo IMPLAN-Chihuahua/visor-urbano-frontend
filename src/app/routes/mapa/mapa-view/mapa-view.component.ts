@@ -389,6 +389,7 @@ export class MapaViewComponent implements OnInit {
         this.capaAnalisisComercialURL = ''
         this.barraIOpen = false
         this.denueFilter = '';
+        this.quitarPopupInfo()
         //this.aolInteraction = 'seleccionar_predio'
         setTimeout(() => {
             console.log("Seleccionar PREDIO", event)
