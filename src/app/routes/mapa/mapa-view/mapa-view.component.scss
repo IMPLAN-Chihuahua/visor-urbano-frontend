@@ -116,6 +116,9 @@ botones-acciones .mat-icon2 {
     white-space: nowrap;
     font-size: 12px;
 }
+::ng-deep .hidden{
+    display: none;
+}
 ::ng-deep .ol-tooltip-medir-measure {
     opacity: 1;
     font-weight: bold;

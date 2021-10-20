@@ -177,12 +177,15 @@ export class MapaViewComponent implements OnInit {
                 this.mapZoom = e.map.getView().getZoom()
                 const center = e.map.getView().getCenter()
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
-                if (this.mapZoom < 16) {
-                    this.barraIOpen = false
-                    this.limpiarMapa(null)
+                if (this.mapZoom < 19) {
                     if (this.helpTooltipElement) {
+                        console.log("aqui zoom menos de 16")
                         this.helpTooltipElement.classList.add('hidden');
                     }
+                }
+                if (this.mapZoom < 17) {
+                    this.barraIOpen = false
+                    this.limpiarMapa(null)
                 }
                 if (this.mapZoom < 14) {
                     this.herramientaActiva = 'capas'
@@ -404,6 +407,8 @@ export class MapaViewComponent implements OnInit {
         setTimeout(() => {
             if (interaction) {
                 this.aolInteraction = interaction
+            } else {
+                ////////////
             }
         }, 1)
     }
@@ -666,14 +671,15 @@ export class MapaViewComponent implements OnInit {
 
     municipioSelected(pan): void {
         console.log("municipioSelected")
-        this.limpiarMapa(null)
+        if(!pan) {
+            this.limpiarMapa(null)
+        }
 
         console.log("aqui", this.municipioId)
         if (this.municipioId > 0) {
             console.log("si")
             this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
                 this.girosDisponibles = r;
-                console.log("r", r)
             });
         }
 
@@ -697,11 +703,9 @@ export class MapaViewComponent implements OnInit {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
                 if (pan) {
-                    setTimeout(() => {
-                        const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
-                        console.log(extent)
-                        this.aolview.instance.fit(extent, {duration: 500});
-                    }, 600);
+                    const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
+                    console.log(extent)
+                    this.aolview.instance.fit(extent, {duration: 500});
                 }
             },
             error => {
