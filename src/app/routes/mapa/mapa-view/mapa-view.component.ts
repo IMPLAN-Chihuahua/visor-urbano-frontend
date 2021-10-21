@@ -86,7 +86,6 @@ export class MapaViewComponent implements OnInit {
     WMSInfo = {mostrar: false, contenido: []};
     girosSeleccionados: string[] = [];
     nombresGirosSeleccionados: string[] = [];
-    coord: any;
     prediocoord: any;
     direccionInput: boolean = true;
     capasMunicipio: Observable<CapaMapa[]>;
@@ -166,17 +165,20 @@ export class MapaViewComponent implements OnInit {
 
 
     ngOnInit(): void {
-        setTimeout(() => {
-            setTimeout(() => {
-                this.createMeasureTooltip();
-                this.createHelpTooltip();
-            }, 100)
 
+
+        setTimeout(() => {
+            this.createMeasureTooltip();
+            this.createHelpTooltip();
 
             this.aolmap.instance.on('moveend', (e) => {
                 this.mapZoom = e.map.getView().getZoom()
                 const center = e.map.getView().getCenter()
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
+                console.log("zoom", this.mapZoom)
+                console.log("municipio", this.municipio)
+                console.log("municipioId", this.municipioId)
+
                 if (this.mapZoom < 19) {
                     if (this.helpTooltipElement) {
                         console.log("aqui zoom menos de 16")
@@ -185,33 +187,36 @@ export class MapaViewComponent implements OnInit {
                 }
                 if (this.mapZoom < 17) {
                     this.barraIOpen = false
-                    this.limpiarMapa(null)
+                    //this.limpiarMapa(null)
                 }
                 if (this.mapZoom < 14) {
                     this.herramientaActiva = 'capas'
-
                 }
                 if (this.mapZoom >= 10) {
-
                     this.apivujService.getWFSFeature(
                         `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
                     ).subscribe(response => {
-                        if (response.numberMatched === 1) {
+                        console.log("response", response)
+                        if (response.totalFeatures === 1) {
                             const mun = response.features[0]
+                            console.log("mun.properties.id", mun.properties.id )
+                            console.log("this.municipio.id", this.municipio.id )
                             if (mun.properties.id !== this.municipio.id) {
                                 let idActualIngresado = mun.properties.id.toString().replace(/-/g, " ")
                                 let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
                                 this.municipio = i[0];
-                                // this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
+                                this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
                                 this.municipioId = mun.properties.id
+                                console.log("-----------")
+                                console.log("municipio",this.municipio)
+                                console.log("municipioId",this.municipioId)
                                 this.municipioSelected(false)
                             }
                         }
                     });
                 } else {
                     this.barraIOpen = false;
-                    if ((center[0] !== -104 && center[1] !== 21.6) || (center[0] !== -103.57951273450524 && center[1] !== 20.852074375277063))
-                        this.municipioUnselected();
+                    this.municipioUnselected();
                 }
             });
 
@@ -256,7 +261,6 @@ export class MapaViewComponent implements OnInit {
                     setTimeout(() => {
                         this.municipioSelected(true);
                     }, 300)
-
                 }
             });
 
@@ -393,24 +397,24 @@ export class MapaViewComponent implements OnInit {
 
     limpiarMapa(interaction) {
         console.log("limpiarmapa", interaction)
+
         this.girosSeleccionados = []
         this.nombresGirosSeleccionados = []
-        this.predioCoords = []
-        this.dibujoPredio.instance.clear()
-        this.predioMunicipio.instance.clear()
-        this.dibujoComercial.instance.clear()
+
+        if (this.municipioId > 0) {
+            this.dibujoPredio.instance.clear()
+            this.predioMunicipio.instance.clear()
+            this.dibujoComercial.instance.clear()
+        }
+
         this.capaAnalisisComercialURL = ''
         this.barraIOpen = false
-        this.denueFilter = '';
+        this.denueFilter = ''
+
         this.quitarPopupInfo()
-        //this.aolInteraction = 'seleccionar_predio'
-        setTimeout(() => {
-            if (interaction) {
-                this.aolInteraction = interaction
-            } else {
-                ////////////
-            }
-        }, 1)
+        if (interaction) {
+            this.aolInteraction = interaction
+        }
     }
 
 
@@ -670,12 +674,15 @@ export class MapaViewComponent implements OnInit {
     }
 
     municipioSelected(pan): void {
-        console.log("municipioSelected")
-        if(!pan) {
+        this.municipioId = this.municipio.id
+        console.log("municipioSelected", this.municipioId, pan)
+
+        if (!pan) {
+            console.log("no pan")
             this.limpiarMapa(null)
         }
 
-        console.log("aqui", this.municipioId)
+        console.log("aqui", this.municipio.id)
         if (this.municipioId > 0) {
             console.log("si")
             this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
@@ -702,10 +709,13 @@ export class MapaViewComponent implements OnInit {
                 response.geometry.coordinates[0].forEach(val => {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
+                console.log("getGeomMunicipio municipioCoords", this.municipioCoords)
                 if (pan) {
-                    const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
-                    console.log(extent)
-                    this.aolview.instance.fit(extent, {duration: 500});
+                    setTimeout(() => {
+                        const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
+                        console.log(extent)
+                        this.aolview.instance.fit(extent, {duration: 500});
+                    })
                 }
             },
             error => {

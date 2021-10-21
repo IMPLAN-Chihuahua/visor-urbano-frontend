@@ -129,7 +129,8 @@
 
         <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
                               [source]="dibujoPredio.instance"
-                              (onDrawEnd)="dibujoTerminado($event)"></aol-interaction-draw>
+                              (onDrawEnd)="dibujoTerminado($event)">
+        </aol-interaction-draw>
 
         <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
                               [source]="dibujoComercial.instance"
@@ -193,17 +194,28 @@
 
         </aol-layer-tile>
 
-        <aol-layer-vector zIndex="20">
-            <aol-source-vector #predioMunicipio>
+        <aol-layer-vector zIndex="40">
+            <aol-source-vector #aolMunicipio>
                 <aol-feature #aolfeatureMunicipio>
                     <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'" [id]="coord">
+                        <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'">
                         </aol-collection-coordinates>
                         <aol-style>
                             <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
                         </aol-style>
                     </aol-geometry-polygon>
                 </aol-feature>
+            </aol-source-vector>
+        </aol-layer-vector>
+
+        <aol-layer-vector zIndex="11">
+            <aol-source-vector #predioMunicipio>
+                <aol-style>
+                    <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
+                                    [textBaseLine]="'middle'"></aol-style-text>
+                    <aol-style-stroke [color]="'#7edd76'" [width]="3"></aol-style-stroke>
+                    <aol-style-fill [color]="'#7edd7622'"></aol-style-fill>
+                </aol-style>
             </aol-source-vector>
         </aol-layer-vector>
 
@@ -218,7 +230,7 @@
             </aol-source-vector>
         </aol-layer-vector>
 
-        <aol-layer-vector zIndex="15">
+        <aol-layer-vector zIndex="11">
             <aol-source-vector #dibujoComercial>
                 <aol-style>
                     <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
@@ -228,6 +240,8 @@
                 </aol-style>
             </aol-source-vector>
         </aol-layer-vector>
+
+
 
         <aol-layer-tile zIndex="16" *ngIf="denueFilter !== ''">
             <aol-source-tilewms [url]="geoserver_url + '/ows'" [params]="{
