@@ -187,6 +187,9 @@ export class MapaViewComponent implements OnInit {
                 }
                 if (this.mapZoom < 17) {
                     this.barraIOpen = false
+                    if (this.predioCoords.length > 0) {
+                        this.limpiarMapa(null)
+                    }
                     //this.limpiarMapa(null)
                 }
                 if (this.mapZoom < 14) {
@@ -397,14 +400,21 @@ export class MapaViewComponent implements OnInit {
 
     limpiarMapa(interaction) {
         console.log("limpiarmapa", interaction)
+        console.log("predioMunicipio.instance", this.predioMunicipio)
 
         this.girosSeleccionados = []
         this.nombresGirosSeleccionados = []
 
         if (this.municipioId > 0) {
-            this.dibujoPredio.instance.clear()
-            this.predioMunicipio.instance.clear()
-            this.dibujoComercial.instance.clear()
+            console.log(this.capaMediciones)
+            this.predioCoords = []
+            this.capaMediciones.getSource().clear()
+            this.aolmap.instance.getOverlays().getArray().slice(0).forEach(overlay => {
+                this.aolmap.instance.removeOverlay(overlay);
+            })
+            //this.dibujoPredio.clear()
+            //this.predioMunicipio.clear()
+            //this.dibujoComercial.instance.clear()
         }
 
         this.capaAnalisisComercialURL = ''
@@ -544,16 +554,6 @@ export class MapaViewComponent implements OnInit {
             }
 
 
-            if (this.aolInteraction === 'medir_distancia') {
-                //this.quitarOverlays()
-                this.helpMsg = this.startDrawMsg
-            }
-
-            if (this.aolInteraction === 'medir_area') {
-                //this.quitarOverlays()
-                this.helpMsg = this.startDrawMsg
-            }
-
             if (this.aolInteraction === 'dibujar_predio') {
                 this.helpMsg = 'Click para empezar a dibujar';
                 //if (this.predioCoords.length > 0) {
@@ -577,6 +577,8 @@ export class MapaViewComponent implements OnInit {
 
 
             if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
+
+                console.log("medir")
 
                 this.helpMsg = this.startDrawMsg
 
@@ -616,6 +618,11 @@ export class MapaViewComponent implements OnInit {
                 this.drawMedicion.on('drawstart', (e) => {
                     // set sketch
                     this.sketch = e.feature;
+                    console.log("drawstart")
+                    console.log("this.measureTooltipElement", this.measureTooltipElement)
+                    console.log("this.measureTooltipElement innerHTML", this.measureTooltipElement.innerHTML)
+                    console.log("measureTooltip", this.measureTooltip)
+                    this.measureTooltip.setPosition(e.coordinate);
 
                     /** @type {import("../src/ol/coordinate.js").Coordinate|undefined} */
                     let tooltipCoord = e.coordinate;

@@ -25,9 +25,10 @@
     <div class="herramientas p-16" fxFlex="100%">
         <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva"
                    (dibujoAnalisisComercial)="dibujarAnalisis($event)" [mapaInteraccion]="aolInteraction"
-                   [sourceMediciones]="sourceMediciones"
-                   [sourceDibujoPredio]="dibujoPredio.instance"
                    [sourcePredio]="predioMunicipio.instance"
+                   [predioCoords]="predioCoords"
+                   [sourceDibujoPredio]="dibujoPredio.instance"
+                   [sourceMediciones]="sourceMediciones"
                    [WMSInfo]="WMSInfo"
                    (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
                    (limpiarMapa)="limpiarMapa($event)" >
@@ -66,7 +67,7 @@
     <mat-toolbar matDialogTitle class="fuse-visor-50 m-0">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
             <span class="title dialog-title">Análisis comercial por giros en área</span>
-            <button mat-icon-button (click)="limpiarMapa()" aria-label="Close dialog">
+            <button mat-icon-button (click)="limpiarMapa(null)" aria-label="Close dialog">
                 <mat-icon>close</mat-icon>
             </button>
         </mat-toolbar-row>
@@ -96,7 +97,7 @@
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
 
         <div fxLayout="row" fxLayoutAlign="start start">
-            <button mat-button mat-dialog-close (click)="limpiarMapa()">Cancelar</button>
+            <button mat-button mat-dialog-close (click)="limpiarMapa(null)">Cancelar</button>
             <button mat-button mat-dialog-close [disabled]="girosSeleccionados.length === 0">Seleccionar</button>
 
         </div>

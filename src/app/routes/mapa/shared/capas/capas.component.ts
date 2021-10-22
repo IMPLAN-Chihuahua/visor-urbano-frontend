@@ -9,6 +9,7 @@ export class CapasComponent implements OnChanges {
     @Input() capasMunicipio: any;
     @Input() herramientaActiva: string;
     @Input() mapaInteraccion: string;
+    @Input() predioCoords: any;
     @Input() sourceMediciones: any;
     @Input() sourcePredio: any;
     @Input() sourceDibujoPredio: any;
@@ -38,16 +39,8 @@ export class CapasComponent implements OnChanges {
     }
 
     setLimpiarMapa() {
-        console.log("mapaInteraccion", this.mapaInteraccion)
-        console.log("mapaInteraccion", this.mapaInteraccion)
-        console.log("mapaInteraccion", this.mapaInteraccion)
-        console.log("mapaInteraccion", this.mapaInteraccion)
-        console.log("limpiarMapa")
-        console.log("limpiarMapa")
-        console.log("limpiarMapa")
-        console.log("limpiarMapa")
-        console.log("limpiarMapa")
         console.log("WMSInfo",  this.WMSInfo)
+        console.log("sourcePredio",  this.sourcePredio)
         this.mapaInteraccionSeleccionada.emit('limpiarMapa')
         this.limpiarMapa.emit(this.mapaInteraccion)
     }
