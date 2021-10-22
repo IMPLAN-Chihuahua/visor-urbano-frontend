@@ -175,13 +175,9 @@ export class MapaViewComponent implements OnInit {
                 this.mapZoom = e.map.getView().getZoom()
                 const center = e.map.getView().getCenter()
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
-                console.log("zoom", this.mapZoom)
-                console.log("municipio", this.municipio)
-                console.log("municipioId", this.municipioId)
 
                 if (this.mapZoom < 19) {
                     if (this.helpTooltipElement) {
-                        console.log("aqui zoom menos de 16")
                         this.helpTooltipElement.classList.add('hidden');
                     }
                 }
@@ -199,20 +195,15 @@ export class MapaViewComponent implements OnInit {
                     this.apivujService.getWFSFeature(
                         `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
                     ).subscribe(response => {
-                        console.log("response", response)
                         if (response.totalFeatures === 1) {
                             const mun = response.features[0]
-                            console.log("mun.properties.id", mun.properties.id )
-                            console.log("this.municipio.id", this.municipio.id )
+
                             if (mun.properties.id !== this.municipio.id) {
                                 let idActualIngresado = mun.properties.id.toString().replace(/-/g, " ")
                                 let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
                                 this.municipio = i[0];
                                 this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
                                 this.municipioId = mun.properties.id
-                                console.log("-----------")
-                                console.log("municipio",this.municipio)
-                                console.log("municipioId",this.municipioId)
                                 this.municipioSelected(false)
                             }
                         }
@@ -255,9 +246,7 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getMunicipios().subscribe(
             response => {
                 this.municipios = response;
-                console.log("municipios", this.municipios)
                 if (this.idActualIngresado != '') {
-                    console.log("idActualIngresado", this.idActualIngresado)
                     this.idActualIngresado = this.idActualIngresado.replace(/-/g, " ")
                     let i = FuseUtils.filterArrayByString(this.municipios, this.idActualIngresado);
                     this.municipio = i[0];
@@ -293,12 +282,9 @@ export class MapaViewComponent implements OnInit {
 
     pointerMoveHandler(evt) {
         if (this.mapZoom > 17) {
-            //console.log("pointerMoveHandler evt", evt)
-            //console.log("this.aolInteraction", this.aolInteraction)
             if (evt.dragging) {
                 return;
             }
-
 
             if (this.sketch) {
                 this.helpMsg = this.startDrawMsg
@@ -309,7 +295,6 @@ export class MapaViewComponent implements OnInit {
                     this.helpMsg = this.continueLineMsg;
                 }
             }
-
 
             this.helpTooltipElement.innerHTML = this.helpMsg;
             this.helpTooltip.setPosition(evt.coordinate);
@@ -350,8 +335,24 @@ export class MapaViewComponent implements OnInit {
 
     herramientaSeleccionada(event): void {
         this.limpiarMapa(null)
-        console.log("herramientaSeleccionada", event)
         this.herramientaActiva = event
+        if (this.herramientaActiva === 'analisis-comercial') {
+            this.aolInteraction = ''
+            this.helpMsg = ''
+            this.helpTooltipElement.classList.add('hidden');
+        }
+        if (this.herramientaActiva === 'herramientas-seleccion') {
+            this.aolInteraction = 'seleccionar_predio'
+            this.helpMsg = 'Click sobre un predio para seleccionarlo';
+            //this.helpMsg = ''
+            //this.helpTooltipElement.classList.add('hidden');
+        }
+        if (this.herramientaActiva === 'obtener_info') {
+            this.aolInteraction = 'obtener_info'
+            //this.helpMsg = ''
+            //this.helpTooltipElement.classList.add('hidden');
+        }
+
         if (this.herramientaActiva === 'analisis-comercial' && this.mapZoom < 15) {
             this.aolview.instance.animate({zoom: 15, duration: 500})
         }
@@ -399,22 +400,17 @@ export class MapaViewComponent implements OnInit {
     }
 
     limpiarMapa(interaction) {
-        console.log("limpiarmapa", interaction)
-        console.log("predioMunicipio.instance", this.predioMunicipio)
-
         this.girosSeleccionados = []
         this.nombresGirosSeleccionados = []
 
         if (this.municipioId > 0) {
-            console.log(this.capaMediciones)
             this.predioCoords = []
             this.capaMediciones.getSource().clear()
-            this.aolmap.instance.getOverlays().getArray().slice(0).forEach(overlay => {
+            this.aolmap.instance.getOverlays().getArray().slice(0).forEach((overlay, index) => {
                 this.aolmap.instance.removeOverlay(overlay);
             })
-            //this.dibujoPredio.clear()
-            //this.predioMunicipio.clear()
-            //this.dibujoComercial.instance.clear()
+            this.aolmap.instance.addOverlay(this.measureTooltip);
+            this.aolmap.instance.addOverlay(this.helpTooltip);
         }
 
         this.capaAnalisisComercialURL = ''
@@ -487,10 +483,10 @@ export class MapaViewComponent implements OnInit {
             this.helpTooltipElement.parentNode.removeChild(this.helpTooltipElement);
         }
         this.helpTooltipElement = document.createElement('div');
-        this.helpTooltipElement.className = 'ol-tooltip-medir hidden';
+        this.helpTooltipElement.className = 'ol-tooltip-medir hidden ';
         this.helpTooltip = new ol.Overlay({
             element: this.helpTooltipElement,
-            offset: [15, 0],
+            offset: [15, 17],
             positioning: 'center-left',
         });
         this.aolmap.instance.addOverlay(this.helpTooltip);
@@ -526,62 +522,28 @@ export class MapaViewComponent implements OnInit {
     }
 
     setMapaInteraccion(event) {
-        console.log("setMapaInteraccion", event)
-
         this.aolmap.instance.removeInteraction(this.drawMedicion);
         if (event === 'limpiar_mapa') {
-            console.log("setMapaInteraccion limpiar_mapa")
             this.limpiarMapa(event)
-
-
         } else {
-
             this.aolInteraction = event
-
             if (this.aolInteraction === 'seleccionar_predio') {
-                //this.quitarOverlays()
                 this.helpMsg = 'Click sobre un predio para seleccionarlo';
             }
 
             if (this.aolInteraction === 'obtener_info') {
-                //this.quitarOverlays()
-                console.log("Obtener Info")
                 this.helpMsg = 'Click sobre algún objeto para obtener su información';
-
                 if (this.mapZoom < 18) {
                     this.aolview.instance.animate({zoom: 18, duration: 500})
                 }
             }
 
-
             if (this.aolInteraction === 'dibujar_predio') {
-                this.helpMsg = 'Click para empezar a dibujar';
-                //if (this.predioCoords.length > 0) {
-                //    this.helpMsg = 'Click para seguir a dibujando';
-                //}
+                this.helpMsg = 'Click para empezar a dibujar'
             }
-
-            if (this.aolInteraction === 'limpiar_medicion') {
-                //this.quitarOverlays()
-                this.capaMediciones.getSource().clear()
-
-                this.aolmap.instance.getOverlays().getArray().slice(0).forEach(overlay => {
-                    // this.aolmap.instance.removeOverlay(overlay);
-
-                    console.log("overlay: ", overlay)
-                })
-
-                this.aolInteraction = 'seleccionar_predio'
-                this.helpMsg = 'Click sobre un predio para seleccionarlo';
-            }
-
 
             if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
-
-                console.log("medir")
-
                 this.helpMsg = this.startDrawMsg
-
                 let tipo
                 if (this.aolInteraction === 'medir_distancia')
                     tipo = 'LineString'
@@ -618,10 +580,6 @@ export class MapaViewComponent implements OnInit {
                 this.drawMedicion.on('drawstart', (e) => {
                     // set sketch
                     this.sketch = e.feature;
-                    console.log("drawstart")
-                    console.log("this.measureTooltipElement", this.measureTooltipElement)
-                    console.log("this.measureTooltipElement innerHTML", this.measureTooltipElement.innerHTML)
-                    console.log("measureTooltip", this.measureTooltip)
                     this.measureTooltip.setPosition(e.coordinate);
 
                     /** @type {import("../src/ol/coordinate.js").Coordinate|undefined} */
@@ -682,16 +640,10 @@ export class MapaViewComponent implements OnInit {
 
     municipioSelected(pan): void {
         this.municipioId = this.municipio.id
-        console.log("municipioSelected", this.municipioId, pan)
-
         if (!pan) {
-            console.log("no pan")
             this.limpiarMapa(null)
         }
-
-        console.log("aqui", this.municipio.id)
         if (this.municipioId > 0) {
-            console.log("si")
             this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
                 this.girosDisponibles = r;
             });
@@ -716,24 +668,21 @@ export class MapaViewComponent implements OnInit {
                 response.geometry.coordinates[0].forEach(val => {
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
-                console.log("getGeomMunicipio municipioCoords", this.municipioCoords)
                 if (pan) {
                     setTimeout(() => {
                         const extent = this.aolfeatureMunicipio.instance.O.geometry.getExtent();
-                        console.log(extent)
                         this.aolview.instance.fit(extent, {duration: 500});
                     })
                 }
             },
             error => {
-                // //console.log(error)
+
             }
         );
         this.apivujService.getCapasMunicipio(this.municipio.id).subscribe(
             response => {
                 this.capasMunicipio = response;
             }, error => {
-                // //console.log(error)
             }
         );
     }
@@ -887,7 +836,6 @@ export class MapaViewComponent implements OnInit {
                                     });
                                     this.cargandoMunicipio = false;
                                     this.camposDiamicosMunicipio = response.data;
-                                    //console.log("datosPredio", this.datosPredio)
                                 }, error => {
                                     this.cargandoMunicipio = false;
                                 });
@@ -907,15 +855,10 @@ export class MapaViewComponent implements OnInit {
             this.apivujService.getWFSFeature(
                 `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
             ).subscribe(response => {
-                console.log("response", response)
                 if (response.numberMatched === 1) {
                     let idActualIngresado = response.features[0].properties.id.toString().replace(/-/g, " ")
                     let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
                     this.municipio = i[0];
-                    // this.municipio = {
-                    //     id: response.features[0].properties.id,
-                    //     nombre: response.features[0].properties.nombre
-                    // }
                     this.municipioId = response.features[0].properties.id
                     this.municipioSelected(true)
                 }
@@ -997,10 +940,8 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getWFSFeature(
             `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=VUJ:nivel_impacto_32613&outputFormat=application/json&cql_filter=INTERSECTS(geom, ${coord})`
         ).subscribe(response => {
-            //console.log("impacto response", response)
             if (response.numberMatched > 0) {
                 response.features.forEach(feat => {
-                    //console.log("impacto val", feat)
                     if (feat.properties.nivel_impacto > this.datosPredio.nivel_impacto) {
                         this.datosPredio.nivel_impacto = feat.properties.nivel_impacto
                     }
@@ -1022,7 +963,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     getDatosZoniciacion(coord): void {
-        //console.log("coord", coord)
         this.apivujService.getWFSFeature(
             `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:planparcialdesarrollourbano32613&outputFormat=application/json&cql_filter=INTERSECTS(geom, ${coord})`
         ).subscribe(response => {
@@ -1038,7 +978,6 @@ export class MapaViewComponent implements OnInit {
                         }
                     })
                 })
-                //console.log("features", features)
                 this.datosPredio.zonificacion = features
             }
         }, error => {
@@ -1099,13 +1038,6 @@ export class MapaViewComponent implements OnInit {
         });
     }
 
-    medirDistanciaTerminado(event): void {
-        // //console.log("medirDistanciaTerminado", event)
-    }
-
-    medirAreaIniciado(event): void {
-        // //console.log("medirAreaIniciado", event)
-    }
 
     comercialPoligonoTerminado(event): void {
         let geojsonDenue = []
@@ -1133,7 +1065,6 @@ export class MapaViewComponent implements OnInit {
             cqlFilter = `INTERSECTS(geom, ${poligono32613}) ${filtroActividades}`
             this.denueFilter = cqlFilter
             let wfsurl = `${denuebaseurl}${cqlFilter}`
-            //console.log("wfsurl", wfsurl)
             this.apivujService.getWFSFeature(wfsurl).subscribe(response => {
                 geojsonDenue = response
                 this.capaAnalisisComercial = response
@@ -1257,7 +1188,6 @@ export class MapaViewComponent implements OnInit {
             //this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
-            //console.log("datosPredio", this.datosPredio)
         }, 500);
     }
 
