@@ -51,6 +51,12 @@ export class SidebarComponent implements OnInit {
         this.herramientaActivaSeleccionada.emit(value);
     }
 
+    panelHerramientasButtonSubirArchivo(): void {
+        this.panelHerramientasStatus.emit(true);
+        this.herramientaActivaSeleccionada.emit('herramientas-seleccion')
+        this.mapaInteraccionSeleccionada.emit('subir_archivo')
+    }
+
     panelHerramientasButtonIdentifica(): void {
         this.panelHerramientasStatus.emit(true);
         this.herramientaActivaSeleccionada.emit('herramientas-seleccion')

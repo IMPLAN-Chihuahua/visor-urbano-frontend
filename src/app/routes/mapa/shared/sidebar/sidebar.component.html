@@ -44,6 +44,18 @@
             </button>
         </div>
         <div class="{{ mapZoom < 18 ? 'item-menu-disabled' : 'item-menu'}}" *ngIf="municipioId > 0"
+             matTooltip="{{ mapZoom < 18 ? 'Necesita zoom >= 18 (actual: ' + mapZoom + ')' : 'Subir archivo de datos vectoriales correspondientes a la geometría del predio que se quiere consultar' }}">
+            <button mat-button class="margin"
+                    style="padding: 0 6px;" color="primary"
+                    [disabled]="mapZoom < 18 && 1 == 2"
+                    (click)="panelHerramientasButtonSubirArchivo()">
+                <mat-icon style="color: rgba(0,0,0,0.28)">
+                    file_upload
+                </mat-icon>
+                <br><b>Subir archivo</b>
+            </button>
+        </div>
+        <div class="{{ mapZoom < 18 ? 'item-menu-disabled' : 'item-menu'}}" *ngIf="municipioId > 0"
              matTooltip="{{ mapZoom < 18 ? 'Necesita zoom >= 18 (actual: ' + mapZoom + ')' : '' }}">
             <button mat-button class="margin"
                     style="padding: 0 6px;" color="primary"
