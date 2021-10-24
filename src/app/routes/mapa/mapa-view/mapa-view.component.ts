@@ -25,6 +25,7 @@ import {MatChipInputEvent} from "@angular/material/chips";
 import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
 import {values} from "lodash";
+import Swal from "sweetalert2";
 
 
 @Component({
@@ -522,6 +523,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     setMapaInteraccion(event) {
+        console.log("setMapaInteraccion", event)
         this.aolmap.instance.removeInteraction(this.drawMedicion);
         if (event === 'limpiar_mapa') {
             this.limpiarMapa(event)
@@ -540,6 +542,101 @@ export class MapaViewComponent implements OnInit {
 
             if (this.aolInteraction === 'dibujar_predio') {
                 this.helpMsg = 'Click para empezar a dibujar'
+            }
+
+
+            if (this.aolInteraction === 'subir_archivo') {
+                this.helpMsg = 'subir archivo'
+                console.log("Subir Archivo")
+
+                this.helpTooltipElement.classList.add('hidden');
+
+
+
+                Swal.fire({
+                icon: 'info',
+                html: `<div class="info-impacto">
+                    <p>La función de subir permite subir archivos con datos en formato vectorial.</p>
+                    <p>Los datos a subir deben estar en formato <a href="https://geojson.org" target="_blank">GeoJSON</a>, 
+                    <a href="https://www.geopackage.org" target="_blank">GeoPackage</a>, 
+                    <a href="https://www.geopackage.org" target="_blank">GeoPackage</a>, 
+                    <a href="https://www.ogc.org/standards/kml" target="_blank">KML/KMZ</a> o
+                    <a href="https://enterprise.arcgis.com/es/portal/latest/use/shapefiles.htm" target="_blank">Shapefile</a> 
+                        (este último, al ser un formato multiarchivo, deberá estar empaquetado en un solo archivo .zip con todas las partes dentro, sin utilizar carpetas).</p>
+                    <p>El archivo de datos vectoriales debe contar con el sistema de coordenadas de referencia (CRS) <a href="https://epsg.io/4326" target="_blank">EPSG:4326</a>. 
+                        Y debe ser de geometría de tipo Polígono, ningún otro tipo de geometría está permitido.</p>
+                    </div>`,
+                showCancelButton: true,
+                cancelButtonText: 'Cancelar',
+                confirmButtonText: 'Continuar',
+                allowOutsideClick: false,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // accept: 'application/geojson,application/json,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/geopackage+vnd.sqlite3,application/zip,application/gpkg,application/kml,application/kmz',
+
+                    Swal.fire({
+                        showCancelButton: true,
+                        cancelButtonText: 'Cancelar',
+                        confirmButtonText: 'Subir archivo',
+                        allowOutsideClick: false,
+                        title: 'Subir Capa GeoJSON',
+                        html: 'Seleccione el archivo a subir.',
+                        input: 'file',
+                        inputAttributes: {
+                            name: "upload[]",
+                            id: "fileToUpload",
+                        },
+
+                        preConfirm: (file) => {
+                            if (file) {
+                                const reader = new FileReader;
+
+                                ///////
+                                reader.onloadend = (e) => {
+                                    console.log(e)
+                                    console.log(e.target)
+                                    console.log(e.target.result)
+                                    try {
+                                        const fileJSON = JSON.parse(<string>e.target.result)
+                                        if (fileJSON.type && fileJSON.type === 'FeatureCollection') {
+
+                                        } else {
+                                            Swal.fire({
+                                                icon: 'error',
+                                                text: 'El archivo seleccionado no es válido'
+                                            })
+                                        }
+                                    } catch (error) {
+                                        Swal.fire({
+                                            icon: 'error',
+                                            text: `Error: ${error}`
+                                        })
+                                    }
+                                }
+                                reader.onerror = (e) => {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        text: `$Error: {e}`,
+                                    })
+                                };
+                                reader.readAsBinaryString(file);
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    text: 'No se seleccionó ningún archivo'
+                                })
+                            }
+                        },
+                    })
+                }
+            })
+
+
+
+                setTimeout(() => {
+                    //this.helpMsg = 'Click sobre un predio para seleccionarlo';
+                    //this.aolInteraction = 'seleccionar_predio'
+                },200)
             }
 
             if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {

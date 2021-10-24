@@ -43,14 +43,14 @@
                 <br><b>Medición y selección</b>
             </button>
         </div>
-        <div class="{{ mapZoom < 18 ? 'item-menu-disabled' : 'item-menu'}}" *ngIf="municipioId > 0"
-             matTooltip="{{ mapZoom < 18 ? 'Necesita zoom >= 18 (actual: ' + mapZoom + ')' : 'Subir archivo de datos vectoriales correspondientes a la geometría del predio que se quiere consultar' }}">
+        <div class="{{ mapZoom < 12 ? 'item-menu-disabled' : 'item-menu'}}" *ngIf="municipioId > 0"
+             matTooltip="{{ mapZoom < 12 ? 'Necesita zoom >= 12 (actual: ' + mapZoom + ')' : 'Subir archivo de la geometría del predio a consultar' }}">
             <button mat-button class="margin"
                     style="padding: 0 6px;" color="primary"
-                    [disabled]="mapZoom < 18 && 1 == 2"
+                    [disabled]="mapZoom < 12 && 1 == 2"
                     (click)="panelHerramientasButtonSubirArchivo()">
                 <mat-icon style="color: rgba(0,0,0,0.28)">
-                    file_upload
+                    cloud_upload
                 </mat-icon>
                 <br><b>Subir archivo</b>
             </button>
