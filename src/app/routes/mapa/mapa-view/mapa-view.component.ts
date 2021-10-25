@@ -344,20 +344,20 @@ export class MapaViewComponent implements OnInit {
         }
         if (this.herramientaActiva === 'herramientas-seleccion') {
             this.aolInteraction = 'seleccionar_predio'
-            this.helpMsg = 'Click sobre un predio para seleccionarlo';
-            //this.helpMsg = ''
-            //this.helpTooltipElement.classList.add('hidden');
+            this.helpMsg = 'Click sobre un predio para seleccionarlo'
         }
         if (this.herramientaActiva === 'obtener_info') {
             this.aolInteraction = 'obtener_info'
-            //this.helpMsg = ''
-            //this.helpTooltipElement.classList.add('hidden');
         }
 
         if (this.herramientaActiva === 'analisis-comercial' && this.mapZoom < 15) {
             this.aolview.instance.animate({zoom: 15, duration: 500})
         }
-        if (this.herramientaActiva === 'herramientas-seleccion' && this.mapZoom < 18) {
+        if (this.herramientaActiva === 'herramientas-seleccion' && this.mapZoom < 18 &&
+            (this.aolInteraction === 'seleccionar_predio' || this.aolInteraction === 'dibujar_predio'
+                || this.aolInteraction === 'dibujar_predio' || this.aolInteraction === 'medir_distancia'
+                || this.aolInteraction === 'medir_area' || this.aolInteraction === 'obtener_info')
+        ) {
             this.aolview.instance.animate({zoom: 18, duration: 500})
         }
         if (this.herramientaActiva === 'obtener_info' && this.mapZoom < 18) {
@@ -366,7 +366,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     setNuevoPoligonoID(id): void {
-        this.nuevoPoligonoID = id
         this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
         this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', this.nuevoPoligonoID)
     }
@@ -522,6 +521,15 @@ export class MapaViewComponent implements OnInit {
         })
     }
 
+    alertaArchivoInvalido() {
+        Swal.fire({
+            icon: 'error',
+            text: 'El archivo seleccionado no es válido'
+        })
+        this.helpMsg = 'Seleccionar predio'
+        this.aolInteraction = 'seleccionar_predio'
+    }
+
     setMapaInteraccion(event) {
         console.log("setMapaInteraccion", event)
         this.aolmap.instance.removeInteraction(this.drawMedicion);
@@ -552,10 +560,9 @@ export class MapaViewComponent implements OnInit {
                 this.helpTooltipElement.classList.add('hidden');
 
 
-
                 Swal.fire({
-                icon: 'info',
-                html: `<div class="info-impacto">
+                    icon: 'info',
+                    html: `<div class="info-impacto">
                     <p>La función de subir permite subir archivos con datos en formato vectorial.</p>
                     <p>Los datos a subir deben estar en formato <a href="https://geojson.org" target="_blank">GeoJSON</a>, 
                     <a href="https://www.geopackage.org" target="_blank">GeoPackage</a>, 
@@ -566,77 +573,178 @@ export class MapaViewComponent implements OnInit {
                     <p>El archivo de datos vectoriales debe contar con el sistema de coordenadas de referencia (CRS) <a href="https://epsg.io/4326" target="_blank">EPSG:4326</a>. 
                         Y debe ser de geometría de tipo Polígono, ningún otro tipo de geometría está permitido.</p>
                     </div>`,
-                showCancelButton: true,
-                cancelButtonText: 'Cancelar',
-                confirmButtonText: 'Continuar',
-                allowOutsideClick: false,
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    // accept: 'application/geojson,application/json,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/geopackage+vnd.sqlite3,application/zip,application/gpkg,application/kml,application/kmz',
+                    showCancelButton: true,
+                    cancelButtonText: 'Cancelar',
+                    confirmButtonText: 'Continuar',
+                    allowOutsideClick: false,
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        //accept: 'application/geojson,application/json,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/geopackage+vnd.sqlite3,application/zip,application/gpkg,application/kml,application/kmz',
 
-                    Swal.fire({
-                        showCancelButton: true,
-                        cancelButtonText: 'Cancelar',
-                        confirmButtonText: 'Subir archivo',
-                        allowOutsideClick: false,
-                        title: 'Subir Capa GeoJSON',
-                        html: 'Seleccione el archivo a subir.',
-                        input: 'file',
-                        inputAttributes: {
-                            name: "upload[]",
-                            id: "fileToUpload",
-                        },
+                        Swal.fire({
+                            showCancelButton: true,
+                            cancelButtonText: 'Cancelar',
+                            confirmButtonText: 'Subir archivo',
+                            allowOutsideClick: false,
+                            title: 'Subir Capa GeoJSON',
+                            html: 'Seleccione el archivo a subir.',
+                            input: 'file',
+                            inputAttributes: {
+                                name: "upload[]",
+                                id: "fileToUpload",
+                            },
 
-                        preConfirm: (file) => {
-                            if (file) {
-                                const reader = new FileReader;
+                            preConfirm: (file) => {
+                                const vector_extensions = ['kml', 'kmz', 'zip', 'shz', 'json', 'geojson', 'gpkg']
+                                if (file) {
+                                    const reader = new FileReader;
 
-                                ///////
-                                reader.onloadend = (e) => {
-                                    console.log(e)
-                                    console.log(e.target)
-                                    console.log(e.target.result)
-                                    try {
-                                        const fileJSON = JSON.parse(<string>e.target.result)
-                                        if (fileJSON.type && fileJSON.type === 'FeatureCollection') {
+                                    ///////
+                                    reader.onloadend = (e) => {
+                                        console.log(e.target.result)
+                                        try {
+                                            const extension = file.name.split(".")[file.name.split(".").length - 1]
 
-                                        } else {
+                                            if (vector_extensions.includes(extension)) {
+                                                //console.log("extension valida", extension)
+
+                                                if (extension === 'geojson' || extension === 'json' || extension === 'kml' || extension === 'kmz') {
+
+                                                    const result = e.target.result
+
+                                                    //.log(typeof result)
+                                                    //console.log(result)
+
+                                                    if (extension === 'geojson' || extension === 'json') {
+                                                        let geojson = JSON.parse(JSON.parse(JSON.stringify(result)))
+                                                        if (geojson.type && geojson.type.toLowerCase() === 'featurecollection') {
+                                                            console.log("si", geojson.type)
+                                                            if (geojson.features && geojson.features.length > 0 && geojson.features[0]
+                                                                && geojson.features[0].geometry
+                                                                && geojson.features[0].geometry.type === 'Polygon') {
+                                                                const poligono = geojson.features[0].geometry.coordinates
+                                                                console.log("si hay un poligono", poligono)
+                                                                //this.selectedFeature = poligono
+
+
+                                                                this.actividaddSeleccionada = '';
+                                                                this.datosDinamicosActual = {};
+                                                                this.barraIOpen = false;
+                                                                this.pasoT = 1;
+
+                                                                this.datosPredio.area_construccion = 0;
+                                                                this.datosPredio.nivel_impacto = 0;
+
+                                                                this.datosPredio.area_predio = turf.area(turf.polygon(poligono));
+                                                                this.predioCoords = poligono[0];
+
+                                                                const poligono_turf = turf.polygon(poligono)
+                                                                const centroide = turf.centroid(poligono_turf)
+
+
+
+                                                                const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
+                                                                console.log("centroide32613", centroide32613)
+
+                                                                const wktstr = 'POLYGON (' +
+                                                                    poligono.map((ring) => {
+                                                                        return '(' + ring.map((p) => {
+                                                                            return p[0] + ' ' + p[1];
+                                                                        }).join(', ') + ')';
+                                                                    }).join(', ') + ')';
+
+
+                                                                this.getDatosEscuelas(wktstr)
+                                                                this.getDatosCentrosSalud(wktstr)
+                                                                this.getDatosEdificiosGobierno(wktstr)
+                                                                this.getDatosLocalidad(centroide32613)
+                                                                this.getDatosColonia(centroide32613)
+                                                                this.getDatosDenue(wktstr)
+                                                                this.getDatosEspacioPublico(wktstr)
+                                                                this.getDatosCuerposAgua(wktstr)
+                                                                this.getDomicilioGoogleMaps(centroide32613)
+                                                                this.getDatosConstruccion(wktstr)
+                                                                this.getNivelImpacto(wktstr)
+                                                                // this.getDatosZoniciacion(wktstr)
+
+                                                                //poner como dibujar
+
+                                                                //this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+                                                                //this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro_ficha,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+                                                                this.cargandoMunicipio = true;
+                                                                this.datosPredio.vectorial = poligono;
+                                                                this.barraIOpen = true
+
+                                                                this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+                                                                    response.data.forEach(element => {
+                                                                        this.datosDinamicosActual[element.name] = element;
+                                                                        if (element.requerido == 3) {
+                                                                            this.datosDinamicosActual[element.name].visible = false;
+                                                                        }
+                                                                    });
+                                                                    this.cargandoMunicipio = false;
+                                                                    this.camposDiamicosMunicipio = response.data;
+                                                                }, error => {
+                                                                    this.cargandoMunicipio = false;
+                                                                });
+
+
+                                                                setTimeout(() => {
+                                                                    this.aolview.instance.fit(
+                                                                        turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'})), {
+                                                                            duration: 500,
+                                                                            padding: [0, 0, 0, 300]
+                                                                        });
+                                                                }, 100);
+
+
+
+                                                            } else {
+                                                                this.alertaArchivoInvalido()
+                                                            }
+                                                        } else {
+                                                            this.alertaArchivoInvalido()
+                                                        }
+                                                    }
+
+                                                } else {
+
+                                                    ////// -> aqui debe continuar la subida del archivo para convertir en geojson
+
+                                                }
+
+                                            } else {
+                                                this.alertaArchivoInvalido()
+                                            }
+                                        } catch (error) {
                                             Swal.fire({
                                                 icon: 'error',
-                                                text: 'El archivo seleccionado no es válido'
+                                                text: `Error: ${error}`
                                             })
                                         }
-                                    } catch (error) {
+                                    }
+                                    reader.onerror = (e) => {
                                         Swal.fire({
                                             icon: 'error',
-                                            text: `Error: ${error}`
+                                            text: `$Error: {e}`,
                                         })
-                                    }
-                                }
-                                reader.onerror = (e) => {
+                                    };
+                                    reader.readAsBinaryString(file);
+                                } else {
                                     Swal.fire({
                                         icon: 'error',
-                                        text: `$Error: {e}`,
+                                        text: 'No se seleccionó ningún archivo'
                                     })
-                                };
-                                reader.readAsBinaryString(file);
-                            } else {
-                                Swal.fire({
-                                    icon: 'error',
-                                    text: 'No se seleccionó ningún archivo'
-                                })
-                            }
-                        },
-                    })
-                }
-            })
+                                }
+                            },
+                        })
+                    } else {
+                        this.helpMsg = 'Click sobre un predio para seleccionarlo';
+                        this.aolInteraction = 'seleccionar_predio'
+                    }
+                })
 
 
-
-                setTimeout(() => {
-                    //this.helpMsg = 'Click sobre un predio para seleccionarlo';
-                    //this.aolInteraction = 'seleccionar_predio'
-                },200)
             }
 
             if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
