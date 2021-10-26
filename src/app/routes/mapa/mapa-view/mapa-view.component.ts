@@ -27,6 +27,8 @@ import {RequisitosService} from "../../../services/administrador/requisitos/requ
 import {values} from "lodash";
 import Swal from "sweetalert2";
 
+import * as JSZip from 'JSZip'
+
 
 @Component({
     selector: 'app-mapa-view',
@@ -566,7 +568,6 @@ export class MapaViewComponent implements OnInit {
                     <p>La función de subir permite subir archivos con datos en formato vectorial.</p>
                     <p>Los datos a subir deben estar en formato <a href="https://geojson.org" target="_blank">GeoJSON</a>, 
                     <a href="https://www.geopackage.org" target="_blank">GeoPackage</a>, 
-                    <a href="https://www.geopackage.org" target="_blank">GeoPackage</a>, 
                     <a href="https://www.ogc.org/standards/kml" target="_blank">KML/KMZ</a> o
                     <a href="https://enterprise.arcgis.com/es/portal/latest/use/shapefiles.htm" target="_blank">Shapefile</a> 
                         (este último, al ser un formato multiarchivo, deberá estar empaquetado en un solo archivo .zip con todas las partes dentro, sin utilizar carpetas).</p>
@@ -601,7 +602,7 @@ export class MapaViewComponent implements OnInit {
 
                                     ///////
                                     reader.onloadend = (e) => {
-                                        console.log(e.target.result)
+                                        console.log("e.target.result", e.target.result)
                                         try {
                                             const extension = file.name.split(".")[file.name.split(".").length - 1]
 
@@ -611,9 +612,6 @@ export class MapaViewComponent implements OnInit {
                                                 if (extension === 'geojson' || extension === 'json' || extension === 'kml' || extension === 'kmz') {
 
                                                     const result = e.target.result
-
-                                                    //.log(typeof result)
-                                                    //console.log(result)
 
                                                     if (extension === 'geojson' || extension === 'json') {
                                                         let geojson = JSON.parse(JSON.parse(JSON.stringify(result)))
@@ -640,7 +638,6 @@ export class MapaViewComponent implements OnInit {
 
                                                                 const poligono_turf = turf.polygon(poligono)
                                                                 const centroide = turf.centroid(poligono_turf)
-
 
 
                                                                 const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
@@ -698,12 +695,50 @@ export class MapaViewComponent implements OnInit {
                                                                 }, 100);
 
 
-
                                                             } else {
                                                                 this.alertaArchivoInvalido()
                                                             }
                                                         } else {
                                                             this.alertaArchivoInvalido()
+                                                        }
+                                                    }
+
+                                                    if (extension === 'kml' || extension === 'kmz') {
+                                                        console.log("es K")
+                                                        let kml = result
+                                                        if (extension === 'kmz') {
+                                                            JSZip.loadAsync(result).then(zip => {
+
+                                                                if (zip.files) {
+                                                                    console.log("zip.files", zip.files)
+                                                                    //const files = Object.values(zip.files).filter(val => val.name.split(".")[al.name.split(".").length-1] 'kml'))
+                                                                    //const kml_ext = Object.keys(zip.files)[0].split(".")[Object.keys(zip.files)[0].length-1]
+                                                                    //console.log("zip.files", zip.files)
+                                                                    if (true) {
+
+
+
+                                                                        Object.keys(zip.files).forEach((filename, index) => {
+                                                                            console.log(index)
+
+                                                                            zip.files[filename].async('string').then(function (fileData) {
+                                                                                console.log("juju", fileData) // These are your file contents
+                                                                            })
+
+                                                                        })
+
+
+                                                                    } else {
+                                                                        this.alertaArchivoInvalido()
+                                                                    }
+
+
+
+
+                                                                } else {
+                                                                    this.alertaArchivoInvalido()
+                                                                }
+                                                            })
                                                         }
                                                     }
 
