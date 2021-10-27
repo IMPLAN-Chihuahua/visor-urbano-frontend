@@ -1,11 +1,4 @@
-<style>
-
-
-
-
-</style>
 <div id="users" class="page-layout simple fullwidth">
-
     <!-- HEADER -->
     <div class="header fuse-visor-50 p-24 h-120" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
@@ -18,16 +11,10 @@
             <div class="h2 mt-16">
                 <mat-icon class="secondary-text s-18">person</mat-icon> Histórico Licencias</div>
         </div>
-
-     
-
     </div>
     <!-- / HEADER -->
-
     <!-- CONTENT -->
-  
     <div class="content p-24" [@animate]="{value:'*', params:{delay:'300ms',scale:'.2'}}">
-
         <mtx-grid [showToolbar]="true"
             [showColumnMenuButton]="false"
             [toolbarTemplate]="toolbarTpl"
@@ -43,13 +30,6 @@
           pageSize="20">
     
 </mtx-grid>   
-
-
-
-
- 
-   
-
 <ng-template #toolbarTpl style="width:100%;
 height: 100%; 
  display: flex; 

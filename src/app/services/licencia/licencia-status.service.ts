@@ -1,0 +1,49 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { TokenService } from '@core/authentication/token.service';
+import { environment } from '@env/environment';
+@Injectable({
+  providedIn: 'root'
+})
+export class LicenciaStatusService {
+
+  constructor(private http: HttpClient, private _token: TokenService) { }
+  
+  updateStatus( data,id) {
+    const formData = new FormData();
+    formData.append('id',data.id ?? 0);
+    formData.append('status_licencia',data.status);
+    formData.append('motivo',data.motivo);
+
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/update-licencias-status/${id}`,formData,httpOptions);
+  }
+
+  copyTramite(folio,municipio_id){
+    const formData = new FormData(); 
+    formData.append('folio',folio ?? 0);
+    formData.append('municipio_id',municipio_id ?? 0);
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/copy-tramite`,formData,httpOptions);
+  }
+  getInfoLicencia(id): Observable<any[]> { 
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCampos/${id}`,httpOptions);
+    } 
+
+
+
+}

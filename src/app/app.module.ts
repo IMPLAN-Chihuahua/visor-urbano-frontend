@@ -90,6 +90,15 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard, RolesGuard],
         canActivateChild: [AuthGuard, RolesGuard],
     },
+    {
+        path: "refrendo/:folio",
+        loadChildren: () =>
+            import("./routes/refrendo/refrendo.module").then(
+                (m) => m.RefrendoModule
+            ),
+        canActivate: [AuthGuard, RolesGuard],
+        canActivateChild: [AuthGuard, RolesGuard],
+    },
     { 
         path: 'logs', 
         loadChildren: () => import('./routes/logs/log/log.module').then(m => m.LogModule),
@@ -101,6 +110,7 @@ const appRoutes: Routes = [
         path: "**",
         redirectTo: "inicio",
     },
+  
 ];
 
 @NgModule({

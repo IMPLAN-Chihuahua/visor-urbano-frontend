@@ -601,7 +601,9 @@ export class MapaViewComponent implements OnInit {
     municipioSelected(pan): void {
         this.limpiarMapa()
 
+
         this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
+           
             this.girosDisponibles = r;
         });
 
@@ -612,6 +614,7 @@ export class MapaViewComponent implements OnInit {
         this.pasoT = 1;
         this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
         this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
+           
             this.cargandoMunicipio = true;
             this.actividadesEconomicas = response;
             this.filteredActividades = response;
@@ -622,6 +625,7 @@ export class MapaViewComponent implements OnInit {
             response => {
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
+                    console.log(val);
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
                 if (pan) {

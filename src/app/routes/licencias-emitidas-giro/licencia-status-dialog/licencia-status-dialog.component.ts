@@ -1,0 +1,69 @@
+import { Component, Inject, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup ,Validators} from '@angular/forms';
+import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
+import {LicenciaStatusService} from '../../../services/licencia/licencia-status.service'
+import Swal from 'sweetalert2';
+@Component({
+  selector: 'app-licencia-status-dialog',
+  templateUrl: './licencia-status-dialog.component.html',
+  styleUrls: ['./licencia-status-dialog.component.scss']
+})
+export class LicenciaStatusDialogComponent implements OnInit {
+    errors = [];
+    btnCss = {
+        "background-color": "#70CE68",
+        color: "white",
+        "margin-right": "39px"
+    };
+    btnCssCancel = {
+        "background-color": "red",
+        color: "white",
+    };
+    
+ 
+  submitted = false;
+  constructor(private formBuilder: FormBuilder,
+              public dialog: MatDialog,
+              public matDialogRef: MatDialogRef<LicenciaStatusDialogComponent>,
+              private licenciaService:LicenciaStatusService,
+              @Inject(MAT_DIALOG_DATA) private _data: any) { }
+ 
+  checkoutForm: FormGroup;
+  ngOnInit(): void {
+    console.log(this._data);
+  this.checkoutForm = this.formBuilder.group({
+    status:'',
+    motivo:  [null,Validators.required]
+  }); 
+  }
+    get f() { return this.checkoutForm.controls; }
+    onSubmit() {
+      console.log(this.checkoutForm.value);
+
+        this.submitted = true;
+        
+        // stop here if form is invalid
+      if (this.checkoutForm.invalid) {
+         return;
+      }
+      this.licenciaService.updateStatus(this.checkoutForm.value,this._data.id).subscribe(
+          resp=>{   
+        Swal.fire({
+            title: '¡Éxito!',
+            text: 'Guardado Correctamente!',
+            icon: 'success',
+            confirmButtonText: 'Ok'
+        });
+        this.matDialogRef.close()
+      })     
+      
+  }
+  onReset() {
+        this.submitted = false;
+        this.checkoutForm.reset();
+  }
+  updateStatus(){
+  
+    this.matDialogRef.close()
+  }
+}

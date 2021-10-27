@@ -10,6 +10,15 @@ export class ResumenService {
 
   constructor(private http: HttpClient, private _token: TokenService) { }
 
+  
+  getInfoTramiteRefrendo(folio): Observable<any[]> { 
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`info-tramite/refrendo/${btoa(folio)}`,httpOptions);
+  }
   getInfoTramite(folio): Observable<any[]> { 
     const httpOptions = {
       headers: new HttpHeaders({
