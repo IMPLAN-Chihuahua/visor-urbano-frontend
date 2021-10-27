@@ -327,6 +327,33 @@ export class MapaViewComponent implements OnInit {
         })
     }
 
+    xml2json(xml) {
+        try {
+            let obj = {};
+            if (xml.children.length > 0) {
+                for (let i = 0; i < xml.children.length; i++) {
+                    let item = xml.children.item(i);
+                    let nodeName = item.nodeName;
+
+                    if (typeof (obj[nodeName]) == "undefined") {
+                        obj[nodeName] = this.xml2json(item);
+                    } else {
+                        if (typeof (obj[nodeName].push) == "undefined") {
+                            let old = obj[nodeName];
+                            obj[nodeName] = [];
+                            obj[nodeName].push(old);
+                        }
+                        obj[nodeName].push(this.xml2json(item));
+                    }
+                }
+            } else {
+                obj = xml.textContent;
+            }
+            return obj;
+        } catch (e) {
+            console.log(e.message);
+        }
+    }
 
     displayFn(municipio: Municipio): string {
         if (municipio) {
@@ -516,13 +543,6 @@ export class MapaViewComponent implements OnInit {
         return output;
     };
 
-    quitarOverlays() {
-        this.capaMediciones.getSource().clear()
-        this.aolmap.instance.getOverlays().getArray().slice(0).forEach(overlay => {
-            this.aolmap.instance.removeOverlay(overlay);
-        })
-    }
-
     alertaArchivoInvalido() {
         Swal.fire({
             icon: 'error',
@@ -530,6 +550,80 @@ export class MapaViewComponent implements OnInit {
         })
         this.helpMsg = 'Seleccionar predio'
         this.aolInteraction = 'seleccionar_predio'
+    }
+
+    seleccionarPoligonoArchivo(poligono) {
+
+        this.actividaddSeleccionada = '';
+        this.datosDinamicosActual = {};
+        this.barraIOpen = false;
+        this.pasoT = 1;
+
+        this.datosPredio.area_construccion = 0;
+        this.datosPredio.nivel_impacto = 0;
+
+        this.datosPredio.area_predio = turf.area(turf.polygon(poligono));
+        this.predioCoords = poligono[0];
+
+        const poligono_turf = turf.polygon(poligono)
+        const centroide = turf.centroid(poligono_turf)
+
+
+        const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
+        console.log("centroide32613", centroide32613)
+
+        const wktstr = 'POLYGON (' +
+            poligono.map((ring) => {
+                return '(' + ring.map((p) => {
+                    return p[0] + ' ' + p[1];
+                }).join(', ') + ')';
+            }).join(', ') + ')';
+
+
+        this.getDatosEscuelas(wktstr)
+        this.getDatosCentrosSalud(wktstr)
+        this.getDatosEdificiosGobierno(wktstr)
+        this.getDatosLocalidad(centroide32613)
+        this.getDatosColonia(centroide32613)
+        this.getDatosDenue(wktstr)
+        this.getDatosEspacioPublico(wktstr)
+        this.getDatosCuerposAgua(wktstr)
+        this.getDomicilioGoogleMaps(centroide32613)
+        this.getDatosConstruccion(wktstr)
+        this.getNivelImpacto(wktstr)
+        // this.getDatosZoniciacion(wktstr)
+
+        //poner como dibujar
+
+        //this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+        //this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro_ficha,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+        this.cargandoMunicipio = true;
+        this.datosPredio.vectorial = poligono;
+        this.barraIOpen = true
+
+        this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+            response.data.forEach(element => {
+                this.datosDinamicosActual[element.name] = element;
+                if (element.requerido == 3) {
+                    this.datosDinamicosActual[element.name].visible = false;
+                }
+            });
+            this.cargandoMunicipio = false;
+            this.camposDiamicosMunicipio = response.data;
+        }, error => {
+            this.cargandoMunicipio = false;
+        });
+
+
+        setTimeout(() => {
+            this.aolview.instance.fit(
+                turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'})), {
+                    duration: 500,
+                    padding: [0, 0, 0, 300]
+                });
+            this.aolInteraction = 'seleccionar_predio'
+            this.helpMsg = 'Click sobre algún predio para seleccionarlo'
+        }, 200);
     }
 
     setMapaInteraccion(event) {
@@ -597,20 +691,20 @@ export class MapaViewComponent implements OnInit {
 
                             preConfirm: (file) => {
                                 const vector_extensions = ['kml', 'kmz', 'zip', 'shz', 'json', 'geojson', 'gpkg']
+                                const vector_text_extensions = ['kml', 'kmz', 'json', 'geojson']
                                 if (file) {
                                     const reader = new FileReader;
 
                                     ///////
                                     reader.onloadend = (e) => {
-                                        console.log("e.target.result", e.target.result)
+                                        // console.log("e.target.result", e.target.result)
                                         try {
                                             const extension = file.name.split(".")[file.name.split(".").length - 1]
 
                                             if (vector_extensions.includes(extension)) {
                                                 //console.log("extension valida", extension)
 
-                                                if (extension === 'geojson' || extension === 'json' || extension === 'kml' || extension === 'kmz') {
-
+                                                if (vector_text_extensions.includes(extension)) {
                                                     const result = e.target.result
 
                                                     if (extension === 'geojson' || extension === 'json') {
@@ -622,79 +716,7 @@ export class MapaViewComponent implements OnInit {
                                                                 && geojson.features[0].geometry.type === 'Polygon') {
                                                                 const poligono = geojson.features[0].geometry.coordinates
                                                                 console.log("si hay un poligono", poligono)
-                                                                //this.selectedFeature = poligono
-
-
-                                                                this.actividaddSeleccionada = '';
-                                                                this.datosDinamicosActual = {};
-                                                                this.barraIOpen = false;
-                                                                this.pasoT = 1;
-
-                                                                this.datosPredio.area_construccion = 0;
-                                                                this.datosPredio.nivel_impacto = 0;
-
-                                                                this.datosPredio.area_predio = turf.area(turf.polygon(poligono));
-                                                                this.predioCoords = poligono[0];
-
-                                                                const poligono_turf = turf.polygon(poligono)
-                                                                const centroide = turf.centroid(poligono_turf)
-
-
-                                                                const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
-                                                                console.log("centroide32613", centroide32613)
-
-                                                                const wktstr = 'POLYGON (' +
-                                                                    poligono.map((ring) => {
-                                                                        return '(' + ring.map((p) => {
-                                                                            return p[0] + ' ' + p[1];
-                                                                        }).join(', ') + ')';
-                                                                    }).join(', ') + ')';
-
-
-                                                                this.getDatosEscuelas(wktstr)
-                                                                this.getDatosCentrosSalud(wktstr)
-                                                                this.getDatosEdificiosGobierno(wktstr)
-                                                                this.getDatosLocalidad(centroide32613)
-                                                                this.getDatosColonia(centroide32613)
-                                                                this.getDatosDenue(wktstr)
-                                                                this.getDatosEspacioPublico(wktstr)
-                                                                this.getDatosCuerposAgua(wktstr)
-                                                                this.getDomicilioGoogleMaps(centroide32613)
-                                                                this.getDatosConstruccion(wktstr)
-                                                                this.getNivelImpacto(wktstr)
-                                                                // this.getDatosZoniciacion(wktstr)
-
-                                                                //poner como dibujar
-
-                                                                //this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
-                                                                //this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro_ficha,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
-                                                                this.cargandoMunicipio = true;
-                                                                this.datosPredio.vectorial = poligono;
-                                                                this.barraIOpen = true
-
-                                                                this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
-                                                                    response.data.forEach(element => {
-                                                                        this.datosDinamicosActual[element.name] = element;
-                                                                        if (element.requerido == 3) {
-                                                                            this.datosDinamicosActual[element.name].visible = false;
-                                                                        }
-                                                                    });
-                                                                    this.cargandoMunicipio = false;
-                                                                    this.camposDiamicosMunicipio = response.data;
-                                                                }, error => {
-                                                                    this.cargandoMunicipio = false;
-                                                                });
-
-
-                                                                setTimeout(() => {
-                                                                    this.aolview.instance.fit(
-                                                                        turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'})), {
-                                                                            duration: 500,
-                                                                            padding: [0, 0, 0, 300]
-                                                                        });
-                                                                }, 100);
-
-
+                                                                this.seleccionarPoligonoArchivo(poligono)
                                                             } else {
                                                                 this.alertaArchivoInvalido()
                                                             }
@@ -705,46 +727,57 @@ export class MapaViewComponent implements OnInit {
 
                                                     if (extension === 'kml' || extension === 'kmz') {
                                                         console.log("es K")
-                                                        let kml = result
+                                                        let kml
                                                         if (extension === 'kmz') {
                                                             JSZip.loadAsync(result).then(zip => {
-
                                                                 if (zip.files) {
-                                                                    console.log("zip.files", zip.files)
-                                                                    //const files = Object.values(zip.files).filter(val => val.name.split(".")[al.name.split(".").length-1] 'kml'))
-                                                                    //const kml_ext = Object.keys(zip.files)[0].split(".")[Object.keys(zip.files)[0].length-1]
-                                                                    //console.log("zip.files", zip.files)
-                                                                    if (true) {
-
-
-
-                                                                        Object.keys(zip.files).forEach((filename, index) => {
-                                                                            console.log(index)
-
+                                                                    Object.keys(zip.files).forEach((filename, index) => {
+                                                                        console.log("filename", filename)
+                                                                        if (filename.split(".")[filename.split(".").length - 1] === 'kml') {
                                                                             zip.files[filename].async('string').then(function (fileData) {
-                                                                                console.log("juju", fileData) // These are your file contents
+                                                                                kml = fileData
+                                                                                //console.log("juju XML kml", fileData) // These are your file contents
                                                                             })
-
-                                                                        })
-
-
-                                                                    } else {
-                                                                        this.alertaArchivoInvalido()
-                                                                    }
-
-
-
-
+                                                                        }
+                                                                    })
                                                                 } else {
+                                                                    console.log("no hay archivos")
                                                                     this.alertaArchivoInvalido()
                                                                 }
                                                             })
+                                                        } else {
+                                                            kml = result
                                                         }
+                                                        setTimeout(() => {
+                                                            if (kml) {
+                                                                let parser = new DOMParser();
+                                                                const xmlDoc = parser.parseFromString(kml, "text/xml");
+                                                                // @ts-ignore
+                                                                let kmljson = this.xml2json(xmlDoc)
+                                                                // @ts-ignore
+                                                                if (kmljson.kml.Document.Folder.Placemark.Polygon && kmljson.kml.Document.Folder.Placemark.Polygon.outerBoundaryIs.LinearRing.coordinates) {
+                                                                    // @ts-ignore
+                                                                    let geoms = kmljson.kml.Document.Folder.Placemark.Polygon.outerBoundaryIs.LinearRing.coordinates.split(" ")
+                                                                    let geom = []
+                                                                    geoms.forEach(c => {
+                                                                        const a = c.split(",")
+                                                                        const b = [parseFloat(a[0]), parseFloat(a[1])]
+                                                                        geom.push(b)
+                                                                    })
+                                                                    geom = [geom]
+                                                                    this.seleccionarPoligonoArchivo(geom)
+                                                                } else {
+                                                                    this.alertaArchivoInvalido()
+                                                                }
+                                                            } else {
+                                                                this.alertaArchivoInvalido()
+                                                            }
+                                                        }, 700)
                                                     }
-
                                                 } else {
 
                                                     ////// -> aqui debe continuar la subida del archivo para convertir en geojson
+                                                    console.log("subir archivo")
 
                                                 }
 
@@ -778,8 +811,6 @@ export class MapaViewComponent implements OnInit {
                         this.aolInteraction = 'seleccionar_predio'
                     }
                 })
-
-
             }
 
             if (this.aolInteraction === 'medir_distancia' || this.aolInteraction === 'medir_area') {
@@ -818,7 +849,6 @@ export class MapaViewComponent implements OnInit {
 
                 let listener;
                 this.drawMedicion.on('drawstart', (e) => {
-                    // set sketch
                     this.sketch = e.feature;
                     this.measureTooltip.setPosition(e.coordinate);
 

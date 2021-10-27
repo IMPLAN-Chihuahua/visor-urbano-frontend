@@ -46,6 +46,17 @@ export class MapaService {
         );
     }
 
+    getCoordenadasPredioArchivo(data: any): any {
+        return this.httpClient.post<any>(
+            `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/subir-vectores-predio/`,
+            data,
+            {
+            }
+        );
+    }
+
+
+
     getWFSFeature(url: string): any {
         const headers = new HttpHeaders();
         headers.append("Access-Control-Allow-Origin", "*");
