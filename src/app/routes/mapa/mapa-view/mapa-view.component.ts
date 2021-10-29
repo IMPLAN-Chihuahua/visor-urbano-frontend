@@ -121,6 +121,7 @@ export class MapaViewComponent implements OnInit {
     filteredActividades: Observable<any[]>;
     panelHerramientas = false;
     herramientaActiva: string = 'capas'
+    nuevoPoligonoArchivoID: 0
     actividadesEconomicas: any;
     actividaddSeleccionada: any;
     camposDiamicosMunicipio: any;
@@ -552,83 +553,107 @@ export class MapaViewComponent implements OnInit {
         this.aolInteraction = 'seleccionar_predio'
     }
 
+    guardarPoligonoArchivo(poligono): Observable<any> {
+        const data = {
+            giro: null,
+            folio: 'ficha',
+            geom: {"type": "Polygon", "coordinates": poligono},
+            area: turf.area(turf.polygon(poligono))
+        }
+        console.log("data", data)
+        return this.apivujService.guardarRegistroTramite(data)
+    }
+
     seleccionarPoligonoArchivo(poligono) {
 
-        this.actividaddSeleccionada = '';
-        this.datosDinamicosActual = {};
-        this.barraIOpen = false;
-        this.pasoT = 1;
+        console.log("seleccionarPoligonoArchivo")
 
-        this.datosPredio.area_construccion = 0;
-        this.datosPredio.nivel_impacto = 0;
+        this.guardarPoligonoArchivo(poligono).subscribe(response => {
+            console.log("ID", response.id)
 
-        this.datosPredio.area_predio = turf.area(turf.polygon(poligono));
-        this.predioCoords = poligono[0];
+            this.actividaddSeleccionada = '';
+            this.datosDinamicosActual = {};
+            this.barraIOpen = false;
+            this.pasoT = 1;
 
-        const poligono_turf = turf.polygon(poligono)
-        const centroide = turf.centroid(poligono_turf)
+            this.datosPredio.area_construccion = 0;
+            this.datosPredio.nivel_impacto = 0;
+
+            this.datosPredio.area_predio = turf.area(turf.polygon(poligono));
+            this.predioCoords = poligono[0];
+
+            const poligono_turf = turf.polygon(poligono)
+            const centroide = turf.centroid(poligono_turf)
 
 
-        const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
-        console.log("centroide32613", centroide32613)
+            const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
+            console.log("centroide32613", centroide32613)
+            console.log("datosPredio", this.datosPredio)
 
-        const wktstr = 'POLYGON (' +
-            poligono.map((ring) => {
-                return '(' + ring.map((p) => {
-                    return p[0] + ' ' + p[1];
+            const wktstr = 'POLYGON (' +
+                poligono.map((ring) => {
+                    return '(' + ring.map((p) => {
+                        return p[0] + ' ' + p[1];
+                    }).join(', ') + ')';
                 }).join(', ') + ')';
-            }).join(', ') + ')';
 
 
-        this.getDatosEscuelas(wktstr)
-        this.getDatosCentrosSalud(wktstr)
-        this.getDatosEdificiosGobierno(wktstr)
-        this.getDatosLocalidad(centroide32613)
-        this.getDatosColonia(centroide32613)
-        this.getDatosDenue(wktstr)
-        this.getDatosEspacioPublico(wktstr)
-        this.getDatosCuerposAgua(wktstr)
-        this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
-        this.getDatosConstruccion(wktstr)
-        this.getNivelImpacto(wktstr)
-        // this.getDatosZoniciacion(wktstr)
-
-        //poner como dibujar
-
-        //this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
-        //this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro_ficha,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
-        this.cargandoMunicipio = true;
-        this.datosPredio.vectorial = poligono;
-        this.barraIOpen = true
-
-        this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
-            response.data.forEach(element => {
-                this.datosDinamicosActual[element.name] = element;
-                if (element.requerido == 3) {
-                    this.datosDinamicosActual[element.name].visible = false;
-                }
-            });
-            this.cargandoMunicipio = false;
-            this.camposDiamicosMunicipio = response.data;
-        }, error => {
-            this.cargandoMunicipio = false;
-        });
+            this.getDatosEscuelas(wktstr)
+            this.getDatosCentrosSalud(wktstr)
+            this.getDatosEdificiosGobierno(wktstr)
+            this.getDatosLocalidad(centroide32613)
+            this.getDatosColonia(centroide32613)
+            this.getDatosDenue(wktstr)
+            this.getDatosEspacioPublico(wktstr)
+            this.getDatosCuerposAgua(wktstr)
+            this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
+            this.getDatosConstruccion(wktstr)
+            this.getNivelImpacto(wktstr)
+            // this.getDatosZoniciacion(wktstr)
 
 
-        setTimeout(() => {
-            this.aolview.instance.fit(
-                turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'})), {
-                    duration: 500,
-                    padding: [0, 0, 0, 300]
+            //poner como dibujar
+
+            const bbox = turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'}))
+
+            console.log("bbox", bbox)
+
+            this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+            this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+
+            this.cargandoMunicipio = true;
+            this.datosPredio.vectorial = poligono;
+            this.barraIOpen = true
+
+            this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+                response.data.forEach(element => {
+                    this.datosDinamicosActual[element.name] = element;
+                    if (element.requerido == 3) {
+                        this.datosDinamicosActual[element.name].visible = false;
+                    }
                 });
-            this.aolInteraction = 'seleccionar_predio'
-            this.helpMsg = 'Click sobre algún predio para seleccionarlo'
-        }, 200);
+                this.cargandoMunicipio = false;
+                this.camposDiamicosMunicipio = response.data;
+            }, error => {
+                this.cargandoMunicipio = false;
+            });
+
+
+            setTimeout(() => {
+                this.aolview.instance.fit(
+                    turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'})), {
+                        duration: 500,
+                        padding: [0, 0, 0, 300]
+                    });
+                this.aolInteraction = 'seleccionar_predio'
+                this.helpMsg = 'Click sobre algún predio para seleccionarlo'
+            }, 200)
+        })
     }
 
     setMapaInteraccion(event) {
         console.log("setMapaInteraccion", event)
-        this.aolmap.instance.removeInteraction(this.drawMedicion);
+        this.aolmap.instance.removeInteraction(this.drawMedicion)
         if (event === 'limpiar_mapa') {
             this.limpiarMapa(event)
         } else {
@@ -652,9 +677,7 @@ export class MapaViewComponent implements OnInit {
             if (this.aolInteraction === 'subir_archivo') {
                 this.helpMsg = 'subir archivo'
                 console.log("Subir Archivo")
-
                 this.helpTooltipElement.classList.add('hidden');
-
 
                 Swal.fire({
                     icon: 'info',
@@ -787,7 +810,7 @@ export class MapaViewComponent implements OnInit {
                                         } catch (error) {
                                             Swal.fire({
                                                 icon: 'error',
-                                                text: `Error: ${error}`
+                                                text: `Error: "q" ${error}`
                                             })
                                         }
                                     }
