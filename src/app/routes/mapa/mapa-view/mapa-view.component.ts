@@ -588,7 +588,7 @@ export class MapaViewComponent implements OnInit {
         this.getDatosDenue(wktstr)
         this.getDatosEspacioPublico(wktstr)
         this.getDatosCuerposAgua(wktstr)
-        this.getDomicilioGoogleMaps(centroide32613)
+        this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
         this.getDatosConstruccion(wktstr)
         this.getNivelImpacto(wktstr)
         // this.getDatosZoniciacion(wktstr)
