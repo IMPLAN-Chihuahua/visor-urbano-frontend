@@ -9,11 +9,16 @@ export class CapasComponent implements OnChanges {
     @Input() capasMunicipio: any;
     @Input() herramientaActiva: string;
     @Input() mapaInteraccion: string;
+    @Input() predioCoords: any;
     @Input() sourceMediciones: any;
+    @Input() sourcePredio: any;
+    @Input() sourceDibujoPredio: any;
+    @Input() WMSInfo: any;
     @Output() capasMunicipioChange = new EventEmitter();
     //@Output() limpiarMediciones = new EventEmitter();
     @Output() dibujoAnalisisComercial: EventEmitter<string> = new EventEmitter<string>()
-    @Output() mapaInteraccionSeleccionado: EventEmitter<string> = new EventEmitter<string>()
+    @Output() mapaInteraccionSeleccionada: EventEmitter<string> = new EventEmitter<string>()
+    @Output() limpiarMapa: EventEmitter<string> = new EventEmitter<string>()
     capaOpacidad: number = undefined;
 
     constructor() {
@@ -30,8 +35,15 @@ export class CapasComponent implements OnChanges {
     }
 
     updateMapaInteraccion(value): void {
-        this.mapaInteraccionSeleccionado.emit(value)
-        //this.limpiarMediciones.emit(true)
+        console.log("update")
+        this.mapaInteraccionSeleccionada.emit(value)
+    }
+
+    setLimpiarMapa() {
+        console.log("WMSInfo",  this.WMSInfo)
+        console.log("sourcePredio",  this.sourcePredio)
+        this.mapaInteraccionSeleccionada.emit('limpiarMapa')
+        this.limpiarMapa.emit(this.mapaInteraccion)
     }
 
     dibujarAnalisis(value) {

@@ -21,6 +21,7 @@ export class SidebarComponent implements OnInit {
     @Output() newTramite = new EventEmitter<boolean>();
     @Output() panelHerramientasStatus = new EventEmitter<boolean>();
     @Output() herramientaActivaSeleccionada = new EventEmitter<string>();
+    @Output() mapaInteraccionSeleccionada: EventEmitter<string> = new EventEmitter<string>()
     barraI = false;
 
     constructor() {
@@ -46,9 +47,20 @@ export class SidebarComponent implements OnInit {
     }
 
     panelHerramientasButton(value): void {
-        // this.panelHerramientasIsOpen = !this.panelHerramientasIsOpen
-        //this.panelHerramientasIsOpen = true
         this.panelHerramientasStatus.emit(true);
         this.herramientaActivaSeleccionada.emit(value);
     }
+
+    panelHerramientasButtonSubirArchivo(): void {
+        this.panelHerramientasStatus.emit(true);
+        this.herramientaActivaSeleccionada.emit('herramientas-seleccion')
+        this.mapaInteraccionSeleccionada.emit('subir_archivo')
+    }
+
+    panelHerramientasButtonIdentifica(): void {
+        this.panelHerramientasStatus.emit(true);
+        this.herramientaActivaSeleccionada.emit('herramientas-seleccion')
+        this.mapaInteraccionSeleccionada.emit('obtener_info')
+    }
+
 }
