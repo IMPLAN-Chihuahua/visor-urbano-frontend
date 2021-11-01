@@ -554,6 +554,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     guardarPoligonoArchivo(poligono): Observable<any> {
+        console.log("poligono", poligono)
         const data = {
             giro: null,
             folio: 'ficha',
@@ -773,20 +774,58 @@ export class MapaViewComponent implements OnInit {
                                                         }
                                                         setTimeout(() => {
                                                             if (kml) {
+                                                                let geom = []
                                                                 let parser = new DOMParser();
                                                                 const xmlDoc = parser.parseFromString(kml, "text/xml");
                                                                 // @ts-ignore
                                                                 let kmljson = this.xml2json(xmlDoc)
+                                                                console.log("kmljson", kmljson)
                                                                 // @ts-ignore
-                                                                if (kmljson.kml.Document.Folder.Placemark.Polygon && kmljson.kml.Document.Folder.Placemark.Polygon.outerBoundaryIs.LinearRing.coordinates) {
+                                                                if (kmljson.kml
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document.Folder
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document.Folder.Placemark
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document.Folder.Placemark.Polygon
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document.Folder.Placemark.Polygon.outerBoundaryIs.LinearRing.coordinates) {
                                                                     // @ts-ignore
                                                                     let geoms = kmljson.kml.Document.Folder.Placemark.Polygon.outerBoundaryIs.LinearRing.coordinates.split(" ")
-                                                                    let geom = []
+
                                                                     geoms.forEach(c => {
                                                                         const a = c.split(",")
-                                                                        const b = [parseFloat(a[0]), parseFloat(a[1])]
-                                                                        geom.push(b)
+                                                                        if (!Number.isNaN(parseFloat(a[0])) && !Number.isNaN(parseFloat(a[1]))) {
+                                                                            const b = [parseFloat(a[0]), parseFloat(a[1])]
+                                                                            geom.push(b)
+                                                                        }
                                                                     })
+
+                                                                    geom = [geom]
+                                                                    this.seleccionarPoligonoArchivo(geom)
+                                                                    // @ts-ignore
+                                                                } else if (kmljson.kml
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document.Placemark
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document.Placemark.Polygon
+                                                                    // @ts-ignore
+                                                                    && kmljson.kml.Document.Placemark.Polygon.outerBoundaryIs.LinearRing.coordinates) {
+                                                                    // @ts-ignore
+                                                                    let geoms = kmljson.kml.Document.Placemark.Polygon.outerBoundaryIs.LinearRing.coordinates.replace("\t", '').replace("\n", '').split(" ")
+
+                                                                    geoms.forEach(c => {
+                                                                        const a = c.split(",")
+                                                                        if (!Number.isNaN(parseFloat(a[0])) && !Number.isNaN(parseFloat(a[1]))) {
+                                                                            const b = [parseFloat(a[0]), parseFloat(a[1])]
+                                                                            geom.push(b)
+                                                                        }
+                                                                    })
+                                                                    console.log("geom", geom)
                                                                     geom = [geom]
                                                                     this.seleccionarPoligonoArchivo(geom)
                                                                 } else {
