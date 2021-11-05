@@ -123,7 +123,8 @@ export class InfoComponent implements OnInit {
             giro,
             folio: folio,
             geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
-            area: turf.area(turf.polygon([this.predioCoords]))
+            area: turf.area(turf.polygon([this.predioCoords])),
+            municipio: this.municipio.id
         }
         // area: turf.area(turf.polygon([this.predioCoords]))
         return this.apivujService.guardarRegistroTramite(data)

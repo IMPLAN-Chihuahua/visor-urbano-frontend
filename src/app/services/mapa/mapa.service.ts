@@ -12,32 +12,24 @@ import { map } from "rxjs/operators";
 export class MapaService {
     constructor(private httpClient: HttpClient) {}
 
-    // tslint:disable-next-line:typedef
-    getMapasBase() {
-        return this.httpClient.get<MapaBase[]>(
-            `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/mapas-base/`
-        );
-    }
-
-    // tslint:disable-next-line:typedef
-    getMunicipios() {
+    getMunicipios(): any {
         return this.httpClient.get<Municipio[]>(
             `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/municipios/`
         );
     }
 
-    getGeomMunicipio(value: number): any {
+    getGeomMunicipio(id: number): any {
         return this.httpClient.get(
-            `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/municipios-geom/${value}/`
-        );
+            `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/municipios-geom/${id}/`
+        )
     }
 
-    getImpactoMunicipio(municipio: number): any {
-        const headers = new HttpHeaders();
-        headers.append("Access-Control-Allow-Origin", "*");
+    getImpactoMunicipio(municipio_id: number): any {
+        const headers = new HttpHeaders()
+        headers.append("Access-Control-Allow-Origin", "*")
         return this.httpClient.get(
-            `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=municipio_id=${municipio}`
-        );
+            `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=municipio_id=${municipio_id}`
+        )
     }
 
     getCapasMunicipio(value: number): any {
@@ -78,8 +70,9 @@ export class MapaService {
             let d = {
                 properties: { 
                     folio: data.folio, 
-                    // giro: data.giro,
-                    area : data.area 
+                    giro: data.giro,
+                    area : data.area,
+                    municipio: data.municipio_id
                 },
             };
             return this.httpClient.patch<any>(

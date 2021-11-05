@@ -396,8 +396,9 @@ export class MapaViewComponent implements OnInit {
     }
 
     setNuevoPoligonoID(id): void {
-        this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', this.nuevoPoligonoID)
-        this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', this.nuevoPoligonoID)
+        console.log("setNuevoPoligonoID", id)
+        this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', id)
+        this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', id)
     }
 
     private _filterGiro(value: any) {
@@ -622,6 +623,8 @@ export class MapaViewComponent implements OnInit {
             this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
 
+            console.log("url_minimapa", this.datosPredio.url_minimapa)
+            console.log("url_uso", this.datosPredio.url_uso)
             this.cargandoMunicipio = true;
             this.datosPredio.vectorial = poligono;
             this.barraIOpen = true
@@ -1140,37 +1143,39 @@ export class MapaViewComponent implements OnInit {
                                             duration: 500,
                                             padding: [0, 0, 0, 300]
                                         });
-                                }, 100);
-                                this.getDatosEscuelas(wktstr)
-                                this.getDatosCentrosSalud(wktstr)
-                                this.getDatosEdificiosGobierno(wktstr)
-                                this.getDatosLocalidad(clickCoord32613)
-                                this.getDatosColonia(clickCoord32613)
-                                this.getDatosDenue(wktstr)
-                                this.getDatosEspacioPublico(wktstr)
-                                this.getDatosCuerposAgua(wktstr)
-                                this.getDomicilioGoogleMaps(clickCoord4326)
-                                this.getDatosConstruccion(wktstr)
-                                this.getNivelImpacto(wktstr)
-                                // this.getDatosZoniciacion(wktstr)
-                                this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
-                                this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro_ficha,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
-                                this.cargandoMunicipio = true;
-                                this.datosPredio.vectorial = response.features[0];
-                                this.barraIOpen = true
 
-                                this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
-                                    response.data.forEach(element => {
-                                        this.datosDinamicosActual[element.name] = element;
-                                        if (element.requerido == 3) {
-                                            this.datosDinamicosActual[element.name].visible = false;
-                                        }
+                                    this.getDatosEscuelas(wktstr)
+                                    this.getDatosCentrosSalud(wktstr)
+                                    this.getDatosEdificiosGobierno(wktstr)
+                                    this.getDatosLocalidad(clickCoord32613)
+                                    this.getDatosColonia(clickCoord32613)
+                                    this.getDatosDenue(wktstr)
+                                    this.getDatosEspacioPublico(wktstr)
+                                    this.getDatosCuerposAgua(wktstr)
+                                    this.getDomicilioGoogleMaps(clickCoord4326)
+                                    this.getDatosConstruccion(wktstr)
+                                    this.getNivelImpacto(wktstr)
+                                    // this.getDatosZoniciacion(wktstr)
+
+                                    this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+                                    this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro_ficha,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+                                    this.cargandoMunicipio = true;
+                                    this.datosPredio.vectorial = response.features[0];
+                                    this.barraIOpen = true
+
+                                    this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+                                        response.data.forEach(element => {
+                                            this.datosDinamicosActual[element.name] = element;
+                                            if (element.requerido == 3) {
+                                                this.datosDinamicosActual[element.name].visible = false;
+                                            }
+                                        });
+                                        this.cargandoMunicipio = false;
+                                        this.camposDiamicosMunicipio = response.data;
+                                    }, error => {
+                                        this.cargandoMunicipio = false;
                                     });
-                                    this.cargandoMunicipio = false;
-                                    this.camposDiamicosMunicipio = response.data;
-                                }, error => {
-                                    this.cargandoMunicipio = false;
-                                });
+                                }, 100);
                             } else {
                                 this.limpiarMapa('seleccionar_predio')
                                 //this.aolInteraction = 'seleccionar_predio'
@@ -1515,9 +1520,9 @@ export class MapaViewComponent implements OnInit {
                 duration: 500,
                 padding: [0, 0, 0, 300]
             });
+            console.log("Aqui")
             this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
-            //this.aolInteraction = 'seleccionar_predio'; // para terminar de dibujar, dejar de hacer interactivo
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
         }, 500);
