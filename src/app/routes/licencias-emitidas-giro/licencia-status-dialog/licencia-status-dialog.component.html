@@ -7,8 +7,7 @@
             </button>
         </mat-toolbar-row>
     </mat-toolbar>
-    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
-       
+    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>      
         <form [formGroup]="checkoutForm" class="formulario"  (ngSubmit)="onSubmit()" >
             <div class="vu">
               <mat-form-field appearance="fill">
@@ -16,17 +15,21 @@
                 <select matNativeControl required formControlName="status"  >
                   <option value="Cancelada">Cancelada</option>
                   <option value="Suspendida">Suspendida</option>
+                  <option value="Vigente">Vigente</option>
+                  <option value="Baja">Baja</option>
                   <option value="Sancion">Sanción</option>
                   <option value="Adeudo">Adeudo</option>
                   <option value="Renovar">Renovar</option>
                 </select>
               </mat-form-field>
-             
             </div>
             <mat-form-field class="example-full-width" appearance="fill">
                 <mat-label>Motivo</mat-label>
                 <textarea matInput formControlName="motivo"></textarea>
               </mat-form-field>
+
+              <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="InputChange($event)" accept=".csv"/>
+              <button mat-flat-button color="primary" (click)="csvInput.click()">Subir Archivo </button>
                      
               <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
                 <button  mat-button  type="submit" class="save-button"  [ngStyle]="btnCss">
@@ -35,9 +38,7 @@
                 <button  mat-button class="cancel-button" (click)="updateStatus()" aria-label="SAVE" [ngStyle]="btnCssCancel">
                     Cancelar
                 </button>
-        
             </div>
         </form>
     </div>
 </div>
-

@@ -13,13 +13,10 @@ import { HistoricoDialogComponent } from "app/routes/historico/historico-dialog/
 import { HistoricoLicenciaDialogComponent } from "app/routes/historico/historico-licencia-dialog/historico-licencia-dialog.component";
 import { LicenciaStatusDialogComponent } from "app/routes/licencias-emitidas-giro/licencia-status-dialog/licencia-status-dialog.component";
 import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";
-
-
 @Component({
   templateUrl: "./licencias-emitidas-list.component.html",
   styleUrls: ["./licencias-emitidas-list.component.scss"],
 })
-
 export class LicenciasEmitidasListComponent implements OnInit {
   columns: MtxGridColumn[] = [];
   columns2: MtxGridColumn[] = [];
@@ -32,7 +29,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   @ViewChild("statusTpl", { static: true }) statusTpl: TemplateRef<any>;
   @ViewChild("statusTplPago", { static: true }) statusTplPago: TemplateRef<any>;
   @ViewChild("statusBaja", { static: true }) statusBaja: TemplateRef<any>;
-  @ViewChild('statusTplHistorico', { static: true }) statusTplHistorico: TemplateRef<any>;
+  @ViewChild('statusTplHis', { static: true }) statusTplHis: TemplateRef<any>;
 
   //Variables Licencias Visor Urbano
   updateUser = false;
@@ -91,7 +88,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
       { header: "Dirección", field: "calle" },
       { header: "tipo Licencia", field: "tipo_licencia" },
       { header: "Status Licencia", field: "status_licencia" },
-      { header: "Código Giro", field: "codigo_scian" },
       {
         header: "Fecha de emisión",
         field: "fecha_emision",
@@ -115,7 +111,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
     ];
     this.columns2 = [
       {
-
         field: "numero_lic",
         showExpand: true,
         formatter: (data) => {
@@ -124,7 +119,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
         }
       },
       {
-
         field: "folio",
       },
       { field: "actividad_comercial" },
@@ -193,19 +187,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
         field: 'superficie_giro'
       },
       {
-        header: 'Acciones',
-        field: 'acciones',
-        type: 'button',
-        buttons: [
-          {
-            type: 'icon', tooltip: 'Editar', color: 'primary', text: 'Editar', icon: 'create',
-            click: (data) => this.edtiHistorial(data)
-          },
-          {
-            type: 'icon', tooltip: 'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete',
-            click: (data) => this.delHistorico(data)
-          }
-        ],
+        header: "Acciones",
+        field: "municipio",
+        cellTemplate: this.statusTplHis,
       }
     ];
     this.getDataHistorico();
@@ -331,15 +315,19 @@ export class LicenciasEmitidasListComponent implements OnInit {
 
     }
   }
-
   redireccionar(folio) {
 
   }
   refrendar(folio, municipio_id, row) {
+    console.log(row);
     this.prepRefendo(folio, municipio_id);
     folio = this.id_tramite_refrendo;
   }
+  refrendarHis(id, municipio_id, row) {
+    console.log(row.id);
+    this.prepRefendoHis(row.id, row.municipio_id);
 
+  }
   async UpdateStatusLicencia(row) {
     this.dialogRef = this._matDialog.open(LicenciaStatusDialogComponent, {
       data: {
@@ -398,10 +386,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
   btoaf(f) {
     return btoa(f);
   }
-
-
-  //Acciones Historico licencias
-
   editarCapa(data) {
     console.log(data);
     this.dialogRef = this._matDialog.open(HistoricoDialogComponent, {
@@ -487,5 +471,16 @@ export class LicenciasEmitidasListComponent implements OnInit {
       }
     );
   }
+  prepRefendoHis(id, municipio_id) {
+    this._LicenciaSevice.copyTramiteHis(id, municipio_id).subscribe(
+      (res: any) => {
+        var id = res.data;
+        console.log(id)
+      //  this.router.navigate(['/refrendo/' + btoa(id)]);
+      },
+      error => {
 
+      }
+    );
+  }
 }

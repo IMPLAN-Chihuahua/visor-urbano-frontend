@@ -91,7 +91,7 @@ const appRoutes: Routes = [
         canActivateChild: [AuthGuard, RolesGuard],
     },
     {
-        path: "refrendo/:folio",
+        path: "refrendo",
         loadChildren: () =>
             import("./routes/refrendo/refrendo.module").then(
                 (m) => m.RefrendoModule

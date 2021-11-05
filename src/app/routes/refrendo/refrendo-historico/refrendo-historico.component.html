@@ -1,0 +1,431 @@
+<div id="tramite" class="page-layout simple fullwidth">
+    <!-- HEADER -->
+    <div class="header fuse-visor-50 p-24 h-120" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
+        fxLayoutAlign.gt-xs="space-between center">
+        <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
+            <div fxLayout="row" fxLayoutAlign="start center">
+                <span class="secondary-text">Refrendo</span>
+            </div>
+            <div class="h2 mt-16">
+                Refrendo</div>
+        </div>
+    </div>
+    <div class="content p-24">
+    
+    <mat-expansion-panel [expanded]="isExpanded1" >
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                <img class="ico" src="assets/images/icons/ico_predio.svg">
+                <h3>Información del Solicitante</h3>
+            </mat-panel-title>
+            <mat-panel-description>
+            </mat-panel-description>
+            <span class="material-icons estilos" *ngIf="!step1_completed"
+                matTooltip="Formulario incompleto">info</span>
+            <span class="material-icons estilos2" *ngIf="step1_completed"
+                matTooltip="Formulario completo">check_circle</span>
+        </mat-expansion-panel-header>
+        <div class="pt-40 h-100-p">
+            <div fxLayout="row" fxLayoutAlign="space-between">
+                <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
+                    <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
+                        <ng-container>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Nombre del Solicitante</mat-label>
+                                    <input matInput formControlName="nombre">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>CURP</mat-label>
+                                    <input matInput formControlName="curp">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Telefono</mat-label>
+                                    <input matInput formControlName="telefono">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Apellido Paterno</mat-label>
+                                    <input matInput formControlName="apellido_p">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>RFC</mat-label>
+                                    <input matInput formControlName="rfc">
+                                </mat-form-field>
+                            </div>
+                          
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Domicilio</mat-label>
+                                    <input matInput formControlName="domicilio">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Apellido Materno</mat-label>
+                                    <input matInput formControlName="apellido_m">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Correo</mat-label>
+                                    <input matInput formControlName="apellido_p">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Colonia</mat-label>
+                                    <input matInput formControlName="colonia">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Codigo Postal</mat-label>
+                                    <input matInput formControlName="cp">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>No. Exterior y/o letra</mat-label>
+                                    <input matInput formControlName="num_ext">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>No. interior y/o letra</mat-label>
+                                    <input matInput formControlName="num_int">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        </ng-container>   
+                    </div>
+                    <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
+        
+                </form>
+            </div>
+        </div>                                 
+    </mat-expansion-panel>  
+    <mat-expansion-panel [expanded]="isExpanded2" > 
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                <img class="ico" src="assets/images/icons/ico_predio.svg">
+                <h3>Información del Propietario</h3>
+            </mat-panel-title>
+            <mat-panel-description>
+            </mat-panel-description>
+            <span class="material-icons estilos" *ngIf="!step1_completed"
+                matTooltip="Formulario incompleto">info</span>
+            <span class="material-icons estilos2" *ngIf="step1_completed"
+                matTooltip="Formulario completo">check_circle</span>
+        </mat-expansion-panel-header>
+        <div class="pt-40 h-100-p">
+            <div fxLayout="row" fxLayoutAlign="space-between">
+                <form [formGroup]="filterForm_step2" class="filter-form w-100-p" (ngSubmit)="Submit(2,$event)">
+                    <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
+                        <ng-container>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Nombre del Propetario</mat-label>
+                                    <input matInput formControlName="nombre_propietario">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>CURP</mat-label>
+                                    <input matInput formControlName="curp_propietario">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Telefono</mat-label>
+                                    <input matInput formControlName="telefono_propietario">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Apellido Paterno</mat-label>
+                                    <input matInput formControlName="apellido_p_propietario">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>RFC</mat-label>
+                                    <input matInput formControlName="rfc_propietario">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Apellido Materno</mat-label>
+                                    <input matInput formControlName="apellido_m_propietario">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Domicilio</mat-label>
+                                    <input matInput formControlName="domicilio_propietario">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Correo</mat-label>
+                                    <input matInput formControlName="correo_propietario">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Colonia</mat-label>
+                                    <input matInput formControlName="colonia_propietario">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Codigo Postal</mat-label>
+                                    <input matInput formControlName="cp_propietario">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>No. Exterior y/o letra</mat-label>
+                                    <input matInput formControlName="num_ext_propietario">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>No. interior y/o letra</mat-label>
+                                    <input matInput formControlName="num_int_propietario">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        </ng-container>   
+                    </div>
+                    <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
+        
+                </form>
+            </div>
+        </div>   
+    </mat-expansion-panel>  
+    <mat-expansion-panel [expanded]="isExpanded3" >
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                <img class="ico" src="assets/images/icons/ico-predio.svg">
+                <h3> Información del Predio</h3>      
+            </mat-panel-title>
+            <mat-panel-description>
+            </mat-panel-description>
+            <span class="material-icons estilos" *ngIf="!step1_completed"
+                matTooltip="Formulario incompleto">info</span>
+            <span class="material-icons estilos2" *ngIf="step1_completed"
+                matTooltip="Formulario completo">check_circle</span>
+        </mat-expansion-panel-header>
+        <div class="pt-40 h-100-p">
+            <div fxLayout="row" fxLayoutAlign="space-between">
+                <form [formGroup]="filterForm_step3" class="filter-form w-100-p" (ngSubmit)="Submit(3,$event)">
+                    <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
+                        <ng-container>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Calle Oficial del predio</mat-label>
+                                    <input matInput formControlName="calle_predio">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Colonia</mat-label>
+                                    <input matInput formControlName="colonia_predio">
+                                </mat-form-field>
+                            </div>
+                          
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Numero Exterior y/o letra</mat-label>
+                                    <input matInput formControlName="num_ext_predio">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Codigo Postal</mat-label>
+                                    <input matInput formControlName="cp_predio">
+                                </mat-form-field>
+                            </div>
+                           
+                        </div>
+                        <div fxFlex="30" fxFlex.sm="45"
+                            fxFlex.xs="100">
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Num Interio y/o letras</mat-label>
+                                    <input matInput formControlName="num_int_predio">
+                                </mat-form-field>
+                            </div>
+                        </div>
+                        </ng-container>   
+                    </div>
+                    <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
+        
+                </form>
+            </div>
+        </div>   
+    </mat-expansion-panel>  
+    <mat-expansion-panel [expanded]="isExpanded4" >
+        <mat-expansion-panel-header>
+            <mat-panel-title>
+                <img class="ico" src="assets/images/icons/ico-establecimiento.svg">
+                <h3>Información del establecimiento</h3>
+            </mat-panel-title>
+            <mat-panel-description>
+            </mat-panel-description>
+            <span class="material-icons estilos" *ngIf="!step1_completed"
+                matTooltip="Formulario incompleto">info</span>
+            <span class="material-icons estilos2" *ngIf="step1_completed"
+                matTooltip="Formulario completo">check_circle</span>
+        </mat-expansion-panel-header>
+        <div class="pt-40 h-100-p">
+            <div fxLayout="row" fxLayoutAlign="space-between">
+                <form [formGroup]="filterForm_step4" class="filter-form w-100-p" (ngSubmit)="Submit(4,$event)">
+                    <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
+                        <ng-container>
+                            <div class="vu">
+                                <mat-form-field appearance="fill">
+                                    <mat-label>Tipo inmueble</mat-label>
+                                    <select matNativeControl required formControlName="tipo_inmueble">
+                                        <option [value]="'edificio'">
+                                           Edificio
+                                        </option>
+                                    </select>
+                                </mat-form-field>
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Inversion Estimada</mat-label>
+                                    <input matInput formControlName="inversion">
+                                </mat-form-field>
+                               
+                               
+                            </div>
+                            <div  class="vu">
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Nombre del Negocio</mat-label>
+                                    <input matInput formControlName="nombre_negocio">
+                                </mat-form-field>
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Numero de empleados</mat-label>
+                                    <input matInput formControlName="numero_empleado">
+                                </mat-form-field>
+                            </div>
+                            <div  class="vu">
+                               
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Numero de Cajones</mat-label>
+                                    <input matInput formControlName="numero_cajones">
+                                </mat-form-field>
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Descripcion de actividad a realizar</mat-label>
+                                    <input matInput formControlName="desc_act">
+                                </mat-form-field>
+                            </div>
+                           
+                            
+                        </ng-container>
+                    </div>
+                    <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
+        
+                </form> 
+            </div>           
+        </div>
+    </mat-expansion-panel>   
+    <mat-card id="" style="margin-top: 1%;" >
+        <div class="container">
+            <div class="informacion" fxLayout="row">
+                <!-- <img class="icon" src="assets/icons/visor/ico_help.svg" /> -->
+                <div class="font-size-40 m-12">
+                    <mat-icon [inline]="true" color="green">files</mat-icon>
+                </div>
+                <h3> Agregar Archivos Adicionales</h3>
+            </div>
+            <div style="margin-left: 5%;">
+                <mat-form-field class="example-full-width" style="margin-right: 5%;" appearance="fill">
+                    <mat-label>Descripcion de Archivos</mat-label>
+                    <input matInput [(ngModel)]="description">
+                </mat-form-field>
+                <button mat-raised-button [disabled]="!description" (click)="fileInput.click()">Agregar
+                    Archivo</button>
+                <input style="display: none" #attachments type="file" (change)="onFileChanged($event)" #fileInput
+                    multiple="true">
+                <div *ngFor="let selected of listOfFiles;let index = index">
+                    <mat-grid-list cols="3" class="grid-mat">
+                        <mat-grid-tile class="grid-title">
+                            <mat-list-item>{{selected.description}}</mat-list-item>
+                        </mat-grid-tile>
+                        <mat-grid-tile class="grid-title">
+                            <mat-list-item>{{selected.name}}</mat-list-item>
+                        </mat-grid-tile>
+                        <mat-grid-tile class="grid-title"> <button mat-icon-button
+                                (click)="removeSelectedFile(index)">
+                                <mat-icon>delete</mat-icon>
+                            </button></mat-grid-tile>
+                        <mat-divider></mat-divider>
+                    </mat-grid-list>
+                </div>
+
+            </div>
+            
+            <div class="botones" fxLayout="row" >
+             
+                <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
+                      <div fxLayout="row" fxLayoutAlign="space-between center">
+                        <button mat-raised-button [disabled]="!desValida" class="button-visor-confirm" (click)="uploadFiles()" fxFlex="30">
+                            Guardar Archivos
+                        </button>   
+                    </div> 
+                </div>
+            </div>
+        </div>
+    </mat-card>
+
+
+</div>
+</div>    

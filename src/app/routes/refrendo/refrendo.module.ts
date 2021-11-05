@@ -16,15 +16,20 @@ import { EmitirRefrendoComponent } from './emitir-refrendo/emitir-refrendo.compo
 import { MatTableModule } from '@angular/material/table';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { DialogMapaComponent } from './dialog-mapa/dialog-mapa.component';
+import { RefrendoHistoricoComponent } from './refrendo-historico/refrendo-historico.component';
 const routes = [
   {
-      path: "",
+      path: ":folio",
       component: RefrendoComponent,
   },
+  {
+    path     : 'historico-refrendo/:folio',
+    component: RefrendoHistoricoComponent
+  },  
 ];
 
 @NgModule({
-  declarations: [RefrendoComponent, EmitirRefrendoComponent, DialogMapaComponent],
+  declarations: [RefrendoComponent, EmitirRefrendoComponent, DialogMapaComponent, RefrendoHistoricoComponent],
   imports: [
     CommonModule,
     FuseSharedModule,    

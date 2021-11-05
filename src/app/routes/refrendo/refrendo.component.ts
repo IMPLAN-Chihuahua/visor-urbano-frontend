@@ -83,6 +83,7 @@ export class RefrendoComponent implements OnInit {
   camposLabel4 = [];
   mensaje = '';
   role = 0;
+  numero_licencia= 0;
   resolucionRevisores = [];
   dialogRef;  aprobado_director = 0;
   public modelRequsito: RevisionM = new RevisionM();
@@ -192,42 +193,6 @@ export class RefrendoComponent implements OnInit {
     formData.append("file", file);
     formData.append("folio", folio);
 
-    // this._campoDinamico.upload(formData, argument).pipe(
-    //   map(event => {
-
-    //     switch (event.type) {
-    //       case HttpEventType.Sent:
-    //         break;
-    //       case HttpEventType.ResponseHeader:
-    //         break;
-    //       case HttpEventType.UploadProgress:
-    //         this.progress = Math.round(event.loaded * 1000 / event.total);
-    //         this.mostrarbar = argument;
-    //         break;
-    //       case HttpEventType.Response:
-
-    //         setTimeout(() => {
-    //           this.progress = 0;
-    //           this.mostrarbar = null;
-    //         }, 1500);
-    //     }
-    //   }),
-    //   catchError((error: HttpErrorResponse) => {
-    //     var Error = error.error.error;
-    //     Swal.fire({
-    //       title: 'Error!',
-    //       text: Error,
-    //       icon: 'error',
-    //       confirmButtonText: 'Ok'
-    //     });
-
-    //     file.inProgress = false;
-    //     return of(`${argument} upload failed.`);
-    //   })).subscribe((event: any) => {
-    //     if (typeof (event) === 'object') {
-
-    //     }
-    //   });
 }
   imageCropped(image: any, keyName) {
     this.croppedImage[keyName] = image.base64;
@@ -533,7 +498,8 @@ export class RefrendoComponent implements OnInit {
         disableClose:true,
         data: {
             action: 'new',
-            data: atob(this.folio)
+            data: atob(this.folio),
+            num_licencia :this.numero_licencia
         }
     });
     this.dialogRef.afterClosed()
@@ -545,6 +511,7 @@ export class RefrendoComponent implements OnInit {
    
     this._resumenService.getInfoTramiteRefrendo(atob(this.folio)).subscribe(
       (r: any) => {
+        this.numero_licencia = r.data['lic_v'];
         this.calle   = r.data['info'].calle;
         this.colonia = r.data['info'].colonia;
         if (r.data['info'].tipo_persona == 'Física' && r.data['info'].caracter_solicitante == 'Propietario') {
@@ -606,7 +573,7 @@ export class RefrendoComponent implements OnInit {
     return new Promise((resolve) => {
  
       var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-      console.log(folio);
+
       this._revision
         .getDataRevisionRefrendo (folio)
         .toPromise()
@@ -669,7 +636,7 @@ uploadFiles(){
   console.log(atob(this.folio));
   this._revision.uploadFile(formData, 1).subscribe(r => { 
     Swal.fire({
-      title: 'Resolución guardada',
+      title: 'Archivos guardados Correctamente',
       icon: 'success',
       confirmButtonText: 'Continuar'
     }).then(e=>{

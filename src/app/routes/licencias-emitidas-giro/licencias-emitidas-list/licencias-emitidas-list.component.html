@@ -34,7 +34,7 @@
                 <mat-tab label="Historico Licencias">
                     <mtx-grid [showToolbar]="true" [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl"
                         [data]="listHistorico" noResultText="Sin datos" [columns]="columnsHistorico"
-                        [length]="totalHistorico" [loading]="isLoadingHistorico" [pageOnFront]="false"
+                        [length]="totalHistorico" [loading]="isLoadingHistorico" [expansionTemplate]="expansionTpl" [pageOnFront]="false"
                         (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
                     </mtx-grid>
                 </mat-tab>
@@ -59,7 +59,7 @@
                   <div class="mat-cell">{{user.codigo_scian}}</div>
                   <div class="mat-cell">{{date(user.fecha_emision)}}</div>
                   <div class="mat-cell">{{user.anio_licencia}}</div>
-                  <div class="mat-cell">
+                  <div class="mat-cell" >
                        <section class="example-section">
                     <mat-slide-toggle color="primary" [checked]="user.status_pago==1"
                         [disabled]="user.status_pago==1" (click)="seguro($event,user)">
@@ -72,7 +72,8 @@
                     </mat-slide-toggle>
                 </section>
                </div>
-                  <div class="mat-cell">  <a mat-icon-button color="accent" target="_blank"
+                  <div class="mat-cell" style="margin-left: 100px;"> 
+                       <a mat-icon-button color="accent" target="_blank"
                     href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(2)}}"
                     matTooltip="Ver licencia">
                     <mat-icon>picture_as_pdf</mat-icon>
@@ -193,6 +194,7 @@
         </div>
     </div>
 </ng-template>
+
 <ng-template #statusTplPago let-row let-index="index" let-col="colDef">
     <section class="example-section">
         <mat-slide-toggle color="primary" [checked]="row.status_pago==1" [disabled]="row.status_pago==1"
@@ -273,4 +275,49 @@
             </button> -->
         </div>
     </form>
+</ng-template>
+
+
+<ng-template #statusTplHis let-row let-index="index" let-col="colDef">
+    <a mat-icon-button color="accent" target="_blank"
+        href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(1)}}"
+        matTooltip="Ver licencia">
+        <mat-icon>picture_as_pdf</mat-icon>
+    </a>
+    <button mat-icon-button color="warn" (click)="bajaLicencia(row)" matTooltip="Dar de baja"
+        *ngIf="row.status_baja==0">
+        <mat-icon><img src="assets/icons/visor/content_paste_off.svg" alt="" srcset=""></mat-icon>
+    </button>
+    <!-- <button mat-icon-button  (click)="subirPdfEscaneado(row)"   matTooltip="Subir pdf escaneado" > -->
+    <button mat-icon-button (click)="subirPdfEscaneado(row)" *ngIf="!row.pdf_escaneado && row.status_baja==0"
+        matTooltip="Subir pdf escaneado">
+        <mat-icon><img src="assets/images/icons/ico_upload.svg" alt="" srcset=""></mat-icon>
+    </button>
+    <div>
+        <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="more">
+            <mat-icon>more_vert</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu">
+            <button mat-menu-item (click)="UpdateStatusLicencia(row)">
+                <mat-icon>updated</mat-icon>
+                Cambiar Status
+            </button>
+            <button mat-menu-item (click)="refrendarHis(btoaf(row.folio),row.id_municipio,row)">
+                <mat-icon>home</mat-icon>
+                Refrendar
+            </button>
+            <button mat-menu-item color="primary" routerLink="/tramites/detalle/{{btoaf(row.folio)}}"
+                matTooltip="Ver detalle">
+                <mat-icon>visibility</mat-icon>
+                Ver Detalle
+            </button>
+
+            <button mat-menu-item (click)="editarLicencia(btoaf(row.folio),row.id_municipio,row)">
+                <mat-icon>delete</mat-icon>
+                <span>Editar Licencia</span>
+            </button>
+           
+        </mat-menu>
+    </div>
+
 </ng-template>

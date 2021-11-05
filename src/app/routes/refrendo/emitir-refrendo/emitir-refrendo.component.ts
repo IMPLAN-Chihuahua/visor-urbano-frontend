@@ -19,6 +19,7 @@ export class EmitirRefrendoComponent implements OnInit {
   public emitirForm: FormGroup;
   public action: string;
   public row;
+  public lic_v;
   public type: number = 1;
   public licencia;
   public dialogTitle: string;
@@ -44,7 +45,8 @@ export class EmitirRefrendoComponent implements OnInit {
   ) {
     this.action = _data.action;
     this.row = _data.data;
-    console.log(this.row);
+    this.lic_v = _data.num_licencia;
+    console.log(this.lic_v);
     this.type = _data.type_lic ?? 1;
     //Type == 1 Emitir en listado admin
     //Type == 2 Emitir en resumen
@@ -58,6 +60,7 @@ export class EmitirRefrendoComponent implements OnInit {
       superficie: ['', Validators.required],
       hora_a: ['', Validators.required],
       hora_c: ['', Validators.required],
+      folio: [this.lic_v ],
     });
 
     this.getInfoRefrendo();
@@ -103,6 +106,7 @@ export class EmitirRefrendoComponent implements OnInit {
   generate(){
     Swal.showLoading();
     console.log( this.row);
+  
       this._emitir.generarRefrendo(this.row, this.generarForm.value).subscribe((r: any) => {
         this.error = '';
         Swal.close();
@@ -130,12 +134,14 @@ export class EmitirRefrendoComponent implements OnInit {
       this.error = 'Adjuntar licencia';
     }
     const formData = new FormData();
+    console.log(this.row);
+  
     formData.append("licencia", this.licencia);
     formData.append("folio", this.row.folio);
+  
     Swal.showLoading();
     this._emitir.emitir(this.row.folio, formData).subscribe((r: any) => {
       this.error = '';
-
       Swal.close();
       Swal.fire({
         title: '¡Éxito!',
@@ -143,11 +149,9 @@ export class EmitirRefrendoComponent implements OnInit {
         icon: 'success',
         confirmButtonText: 'Ok'
       });
-      console.log(r);
-      this.matDialogRef.close({ status: true });
 
-      console.log(r);
-    }, e => {
+      this.matDialogRef.close({ status: true });
+      }, e => {
       Swal.close();
       Swal.fire({
         title: 'Algo a ocurrido!',
@@ -155,8 +159,7 @@ export class EmitirRefrendoComponent implements OnInit {
         icon: 'error',
         confirmButtonText: 'Ok'
       });
-      // this.error = e.error.error;
-      // console.error(e.error.error);
+ 
     });
 
   }

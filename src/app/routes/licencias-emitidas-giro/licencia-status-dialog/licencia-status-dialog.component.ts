@@ -19,8 +19,6 @@ export class LicenciaStatusDialogComponent implements OnInit {
         "background-color": "red",
         color: "white",
     };
-    
- 
   submitted = false;
   constructor(private formBuilder: FormBuilder,
               public dialog: MatDialog,
@@ -29,25 +27,29 @@ export class LicenciaStatusDialogComponent implements OnInit {
               @Inject(MAT_DIALOG_DATA) private _data: any) { }
  
   checkoutForm: FormGroup;
+  fileStatus:any = null;
   ngOnInit(): void {
     console.log(this._data);
-  this.checkoutForm = this.formBuilder.group({
-    status:'',
-    motivo:  [null,Validators.required]
-  }); 
+    this.checkoutForm = this.formBuilder.group({
+      status:'',
+      motivo:  [null,Validators.required],
+      file: ''
+    }); 
+  }
+
+  InputChange(e){
+    this.fileStatus = e.target.files;
   }
     get f() { return this.checkoutForm.controls; }
     onSubmit() {
       console.log(this.checkoutForm.value);
-
-        this.submitted = true;
-        
-        // stop here if form is invalid
+      this.submitted = true;  
       if (this.checkoutForm.invalid) {
          return;
       }
       this.licenciaService.updateStatus(this.checkoutForm.value,this._data.id).subscribe(
-          resp=>{   
+          resp=>{  
+             
         Swal.fire({
             title: '¡Éxito!',
             text: 'Guardado Correctamente!',
@@ -55,15 +57,13 @@ export class LicenciaStatusDialogComponent implements OnInit {
             confirmButtonText: 'Ok'
         });
         this.matDialogRef.close()
-      })     
-      
+      })           
   }
   onReset() {
         this.submitted = false;
         this.checkoutForm.reset();
   }
-  updateStatus(){
-  
+  updateStatus(){ 
     this.matDialogRef.close()
   }
 }
