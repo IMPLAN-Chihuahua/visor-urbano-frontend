@@ -7,6 +7,7 @@ import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 import { RevisionService } from 'app/routes/tramites/revision/services/revision.service';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { ResumenService } from 'app/services/tramite/resumen.service';
+import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";
 import Swal from 'sweetalert2';
 
 @Component({
@@ -31,7 +32,7 @@ export class RefrendoHistoricoComponent implements OnInit {
   isExpanded3 = false;
   submitted = false;
   formCompleted = false;
-  id = 1;
+  id = null;
   step_actual = null;
   isExpanded4 = false;
   filterForm: FormGroup;
@@ -42,19 +43,20 @@ export class RefrendoHistoricoComponent implements OnInit {
   camposLabel2 = [];
   camposLabel3 = [];
   camposLabel4 = [];
-  
+
   fileList: File[] = [];
   descriptiones: any[] = [];
   listOfFiles: any[] = [];
-  desValida :boolean = true;
+  desValida: boolean = true;
 
   filesForm: FormGroup;
   description: string;
   folio = '';
+  datos_form: any;
 
   @ViewChild('img') imagen;
   @ViewChild('attachments') attachment: any;
-  constructor(  private fb: FormBuilder,
+  constructor(private fb: FormBuilder,
     private fb4: FormBuilder,
     private _campoDinamico: CamposTramiteServiceService,
     private cd: ChangeDetectorRef,
@@ -66,113 +68,153 @@ export class RefrendoHistoricoComponent implements OnInit {
     private _matDialog: MatDialog,
     public dialog: MatDialog,
     private _revision: RevisionService,
-    private fbDinamic: FormBuilder) {
+    private fbDinamic: FormBuilder,
+    private _LicenciaSevice: LicenciaStatusService) {
       this.filesForm = this.fbDinamic.group({
         name: '',
-        quantities: this.fb.array([]) ,
-    });
-   this.filterForm_step2 = this.fb.group({
-          test: [null],
-          nombre_propietario:[null],
-          apellido_m_propietario:[null],
-          apellido_p_propietario:[null],
-          domicilio_propietario:[null],
-          curp_propietario:[null],
-          rfc_propietario:[null],
-          correo_propietario:[null],
-          telefono_propietario:[null],
-          colonia_propietario:[null],
-          num_ext_propietario:[null],
-          num_int_propietario:[null],
-          cp_propietario:[null],
-    });
-    this.filterForm_step3 = this.fb.group({
-      calle_predio:[null],
-      colonia_predio:[null],
-      num_int_predio:[null],
-      num_ext_predio:[null],
-      cp_predio:[null],
-    
-      
-    });
-    this.filterForm_step4 = this.fb4.group({
-      tipo_inmueble: [null],
-      nombre_negocio: [null],
-      inversion: [null],
-      numero_empleado: [null],
-      numero_cajones: [null],
-      desc_act: [null]
-    });
-      this.filterForm = this.fb.group({
-        test: [null],
-        nombre:[null],
-        apellido_m:[null],
-        apellido_p:[null],
-        domicilio:[null],
-        curp:[null],
-        rfc:[null],
-        correo:[null],
-        telefono:[null],
-        colonia:[null],
-        num_ext:[null],
-        num_int:[null],
-        cp:[null]
+        quantities: this.fb.array([]),
       });
-    }
+      this.filterForm_step2 = this.fb.group({
+        nombre_propietario: [null],
+        apellido_m_propietario: [null],
+        apellido_p_propietario: [null],
+        domicilio_propietario: [null],
+        curp_propietario: [null],
+        rfc_propietario: [null],
+        correo_propietario: [null],
+        telefono_propietario: [null],
+        colonia_propietario: [null],
+        num_ext_propietario: [null],
+        num_int_propietario: [null],
+        cp_propietario: [null],
+        id: [null],
+      });
+      this.filterForm_step3 = this.fb.group({
+        calle_predio: [null],
+        colonia_predio: [null],
+        num_int_predio: [null],
+        num_ext_predio: [null],
+        cp_predio: [null],
   
-
-     uploadFiles(){
-      const formData = new FormData();
-      console.log(this.fileList);
-      for (var i = 0; i < this.fileList.length; i++) { 
-        formData.append("file[]", this.fileList[i]);
-        formData.append("description[]", this.descriptiones[i]);
-      }
-      console.log(atob(this.folio));
-      this._revision.uploadFile(formData, 1).subscribe(r => { 
-        Swal.fire({
-          title: 'Resolución guardada',
-          icon: 'success',
-          confirmButtonText: 'Continuar'
-        }).then(e=>{
-        
-        })
-      },e=>{
-        Swal.fire({
-          title: '¡Algo a ocurrido!',
-          text:'Intentar más tarde o contactar al soporte',
-          icon: 'error',
-          confirmButtonText: 'Continuar'
-        })
+  
       });
-      console.log(formData);
-    
-    }
+      this.filterForm_step4 = this.fb4.group({
+        tipo_inmueble: [null],
+        nombre_negocio: [null],
+        inversion: [null],
+        numero_empleado: [null],
+        numero_cajones: [null],
+        desc_act: [null]
+      });
+      this.filterForm = this.fb.group({
+        nombre: [null],
+        apellido_m: [null],
+        apellido_p: [null],
+        domicilio: [null],
+        curp: [null],
+        rfc: [null],
+        correo: [null],
+        telefono: [null],
+        colonia: [null],
+        num_ext: [null],
+        num_int: [null],
+        cp: [null],
 
-  ngOnInit(): void {
+      });
+     
   }
 
+  uploadFiles() {
+    const formData = new FormData();
+    console.log(this.fileList);
+    for (var i = 0; i < this.fileList.length; i++) {
+      formData.append("file[]", this.fileList[i]);
+      formData.append("description[]", this.descriptiones[i]);
+    }
+    console.log(atob(this.folio));
+    this._revision.uploadFile(formData, 1).subscribe(r => {
+      Swal.fire({
+        title: 'Resolución guardada',
+        icon: 'success',
+        confirmButtonText: 'Continuar'
+      }).then(e => {
+
+      })
+    }, e => {
+      Swal.fire({
+        title: '¡Algo a ocurrido!',
+        text: 'Intentar más tarde o contactar al soporte',
+        icon: 'error',
+        confirmButtonText: 'Continuar'
+      })
+    });
+  
+  }
+
+  ngOnInit(): void {
+    this._LicenciaSevice.copyTramiteHis(6).subscribe(
+      (res: any) => {
+        this.datos_form = res.data[0];
+        this.filterForm.patchValue({
+            nombre: null,
+            apellido_m: null,
+            apellido_p:null,
+            domicilio: null,
+            curp: null,
+            rfc: null,
+            correo: null,
+            telefono:null,
+            colonia:this.datos_form.calle, 
+            num_ext: this.datos_form.numero_ext,
+            num_int: this.datos_form.numero_int,
+            cp:null,
+       });
+        this.filterForm_step2.patchValue({
+          nombre_propietario: this.datos_form.nombre_titular,
+          curp_propietario:  this.datos_form.curp,
+          apellido_m_propietario: this.datos_form.apellido_m,
+          apellido_p_propietario: this.datos_form.apellido_p,
+          domicilio_propietario: this.datos_form.calle_titular,
+          rfc_propietario: this.datos_form.rfc,
+          correo_propietario: this.datos_form.email,
+          telefono_propietario: this.datos_form.telefono,
+          colonia_propietario: this.datos_form.colonia_titular,
+          num_ext_propietario: this.datos_form.numero_ext_titular,
+          num_int_propietario: this.datos_form.numero_int_titular,
+          id: this.id
+          
+          /* ... */
+       });
+      },
+      error => {
+      }
+    );
+    console.log( this.datos_form);
+
+  }
+
+
   onFileChanged(event: any) {
-    if(this.description != ''){
+    if (this.description != '') {
       this.desValida = true;
-        for (var i = 0; i <= event.target.files.length - 1; i++) {
-            var selectedFile = event.target.files[i];
-            this.fileList.push(selectedFile);
-            this.descriptiones.push(this.description);
-            this.listOfFiles.push({'name':selectedFile.name,'description':this.description})
-        }
-    }else{
+      for (var i = 0; i <= event.target.files.length - 1; i++) {
+        var selectedFile = event.target.files[i];
+        this.fileList.push(selectedFile);
+        this.descriptiones.push(this.description);
+        this.listOfFiles.push({ 'name': selectedFile.name, 'description': this.description })
+      }
+    } else {
       this.desValida = false;
     }
-   
+
     this.description = '';
     this.attachment.nativeElement.value = '';
   }
   removeSelectedFile(index) {
-   // Delete the item from fileNames list
-   this.listOfFiles.splice(index, 1);
-   // delete file from FileList
-   this.fileList.splice(index, 1);
+    // Delete the item from fileNames list
+    this.listOfFiles.splice(index, 1);
+    // delete file from FileList
+    this.fileList.splice(index, 1);
   }
 
   getFormData(object) {
@@ -241,10 +283,12 @@ export class RefrendoHistoricoComponent implements OnInit {
       this.step_actual = 1;
     }
     if (step == 2) {
+      this.filterForm_step2.patchValue({ id: this.id });
       filter_form = this.filterForm_step2.value;
       this.getErrosForm(this.filterForm_step2.controls, this.camposLabel2);
       valido = this.validador(this.filterForm_step2);
       this.step_actual = 2;
+     
     }
     if (step == 3) {
       filter_form = this.filterForm_step3.value;
@@ -264,13 +308,14 @@ export class RefrendoHistoricoComponent implements OnInit {
     }
     this.submitted = true;
     if (valido) {
-
       this.validateAll(filter_form).then((arrayValidated) => {
         var json_arr = JSON.stringify(arrayValidated);
         const formData = new FormData();
-        this._campoDinamico.uploadDataRefrendo(this.getFormData(arrayValidated)).pipe()
+        this._campoDinamico.uploadDataRefrendoHistorico(this.getFormData(arrayValidated)).pipe()
           .subscribe(
             result => {
+              this.id = result;
+              console.log(this.id);
               this.splash.hide();
               // this.isExpanded2     = true;
               this.extandex(this.step_actual);
@@ -281,7 +326,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                 confirmButtonText: 'Ok'
               }).then(
                 () => {
-                  this.validarIngreso();
+               //   this.validarIngreso();
                 }
               );
             },
@@ -308,7 +353,7 @@ export class RefrendoHistoricoComponent implements OnInit {
   }
 
   getErrosForm(form, camposLabel) {
-    
+
   }
   validarIngreso() {
     const formData = new FormData();
@@ -345,7 +390,7 @@ export class RefrendoHistoricoComponent implements OnInit {
       });
     })
   }
-  
-  
+
+
 
 }

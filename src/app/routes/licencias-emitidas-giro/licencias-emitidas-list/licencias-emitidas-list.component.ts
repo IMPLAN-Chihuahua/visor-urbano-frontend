@@ -325,7 +325,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
   refrendarHis(id, municipio_id, row) {
     console.log(row.id);
-    this.prepRefendoHis(row.id, row.municipio_id);
+  
 
   }
   async UpdateStatusLicencia(row) {
@@ -471,16 +471,5 @@ export class LicenciasEmitidasListComponent implements OnInit {
       }
     );
   }
-  prepRefendoHis(id, municipio_id) {
-    this._LicenciaSevice.copyTramiteHis(id, municipio_id).subscribe(
-      (res: any) => {
-        var id = res.data;
-        console.log(id)
-      //  this.router.navigate(['/refrendo/' + btoa(id)]);
-      },
-      error => {
 
-      }
-    );
-  }
 }

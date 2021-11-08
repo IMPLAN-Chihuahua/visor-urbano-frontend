@@ -69,6 +69,16 @@ export class CamposTramiteServiceService {
     };
     return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text_refrendo`, formData, httpOptions);  
   }
+  public uploadDataRefrendoHistorico(formData) {
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    this.activatedRoute.snapshot.params.folio;
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_historico_refrendo`, formData, httpOptions);  
+  }
   public uploadData(formData) {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     this.activatedRoute.snapshot.params.folio;
