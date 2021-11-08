@@ -22,9 +22,8 @@ export class LicenciasEmitidasListComponent implements OnInit {
   columns2: MtxGridColumn[] = [];
 
   displayedColumns: string[] = ['folio', 'folio_consulta', 'actividad', 'solicitantes', 'direccion', 'tipo_l', 'status_l', 'codigo', 'fecha_e', 'date_emi', 'status', 'acciones'];
-
-
   columnsHistorico: MtxGridColumn[] = [];
+  
   filter = new FormControl("");
   @ViewChild("statusTpl", { static: true }) statusTpl: TemplateRef<any>;
   @ViewChild("statusTplPago", { static: true }) statusTplPago: TemplateRef<any>;
@@ -33,8 +32,8 @@ export class LicenciasEmitidasListComponent implements OnInit {
 
   //Variables Licencias Visor Urbano
   updateUser = false;
-  list = [];
-  repeditos = [];
+  list       = [];
+  repeditos  = [];
   list2 = [];
   total = 0;
   id_tramite_refrendo;
@@ -154,7 +153,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
       },
     ];
     this.getData();
-
     this.columnsHistorico = [
       {
         header: 'Folio Licencia',
@@ -339,7 +337,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
       this.getData()
     })
   }
-
   editarLicencia(folio, municipio_id,data){
     console.log(folio);
     this.router.navigate(['/tramite/nuevo-tramite/' + folio]);

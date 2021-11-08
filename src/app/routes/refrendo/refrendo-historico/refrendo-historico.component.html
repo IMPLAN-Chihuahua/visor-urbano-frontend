@@ -137,9 +137,9 @@
             </mat-panel-title>
             <mat-panel-description>
             </mat-panel-description>
-            <span class="material-icons estilos" *ngIf="!step1_completed"
+            <span class="material-icons estilos" *ngIf="!step2_completed"
                 matTooltip="Formulario incompleto">info</span>
-            <span class="material-icons estilos2" *ngIf="step1_completed"
+            <span class="material-icons estilos2" *ngIf="step2_completed"
                 matTooltip="Formulario completo">check_circle</span>
         </mat-expansion-panel-header>
         <div class="pt-40 h-100-p">
@@ -253,9 +253,9 @@
             </mat-panel-title>
             <mat-panel-description>
             </mat-panel-description>
-            <span class="material-icons estilos" *ngIf="!step1_completed"
+            <span class="material-icons estilos" *ngIf="!step3_completed"
                 matTooltip="Formulario incompleto">info</span>
-            <span class="material-icons estilos2" *ngIf="step1_completed"
+            <span class="material-icons estilos2" *ngIf="step3_completed"
                 matTooltip="Formulario completo">check_circle</span>
         </mat-expansion-panel-header>
         <div class="pt-40 h-100-p">
@@ -282,7 +282,7 @@
                         <div fxFlex="30" fxFlex.sm="45"
                             fxFlex.xs="100">
                             <div  class="vu">
-                                <mat-form-field appearance="outline">
+                                <mat-form-field appearance="outline" >
                                     <mat-label>Numero Exterior y/o letra</mat-label>
                                     <input matInput formControlName="num_ext_predio">
                                 </mat-form-field>
@@ -323,9 +323,9 @@
             </mat-panel-title>
             <mat-panel-description>
             </mat-panel-description>
-            <span class="material-icons estilos" *ngIf="!step1_completed"
+            <span class="material-icons estilos" *ngIf="!step4_completed"
                 matTooltip="Formulario incompleto">info</span>
-            <span class="material-icons estilos2" *ngIf="step1_completed"
+            <span class="material-icons estilos2" *ngIf="step4_completed"
                 matTooltip="Formulario completo">check_circle</span>
         </mat-expansion-panel-header>
         <div class="pt-40 h-100-p">
@@ -347,20 +347,22 @@
                                     <input matInput formControlName="inversion">
                                 </mat-form-field>
                                
-                               
+                              
                             </div>
                             <div  class="vu">
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Nombre del Negocio</mat-label>
-                                    <input matInput formControlName="nombre_negocio">
-                                </mat-form-field>
+                              
                                 <mat-form-field appearance="outline">
                                     <mat-label>Numero de empleados</mat-label>
                                     <input matInput formControlName="numero_empleado">
                                 </mat-form-field>
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Nombre del Negocio</mat-label>
+                                    <input matInput formControlName="nombre_negocio">
+                                </mat-form-field>
                             </div>
+
                             <div  class="vu">
-                               
+                                  
                                 <mat-form-field appearance="outline">
                                     <mat-label>Numero de Cajones</mat-label>
                                     <input matInput formControlName="numero_cajones">
@@ -370,8 +372,34 @@
                                     <input matInput formControlName="desc_act">
                                 </mat-form-field>
                             </div>
-                           
                             
+                            <div  class="vu">
+                                  
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Giro</mat-label>
+                                    <input matInput formControlName="giro">
+                                </mat-form-field>
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Descripcion Giro</mat-label>
+                                    <input matInput formControlName="giro_desc">
+                                </mat-form-field>
+                              
+                            </div>
+                            <div  class="vu">
+                                  
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Giro Codigo</mat-label>
+                                    <input matInput formControlName="giro_codigo">
+                                </mat-form-field>
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Superficie Giro</mat-label>
+                                    <input matInput formControlName="superficie">
+                                </mat-form-field>
+                              
+                            </div>
+                            
+                           
+                 
                         </ng-container>
                     </div>
                     <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
@@ -413,11 +441,8 @@
                         <mat-divider></mat-divider>
                     </mat-grid-list>
                 </div>
-
             </div>
-            
-            <div class="botones" fxLayout="row" >
-             
+            <div class="botones" fxLayout="row" >    
                 <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
                       <div fxLayout="row" fxLayoutAlign="space-between center">
                         <button mat-raised-button [disabled]="!desValida" class="button-visor-confirm" (click)="uploadFiles()" fxFlex="30">
@@ -428,7 +453,15 @@
             </div>
         </div>
     </mat-card>
-
-
+    <br>
+    <div class="botones" fxLayout="row" >    
+        <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
+              <div fxLayout="row" fxLayoutAlign="space-between center">
+                <button mat-raised-button  class="button-visor-confirm"  (click)="emitirDialog('Refrendo')" fxFlex="30">
+                    Generar Refrendo
+                </button>   
+            </div> 
+        </div>
+    </div>
 </div>
 </div>    

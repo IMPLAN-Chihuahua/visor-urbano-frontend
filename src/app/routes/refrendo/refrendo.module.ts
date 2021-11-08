@@ -17,6 +17,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatGridListModule } from '@angular/material/grid-list';
 import { DialogMapaComponent } from './dialog-mapa/dialog-mapa.component';
 import { RefrendoHistoricoComponent } from './refrendo-historico/refrendo-historico.component';
+import { EmitirRefrendoHistoricoComponent } from './emitir-refrendo-historico/emitir-refrendo-historico.component';
 const routes = [
   {
       path: ":folio",
@@ -29,7 +30,7 @@ const routes = [
 ];
 
 @NgModule({
-  declarations: [RefrendoComponent, EmitirRefrendoComponent, DialogMapaComponent, RefrendoHistoricoComponent],
+  declarations: [RefrendoComponent, EmitirRefrendoComponent, DialogMapaComponent, RefrendoHistoricoComponent, EmitirRefrendoHistoricoComponent],
   imports: [
     CommonModule,
     FuseSharedModule,    

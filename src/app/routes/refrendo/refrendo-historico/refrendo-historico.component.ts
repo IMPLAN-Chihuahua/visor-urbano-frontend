@@ -9,6 +9,7 @@ import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramit
 import { ResumenService } from 'app/services/tramite/resumen.service';
 import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";
 import Swal from 'sweetalert2';
+import { EmitirRefrendoHistoricoComponent } from '../emitir-refrendo-historico/emitir-refrendo-historico.component';
 
 @Component({
   selector: 'app-refrendo-historico',
@@ -54,6 +55,8 @@ export class RefrendoHistoricoComponent implements OnInit {
   folio = '';
   datos_form: any;
 
+  dialogRef;
+
   @ViewChild('img') imagen;
   @ViewChild('attachments') attachment: any;
   constructor(private fb: FormBuilder,
@@ -95,7 +98,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         num_int_predio: [null],
         num_ext_predio: [null],
         cp_predio: [null],
-  
+        id: [null]
   
       });
       this.filterForm_step4 = this.fb4.group({
@@ -104,7 +107,12 @@ export class RefrendoHistoricoComponent implements OnInit {
         inversion: [null],
         numero_empleado: [null],
         numero_cajones: [null],
-        desc_act: [null]
+        desc_act: [null],
+        id: [null],
+        giro:[null],
+        giro_desc:[null],
+        giro_codigo:[null],
+        superficie:[null]
       });
       this.filterForm = this.fb.group({
         nombre: [null],
@@ -119,7 +127,9 @@ export class RefrendoHistoricoComponent implements OnInit {
         num_ext: [null],
         num_int: [null],
         cp: [null],
-
+        folio_actual: [null],
+        id_municipio: [null],
+        id: [null],
       });
      
   }
@@ -168,6 +178,9 @@ export class RefrendoHistoricoComponent implements OnInit {
             num_ext: this.datos_form.numero_ext,
             num_int: this.datos_form.numero_int,
             cp:null,
+            folio_actual:this.datos_form.folio_licencia,
+            id_municipio: this.datos_form.id_municipio,
+            id: this.id,
        });
         this.filterForm_step2.patchValue({
           nombre_propietario: this.datos_form.nombre_titular,
@@ -185,6 +198,12 @@ export class RefrendoHistoricoComponent implements OnInit {
           
           /* ... */
        });
+        this.filterForm_step4.patchValue({
+          giro: this.datos_form.giro,
+          giro_desc: this.datos_form.descripcion_detallada,
+          giro_codigo: this.datos_form.codigo_giro,
+          superficie: this.datos_form.superficie_giro,
+         });
       },
       error => {
       }
@@ -281,6 +300,8 @@ export class RefrendoHistoricoComponent implements OnInit {
       this.getErrosForm(this.filterForm.controls, this.camposLabel);
       valido = this.validador(this.filterForm);
       this.step_actual = 1;
+      this.step1_completed = true;
+    
     }
     if (step == 2) {
       this.filterForm_step2.patchValue({ id: this.id });
@@ -288,20 +309,27 @@ export class RefrendoHistoricoComponent implements OnInit {
       this.getErrosForm(this.filterForm_step2.controls, this.camposLabel2);
       valido = this.validador(this.filterForm_step2);
       this.step_actual = 2;
+      this.step2_completed = true;
+    
      
     }
     if (step == 3) {
+      this.filterForm_step3.patchValue({ id: this.id });
       filter_form = this.filterForm_step3.value;
       let contadorInvalidos = 0;
       this.getErrosForm(this.filterForm_step3.controls, this.camposLabel3);
       valido = this.validador(this.filterForm_step3);
       this.step_actual = 3;
+      this.step3_completed = true;
+      
     }
     if (step == 4) {
+      this.filterForm_step4.patchValue({ id: this.id });
       filter_form = this.filterForm_step4.value;
       this.getErrosForm(this.filterForm_step4.controls, this.camposLabel4);
       valido = this.validador(this.filterForm_step4);
       this.step_actual = 4;
+      this.step4_completed = true;
       if (this._token.get().role == 4) {
         valido = true;
       }
@@ -351,7 +379,6 @@ export class RefrendoHistoricoComponent implements OnInit {
 
     }
   }
-
   getErrosForm(form, camposLabel) {
 
   }
@@ -392,5 +419,22 @@ export class RefrendoHistoricoComponent implements OnInit {
   }
 
 
+  emitirDialog(row) {
+    console.log(atob(this.folio));
+    this.dialogRef = this._matDialog.open(EmitirRefrendoHistoricoComponent, {
+        panelClass: 'emitir-form-dialog',
+        width:'50%',
+        disableClose:true,
+        data: {
+            action: 'new',
+            data: atob(this.id),
+            num_licencia :this.id
+        }
+    });
+    this.dialogRef.afterClosed()
+        .subscribe((response: FormGroup) => {
+         
+    });
+  }
 
 }

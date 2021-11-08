@@ -33,8 +33,6 @@ export class EmitirRefrendoComponent implements OnInit {
     'background-color': 'red',
     'color': 'white'
   };
-
-
   constructor(public matDialogRef: MatDialogRef<EmitirRefrendoComponent>,
     
     @Inject(MAT_DIALOG_DATA) private _data: any,
@@ -70,7 +68,6 @@ export class EmitirRefrendoComponent implements OnInit {
     this.licencia = event.target.files[0];
     console.log(this.licencia);
   }
-
   generarLicencia(){
     if(this.generarForm.valid){
       if(this.type==2){
@@ -92,9 +89,7 @@ export class EmitirRefrendoComponent implements OnInit {
       
     }
   }
-
   getInfoRefrendo() {
-   
     this._getLienciaInfo.getInfoLicencia(btoa(this.row)).subscribe(
       (r: any) => {
        

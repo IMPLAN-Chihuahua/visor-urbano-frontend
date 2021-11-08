@@ -29,7 +29,24 @@ export class EmitirService {
       })
     });  
   }
+  generarRefrendoHistorico(folio,data){
+   
+    return this.http.post<any>(environment.SERVER_ORIGIN +`generarRefrendo/historico/${btoa(folio)}`, data ,{
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      })
+    });  
+  }
   emitir(folio,formData){
+    return this.http.post<any>(environment.SERVER_ORIGIN + `revision/emitir/${btoa(folio)}`, formData ,{
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      })
+    });  
+  }
+
+
+  emitirRefrendoHistorico(folio,formData){
     return this.http.post<any>(environment.SERVER_ORIGIN + `revision/emitir/${btoa(folio)}`, formData ,{
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
