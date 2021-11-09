@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TokenService } from '@core/authentication/token.service';
@@ -44,17 +44,15 @@ export class RefrendoHistoricoComponent implements OnInit {
   camposLabel2 = [];
   camposLabel3 = [];
   camposLabel4 = [];
-
   fileList: File[] = [];
   descriptiones: any[] = [];
   listOfFiles: any[] = [];
   desValida: boolean = true;
-
   filesForm: FormGroup;
   description: string;
   folio = '';
   datos_form: any;
-
+  tipoEdit = '';
   dialogRef;
 
   @ViewChild('img') imagen;
@@ -72,7 +70,9 @@ export class RefrendoHistoricoComponent implements OnInit {
     public dialog: MatDialog,
     private _revision: RevisionService,
     private fbDinamic: FormBuilder,
-    private _LicenciaSevice: LicenciaStatusService) {
+    private _LicenciaSevice: LicenciaStatusService,
+    private router: Router) {
+   
       this.filesForm = this.fbDinamic.group({
         name: '',
         quantities: this.fb.array([]),
@@ -82,9 +82,9 @@ export class RefrendoHistoricoComponent implements OnInit {
         apellido_m_propietario: [null],
         apellido_p_propietario: [null],
         domicilio_propietario: [null],
-        curp_propietario: [null],
-        rfc_propietario: [null],
-        correo_propietario: [null],
+        curp_propietario: [null, Validators.min(18)],
+        rfc_propietario: [null,  Validators.min(12)],
+        correo_propietario: [null, Validators.email],
         telefono_propietario: [null],
         colonia_propietario: [null],
         num_ext_propietario: [null],
@@ -93,36 +93,36 @@ export class RefrendoHistoricoComponent implements OnInit {
         id: [null],
       });
       this.filterForm_step3 = this.fb.group({
-        calle_predio: [null],
-        colonia_predio: [null],
-        num_int_predio: [null],
-        num_ext_predio: [null],
-        cp_predio: [null],
+        calle_predio: [null,Validators.required],
+        colonia_predio: [null,Validators.required],
+        num_int_predio: [null,Validators.required],
+        num_ext_predio: [null,Validators.required],
+        cp_predio: [null,Validators.required],
         id: [null]
   
       });
       this.filterForm_step4 = this.fb4.group({
-        tipo_inmueble: [null],
-        nombre_negocio: [null],
-        inversion: [null],
-        numero_empleado: [null],
-        numero_cajones: [null],
-        desc_act: [null],
+        tipo_inmueble: [null,Validators.required],
+        nombre_negocio: [null,Validators.required],
+        inversion: [null,Validators.required],
+        numero_empleado: [null,Validators.required],
+        numero_cajones: [null,Validators.required],
         id: [null],
-        giro:[null],
-        giro_desc:[null],
-        giro_codigo:[null],
-        superficie:[null]
+        giro:[null,Validators.required],
+        giro_desc:[null,Validators.required],
+        giro_codigo:[null,Validators.required],
+        superficie:[null,Validators.required],
+        clave_cas:[null,Validators.required]
       });
       this.filterForm = this.fb.group({
-        nombre: [null],
-        apellido_m: [null],
-        apellido_p: [null],
+        nombre: [null,Validators.required],
+        apellido_m: [null,Validators.required],
+        apellido_p: [null,Validators.required],
         domicilio: [null],
-        curp: [null],
-        rfc: [null],
-        correo: [null],
-        telefono: [null],
+        curp: [null,[Validators.required, Validators.min(18)]],
+        rfc: [null,[Validators.required, Validators.min(12)]],
+        correo: [null,[Validators.required, Validators.email]],
+        telefono: [null,Validators.required],
         colonia: [null],
         num_ext: [null],
         num_int: [null],
@@ -130,13 +130,12 @@ export class RefrendoHistoricoComponent implements OnInit {
         folio_actual: [null],
         id_municipio: [null],
         id: [null],
-      });
-     
+      });  
   }
 
   uploadFiles() {
     const formData = new FormData();
-    console.log(this.fileList);
+   
     for (var i = 0; i < this.fileList.length; i++) {
       formData.append("file[]", this.fileList[i]);
       formData.append("description[]", this.descriptiones[i]);
@@ -162,47 +161,75 @@ export class RefrendoHistoricoComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this._LicenciaSevice.copyTramiteHis(6).subscribe(
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    var tipo = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.tipo;
+    console.log(atob(tipo));
+    this.tipoEdit = atob(tipo);
+    console.log(atob(folio));
+    if(atob(tipo) == 'edicion'){
+      this.id = atob(folio);
+    }
+ 
+    this._LicenciaSevice.copyTramiteHis(folio).subscribe(
       (res: any) => {
         this.datos_form = res.data[0];
+        this.step1_completed = (this.datos_form.step_1 == 1) ? true : false;
+        this.step2_completed = (this.datos_form.step_2 == 1) ? true : false;
+        this.step3_completed = (this.datos_form.step_3 == 1) ? true : false;
+        this.step4_completed = (this.datos_form.step_4 == 1) ? true : false;
         this.filterForm.patchValue({
-            nombre: null,
-            apellido_m: null,
-            apellido_p:null,
-            domicilio: null,
-            curp: null,
-            rfc: null,
-            correo: null,
-            telefono:null,
-            colonia:this.datos_form.calle, 
-            num_ext: this.datos_form.numero_ext,
-            num_int: this.datos_form.numero_int,
-            cp:null,
+            nombre: this.datos_form.nombre_titular,
+            apellido_m:  this.datos_form.apellido_m,
+            apellido_p: this.datos_form.apellido_p,
+            domicilio:  this.datos_form.calle,
+            curp: this.datos_form.curp,
+            rfc: this.datos_form.rfc,
+            correo: this.datos_form.email,
+            telefono:this.datos_form.telefono,
+            colonia: this.datos_form.colonia_titular,
+            num_ext: this.datos_form.numero_ext_titular,
+            num_int:  this.datos_form.numero_int_titular,
+            cp:this.datos_form.cp_titular,
             folio_actual:this.datos_form.folio_licencia,
             id_municipio: this.datos_form.id_municipio,
             id: this.id,
        });
         this.filterForm_step2.patchValue({
-          nombre_propietario: this.datos_form.nombre_titular,
-          curp_propietario:  this.datos_form.curp,
-          apellido_m_propietario: this.datos_form.apellido_m,
-          apellido_p_propietario: this.datos_form.apellido_p,
-          domicilio_propietario: this.datos_form.calle_titular,
-          rfc_propietario: this.datos_form.rfc,
-          correo_propietario: this.datos_form.email,
-          telefono_propietario: this.datos_form.telefono,
-          colonia_propietario: this.datos_form.colonia_titular,
-          num_ext_propietario: this.datos_form.numero_ext_titular,
-          num_int_propietario: this.datos_form.numero_int_titular,
-          id: this.id
+          nombre_propietario: this.datos_form.nombre_solicitante,
+          curp_propietario:  this.datos_form.curp_solicitante,
+          apellido_m_propietario:this.datos_form.apellido_solicitante_m,
+          apellido_p_propietario: this.datos_form.apellido_solicitante_p,
+          domicilio_propietario:this.datos_form.calle_solicitante,
+          rfc_propietario: this.datos_form.rfc_solicitante,
+          correo_propietario: this.datos_form.email_solicitante,
+          telefono_propietario: this.datos_form.telefono_solicitante,
+          colonia_propietario: this.datos_form.colonia,
+          num_ext_propietario: this.datos_form.numero_ext,
+          num_int_propietario:this.datos_form.numero_int,
+          cp_propietario:this.datos_form.cp_solicitante,
+          id: this.id,
+          
           
           /* ... */
+       });
+       this.filterForm_step3.patchValue({
+        calle_predio: this.datos_form.calle_predio,
+        colonia_predio: this.datos_form.colonia_predio,
+        num_ext_predio: this.datos_form.num_ext_predio,
+        cp_predio: this.datos_form.cp_predio,
+        num_int_predio: this.datos_form.num_int_predio
        });
         this.filterForm_step4.patchValue({
           giro: this.datos_form.giro,
           giro_desc: this.datos_form.descripcion_detallada,
           giro_codigo: this.datos_form.codigo_giro,
           superficie: this.datos_form.superficie_giro,
+          inversion: this.datos_form.inversion,
+          numero_empleado: this.datos_form.numero_empleado,
+          nombre_negocio: this.datos_form.nombre_negocio,
+          numero_cajones: this.datos_form.numero_cajones,
+          clave_cas: this.datos_form.clave_catastral,
+          
          });
       },
       error => {
@@ -330,9 +357,7 @@ export class RefrendoHistoricoComponent implements OnInit {
       valido = this.validador(this.filterForm_step4);
       this.step_actual = 4;
       this.step4_completed = true;
-      if (this._token.get().role == 4) {
-        valido = true;
-      }
+      
     }
     this.submitted = true;
     if (valido) {
@@ -372,7 +397,7 @@ export class RefrendoHistoricoComponent implements OnInit {
       this.splash.hide();
       Swal.fire({
         title: 'Ups!',
-        html: '<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">' + this.mensaje + '</ul>',
+        html: '<ul style="font-size: 11px;color: indianred;font-family: monospace;margin: 0;">Valida los campos Obligatorios</ul>',
         icon: 'warning',
         confirmButtonText: 'Ok'
       });
@@ -417,10 +442,8 @@ export class RefrendoHistoricoComponent implements OnInit {
       });
     })
   }
-
-
   emitirDialog(row) {
-    console.log(atob(this.folio));
+ 
     this.dialogRef = this._matDialog.open(EmitirRefrendoHistoricoComponent, {
         panelClass: 'emitir-form-dialog',
         width:'50%',
@@ -435,6 +458,19 @@ export class RefrendoHistoricoComponent implements OnInit {
         .subscribe((response: FormGroup) => {
          
     });
+  }
+  guardarCambios(){
+    Swal.fire({
+      title: 'Datos Guardados',
+      text: 'La información se guardó correctamente',
+      icon: 'success',
+      confirmButtonText: 'Ok'
+    }).then(
+      () => {
+        this.router.navigate(['/licencias-emitidas']);
+      }
+    );
+   
   }
 
 }

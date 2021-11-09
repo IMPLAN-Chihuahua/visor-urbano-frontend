@@ -24,7 +24,24 @@ export class LicenciaStatusService {
     return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/update-licencias-status/${id}`,formData,httpOptions);
   }
 
+  updateStatusHistorico( data,id) {
+    const formData = new FormData();
+   
+    console.log(data);
+    formData.append('id',data.id ?? 0);
+    formData.append('status_licencia',data.status);
+    formData.append('motivo',data.motivo);
+    formData.append('file',data.file);
+
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/update-licencias-status-his/${id}`,formData,httpOptions);
+  }
   copyTramiteHis(id){
+  
     const formData = new FormData(); 
     formData.append('id',id ?? 0);
 

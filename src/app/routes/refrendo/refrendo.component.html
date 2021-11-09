@@ -151,7 +151,7 @@
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico-predio.svg">
                         <h3> Información del propietario</h3>
-                    
+
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
@@ -289,12 +289,12 @@
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
-                  
+
                     <span class="material-icons estilos" *ngIf="!step3_completed"
                         matTooltip="Formulario incompleto">info</span>
                     <span class="material-icons estilos2" *ngIf="step3_completed"
                         matTooltip="Formulario completo">check_circle</span>
-                     
+
                 </mat-expansion-panel-header>
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
@@ -304,7 +304,8 @@
                                 <br>
                                 <p><b>Importante</b>: Si son correctos, reitera la información, en caso de un error,
                                     señala los correctos </p>
-                                    <a mat-raised-button onclick="openDialogMap()"  color="primary">Actuliazar Geolocalizacion</a>
+                                <a mat-raised-button onclick="openDialogMap()" color="primary">Actuliazar
+                                    Geolocalizacion</a>
                             </mat-card>
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of camposDinamicos; let i = index">
@@ -625,15 +626,16 @@
                     </div>
 
                 </div>
-                
-                <div class="botones" fxLayout="row" >
-                 
+
+                <div class="botones" fxLayout="row">
+
                     <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
-                          <div fxLayout="row" fxLayoutAlign="space-between center">
-                            <button mat-raised-button [disabled]="!desValida" class="button-visor-confirm" (click)="uploadFiles()" fxFlex="30">
+                        <div fxLayout="row" fxLayoutAlign="space-between center">
+                            <button mat-raised-button [disabled]="!desValida" class="button-visor-confirm"
+                                (click)="uploadFiles()" fxFlex="30">
                                 Guardar Archivos
-                            </button>   
-                        </div> 
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -652,7 +654,7 @@
                     <button mat-raised-button class="button-visor-confirm" (click)="emitirDialog()" fxFlex="30">
                         Generar refrendo
                     </button>
-               
+
                 </div>
                 <!-- <a class="link">Continuar</a> -->
             </div>

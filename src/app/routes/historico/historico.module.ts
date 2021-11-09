@@ -12,12 +12,13 @@ import { MatInputModule } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatToolbarModule} from '@angular/material/toolbar'; 
 import { HistoricoLicenciaDialogComponent } from './historico-licencia-dialog/historico-licencia-dialog.component';
+import { HistoricoStatusDialogComponent } from './historico-status-dialog/historico-status-dialog.component';
 const routes = [
 
   { path: '', component: HistoricoLicenciaComponent },
 ];
 @NgModule({
-  declarations: [HistoricoLicenciaComponent, HistoricoDialogComponent, HistoricoLicenciaDialogComponent],
+  declarations: [HistoricoLicenciaComponent, HistoricoDialogComponent, HistoricoLicenciaDialogComponent, HistoricoStatusDialogComponent],
   imports: [
     CommonModule,
     MatCardModule,

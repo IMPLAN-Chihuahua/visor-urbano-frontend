@@ -18,19 +18,22 @@ import { MatGridListModule } from '@angular/material/grid-list';
 import { DialogMapaComponent } from './dialog-mapa/dialog-mapa.component';
 import { RefrendoHistoricoComponent } from './refrendo-historico/refrendo-historico.component';
 import { EmitirRefrendoHistoricoComponent } from './emitir-refrendo-historico/emitir-refrendo-historico.component';
+import { DetalleComponent } from './detalle/detalle.component';
+import { ResumenComponent } from './resumen/resumen.component';
 const routes = [
   {
       path: ":folio",
       component: RefrendoComponent,
   },
   {
-    path     : 'historico-refrendo/:folio',
+    path     : 'historico-refrendo/:folio/:tipo',
     component: RefrendoHistoricoComponent
   },  
+  { path: 'detalle/:folio', component: DetalleComponent },
 ];
 
 @NgModule({
-  declarations: [RefrendoComponent, EmitirRefrendoComponent, DialogMapaComponent, RefrendoHistoricoComponent, EmitirRefrendoHistoricoComponent],
+  declarations: [RefrendoComponent, EmitirRefrendoComponent, DialogMapaComponent, RefrendoHistoricoComponent, EmitirRefrendoHistoricoComponent, DetalleComponent, ResumenComponent],
   imports: [
     CommonModule,
     FuseSharedModule,    

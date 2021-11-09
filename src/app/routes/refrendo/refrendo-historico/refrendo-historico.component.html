@@ -368,23 +368,12 @@
                                     <input matInput formControlName="numero_cajones">
                                 </mat-form-field>
                                 <mat-form-field appearance="outline">
-                                    <mat-label>Descripcion de actividad a realizar</mat-label>
-                                    <input matInput formControlName="desc_act">
-                                </mat-form-field>
-                            </div>
-                            
-                            <div  class="vu">
-                                  
-                                <mat-form-field appearance="outline">
                                     <mat-label>Giro</mat-label>
                                     <input matInput formControlName="giro">
                                 </mat-form-field>
-                                <mat-form-field appearance="outline">
-                                    <mat-label>Descripcion Giro</mat-label>
-                                    <input matInput formControlName="giro_desc">
-                                </mat-form-field>
                               
                             </div>
+                            
                             <div  class="vu">
                                   
                                 <mat-form-field appearance="outline">
@@ -392,8 +381,22 @@
                                     <input matInput formControlName="giro_codigo">
                                 </mat-form-field>
                                 <mat-form-field appearance="outline">
+                                    <mat-label>Descripcion Giro</mat-label>
+                                    <input matInput formControlName="giro_desc">
+                                </mat-form-field>
+                                
+                              
+                            </div>
+                            <div  class="vu">
+                                  
+                             
+                                <mat-form-field appearance="outline">
                                     <mat-label>Superficie Giro</mat-label>
                                     <input matInput formControlName="superficie">
+                                </mat-form-field>
+                                <mat-form-field appearance="outline">
+                                    <mat-label>Clave Castatral</mat-label>
+                                    <input matInput formControlName="clave_cas">
                                 </mat-form-field>
                               
                             </div>
@@ -454,11 +457,20 @@
         </div>
     </mat-card>
     <br>
-    <div class="botones" fxLayout="row" >    
+    <div class="botones" fxLayout="row" *ngIf="tipoEdit != 'edicion'" >    
         <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
               <div fxLayout="row" fxLayoutAlign="space-between center">
                 <button mat-raised-button  class="button-visor-confirm"  (click)="emitirDialog('Refrendo')" fxFlex="30">
                     Generar Refrendo
+                </button>   
+            </div> 
+        </div>
+    </div>
+    <div class="botones" fxLayout="row" *ngIf="tipoEdit == 'edicion'" >    
+        <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
+              <div fxLayout="row" fxLayoutAlign="space-between center">
+                <button mat-raised-button  class="button-visor-confirm"  (click)="guardarCambios()" fxFlex="30">
+                    Guardar Cambios
                 </button>   
             </div> 
         </div>

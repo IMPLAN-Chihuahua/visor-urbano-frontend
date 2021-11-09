@@ -17,7 +17,7 @@ export class ResumenService {
         'Authorization': this._token.get().token,
       }),
     };
-    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`info-tramite/refrendo/${btoa(folio)}`,httpOptions);
+    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`get-historico-licencia/${folio}`,httpOptions);
   }
   getInfoTramite(folio): Observable<any[]> { 
     const httpOptions = {
@@ -26,6 +26,15 @@ export class ResumenService {
       }),
     };
     return  this.http.get<any[]>(environment.SERVER_ORIGIN +`info-tramite/${btoa(folio)}`,httpOptions);
+  }
+
+  getInfoHistorico(folio): Observable<any[]> { 
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`info-tramite-historico/${btoa(folio)}`,httpOptions);
   }
 
   public uploadCarta(formData,folio) {
