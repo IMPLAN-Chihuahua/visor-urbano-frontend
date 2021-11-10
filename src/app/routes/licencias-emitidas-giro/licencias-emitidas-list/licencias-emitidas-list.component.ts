@@ -99,7 +99,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
           return `${f.getDate()}/${f.getMonth() + 1}/${f.getFullYear()}`;
         },
       },
-      { header: "Año últ. emitida", field: "anio_licencia" },
+
       {
         header: "Estatus pago",
         field: "status_pago",
@@ -172,7 +172,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
         field: 'nombre_solicitante'
       },
       {
-        header: 'Calle',
+        header: 'Domicilio',
         field: 'calle',
 
       },
@@ -182,7 +182,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
 
       },
       {
-        header: 'Fecha Emision',
+        header: 'Fecha emisión',
         field: 'fecha_emision'
       },
       {
@@ -283,7 +283,83 @@ export class LicenciasEmitidasListComponent implements OnInit {
       )
     }
   }
+  descargarDemo(event) {
+    const url = this.router.serializeUrl(
+      this.router.createUrlTree([`/custompage`])
+    );
+    console.log(environment.SERVER_ORIGIN + '/' + 'formato-visor-historico.xlsx');
+    window.open(environment.SERVER_ORIGIN + '' + 'formato-visor-historico.xlsx', '_blank');
+  }
+  downloadExcel(data) {
+    this.dialogRef = this._matDialog.open(HistoricoDialogComponent, {
+      data: {
+        data,
+        action: 'edit'
+      }
+    });
+    this.dialogRef.afterClosed().subscribe(e => {
+      this.getData()
+    })
+  }
+  edtiHistorial(user) {
+    this.dialogRef = this._matDialog.open(HistoricoLicenciaDialogComponent, {
+      panelClass: 'contact-form-dialog',
+      data: {
+        user,
+        action: 'edit'
+      }
+    });
 
+    this.dialogRef.afterClosed()
+      .subscribe(response => {
+        if (!response) {
+          return;
+        }
+        const actionType: string = response[0];
+        const formData: FormGroup = response[1];
+        switch (actionType) {
+          /**
+           * Save
+           */
+          case 'save':
+            //   this._contactsService.updateContact(formData.getRawValue());
+            break;
+          /**
+           * Delete
+           */
+        }
+      });
+  }
+  deleteAll(event) {
+    Swal.fire({
+      title: '<strong>¿Estas Seguro que quieres eliminar todos los historicos?"</strong>',
+      icon: 'info',
+      showCancelButton: true,
+      focusConfirm: false,
+      confirmButtonText:
+        'Confirmar',
+      cancelButtonText:
+        'Cancelar',
+    }).then((result) => {
+      if (result['isConfirmed']) {
+        this._historicoLicencia.deleteAllHistorico().subscribe(
+          (res: any) => {
+            Swal.fire({
+              title: '¡Éxito!',
+              text: 'Eliminado Correctamente!',
+              icon: 'warning',
+              confirmButtonText: 'Ok'
+            });
+            this.getData();
+          },
+          error => {
+            this.isLoading = false;
+            console.log(error);
+          }
+        );
+      }
+    })
+  }
   async subirPdfEscaneadoHis(row) {
     const { value: file } = await Swal.fire({
       title: 'Subir licencia escaneada',
@@ -343,7 +419,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
   motivoBaja(row) {
     Swal.fire(row.motivo_baja)
   }
-
   t(word) {
     let d = word.toString();
     return d.padStart(5, "0")
@@ -394,7 +469,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
     }
   }
   redireccionar(folio) {
-
   }
   refrendar(folio, municipio_id, row) {
     console.log(row);
@@ -435,9 +509,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     console.log(folio);
     this.router.navigate(['/tramite/nuevo-tramite/' + folio]);
   }
-
   editarLicenciaHist(folio, id, row) {
-
     this.router.navigate(['/refrendo/historico-refrendo/' + btoa(row.id) + '/' + btoa('edicion')]);
   }
   getData() {
@@ -506,19 +578,17 @@ export class LicenciasEmitidasListComponent implements OnInit {
         const repeditos2 = [];
         const array2 = new Array();;
         const array3 = [];
-
         this.listHistorico.forEach(function (valor, indice, array) {
-     
+
           const isInArray = repeditos2.includes(valor.folio_licencia);
           if (!isInArray) {
-            console.log(repeditos3[indice]);
+
             array2.push(repeditos3[indice]);
             repeditos2.push(repeditos3[indice].folio_licencia);
           } else {
             array3.push(repeditos3[indice]);
           }
         });
-        console.log(array3);
 
         this.listHistorico2 = array3;
         this.listHistorico = array2;
@@ -527,7 +597,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
       },
       error => {
         this.isLoadingHistorico = false;
-        console.log(error);
+
       }
     );
   }
@@ -535,15 +605,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.pageHistorico = e.pageIndex + 1;
     this.query.page = e.pageIndex;
     this.getDataHistorico();
-  }
-  edtiHistorial(user) {
-    this.dialogRef = this._matDialog.open(HistoricoLicenciaDialogComponent, {
-      panelClass: 'contact-form-dialog',
-      data: {
-        user,
-        action: 'edit'
-      }
-    });
   }
   delHistorico(data) {
 
@@ -589,10 +650,4 @@ export class LicenciasEmitidasListComponent implements OnInit {
       }
     );
   }
-
 }
-
-
-//gruyo
-//cicualtan
-//tamazu

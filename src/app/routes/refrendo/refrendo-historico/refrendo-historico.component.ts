@@ -98,7 +98,8 @@ export class RefrendoHistoricoComponent implements OnInit {
         num_int_predio: [null,Validators.required],
         num_ext_predio: [null,Validators.required],
         cp_predio: [null,Validators.required],
-        id: [null]
+        id: [null],
+        clave_cas:[null,Validators.required]
   
       });
       this.filterForm_step4 = this.fb4.group({
@@ -112,7 +113,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         giro_desc:[null,Validators.required],
         giro_codigo:[null,Validators.required],
         superficie:[null,Validators.required],
-        clave_cas:[null,Validators.required]
+      
       });
       this.filterForm = this.fb.group({
         nombre: [null,Validators.required],
@@ -120,7 +121,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         apellido_p: [null,Validators.required],
         domicilio: [null],
         curp: [null,[Validators.required, Validators.min(18)]],
-        rfc: [null,[Validators.required, Validators.min(12)]],
+        rfc: [null,[Validators.min(12)]],
         correo: [null,[Validators.required, Validators.email]],
         telefono: [null,Validators.required],
         colonia: [null],
@@ -141,7 +142,7 @@ export class RefrendoHistoricoComponent implements OnInit {
       formData.append("description[]", this.descriptiones[i]);
     }
     console.log(atob(this.folio));
-    this._revision.uploadFile(formData, 1).subscribe(r => {
+    this._revision.uploadFileHist(formData, 1).subscribe(r => {
       Swal.fire({
         title: 'Resolución guardada',
         icon: 'success',
@@ -157,6 +158,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         confirmButtonText: 'Continuar'
       })
     });
+    return false;
   
   }
 
@@ -217,7 +219,8 @@ export class RefrendoHistoricoComponent implements OnInit {
         colonia_predio: this.datos_form.colonia_predio,
         num_ext_predio: this.datos_form.num_ext_predio,
         cp_predio: this.datos_form.cp_predio,
-        num_int_predio: this.datos_form.num_int_predio
+        num_int_predio: this.datos_form.num_int_predio,
+        clave_cas: this.datos_form.clave_catastral,
        });
         this.filterForm_step4.patchValue({
           giro: this.datos_form.giro,
@@ -228,7 +231,7 @@ export class RefrendoHistoricoComponent implements OnInit {
           numero_empleado: this.datos_form.numero_empleado,
           nombre_negocio: this.datos_form.nombre_negocio,
           numero_cajones: this.datos_form.numero_cajones,
-          clave_cas: this.datos_form.clave_catastral,
+        
           
          });
       },

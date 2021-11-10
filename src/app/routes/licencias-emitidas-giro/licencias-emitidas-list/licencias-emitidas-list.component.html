@@ -33,7 +33,7 @@
                     </mtx-grid>
                 </mat-tab>
                 <mat-tab label="Historico Licencias">
-                    <mtx-grid [showToolbar]="true" [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl"
+                    <mtx-grid [showToolbar]="true" [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTplHis"
                         [data]="listHistorico" noResultText="Sin datos" [columns]="columnsHistorico"
                         [length]="totalHistorico" [loading]="isLoadingHistorico" [expandable]="true"
                         [expansionTemplate]="expansionTplHis"  [pageOnFront]="false"
@@ -284,19 +284,49 @@
             <mat-form-field>
                 <input matInput placeholder="Buscar licencia" (keyup)="getData()" type="email" [formControl]="filter">
             </mat-form-field>
-            <!-- <button mat-raised-button color="accent"  class="submit-button" >
-                Buscar
-            </button> -->
+         
         </div>
     </form>
 </ng-template>
-<ng-template #statusTplHis let-row let-index="index" let-col="colDef">
+
+<ng-template #toolbarTplHis style="width:100%;
+    height: 100%; 
+     display: flex; 
+    flex-direction: row-reverse;">
+        <div class="" style="flex-direction: revert;
+        display: flex;
+        width: 100%;
+        position: absolute;
+        left: 80%;" >
+            <button style="background-color:#70CE68"  (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+                <mat-icon>cloud_upload</mat-icon>
+              </button>
+              <button style="background-color:red"  (click)="deleteAll($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+                  <mat-icon>delete_forever</mat-icon>
+              </button>
+              <button style="background-color:#70CE68"  (click)="descargarDemo($event)"  mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon">
+                  <mat-icon>cloud_download</mat-icon>
+              </button>
+            </div> 
+    
+        <form name="buscarUsuarioForm"  >
+          <div class="example-header pl-24 pt-4" style="position: relative;">
+              <mat-form-field>
+              <input matInput placeholder="Buscar Histórico" type="email"   [formControl]="filter">
+              </mat-form-field>
+              <button mat-raised-button color="accent"  class="submit-button ml-8" (keyup)="buscar()">
+                  Buscar
+              </button>
+          </div>
+      </form>
+     
+        </ng-template>
+<ng-template #statusTplHis let-row let-index="index" let-col="colDef" style="    background-color: lightgray;">
     <a mat-icon-button color="accent" target="_blank"
         href="{{server}}licenciaGiroHistorico/{{btoaf(row.id)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(1)}}"
         matTooltip="Ver licencia">
         <mat-icon>picture_as_pdf</mat-icon>
     </a>
- 
     <!-- <button mat-icon-button  (click)="subirPdfEscaneado(row)"   matTooltip="Subir pdf escaneado" > -->
     <button mat-icon-button (click)="subirPdfEscaneadoHis(row)" *ngIf="!row.pdf_escaneado && row.status_baja==0"
         matTooltip="Subir pdf escaneado">
@@ -327,15 +357,15 @@
         </mat-menu>
     </div>
 </ng-template>
-<ng-template #expansionTplHis let-row>
-    <div *ngIf="list">
-        <div *ngFor="let user of listHistorico2; index as i; first as isFirst">
-            <div class="mat-table" *ngIf="user.folio_licencia == row.folio_licencia">
-                <div class="mat-row">
+<ng-template #expansionTplHis let-row class="backrow"> 
+    <div *ngIf="listHistorico2">
+        <div *ngFor="let user of listHistorico2; index as i; first as isFirst"> 
+            <div class="mat-table  backrow" *ngIf="user.folio_licencia == row.folio_licencia">
+                <div class="mat-row backrow" >
 
-                    <div class="mat-cell">{{user.folio_licencia}}</div>
-                    <div class="mat-cell">{{user.giro}}</div>
-                    <div class="mat-cell"> {{solicitante(user.nombre_solicitante,user.nombre_solicitante,user.nombre_solicitante)}}</div>
+                    <div class="mat-cell backrow" >{{user.folio_licencia}}</div>
+                    <div class="mat-cell" style="margin-left: 10%;">{{user.giro}}</div>
+                    <div class="mat-cell"> {{solicitante(row.nombre_solicitante,row.nombre_solicitante,row.nombre_solicitante)}}</div>
                     <div class="mat-cell">{{user.calle}}</div>
                     <div class="mat-cell">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{date(user.fecha_emision)}}</div>
@@ -356,16 +386,13 @@
                  </div>
                     <div class="mat-cell" style="margin-left: 100px;"> 
                          <a mat-icon-button color="accent" target="_blank"
-                      href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(2)}}"
+                      href="{{server}}licenciaGiroHistorico/{{btoaf(row.id)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(1)}}"
                       matTooltip="Ver licencia">
                       <mat-icon>picture_as_pdf</mat-icon>
                   </a>
-                  <button mat-icon-button color="warn" (click)="bajaLicencia(row)" matTooltip="Dar de baja"
-                      *ngIf="user.status_baja==0">
-                      <mat-icon><img src="assets/icons/visor/content_paste_off.svg" alt="" srcset=""></mat-icon>
-                  </button>
-                  <button mat-icon-button (click)="subirPdfEscaneado(user)"
-                      *ngIf="!user.pdf_escaneado && user.status_baja==0" matTooltip="Subir pdf escaneado">
+             
+                  <button mat-icon-button (click)="subirPdfEscaneadoHis(row)"
+                      *ngIf="!row.pdf_escaneado && row.status_baja==0" matTooltip="Subir pdf escaneado">
                       <mat-icon><img src="assets/images/icons/ico_upload.svg" alt="" srcset=""></mat-icon>
                   </button>
                   <div>
@@ -373,15 +400,19 @@
                           <mat-icon>more_vert</mat-icon>
                       </button>
                       <mat-menu #userMenu="matMenu">
-                          <button mat-menu-item (click)="UpdateStatusLicencia(user)">
+                          <button mat-menu-item (click)="UpdateStatusLicenciaHis(row)">
                               <mat-icon>updated</mat-icon>
                               Cambiar Status
                           </button>
                           <button mat-menu-item color="primary"
-                              routerLink="/tramites/detalle/{{btoaf(user.folio)}}" matTooltip="Ver detalle">
+                              routerLink="/refrendo/detalle/{{btoaf(row.id)}}" matTooltip="Ver detalle">
                               <mat-icon>visibility</mat-icon>
                               Ver Detalle
                           </button>
+                          <button mat-menu-item (click)="editarLicenciaHist(btoaf(row.folio),row.id_municipio,row)">
+                            <mat-icon>delete</mat-icon>
+                            <span>Editar Licencia</span>
+                        </button> 
                       </mat-menu>
                   </div>
                   </div>
@@ -389,4 +420,7 @@
             </div>
         </div>
     </div>
+
+    <div *ngIf="listHistorico2.length === 0">No records found</div>
+      
 </ng-template>

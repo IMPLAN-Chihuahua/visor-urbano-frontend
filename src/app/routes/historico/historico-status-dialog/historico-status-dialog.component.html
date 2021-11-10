@@ -24,13 +24,13 @@
               </mat-form-field>
             </div>
             <mat-form-field class="example-full-width" appearance="fill">
-                <mat-label>Motivo</mat-label>
+                <mat-label>Motivos</mat-label>
                 <textarea matInput formControlName="motivo"></textarea>
               </mat-form-field>
-
-              <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="InputChange($event)" accept=".csv"/>
-              <a mat-flat-button color="primary" (click)="csvInput.click()">Subir Archivo </a>
-                     
+            <div style="margin-left: 25%;">
+                <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="InputChange($event)" accept=".csv"/>
+                <a style="background-color: darkgrey;" mat-flat-button color="primary" (click)="csvInput.click()">Subir Archivo </a>
+            </div>       
               <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
                 <button  mat-button  type="submit" class="save-button"  [ngStyle]="btnCss">
                     Agregar

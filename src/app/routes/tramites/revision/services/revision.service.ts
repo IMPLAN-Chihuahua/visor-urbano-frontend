@@ -58,4 +58,12 @@ export class RevisionService {
       })
     });  
   }
+
+  uploadFileHist(data,id): Observable<any[]> { 
+    return this.http.post<any>(environment.SERVER_ORIGIN + `revision/uploadFilesHist/${btoa(id)}`, data ,{
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      })
+    });  
+  }
 }
