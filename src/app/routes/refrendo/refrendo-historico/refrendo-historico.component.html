@@ -227,7 +227,8 @@
                                 </div>
                             </ng-container>
                         </div>
-                        <button mat-raised-button  [disabled]="!step1_completed"  type="submit" color="primary">Guardar y continuar</button>
+                        <button mat-raised-button [disabled]="!step1_completed" type="submit" color="primary">Guardar y
+                            continuar</button>
                     </form>
                 </div>
             </div>
@@ -296,7 +297,8 @@
                                 </div>
                             </ng-container>
                         </div>
-                        <button mat-raised-button  [disabled]="!step2_completed"  type="submit" color="primary">Guardar y continuar</button>
+                        <button mat-raised-button [disabled]="!step2_completed" type="submit" color="primary">Guardar y
+                            continuar</button>
 
                     </form>
                 </div>
@@ -328,9 +330,26 @@
                                     <mat-form-field appearance="fill">
                                         <mat-label>Tipo inmueble</mat-label>
                                         <select matNativeControl required formControlName="tipo_inmueble">
-                                            <option [value]="'edificio'">
+                                            <option [value]="'1'">
+                                                Casa
+                                            </option>
+                                            <option [value]="'2'">
                                                 Edificio
                                             </option>
+                                           
+                                            <option [value]="'3'">
+                                                Mercado
+                                            </option>
+                                            <option [value]="'4'">
+                                                Plaza
+                                            </option>
+                                            <option [value]="'5'">
+                                                Lote Sin Construir
+                                            </option>
+                                            <option [value]="'6'">
+                                                Local
+                                            </option>
+                                          
                                         </select>
                                     </mat-form-field>
                                 </div>
@@ -339,16 +358,30 @@
                                         <mat-label>Actividad comercial solicitada (SCIAN)</mat-label>
                                         <input matInput formControlName="giro">
                                     </mat-form-field>
+                                    
                                     <mat-form-field appearance="outline">
                                         <mat-label>Nombre del Negocio</mat-label>
                                         <input matInput formControlName="nombre_negocio">
                                     </mat-form-field>
                                 </div>
                                 <div class="vu">
-                                    <mat-form-field appearance="outline">
+                                   
+                                 
+   
+                                    <mat-form-field class="example-full-width" appearance="fill">
                                         <mat-label>Actividad(es) detallada(s) a realizar</mat-label>
-                                        <input matInput formControlName="giro_desc">
-                                    </mat-form-field>
+                                        <input type="text"  formControlName="giro_desc" 
+                                               placeholder="Pick one"
+                                               aria-label="Number"
+                                               matInput
+                                               [formControl]="myControl"
+                                               [matAutocomplete]="auto">
+                                        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+                                          <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+                                            {{option.name}}
+                                          </mat-option>
+                                        </mat-autocomplete>
+                                      </mat-form-field>
 
                                     <mat-form-field appearance="outline">
                                         <mat-label>Numero de empleados</mat-label>
@@ -375,7 +408,8 @@
                                 </div>
                             </ng-container>
                         </div>
-                        <button mat-raised-button [disabled]="!step3_completed"  type="submit" color="primary">Guardar y continuar</button>
+                        <button mat-raised-button [disabled]="!step3_completed" type="submit" color="primary">Guardar y
+                            continuar</button>
 
                     </form>
                 </div>
@@ -444,8 +478,8 @@
         <div class="botones" fxLayout="row" *ngIf="tipoEdit != 'edicion'">
             <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
                 <div fxLayout="row" fxLayoutAlign="space-between center">
-                    <button mat-raised-button class="button-visor-confirm"  [disabled]="!step4_completed"  (click)="emitirDialog('Refrendo')"
-                        fxFlex="30">
+                    <button mat-raised-button class="button-visor-confirm" [disabled]="!step4_completed"
+                        (click)="emitirDialog('Refrendo')" fxFlex="30">
                         Generar Refrendo
                     </button>
                 </div>
@@ -454,7 +488,8 @@
         <div class="botones" fxLayout="row" *ngIf="tipoEdit == 'edicion'">
             <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
                 <div fxLayout="row" fxLayoutAlign="space-between center">
-                    <button mat-raised-button class="button-visor-confirm"  [disabled]="!step4_completed"  (click)="guardarCambios()" fxFlex="30">
+                    <button mat-raised-button class="button-visor-confirm" [disabled]="!step4_completed"
+                        (click)="guardarCambios()" fxFlex="30">
                         Guardar Cambios
                     </button>
                 </div>

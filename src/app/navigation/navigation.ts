@@ -56,14 +56,14 @@ export const navigation: FuseNavigation[] = [
                 icon     : 'history',
                 typeIcon : '',
             },
-            {
+            /*{
                 id       : 'historico',
                 title    : 'Histórico de licencias',
                 type     : 'item',
                 url      : '/historico',
                 icon     : 'tramites',
                 typeIcon : 'custom',
-            },
+            },*/
             {
                 id       : 'reportes',
                 title    : 'Reportes',

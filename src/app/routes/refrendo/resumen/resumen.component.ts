@@ -12,6 +12,7 @@ export interface Employee1 {
   lastName: string;
   salary: number;
 }
+
 @Component({
   selector: 'app-resumen',
   templateUrl: './resumen.component.html',
@@ -20,7 +21,7 @@ export interface Employee1 {
 
 export class ResumenComponent implements OnInit {
 
-  
+  typesOfShoes: string[] = ['Boots', 'Clogs', 'Loafers', 'Moccasins', 'Sneakers'];
   campos_dinamicos: [];
   @Input() folio :string ;
   @Input() necesitaCadena :boolean =false ;
@@ -31,7 +32,7 @@ export class ResumenComponent implements OnInit {
   cadena=''  ;
   curp  ;
   infoTramite:HistoricoLicenciias;
-  
+  archivos:any;
   loading=true;
   loadingCampos=true;
   consultaPDF = '';
@@ -60,6 +61,16 @@ export class ResumenComponent implements OnInit {
         console.error(e);
       }
     );
+
+    this._resumenService.getFiles(atob(folio)).subscribe(
+      (r:any)=>{
+        this.archivos = r.data;
+        console.log(this.archivos);
+      
+      },e=>{
+        console.error(e);
+      }
+    );
   
   }
 findName(val): any{
@@ -67,7 +78,15 @@ findName(val): any{
   ////console.log(res);
   return res;
 }
+download(row){
+  console.log(row);
+  console.log(environment.SERVER_ORIGIN);
+  window.open(
+    `${environment.SERVER_ORIGIN}cartaResponsiva/${btoa(this.folio)}`,
+    "_blank"
+);
 
+}
 radioOption(item){
   if(item.type=="radio" || item.type=="select"){
     //console.log(item);

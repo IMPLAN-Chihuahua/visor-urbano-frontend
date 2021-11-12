@@ -431,26 +431,10 @@ export class LicenciasEmitidasListComponent implements OnInit {
     return a + ' ' + (b ?? '') + ' ' + (c ?? '');
   }
   async bajaLicencia(row) {
-    const { value: text } = await Swal.fire({
-      icon: 'question',
-      text: 'Indica el motivo de baja de la licencia. Esto no afectará el trámite en general, solo la licencia emitida',
-      input: 'textarea',
-      inputLabel: 'Motivo baja',
-      inputPlaceholder: 'Indica el motivo de la baja de la licencia',
-      inputValidator: (value) => {
-        if (!value) {
-          return 'Ingresar el motivo de la baja'
-        }
-      },
-      showCancelButton: true,
-      confirmButtonColor: "#70CE68",
-      cancelButtonColor: "#757575",
-      confirmButtonText: "Confirmar",
-      cancelButtonText: "Cancelar",
-    })
+  
 
-    if (text) {
       this.isLoading = true;
+      let text = '';
       this._historicoLicencia.bajaLicencia(row.id, { motivo: text }).subscribe(
         (r: any) => {
           console.log(r)
@@ -464,15 +448,14 @@ export class LicenciasEmitidasListComponent implements OnInit {
       console.log(row)
       Swal.fire(text)
 
-    } else {
-
-    }
+    
   }
   redireccionar(folio) {
   }
   refrendar(folio, municipio_id, row) {
-    console.log(row);
-    this.prepRefendo(folio, municipio_id);
+
+    console.log(folio);
+    this.prepRefendo(folio, municipio_id,row['numero_lic']);
     folio = this.id_tramite_refrendo;
   }
   refrendarHis(id, municipio_id, row) {
@@ -494,7 +477,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
 
   async UpdateStatusLicenciaHis(row) {
-
+ 
     this.dialogRef = this._matDialog.open(HistoricoStatusDialogComponent, {
       data: {
         id: row.id,
@@ -571,7 +554,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.isLoadingHistorico = true;
     this._historicoLicencia.getHistorico(this.pageHistorico, this.filter.value).subscribe(
       (res: any) => {
-
         const repeditos3 = res.data["data"];
         this.total = res.data.total;
         this.listHistorico = res.data['data'];
@@ -579,17 +561,14 @@ export class LicenciasEmitidasListComponent implements OnInit {
         const array2 = new Array();;
         const array3 = [];
         this.listHistorico.forEach(function (valor, indice, array) {
-
           const isInArray = repeditos2.includes(valor.folio_licencia);
           if (!isInArray) {
-
             array2.push(repeditos3[indice]);
             repeditos2.push(repeditos3[indice].folio_licencia);
           } else {
             array3.push(repeditos3[indice]);
           }
         });
-
         this.listHistorico2 = array3;
         this.listHistorico = array2;
         this.totalHistorico = res.total;
@@ -637,8 +616,8 @@ export class LicenciasEmitidasListComponent implements OnInit {
       }
     })
   }
-  prepRefendo(folio, municipio_id) {
-    this._LicenciaSevice.copyTramite(folio, municipio_id).subscribe(
+  prepRefendo(folio, municipio_id,n) {
+    this._LicenciaSevice.copyTramite(folio, municipio_id,n).subscribe(
       (res: any) => {
         var id = res.data;
 

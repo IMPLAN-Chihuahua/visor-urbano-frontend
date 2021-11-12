@@ -92,13 +92,11 @@
                 </div>
             </div>
         </div>
-       
         <div id="informacion-solicitante">
             <div class="informacion" fxLayout="row">
                 <img class="ico" src="assets/images/icons/ico_predio.svg" />
                 <h3>Información del solicitante</h3>
             </div>
-
             <div class="m-28">
                 <div fxLayout="row wrap" fxLayoutAlign="space-between">
                     <ng-container>
@@ -176,7 +174,6 @@
                         </div>
                     </ng-container>
                 </div>
-
                 <br />
             </div>
         </div>
@@ -433,5 +430,22 @@
                 <br />
             </div>
         </div>
-    
+        <div id="informacion-documentos">
+            <div class="informacion" fxLayout="row">
+                <img class="ico" src="assets/images/icons/ico-file.svg" />
+                <h3>Documentos Adicionales</h3>
+            </div>
+            <div class="m-28">
+                <div>
+                    <div style="display:contents">
+                        <mat-selection-list #shoes>
+                            <mat-list-item *ngFor="let shoe of archivos ">
+                                <a (click)="download(shoe)">{{shoe.description}}</a>  
+                            </mat-list-item>
+                          </mat-selection-list>
+                    </div>
+                </div>
+                <br />
+            </div>
+        </div>
     </div>

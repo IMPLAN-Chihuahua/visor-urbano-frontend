@@ -52,9 +52,12 @@ export class LicenciaStatusService {
     };
     return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/copy-tramite-historico`,formData,httpOptions);
   }
-  copyTramite(folio,municipio_id){
+  copyTramite(folio,municipio_id,num_lic){
+    console.log(num_lic)
     const formData = new FormData(); 
     formData.append('folio',folio ?? 0);
+    formData.append('numero_lic',num_lic ?? 0);
+    formData.append('numero_lic',num_lic ?? 0);
     formData.append('municipio_id',municipio_id ?? 0);
     const httpOptions = {
       headers: new HttpHeaders({

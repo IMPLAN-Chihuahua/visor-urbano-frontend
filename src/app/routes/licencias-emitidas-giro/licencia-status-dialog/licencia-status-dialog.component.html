@@ -27,10 +27,8 @@
                 <mat-label>Motivo</mat-label>
                 <textarea matInput formControlName="motivo"></textarea>
               </mat-form-field>
-
-              <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="InputChange($event)" accept=".csv"/>
-              <button mat-flat-button color="primary" (click)="csvInput.click()">Subir Archivo </button>
-                     
+              <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="InputChange($event)" />
+              <a mat-flat-button color="primary" (click)="csvInput.click()">Subir Archivo </a>
               <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
                 <button  mat-button  type="submit" class="save-button"  [ngStyle]="btnCss">
                     Agregar

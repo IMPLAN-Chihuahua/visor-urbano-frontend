@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup ,Validators} from '@angular/forms';
 import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {LicenciaStatusService} from '../../../services/licencia/licencia-status.service'
 import Swal from 'sweetalert2';
+import { HistoricoLicenciaService } from 'app/services/historico/historico-licencia.service';
 @Component({
   selector: 'app-licencia-status-dialog',
   templateUrl: './licencia-status-dialog.component.html',
@@ -22,6 +23,7 @@ export class LicenciaStatusDialogComponent implements OnInit {
   submitted = false;
   constructor(private formBuilder: FormBuilder,
               public dialog: MatDialog,
+              private _historicoLicencia: HistoricoLicenciaService,
               public matDialogRef: MatDialogRef<LicenciaStatusDialogComponent>,
               private licenciaService:LicenciaStatusService,
               @Inject(MAT_DIALOG_DATA) private _data: any) { }
@@ -39,16 +41,22 @@ export class LicenciaStatusDialogComponent implements OnInit {
 
   InputChange(e){
     this.fileStatus = e.target.files;
+    return;
   }
     get f() { return this.checkoutForm.controls; }
     onSubmit() {
+      
       console.log(this.checkoutForm.value);
       this.submitted = true;  
       if (this.checkoutForm.invalid) {
          return;
       }
       this.licenciaService.updateStatus(this.checkoutForm.value,this._data.id).subscribe(
-          resp=>{  
+          resp=>{
+            if(this.checkoutForm.value['status']=='Baja'){
+              this.bajaLicencia(this._data.id);
+            }
+            
              
         Swal.fire({
             title: '¡Éxito!',
@@ -59,6 +67,22 @@ export class LicenciaStatusDialogComponent implements OnInit {
         this.matDialogRef.close()
       })           
   }
+
+  async bajaLicencia(id) {
+    let text = '';
+    this._historicoLicencia.bajaLicencia(id, { motivo: text }).subscribe(
+      (r: any) => {
+     
+        
+      }, e => {
+      
+       
+      });
+
+  return false;
+
+  
+}
   onReset() {
         this.submitted = false;
         this.checkoutForm.reset();

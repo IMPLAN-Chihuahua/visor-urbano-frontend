@@ -76,14 +76,11 @@
                </div>
                   <div class="mat-cell" style="margin-left: 100px;"> 
                        <a mat-icon-button color="accent" target="_blank"
-                    href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(2)}}"
+                    href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(1)}}"
                     matTooltip="Ver licencia">
                     <mat-icon>picture_as_pdf</mat-icon>
                 </a>
-                <button mat-icon-button color="warn" (click)="bajaLicencia(row)" matTooltip="Dar de baja"
-                    *ngIf="user.status_baja==0">
-                    <mat-icon><img src="assets/icons/visor/content_paste_off.svg" alt="" srcset=""></mat-icon>
-                </button>
+               
                 <button mat-icon-button (click)="subirPdfEscaneado(user)"
                     *ngIf="!user.pdf_escaneado && user.status_baja==0" matTooltip="Subir pdf escaneado">
                     <mat-icon><img src="assets/images/icons/ico_upload.svg" alt="" srcset=""></mat-icon>
@@ -109,90 +106,8 @@
               </div>
       
         
-            <!--<table mat-table [dataSource]="list[row.folio]" class="mat-elevation-z8" >
-                <ng-container matColumnDef="folio">
-                    <td mat-cell *matCellDef="let element"> {{t(element.numero_lic)}} {{user.folio}} - {{row.folio}}</td>
-                </ng-container>
-                <ng-container matColumnDef="folio_consulta">
-                    <td mat-cell *matCellDef="let element"> {{element.folio}}</td>
-                </ng-container>
-                <ng-container matColumnDef="actividad">
-                    <td mat-cell *matCellDef="let element">{{element.actividad_comercial}}</td>
-                </ng-container>
-                <ng-container matColumnDef="solicitantes">
-                    <td mat-cell *matCellDef="let element">
-                        {{solicitante(element.dueno,element.apellido_p,element.apellido_m)}}</td>
-                </ng-container>
-                <ng-container matColumnDef="direccion">
-                    <td mat-cell *matCellDef="let element">{{element.colonia}}</td>
-                </ng-container>
-                <ng-container matColumnDef="tipo_l">
-                    <td mat-cell *matCellDef="let element"> {{element.tipo_licencia}} </td>
-                </ng-container>
-                <ng-container matColumnDef="status_l">
-                    <td mat-cell *matCellDef="let element"> {{element.status_licencia}} </td>
-                </ng-container>
-                <ng-container matColumnDef="codigo">
-                    <td mat-cell *matCellDef="let element"> {{element.codigo_scian}} </td>
-                </ng-container>
-                <ng-container matColumnDef="fecha_e">
-                    <td mat-cell *matCellDef="let element"> {{date(element.fecha_emision)}} </td>
-                </ng-container>
-                <ng-container matColumnDef="date_emi">
-                    <td mat-cell *matCellDef="let element"> {{element.anio_licencia}} </td>
-                </ng-container>
-                <ng-container matColumnDef="status">
-                    <td mat-cell *matCellDef="let element">
-                        <section class="example-section">
-                            <mat-slide-toggle color="primary" [checked]="element.status_pago==1"
-                                [disabled]="element.status_pago==1" (click)="seguro($event,element)">
-                                <ng-container *ngIf="element.status_pago; else elseTemplatePago">
-                                    Pagada
-                                </ng-container>
-                                <ng-template #elseTemplatePago>
-                                    Sin pagar
-                                </ng-template>
-                            </mat-slide-toggle>
-                        </section>
-
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="acciones">
-                    <td mat-cell *matCellDef="let element">
-                        <a mat-icon-button color="accent" target="_blank"
-                            href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(element.anio_licencia)}}/{{btoaf(2)}}"
-                            matTooltip="Ver licencia">
-                            <mat-icon>picture_as_pdf</mat-icon>
-                        </a>
-                        <button mat-icon-button color="warn" (click)="bajaLicencia(row)" matTooltip="Dar de baja"
-                            *ngIf="element.status_baja==0">
-                            <mat-icon><img src="assets/icons/visor/content_paste_off.svg" alt="" srcset=""></mat-icon>
-                        </button>
-                        <button mat-icon-button (click)="subirPdfEscaneado(element)"
-                            *ngIf="!element.pdf_escaneado && element.status_baja==0" matTooltip="Subir pdf escaneado">
-                            <mat-icon><img src="assets/images/icons/ico_upload.svg" alt="" srcset=""></mat-icon>
-                        </button>
-                        <div>
-                            <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="more">
-                                <mat-icon>more_vert</mat-icon>
-                            </button>
-                            <mat-menu #userMenu="matMenu">
-                                <button mat-menu-item (click)="UpdateStatusLicencia(element)">
-                                    <mat-icon>updated</mat-icon>
-                                    Cambiar Status
-                                </button>
-                                <button mat-menu-item color="primary"
-                                    routerLink="/tramites/detalle/{{btoaf(element.folio)}}" matTooltip="Ver detalle">
-                                    <mat-icon>visibility</mat-icon>
-                                    Ver Detalle
-                                </button>
-                            </mat-menu>
-                        </div>
-                    </td>
-                </ng-container>
-                <tr mat-row *matRowDef="let row; columns: displayedColumns;" ></tr> 
-            </table>-->
-            <div *ngIf="list.length === 0">No records found</div>
+          
+            <div *ngIf="list.length === 0">No Existen Antecedentes de esta licencia</div>
         </div>
     </div>
 </ng-template>
@@ -224,14 +139,11 @@
 </ng-template>
 <ng-template #statusTpl let-row let-index="index" let-col="colDef">
     <a mat-icon-button color="accent" target="_blank"
-        href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(1)}}"
+        href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(2)}}"
         matTooltip="Ver licencia">
         <mat-icon>picture_as_pdf</mat-icon>
     </a>
-    <button mat-icon-button color="warn" (click)="bajaLicencia(row)" matTooltip="Dar de baja"
-        *ngIf="row.status_baja==0">
-        <mat-icon><img src="assets/icons/visor/content_paste_off.svg" alt="" srcset=""></mat-icon>
-    </button>
+   
     <!-- <button mat-icon-button  (click)="subirPdfEscaneado(row)"   matTooltip="Subir pdf escaneado" > -->
     <button mat-icon-button (click)="subirPdfEscaneado(row)" *ngIf="!row.pdf_escaneado && row.status_baja==0"
         matTooltip="Subir pdf escaneado">
@@ -288,7 +200,6 @@
         </div>
     </form>
 </ng-template>
-
 <ng-template #toolbarTplHis style="width:100%;
     height: 100%; 
      display: flex; 
@@ -365,7 +276,7 @@
 
                     <div class="mat-cell backrow" >{{user.folio_licencia}}</div>
                     <div class="mat-cell" style="margin-left: 10%;">{{user.giro}}</div>
-                    <div class="mat-cell"> {{solicitante(row.nombre_solicitante,row.nombre_solicitante,row.nombre_solicitante)}}</div>
+                    <div class="mat-cell"> {{solicitante(user.nombre_solicitante,user.nombre_solicitante,user.nombre_solicitante)}}</div>
                     <div class="mat-cell">{{user.calle}}</div>
                     <div class="mat-cell">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{date(user.fecha_emision)}}</div>
@@ -386,13 +297,13 @@
                  </div>
                     <div class="mat-cell" style="margin-left: 100px;"> 
                          <a mat-icon-button color="accent" target="_blank"
-                      href="{{server}}licenciaGiroHistorico/{{btoaf(row.id)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(1)}}"
+                      href="{{server}}licenciaGiroHistorico/{{btoaf(user.id)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(1)}}"
                       matTooltip="Ver licencia">
                       <mat-icon>picture_as_pdf</mat-icon>
                   </a>
              
-                  <button mat-icon-button (click)="subirPdfEscaneadoHis(row)"
-                      *ngIf="!row.pdf_escaneado && row.status_baja==0" matTooltip="Subir pdf escaneado">
+                  <button mat-icon-button (click)="subirPdfEscaneadoHis(user)"
+                      *ngIf="!user.pdf_escaneado && user.status_baja==0" matTooltip="Subir pdf escaneado">
                       <mat-icon><img src="assets/images/icons/ico_upload.svg" alt="" srcset=""></mat-icon>
                   </button>
                   <div>
@@ -400,16 +311,16 @@
                           <mat-icon>more_vert</mat-icon>
                       </button>
                       <mat-menu #userMenu="matMenu">
-                          <button mat-menu-item (click)="UpdateStatusLicenciaHis(row)">
+                          <button mat-menu-item (click)="UpdateStatusLicenciaHis(user)">
                               <mat-icon>updated</mat-icon>
                               Cambiar Status
                           </button>
                           <button mat-menu-item color="primary"
-                              routerLink="/refrendo/detalle/{{btoaf(row.id)}}" matTooltip="Ver detalle">
+                              routerLink="/refrendo/detalle/{{btoaf(user.id)}}" matTooltip="Ver detalle">
                               <mat-icon>visibility</mat-icon>
                               Ver Detalle
                           </button>
-                          <button mat-menu-item (click)="editarLicenciaHist(btoaf(row.folio),row.id_municipio,row)">
+                          <button mat-menu-item (click)="editarLicenciaHist(btoaf(user.folio),row.id_municipio,user)">
                             <mat-icon>delete</mat-icon>
                             <span>Editar Licencia</span>
                         </button> 
@@ -421,6 +332,6 @@
         </div>
     </div>
 
-    <div *ngIf="listHistorico2.length === 0">No records found</div>
+    <div *ngIf="listHistorico2.length === 0"> No Existen Antecedentes de esta licencia</div>
       
 </ng-template>

@@ -509,7 +509,7 @@ export class RefrendoComponent implements OnInit {
   }
   getInfoConsultaRequisitos() {
    
-    this._resumenService.getInfoTramiteRefrendo(atob(this.folio)).subscribe(
+    this._resumenService.getInfoTramiteRe(atob(this.folio)).subscribe(
       (r: any) => {
         this.numero_licencia = r.data['lic_v'];
         this.calle   = r.data['info'].calle;

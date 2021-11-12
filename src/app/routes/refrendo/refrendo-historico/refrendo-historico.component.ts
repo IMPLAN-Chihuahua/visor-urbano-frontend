@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TokenService } from '@core/authentication/token.service';
@@ -10,25 +10,46 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";
 import Swal from 'sweetalert2';
 import { EmitirRefrendoHistoricoComponent } from '../emitir-refrendo-historico/emitir-refrendo-historico.component';
+import { Observable } from 'rxjs';
+import { map, startWith } from 'rxjs/operators';
+import {MapaService} from '../../../services/mapa/mapa.service';
+import { FuseUtils } from '@fuse/utils';
+import { MatChipInputEvent } from '@angular/material/chips';
+import { COMMA, ENTER } from '@angular/cdk/keycodes';
+
+export interface User {
+  SCIAN: string;
+  codigo: string;
+}
+
 
 @Component({
   selector: 'app-refrendo-historico',
   templateUrl: './refrendo-historico.component.html',
   styleUrls: ['./refrendo-historico.component.scss']
 })
+
 export class RefrendoHistoricoComponent implements OnInit {
+  myControl = new FormControl();
+  options: string[] = ['One', 'Two', 'Three'];
+  filteredOptions: Observable<any[]>;
+
   step1_visible = false;
   step2_visible = false;
   step3_visible = false;
   step4_visible = false;
   loading = true;
   mensaje = '';
+
+   
+  giro_desc = new FormControl();
   imageContainer = [];
   step1_completed = false;
   step2_completed = false;
   step3_completed = false;
   step4_completed = false;
   isExpanded1 = true;
+  separatorKeysCodes: number[] = [ENTER, COMMA];
   isExpanded2 = false;
   isExpanded3 = false;
   submitted = false;
@@ -54,15 +75,13 @@ export class RefrendoHistoricoComponent implements OnInit {
   datos_form: any;
   tipoEdit = '';
   dialogRef;
-
+  d: any;
   @ViewChild('img') imagen;
   @ViewChild('attachments') attachment: any;
+  
   constructor(private fb: FormBuilder,
     private fb4: FormBuilder,
     private _campoDinamico: CamposTramiteServiceService,
-    private cd: ChangeDetectorRef,
-    private route2: Router,
-    private _resumenService: ResumenService,
     private activatedRoute: ActivatedRoute,
     private splash: FuseSplashScreenService,
     private _token: TokenService,
@@ -71,7 +90,8 @@ export class RefrendoHistoricoComponent implements OnInit {
     private _revision: RevisionService,
     private fbDinamic: FormBuilder,
     private _LicenciaSevice: LicenciaStatusService,
-    private router: Router) {
+    private router: Router,
+    private mapaService: MapaService) {
    
       this.filesForm = this.fbDinamic.group({
         name: '',
@@ -133,7 +153,6 @@ export class RefrendoHistoricoComponent implements OnInit {
         id: [null],
       });  
   }
-
   uploadFiles() {
     const formData = new FormData();
    
@@ -162,12 +181,39 @@ export class RefrendoHistoricoComponent implements OnInit {
   
   }
 
+  
+  giroSeleccionado(e){
+
+  }
+  agregarGiro(event: MatChipInputEvent): void {
+    return
+}
+displayFn(user: User): string {
+  return user && user.codigo ? user.codigo : '';
+}
+
+private _filter(name: string): User[] {
+  const filterValue = name.toLowerCase();
+  return this.d.filter(option => option.codigo.toLowerCase().includes(filterValue));
+}
+
   ngOnInit(): void {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     var tipo = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.tipo;
-    console.log(atob(tipo));
+    
+   
+    
+    this.mapaService.getGirosMunicipio(1).subscribe(r => {    
+      this.d = r;
+    });
+  
+    this.filteredOptions = this.myControl.valueChanges.pipe(
+      startWith(''),
+      map(value => (typeof value === 'string' ? value : value.name)),
+      map(SCIAN => (SCIAN ? this._filter(SCIAN) : this.d.slice())),
+    );
+
     this.tipoEdit = atob(tipo);
-    console.log(atob(folio));
     if(atob(tipo) == 'edicion'){
       this.id = atob(folio);
     }
@@ -222,26 +268,28 @@ export class RefrendoHistoricoComponent implements OnInit {
         num_int_predio: this.datos_form.num_int_predio,
         clave_cas: this.datos_form.clave_catastral,
        });
+    
+        let scian = this.datos_form.SCIAN === null ? this.datos_form.descripcion_detallada: this.datos_form.SCIAN;   
         this.filterForm_step4.patchValue({
           giro: this.datos_form.giro,
-          giro_desc: this.datos_form.descripcion_detallada,
+          giro_desc: scian,
           giro_codigo: this.datos_form.codigo_giro,
           superficie: this.datos_form.superficie_giro,
           inversion: this.datos_form.inversion,
           numero_empleado: this.datos_form.numero_empleado,
           nombre_negocio: this.datos_form.nombre_negocio,
-          numero_cajones: this.datos_form.numero_cajones,
-        
-          
+          numero_cajones: this.datos_form.numero_cajones,    
          });
       },
       error => {
       }
     );
-    console.log( this.datos_form);
+  
 
   }
 
+
+ 
 
   onFileChanged(event: any) {
     if (this.description != '') {
