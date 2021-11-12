@@ -4,7 +4,6 @@
     margin-top: .25rem;
     font-size: 80%;
     color: #dc3545;
-
 }
 .form-control.is-invalid, .was-validated .form-control:invalid {
     border-color: #dc3545;
@@ -20,23 +19,17 @@
     overflow: hidden;
     margin-left: -3%;
 }
-
 .mtx-grid .mtx-grid-expansion-detail {
   margin-left: -3%;
 }
-
-
 .mat-table {
   display: block;
   font-family: Tahoma, Verdana;
 }
-.backrow{
 
-}
 .mat-row,
 .mat-header-row {
   display: flex;
-  background-color: lightgray;
   align-items: center;
   min-height: 48px;
   padding: 0 24px;
@@ -47,7 +40,4 @@
   flex: 1;
   overflow: hidden;
   word-wrap: break-word;
-}
-.mat-header-cell {
-  //  background-color: whitesmoke;
 }

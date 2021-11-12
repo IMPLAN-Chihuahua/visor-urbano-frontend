@@ -83,7 +83,8 @@ export class LicenciasEmitidasListComponent implements OnInit {
       },
       { header: "Actividad comercial", field: "actividad_comercial" },
       {
-        header: "Solicitantes", field: "dueno",
+        header: "Solicitantes",
+        field: "dueno",
         formatter: (data) => {
           return data.dueno + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
         }
@@ -169,7 +170,11 @@ export class LicenciasEmitidasListComponent implements OnInit {
       },
       {
         header: 'Solicitante',
-        field: 'nombre_solicitante'
+        field: "nombre_titular",
+        formatter: (data) => {
+          return data.nombre_titular + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
+        }
+      
       },
       {
         header: 'Domicilio',

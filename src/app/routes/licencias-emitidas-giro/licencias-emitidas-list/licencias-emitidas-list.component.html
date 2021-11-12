@@ -54,7 +54,7 @@
                   <div class="mat-cell">{{t(user.numero_lic)}}</div>
                   <div class="mat-cell">{{user.folio}}</div>
                   <div class="mat-cell">{{user.actividad_comercial}}</div>
-                  <div class="mat-cell"> {{solicitante(user.dueno,user.apellido_p,user.apellido_m)}}</div>
+                  <div class="mat-cell">{{solicitante(user.dueno,user.apellido_p,user.apellido_m)}}</div>
                   <div class="mat-cell">{{user.colonia}}</div>
                   <div class="mat-cell">{{user.tipo_licencia}}</div>
                   <div class="mat-cell">{{user.status_licencia}}</div>
@@ -268,15 +268,15 @@
         </mat-menu>
     </div>
 </ng-template>
-<ng-template #expansionTplHis let-row class="backrow"> 
+<ng-template #expansionTplHis let-row > 
     <div *ngIf="listHistorico2">
         <div *ngFor="let user of listHistorico2; index as i; first as isFirst"> 
-            <div class="mat-table  backrow" *ngIf="user.folio_licencia == row.folio_licencia">
-                <div class="mat-row backrow" >
+            <div class="mat-table  " *ngIf="user.folio_licencia == row.folio_licencia">
+                <div class="mat-row " >
 
-                    <div class="mat-cell backrow" >{{user.folio_licencia}}</div>
+                    <div class="mat-cell " >{{user.folio_licencia}}</div>
                     <div class="mat-cell" style="margin-left: 10%;">{{user.giro}}</div>
-                    <div class="mat-cell"> {{solicitante(user.nombre_solicitante,user.nombre_solicitante,user.nombre_solicitante)}}</div>
+                    <div class="mat-cell"> {{solicitante(user.nombre_titular,user.apellido_p,user.apellido_m)}}</div>
                     <div class="mat-cell">{{user.calle}}</div>
                     <div class="mat-cell">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{date(user.fecha_emision)}}</div>
