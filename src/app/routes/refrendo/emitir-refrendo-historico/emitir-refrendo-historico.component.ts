@@ -5,7 +5,7 @@ import { EmitirService } from 'app/routes/tramites/emitir-licencia/emitir.servic
 import { LicenciaStatusService } from 'app/services/licencia/licencia-status.service';
 import Swal from 'sweetalert2';
 import { RefrendoHistoricoComponent } from '../refrendo-historico/refrendo-historico.component';
-
+import { Router } from "@angular/router";
 @Component({
   selector: 'app-emitir-refrendo-historico',
   templateUrl: './emitir-refrendo-historico.component.html',
@@ -37,7 +37,8 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
     private fb: FormBuilder,
     private _emitir: EmitirService,
     private _getLienciaInfo: LicenciaStatusService,
-    private _matDialog: MatDialog
+    private _matDialog: MatDialog,
+    private router: Router
   ) {
     this.action = _data.action;
     this.row = _data.data;
@@ -110,6 +111,7 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
         });
         window.open(`${r.data}`, '_blank');
         this.matDialogRef.close({ status: true });
+        this.router.navigate(['/licencias-emitidas']);
       }, e => {
         Swal.close();
         Swal.fire({
@@ -118,7 +120,8 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
           icon: 'error',
           confirmButtonText: 'Ok'
         });
-        
+
+
         this.matDialogRef.close({ status: false ,message:e});
       });
   }
