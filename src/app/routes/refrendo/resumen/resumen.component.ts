@@ -83,7 +83,7 @@ download(row){
   console.log(environment.SERVER_ORIGIN);
 
   window.open(
-    `${environment.SERVER_ORIGIN}${row.archivo}/${btoa(this.folio)}`,
+    `${environment.SERVER_ORIGIN}${row.archivo}`,
     "_blank"
 );
 
