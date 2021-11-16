@@ -163,7 +163,7 @@ export class RefrendoHistoricoComponent implements OnInit {
     console.log(atob(this.folio));
     this._revision.uploadFileHist(formData, 1).subscribe(r => {
       Swal.fire({
-        title: 'Resolución guardada',
+        title: 'Archivos Guardados Correctamente',
         icon: 'success',
         confirmButtonText: 'Continuar'
       }).then(e => {

@@ -8,17 +8,17 @@
         </mat-toolbar-row>
     </mat-toolbar>
 
+
     <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
-    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
-        <form  class="formulario"  [formGroup]="roleForm"> 
-            
-            <div class="file"  style="">
+        <form  class="formulario"  [formGroup]="roleForm">     
+            <div class="file">
                 <span class=ellipsis
                     matTooltip="">Archivo Excel</span><br />
                 <div fxLayout="row">  
+                    
                     <label fxFlex="90%">
                         <input type="file" formControlName="fileExcel" 
-                            class="vu-file-upload" data-max-size="2048"
+                            class="vu-file-upload"  data-max-size="2048"
                             accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
                             (change)="fileChangeEvent($event,'file')">
                     </label>
@@ -30,11 +30,12 @@
     </div>
 
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
-
-        <button mat-button class="save-button" (click)="matDialogRef.close()"   [ngStyle]="btnCss">
+     
+        <mat-progress-spinner  style="position:absolute; margin-left: 15%;"  *ngIf="loading" mode="indeterminate" color="green"></mat-progress-spinner>
+   
+        <button mat-button class="save-button" (click)="GuardarFiles()"   [ngStyle]="btnCss">
             Aceptar
         </button>
-      
         <button  mat-button class="save-button" (click)="matDialogRef.close()"  [ngStyle]="btnCssCancel"  aria-label="cancelar">
             Cancelar
         </button>

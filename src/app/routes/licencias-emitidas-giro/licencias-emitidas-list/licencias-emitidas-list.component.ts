@@ -3,8 +3,6 @@ import { FormControl, FormGroup, FormBuilder } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
 import { MtxGridColumn } from "@ng-matero/extensions";
-import { RolesService } from "app/services/administrador/roles/roles.service";
-import { UserroleService } from "app/services/administrador/usuarios/userrole.service";
 import { HistoricoLicenciaService } from "app/services/historico/historico-licencia.service";
 import { PageEvent } from "@angular/material/paginator";
 import { environment } from "@env/environment";
@@ -14,7 +12,7 @@ import { HistoricoLicenciaDialogComponent } from "app/routes/historico/historico
 import { LicenciaStatusDialogComponent } from "app/routes/licencias-emitidas-giro/licencia-status-dialog/licencia-status-dialog.component";
 import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";
 import { HistoricoStatusDialogComponent } from "app/routes/historico/historico-status-dialog/historico-status-dialog.component";
-import { C } from "@angular/cdk/keycodes";
+
 @Component({
   templateUrl: "./licencias-emitidas-list.component.html",
   styleUrls: ["./licencias-emitidas-list.component.scss"],
@@ -43,12 +41,18 @@ export class LicenciasEmitidasListComponent implements OnInit {
   id_tramite_refrendo;
   isLoading = true;
   page = 0;
+  queryHis = {
+    
+    page: 0,
+    per_page: 5,
+  };
+
   editId = 0;
   query = {
     order: "desc",
     page: 0,
   };
-
+ 
   //Historico licencias Variables  
   dialogRef;
   listHistorico = [];
@@ -303,7 +307,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
       }
     });
     this.dialogRef.afterClosed().subscribe(e => {
-      this.getData()
+      this.getDataHistorico()
     })
   }
   edtiHistorial(user) {
@@ -355,7 +359,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
               icon: 'warning',
               confirmButtonText: 'Ok'
             });
-            this.getData();
+            this.getDataHistorico();
           },
           error => {
             this.isLoading = false;
@@ -540,6 +544,11 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.query.page = e.pageIndex;
     this.getData();
   }
+getNextPageHis(e: PageEvent) {
+    this.queryHis.page = e.pageIndex;
+    this.queryHis.per_page = e.pageSize;
+    this.getDataHistorico();
+  }
   btoaf(f) {
     return btoa(f);
   }
@@ -557,10 +566,12 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
   getDataHistorico() {
     this.isLoadingHistorico = true;
-    this._historicoLicencia.getHistorico(this.pageHistorico, this.filter.value).subscribe(
+    console.log(this.queryHis.page)
+    this._historicoLicencia.getHistorico(this.queryHis.page, this.filter.value).subscribe(
       (res: any) => {
         const repeditos3 = res.data["data"];
-        this.total = res.data.total;
+        this.totalHistorico = res.data['to'];
+        console.log(this.totalHistorico);
         this.listHistorico = res.data['data'];
         const repeditos2 = [];
         const array2 = new Array();;
@@ -576,7 +587,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
         });
         this.listHistorico2 = array3;
         this.listHistorico = array2;
-        this.totalHistorico = res.total;
+       // this.totalHistorico = res.total;
         this.isLoadingHistorico = false;
       },
       error => {

@@ -18,7 +18,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { LicenciaStatusDialogComponent } from './licencia-status-dialog/licencia-status-dialog.component';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
-
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 const routes = [
 
@@ -43,6 +43,7 @@ const routes = [
     MatTooltipModule,
     MatTabsModule,
     MatMenuModule,
+    MatProgressSpinnerModule,
     RouterModule.forChild(routes)
   ],
    schemas: [CUSTOM_ELEMENTS_SCHEMA]
