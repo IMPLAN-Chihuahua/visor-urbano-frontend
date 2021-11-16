@@ -30,6 +30,29 @@
                     <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
                         <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                             <ng-container>
+
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                    <div class="vu">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Razón Social</mat-label>
+                                            <input matInput formControlName="razon_social">
+                                        </mat-form-field>
+                                    </div>
+                                    <div class="vu">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Apellido Materno</mat-label>
+                                            <input matInput formControlName="apellido_m">
+                                        </mat-form-field>
+                                    </div>
+                                 
+                                    <div class="vu">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>CURP</mat-label>
+                                            <input matInput formControlName="curp">
+                                        </mat-form-field>
+                                    </div>
+                                 
+                                </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
@@ -39,14 +62,14 @@
                                     </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
-                                            <mat-label>CURP</mat-label>
-                                            <input matInput formControlName="curp">
+                                            <mat-label>Domicilio</mat-label>
+                                            <input matInput formControlName="domicilio">
                                         </mat-form-field>
-                                    </div>
+                                    </div>   
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
-                                            <mat-label>Telefono</mat-label>
-                                            <input matInput formControlName="telefono">
+                                            <mat-label>RFC</mat-label>
+                                            <input matInput formControlName="rfc">
                                         </mat-form-field>
                                     </div>
                                 </div>
@@ -59,46 +82,35 @@
                                     </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
-                                            <mat-label>RFC</mat-label>
-                                            <input matInput formControlName="rfc">
+                                            <mat-label>Teléfono</mat-label>
+                                            <input matInput formControlName="telefono">
                                         </mat-form-field>
                                     </div>
-
-                                    <div class="vu">
-                                        <mat-form-field appearance="outline">
-                                            <mat-label>Domicilio</mat-label>
-                                            <input matInput formControlName="domicilio">
-                                        </mat-form-field>
-                                    </div>
-                                </div>
-                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
-                                    <div class="vu">
-                                        <mat-form-field appearance="outline">
-                                            <mat-label>Apellido Materno</mat-label>
-                                            <input matInput formControlName="apellido_m">
-                                        </mat-form-field>
-                                    </div>
+                                
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Correo</mat-label>
                                             <input matInput formControlName="apellido_p">
                                         </mat-form-field>
                                     </div>
+                                </div>
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Colonia</mat-label>
                                             <input matInput formControlName="colonia">
                                         </mat-form-field>
                                     </div>
+                                   
                                 </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
-                                    <div class="vu">
-                                        <mat-form-field appearance="outline">
-                                            <mat-label>Codigo Postal</mat-label>
-                                            <input matInput formControlName="cp">
-                                        </mat-form-field>
-                                    </div>
+                                <div class="vu">
+                                    <mat-form-field appearance="outline">
+                                        <mat-label>Codigo Postal</mat-label>
+                                        <input matInput formControlName="cp">
+                                    </mat-form-field>
                                 </div>
+                            </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
@@ -108,6 +120,7 @@
                                     </div>
                                 </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                   
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>No. interior y/o letra</mat-label>
@@ -118,7 +131,6 @@
                             </ng-container>
                         </div>
                         <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
-
                     </form>
                 </div>
             </div>
@@ -156,7 +168,7 @@
                                     </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
-                                            <mat-label>Telefono</mat-label>
+                                            <mat-label>Teléfono</mat-label>
                                             <input matInput formControlName="telefono_propietario">
                                         </mat-form-field>
                                     </div>
@@ -176,17 +188,18 @@
                                     </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
-                                            <mat-label>Apellido Materno</mat-label>
-                                            <input matInput formControlName="apellido_m_propietario">
+                                            <mat-label>Calle</mat-label>
+                                            <input matInput formControlName="domicilio_propietario">
                                         </mat-form-field>
                                     </div>
                                 </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
-                                            <mat-label>Domicilio</mat-label>
-                                            <input matInput formControlName="domicilio_propietario">
+                                            <mat-label>Apellido Materno</mat-label>
+                                            <input matInput formControlName="apellido_m_propietario">
                                         </mat-form-field>
+
                                     </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
@@ -200,8 +213,10 @@
                                             <input matInput formControlName="colonia_propietario">
                                         </mat-form-field>
                                     </div>
+
                                 </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                   
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Codigo Postal</mat-label>
@@ -209,7 +224,7 @@
                                         </mat-form-field>
                                     </div>
                                 </div>
-                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                    <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>No. Exterior y/o letra</mat-label>
@@ -217,6 +232,7 @@
                                         </mat-form-field>
                                     </div>
                                 </div>
+
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
@@ -336,7 +352,7 @@
                                             <option [value]="'2'">
                                                 Edificio
                                             </option>
-                                           
+
                                             <option [value]="'3'">
                                                 Mercado
                                             </option>
@@ -349,7 +365,7 @@
                                             <option [value]="'6'">
                                                 Local
                                             </option>
-                                          
+
                                         </select>
                                     </mat-form-field>
                                 </div>
@@ -358,30 +374,27 @@
                                         <mat-label>Actividad comercial solicitada (SCIAN)</mat-label>
                                         <input matInput formControlName="giro">
                                     </mat-form-field>
-                                    
+
                                     <mat-form-field appearance="outline">
                                         <mat-label>Nombre del Negocio</mat-label>
                                         <input matInput formControlName="nombre_negocio">
                                     </mat-form-field>
                                 </div>
                                 <div class="vu">
-                                   
-                                 
-   
+
+
+
                                     <mat-form-field class="example-full-width" appearance="fill">
                                         <mat-label>Actividad(es) detallada(s) a realizar</mat-label>
-                                        <input type="text"  formControlName="giro_desc" 
-                                               placeholder="Pick one"
-                                               aria-label="Number"
-                                               matInput
-                                               [formControl]="myControl"
-                                               [matAutocomplete]="auto">
+                                        <input type="text" formControlName="giro_desc" placeholder="Pick one"
+                                            aria-label="Number" matInput [formControl]="myControl"
+                                            [matAutocomplete]="auto">
                                         <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
-                                          <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
-                                            {{option.name}}
-                                          </mat-option>
+                                            <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+                                                {{option.name}}
+                                            </mat-option>
                                         </mat-autocomplete>
-                                      </mat-form-field>
+                                    </mat-form-field>
 
                                     <mat-form-field appearance="outline">
                                         <mat-label>Numero de empleados</mat-label>

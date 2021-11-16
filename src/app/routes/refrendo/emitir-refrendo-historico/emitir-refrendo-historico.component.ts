@@ -118,6 +118,7 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
           icon: 'error',
           confirmButtonText: 'Ok'
         });
+        
         this.matDialogRef.close({ status: false ,message:e});
       });
   }

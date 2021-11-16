@@ -136,9 +136,11 @@ export class RefrendoHistoricoComponent implements OnInit {
       
       });
       this.filterForm = this.fb.group({
-        nombre: [null,Validators.required],
-        apellido_m: [null,Validators.required],
-        apellido_p: [null,Validators.required],
+
+        nombre: [null],
+        apellido_m: [null],
+        apellido_p: [null],
+        razon_social:[null],
         domicilio: [null],
         curp: [null,[Validators.required, Validators.min(18)]],
         rfc: [null,[Validators.min(12)]],
@@ -160,8 +162,8 @@ export class RefrendoHistoricoComponent implements OnInit {
       formData.append("file[]", this.fileList[i]);
       formData.append("description[]", this.descriptiones[i]);
     }
-    console.log(atob(this.folio));
-    this._revision.uploadFileHist(formData, 1).subscribe(r => {
+    
+    this._revision.uploadFileHist(formData, this.id).subscribe(r => {
       Swal.fire({
         title: 'Archivos Guardados Correctamente',
         icon: 'success',
@@ -200,9 +202,7 @@ private _filter(name: string): User[] {
   ngOnInit(): void {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     var tipo = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.tipo;
-    
-   
-    
+      
     this.mapaService.getGirosMunicipio(1).subscribe(r => {    
       this.d = r;
     });
@@ -229,6 +229,7 @@ private _filter(name: string): User[] {
             nombre: this.datos_form.nombre_titular,
             apellido_m:  this.datos_form.apellido_m,
             apellido_p: this.datos_form.apellido_p,
+            razon_social: this.datos_form.razon_social,
             domicilio:  this.datos_form.calle,
             curp: this.datos_form.curp,
             rfc: this.datos_form.rfc,

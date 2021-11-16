@@ -105,52 +105,52 @@
                                 <p class="ellipsis" [matTooltip]="">
                                     <b>Nombre solicitante: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.nombre_solicitante }} {{ infoTramite.apellido_solicitante_p }} {{ infoTramite.apellido_solicitante_m }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.nombre_titular }} {{infoTramite.apellido_p}}  {{infoTramite.apellido_m}}</span>
                                 </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.curp_solicitante">
+                                <p class="ellipsis" [matTooltip]="infoTramite.curp">
                                     <b>Curp: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.curp_solicitante }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.curp }}</span>
                                 </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.rfc_solicitante">
+                                <p class="ellipsis" [matTooltip]="infoTramite.rfc">
                                     <b>RFC: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.rfc_solicitante }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.rfc }}</span>
                                 </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.email_solicitante">
+                                <p class="ellipsis" [matTooltip]="infoTramite.email">
                                     <b>Correo: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.email_solicitante }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.email }}</span>
                                 </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.telefono_solicitante">
+                                <p class="ellipsis" [matTooltip]="infoTramite.telefono">
                                     <b>Telefono: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.telefono_solicitante }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.telefono }}</span>
                                 </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.calle_solicitante">
-                                    <b>Domicilio: </b>
+                                <p class="ellipsis" [matTooltip]="infoTramite.calle">
+                                    <b>Calle: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.calle_solicitante }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.calle }}</span>
                                 </p>
                             </div>
                         </div>
@@ -191,8 +191,9 @@
                                 <p class="ellipsis" [matTooltip]="">
                                     <b>Nombre Propietario: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.nombre_solicitante }} {{infoTramite.apellido_p}}  {{infoTramite.apellido_m}}</span>
-                                </p>
+                                    <span class="font-weight-100">{{ infoTramite.nombre_solicitante }} {{ infoTramite.apellido_solicitante_p }} {{ infoTramite.apellido_solicitante_m }}</span>
+                   
+                                               </p>
                             </div>
                         </div>
                         
@@ -201,45 +202,47 @@
                                 <p class="ellipsis" [matTooltip]="infoTramite.curp">
                                     <b>Curp Propietario: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.curp }}</span>
-                                </p>
+                                    
+                                    <span class="font-weight-100">{{ infoTramite.curp_solicitante }}</span>
+                          
+                                      </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.rfc">
+                                <p class="ellipsis" [matTooltip]="infoTramite.rfc_solicitante">
                                     <b>RFC del propietario: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.rfc }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.rfc_solicitante }}</span>
                                 </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.email">
+                                <p class="ellipsis" [matTooltip]="infoTramite.email_solicitante">
                                     <b>
                                         Correo electrónico del propietario: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.email }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.email_solicitante }}</span>
                                 </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.telefono">
+                                <p class="ellipsis" [matTooltip]="infoTramite.telefono_solicitante">
                                     <b>Teléfono del propietario:
                                      </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.telefono }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.telefono_solicitante }}</span>
                                 </p>
                             </div>
                         </div>
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.calle">
-                                    <b>Domicilio: </b>
+                                <p class="ellipsis" [matTooltip]="infoTramite.calle_solicitante">
+                                    <b>Calle: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.calle }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.calle_solicitante }}</span>
                                 </p>
                             </div>
                         </div>
