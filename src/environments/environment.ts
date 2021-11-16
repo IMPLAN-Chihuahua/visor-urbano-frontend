@@ -6,7 +6,7 @@ export const environment = {
     production: false,
     hmr       : false,
 
-    SERVER_ORIGIN: 'http://localhost/sistemas_backend/public/',
+    SERVER_ORIGIN: 'http://10.60.10.57:8080/',
     SERVER_ORIGIN_GEO_SERVER: 'https://api-visorurbano.jalisco.gob.mx/geoserver',
     SERVER_ORIGIN_MAPA_JALISCO: 'https://mapa.jalisco.gob.mx',
     SERVER_ORIGIN_DJANGO: 'https://django.iux.com.mx',

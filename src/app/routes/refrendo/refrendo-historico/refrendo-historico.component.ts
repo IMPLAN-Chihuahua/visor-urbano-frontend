@@ -206,6 +206,10 @@ private _filter(name: string): User[] {
     this.mapaService.getGirosMunicipio(1).subscribe(r => {    
       this.d = r;
     });
+
+    if (!this.d) {
+        this.d = []  /// quitar pq solo es para que no salga el error en la consola
+    }
   
     this.filteredOptions = this.myControl.valueChanges.pipe(
       startWith(''),
