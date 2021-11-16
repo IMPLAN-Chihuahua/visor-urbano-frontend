@@ -63,7 +63,6 @@ export class HistoricoDialogComponent implements OnInit {
       return false;
     }
 
-    return false;
     this._historicoLicencia.upload(formData, argument).pipe(
       map(event => {
         switch (event.type) {
