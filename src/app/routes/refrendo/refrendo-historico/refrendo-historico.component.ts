@@ -378,6 +378,7 @@ private _filter(name: string): User[] {
       valido = this.filterForm.valid;
       this.getErrosForm(this.filterForm.controls, this.camposLabel);
       valido = this.validador(this.filterForm);
+      console.log(this.filterForm);
       this.step_actual = 1;
       this.step1_completed = true;
     

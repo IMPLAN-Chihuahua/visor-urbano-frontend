@@ -79,10 +79,11 @@ findName(val): any{
   return res;
 }
 download(row){
-  console.log(row);
+  console.log(row.archivo);
   console.log(environment.SERVER_ORIGIN);
+
   window.open(
-    `${environment.SERVER_ORIGIN}cartaResponsiva/${btoa(this.folio)}`,
+    `${environment.SERVER_ORIGIN}${row.archivo}/${btoa(this.folio)}`,
     "_blank"
 );
 
