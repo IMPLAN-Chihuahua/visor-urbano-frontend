@@ -471,6 +471,21 @@
                                     <mat-divider></mat-divider>
                                 </mat-grid-list>
                             </div>
+
+
+                            <div class="m-28">
+                                <div>
+                                    <div style="display:contents">
+                                        <mat-selection-list #shoes>
+                                            <mat-list-item *ngFor="let shoe of archivos ">
+                                                <a (click)="download(shoe)">{{shoe.description}}</a>  
+                                            </mat-list-item>
+                                          </mat-selection-list>
+                                    </div>
+                                </div>
+                                <br />
+                            </div>
+                            
                         </div>
                         <div class="botones" fxLayout="row">
                             <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>

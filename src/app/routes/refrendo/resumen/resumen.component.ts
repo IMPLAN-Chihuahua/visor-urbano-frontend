@@ -66,12 +66,11 @@ export class ResumenComponent implements OnInit {
       (r:any)=>{
         this.archivos = r.data;
         console.log(this.archivos);
-      
       },e=>{
         console.error(e);
       }
     );
-  
+
   }
 findName(val): any{
   const res = this.campos_dinamicos.find((campo:any) => campo.name ==val)
