@@ -296,9 +296,16 @@
                                             <mat-label>Clave Castatral</mat-label>
                                             <input matInput formControlName="clave_cas">
                                         </mat-form-field>
-
                                     </div>
+                                </div>
 
+                                <div style="display: none">
+                                    <mat-form-field [hidden]="true">
+                                        <input matInput formControlName="coordenada_x">
+                                    </mat-form-field>
+                                    <mat-form-field [hidden]="true">
+                                        <input matInput formControlName="coordenada_y">
+                                    </mat-form-field>
                                 </div>
                             </ng-container>
                         </div>
@@ -306,7 +313,8 @@
                             <div class="map-container">
 
                                 <aol-map #aolmap [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
-                                    <aol-view #aolview [zoom]="10" [maxZoom]="22" [minZoom]="7" [projection]="'EPSG:4326'">
+                                    <aol-view #aolview [zoom]="10" [maxZoom]="22" [minZoom]="7"
+                                              [projection]="'EPSG:4326'">
                                         <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
                                     </aol-view>
 
@@ -317,6 +325,23 @@
                                     <aol-layer-tile>
                                         <aol-source-osm></aol-source-osm>
                                     </aol-layer-tile>
+
+
+                                        <aol-feature>
+                                            <aol-geometry-point>
+                                                <aol-coordinate
+                                                    [x]="datos_form.coordenada_x"
+                                                    [y]="datos_form.coordenada_x"
+                                                    [srid]="'EPSG:4326'">
+                                                </aol-coordinate>
+                                            </aol-geometry-point>
+                                            <aol-style>
+                                                <aol-style-circle [radius]="10">
+                                                    <aol-style-stroke [color]="'black'" [width]="2"></aol-style-stroke>
+                                                    <aol-style-fill [color]="'green'"></aol-style-fill>
+                                                </aol-style-circle>
+                                            </aol-style>
+                                        </aol-feature>
 
                                 </aol-map>
 

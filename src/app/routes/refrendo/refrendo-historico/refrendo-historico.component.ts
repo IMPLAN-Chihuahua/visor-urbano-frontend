@@ -16,6 +16,10 @@ import {MapaService} from '../../../services/mapa/mapa.service';
 import {FuseUtils} from '@fuse/utils';
 import {MatChipInputEvent} from '@angular/material/chips';
 import {COMMA, ENTER} from '@angular/cdk/keycodes';
+import {environment} from "@env/environment";
+import * as turf from "@turf/turf";
+import proj4 from 'proj4';
+
 
 export interface User {
     SCIAN: string;
@@ -73,11 +77,14 @@ export class RefrendoHistoricoComponent implements OnInit {
     description: string;
     folio = '';
     datos_form: any;
+    municipio: any;
     tipoEdit = '';
     dialogRef;
     d: any;
     @ViewChild('img') imagen;
     @ViewChild('attachments') attachment: any;
+    @ViewChild('aolview') aolview: any;
+    @ViewChild('aolmap') aolmap: any;
 
     constructor(private fb: FormBuilder,
                 private fb4: FormBuilder,
@@ -90,6 +97,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                 private _revision: RevisionService,
                 private fbDinamic: FormBuilder,
                 private _LicenciaSevice: LicenciaStatusService,
+                private _mapaService: MapaService,
                 private router: Router,
                 private mapaService: MapaService) {
 
@@ -115,12 +123,13 @@ export class RefrendoHistoricoComponent implements OnInit {
         this.filterForm_step3 = this.fb.group({
             calle_predio: [null, Validators.required],
             colonia_predio: [null, Validators.required],
-            num_int_predio: [null, Validators.required],
+            num_int_predio: [null],
             num_ext_predio: [null, Validators.required],
             cp_predio: [null, Validators.required],
             id: [null],
-            clave_cas: [null, Validators.required]
-
+            clave_cas: [null, Validators.required],
+            coordenada_x: [null],
+            coordenada_y: [null]
         });
         this.filterForm_step4 = this.fb4.group({
             tipo_inmueble: [null, Validators.required],
@@ -224,78 +233,121 @@ export class RefrendoHistoricoComponent implements OnInit {
             this.id = atob(folio);
         }
 
-        this._LicenciaSevice.copyTramiteHis(folio).subscribe(
-            (res: any) => {
-                this.datos_form = res.data[0];
-                console.log(this.datos_form.id_municipio);
+        this._LicenciaSevice.copyTramiteHis(folio).subscribe((res: any) => {
+            this.datos_form = res.data[0];
+            this.step1_completed = (this.datos_form.step_1 == 1) ? true : false;
+            this.step2_completed = (this.datos_form.step_2 == 1) ? true : false;
+            this.step3_completed = (this.datos_form.step_3 == 1) ? true : false;
+            this.step4_completed = (this.datos_form.step_4 == 1) ? true : false;
 
-                this.step1_completed = (this.datos_form.step_1 == 1) ? true : false;
-                this.step2_completed = (this.datos_form.step_2 == 1) ? true : false;
-                this.step3_completed = (this.datos_form.step_3 == 1) ? true : false;
-                this.step4_completed = (this.datos_form.step_4 == 1) ? true : false;
+            this.filterForm.patchValue({
+                nombre: this.datos_form.nombre_titular,
+                apellido_m: this.datos_form.apellido_m,
+                apellido_p: this.datos_form.apellido_p,
+                domicilio: this.datos_form.calle,
+                curp: this.datos_form.curp,
+                rfc: this.datos_form.rfc,
+                correo: this.datos_form.email,
+                telefono: this.datos_form.telefono,
+                colonia: this.datos_form.colonia_titular,
+                num_ext: this.datos_form.numero_ext_titular,
+                num_int: this.datos_form.numero_int_titular,
+                cp: this.datos_form.cp_titular,
+                folio_actual: this.datos_form.folio_licencia,
+                id_municipio: this.datos_form.id_municipio,
+                id: this.id,
+            });
 
-                this.filterForm.patchValue({
-                    nombre: this.datos_form.nombre_titular,
-                    apellido_m: this.datos_form.apellido_m,
-                    apellido_p: this.datos_form.apellido_p,
-                    domicilio: this.datos_form.calle,
-                    curp: this.datos_form.curp,
-                    rfc: this.datos_form.rfc,
-                    correo: this.datos_form.email,
-                    telefono: this.datos_form.telefono,
-                    colonia: this.datos_form.colonia_titular,
-                    num_ext: this.datos_form.numero_ext_titular,
-                    num_int: this.datos_form.numero_int_titular,
-                    cp: this.datos_form.cp_titular,
-                    folio_actual: this.datos_form.folio_licencia,
-                    id_municipio: this.datos_form.id_municipio,
-                    id: this.id,
-                });
-
-                this.filterForm_step2.patchValue({
-                    nombre_propietario: this.datos_form.nombre_solicitante,
-                    curp_propietario: this.datos_form.curp_solicitante,
-                    apellido_m_propietario: this.datos_form.apellido_solicitante_m,
-                    apellido_p_propietario: this.datos_form.apellido_solicitante_p,
-                    domicilio_propietario: this.datos_form.calle_solicitante,
-                    rfc_propietario: this.datos_form.rfc_solicitante,
-                    correo_propietario: this.datos_form.email_solicitante,
-                    telefono_propietario: this.datos_form.telefono_solicitante,
-                    colonia_propietario: this.datos_form.colonia,
-                    num_ext_propietario: this.datos_form.numero_ext,
-                    num_int_propietario: this.datos_form.numero_int,
-                    cp_propietario: this.datos_form.cp_solicitante,
-                    id: this.id,
+            this.filterForm_step2.patchValue({
+                nombre_propietario: this.datos_form.nombre_solicitante,
+                curp_propietario: this.datos_form.curp_solicitante,
+                apellido_m_propietario: this.datos_form.apellido_solicitante_m,
+                apellido_p_propietario: this.datos_form.apellido_solicitante_p,
+                domicilio_propietario: this.datos_form.calle_solicitante,
+                rfc_propietario: this.datos_form.rfc_solicitante,
+                correo_propietario: this.datos_form.email_solicitante,
+                telefono_propietario: this.datos_form.telefono_solicitante,
+                colonia_propietario: this.datos_form.colonia,
+                num_ext_propietario: this.datos_form.numero_ext,
+                num_int_propietario: this.datos_form.numero_int,
+                cp_propietario: this.datos_form.cp_solicitante,
+                id: this.id,
 
 
-                    /* ... */
-                });
-                this.filterForm_step3.patchValue({
-                    calle_predio: this.datos_form.calle_predio,
-                    colonia_predio: this.datos_form.colonia_predio,
-                    num_ext_predio: this.datos_form.num_ext_predio,
-                    cp_predio: this.datos_form.cp_predio,
-                    num_int_predio: this.datos_form.num_int_predio,
-                    clave_cas: this.datos_form.clave_catastral,
-                });
+                /* ... */
+            });
+            this.filterForm_step3.patchValue({
+                calle_predio: this.datos_form.calle_predio,
+                colonia_predio: this.datos_form.colonia_predio,
+                num_ext_predio: this.datos_form.num_ext_predio,
+                cp_predio: this.datos_form.cp_predio,
+                num_int_predio: this.datos_form.num_int_predio,
+                clave_cas: this.datos_form.clave_catastral,
+                coordenada_x: this.datos_form.coordenada_x,
+                coordenada_y: this.datos_form.coordenada_y,
+            });
 
-                let scian = this.datos_form.SCIAN === null ? this.datos_form.descripcion_detallada : this.datos_form.SCIAN;
-                this.filterForm_step4.patchValue({
-                    giro: this.datos_form.giro,
-                    giro_desc: scian,
-                    giro_codigo: this.datos_form.codigo_giro,
-                    superficie: this.datos_form.superficie_giro,
-                    inversion: this.datos_form.inversion,
-                    numero_empleado: this.datos_form.numero_empleado,
-                    nombre_negocio: this.datos_form.nombre_negocio,
-                    numero_cajones: this.datos_form.numero_cajones,
-                });
-            },
-            error => {
-            }
-        );
+            let scian = this.datos_form.SCIAN === null ? this.datos_form.descripcion_detallada : this.datos_form.SCIAN;
+            this.filterForm_step4.patchValue({
+                giro: this.datos_form.giro,
+                giro_desc: scian,
+                giro_codigo: this.datos_form.codigo_giro,
+                superficie: this.datos_form.superficie_giro,
+                inversion: this.datos_form.inversion,
+                numero_empleado: this.datos_form.numero_empleado,
+                nombre_negocio: this.datos_form.nombre_negocio,
+                numero_cajones: this.datos_form.numero_cajones,
+            });
 
+            proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
+            proj4('EPSG:32613');
 
+            console.log(this.datos_form.id_municipio);
+            console.log(this.filterForm_step3);
+            console.log(this.filterForm_step3.value);
+            console.log(this.id);
+            this._mapaService.getWFSFeature(
+                `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=id=${this.datos_form.id_municipio}`
+            ).subscribe(municipio_wfs => {
+                if (municipio_wfs.features && municipio_wfs.features.length > 0) {
+                    this.municipio = municipio_wfs.features[0].properties
+                    let geom4326 = []
+                    municipio_wfs.features[0].geometry.coordinates[0].forEach(val => {
+                        geom4326.push(proj4('EPSG:32613', 'EPSG:4326', val));
+                    });
+                    this.aolview.instance.fit(turf.bbox(turf.polygon([geom4326])));
+                    this.aolview.instance.setZoom(16)
+                    this._LicenciaSevice.getInfoLicenciaDatos(this.id).subscribe(datos => {
+                        // @ts-ignore
+                        const data = datos.data
+                        if ((!data.coordenada_x || !data.coordenada_y) &&
+                            (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
+                                this.datos_form.num_ext_predio && this.datos_form.cp_predio)) {
+                            const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio} ${this.datos_form.cp_predio}`
+                            this._mapaService.getGoogleMapsGeo(
+                                `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+                            ).subscribe(gres => {
+                                if (gres.results && gres.results.length > 0) {
+                                    const loc = gres.results[0].geometry.location
+                                    this.aolview.instance.setCenter([loc.lng, loc.lat])
+                                    this.datos_form.coordenada_x = loc.lng
+                                    this.datos_form.coordenada_y = loc.lat
+                                }
+                            })
+                        } else if (data.coordenada_x && data.coordenada_y) {
+                            this.aolview.instance.setCenter([data.coordenada_x, data.coordenada_y])
+                            this.datos_form.coordenada_x = data.coordenada_x
+                            this.datos_form.coordenada_y = data.coordenada_y
+                        } else {
+                            const centroide = turf.centroid(turf.polygon([geom4326])).geometry.coordinates
+                            this.aolview.instance.setCenter(centroide);
+                            this.datos_form.coordenada_x = centroide[0]
+                            this.datos_form.coordenada_y = centroide[1]
+                        }
+                    })
+                }
+            })
+        })
     }
 
 
