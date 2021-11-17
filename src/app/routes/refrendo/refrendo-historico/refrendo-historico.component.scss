@@ -10,6 +10,18 @@
     border: 1px solid #54a14d;
 }
 
+::ng-deep .ol-control.ol-zoom {
+    position: absolute !important;
+}
+
+::ng-deep .ol-control.ol-attribution {
+    position: absolute !important;
+}
+
+::ng-deep .ol-control.ol-rotate {
+    position: absolute !important;
+}
+
 ::ng-deep .mat-expansion-panel-body {
     padding: 0 24px 16px;
     border-top: 3px;
