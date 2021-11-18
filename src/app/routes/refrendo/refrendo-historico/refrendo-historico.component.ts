@@ -320,6 +320,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                     this._LicenciaSevice.getInfoLicenciaDatos(this.id).subscribe(datos => {
                         // @ts-ignore
                         const data = datos.data
+                        console.log("datos", data)
                         if ((!data.coordenada_x || !data.coordenada_y) &&
                             (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
                                 this.datos_form.num_ext_predio && this.datos_form.cp_predio)) {
@@ -330,24 +331,30 @@ export class RefrendoHistoricoComponent implements OnInit {
                                 if (gres.results && gres.results.length > 0) {
                                     const loc = gres.results[0].geometry.location
                                     this.aolview.instance.setCenter([loc.lng, loc.lat])
-                                    this.datos_form.coordenada_x = loc.lng
-                                    this.datos_form.coordenada_y = loc.lat
+                                    this.datos_form.coordonadas_x = loc.lng
+                                    this.datos_form.coordonadas_y = loc.lat
                                 }
                             })
+                            console.log("aqui", this.datos_form)
                         } else if (data.coordenada_x && data.coordenada_y) {
                             this.aolview.instance.setCenter([data.coordenada_x, data.coordenada_y])
-                            this.datos_form.coordenada_x = data.coordenada_x
-                            this.datos_form.coordenada_y = data.coordenada_y
+                            this.datos_form.coordonadas_x = data.coordenada_x
+                            this.datos_form.coordonadas_y = data.coordenada_y
                         } else {
                             const centroide = turf.centroid(turf.polygon([geom4326])).geometry.coordinates
                             this.aolview.instance.setCenter(centroide);
-                            this.datos_form.coordenada_x = centroide[0]
-                            this.datos_form.coordenada_y = centroide[1]
+                            this.datos_form.coordonadas_x = centroide[0]
+                            this.datos_form.coordonadas_y = centroide[1]
                         }
+                        console.log("this.datos_form", this.datos_form)
                     })
                 }
             })
         })
+    }
+
+    onClick(event) {
+        console.log(event)
     }
 
 

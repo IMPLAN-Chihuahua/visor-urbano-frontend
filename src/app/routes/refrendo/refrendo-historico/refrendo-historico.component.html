@@ -326,22 +326,34 @@
                                         <aol-source-osm></aol-source-osm>
                                     </aol-layer-tile>
 
+                                    <aol-layer-vector *ngIf="datos_form" [opacity]="1" (click)="onClick($event)">
+                                        <aol-source-vector #ubicacionPredio>
 
-                                        <aol-feature>
-                                            <aol-geometry-point>
-                                                <aol-coordinate
-                                                    [x]="datos_form.coordenada_x"
-                                                    [y]="datos_form.coordenada_x"
-                                                    [srid]="'EPSG:4326'">
-                                                </aol-coordinate>
-                                            </aol-geometry-point>
-                                            <aol-style>
-                                                <aol-style-circle [radius]="10">
-                                                    <aol-style-stroke [color]="'black'" [width]="2"></aol-style-stroke>
-                                                    <aol-style-fill [color]="'green'"></aol-style-fill>
-                                                </aol-style-circle>
-                                            </aol-style>
-                                        </aol-feature>
+                                            <aol-feature>
+                                                <aol-geometry-point>
+                                                    <aol-coordinate
+                                                        [x]="datos_form.coordonadas_x"
+                                                        [y]="datos_form.coordonadas_y"
+                                                        [srid]="'EPSG:4326'">
+                                                    </aol-coordinate>
+                                                </aol-geometry-point>
+                                                <aol-style>
+                                                    <aol-style-circle [radius]="10">
+                                                        <aol-style-stroke [color]="'black'"
+                                                                          [width]="2"></aol-style-stroke>
+                                                        <aol-style-fill [color]="'green'"></aol-style-fill>
+                                                    </aol-style-circle>
+                                                    <aol-style-icon
+                                                        [img]="'./assets/icons/visor/location_icon.png'"
+                                                        [size]="50"
+                                                        >
+                                                    </aol-style-icon>
+
+                                                </aol-style>
+                                            </aol-feature>
+                                        </aol-source-vector>
+                                    </aol-layer-vector>
+
 
                                 </aol-map>
 
