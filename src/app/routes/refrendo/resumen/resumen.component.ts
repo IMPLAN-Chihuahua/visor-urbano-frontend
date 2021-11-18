@@ -80,12 +80,10 @@ findName(val): any{
 download(row){
   console.log(row.archivo);
   console.log(environment.SERVER_ORIGIN);
-
   window.open(
     `${environment.SERVER_ORIGIN}${row.archivo}`,
     "_blank"
 );
-
 }
 radioOption(item){
   if(item.type=="radio" || item.type=="select"){

@@ -39,7 +39,7 @@
                         noResultText="Sin datos" [columns]="columnsHistorico" [length]="totalHistorico"
                         [loading]="isLoadingHistorico" [expandable]="true" [expansionTemplate]="expansionTplHis"
                         [pageOnFront]="false" [showPaginator]="true" (page)="getNextPageHis($event)"
-                        [pageIndex]="queryHis.page" [pageSizeOptions]="[5]" pageSize="queryHis.page">
+                        [pageIndex]="queryHis.page" [pageSizeOptions]="[500]" pageSize="queryHis.page">
                     </mtx-grid>
                 </mat-tab>
             </mat-tab-group>

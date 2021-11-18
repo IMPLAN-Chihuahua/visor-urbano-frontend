@@ -22,8 +22,6 @@ export interface User {
   SCIAN: string;
   codigo: string;
 }
-
-
 @Component({
   selector: 'app-refrendo-historico',
   templateUrl: './refrendo-historico.component.html',
@@ -34,21 +32,21 @@ export class RefrendoHistoricoComponent implements OnInit {
   myControl = new FormControl();
   options: string[] = ['One', 'Two', 'Three'];
   filteredOptions: Observable<any[]>;
-
   step1_visible = false;
   step2_visible = false;
   step3_visible = false;
   step4_visible = false;
+  step1_completed = false;
+  step2_completed = false;
+  step3_completed = false;
+  step4_completed = false;
   loading = true;
   mensaje = '';
   archivos: any;
 
   giro_desc = new FormControl();
   imageContainer = [];
-  step1_completed = false;
-  step2_completed = false;
-  step3_completed = false;
-  step4_completed = false;
+
   isExpanded1 = true;
   separatorKeysCodes: number[] = [ENTER, COMMA];
   isExpanded2 = false;
@@ -389,7 +387,6 @@ export class RefrendoHistoricoComponent implements OnInit {
       valido = this.validador(this.filterForm_step2);
       this.step_actual = 2;
       this.step2_completed = true;
-
 
     }
     if (step == 3) {

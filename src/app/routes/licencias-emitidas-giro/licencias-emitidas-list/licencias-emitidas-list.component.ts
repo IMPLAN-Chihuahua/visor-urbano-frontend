@@ -44,7 +44,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   queryHis = {
     
     page: 0,
-    per_page: 5,
+    per_page: 500,
   };
 
   editId = 0;
@@ -598,7 +598,7 @@ getNextPageHis(e: PageEvent) {
   }
   getNextPageHistorico(e: PageEvent) {
     this.pageHistorico = e.pageIndex + 1;
-    this.query.page = e.pageIndex;
+    this.queryHis.page = e.pageIndex;
     this.getDataHistorico();
   }
   delHistorico(data) {
