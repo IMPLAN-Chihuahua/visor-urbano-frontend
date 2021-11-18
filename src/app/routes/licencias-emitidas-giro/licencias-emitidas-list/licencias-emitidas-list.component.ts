@@ -211,7 +211,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
       }
     ];
     this.getDataHistorico();
-    this.dialogRef.close();
+   
   }
   async seguro($event, row) {
     if (row.status_pago == 1) return;
@@ -545,6 +545,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.getData();
   }
 getNextPageHis(e: PageEvent) {
+    console.log(e);
     this.queryHis.page = e.pageIndex;
     this.queryHis.per_page = e.pageSize;
     this.getDataHistorico();
@@ -570,7 +571,7 @@ getNextPageHis(e: PageEvent) {
     this._historicoLicencia.getHistorico(this.queryHis.page, this.filter.value).subscribe(
       (res: any) => {
         const repeditos3 = res.data["data"];
-        this.totalHistorico = res.data['to'];
+        this.totalHistorico = res.data['total'];
         console.log(this.totalHistorico);
         this.listHistorico = res.data['data'];
         const repeditos2 = [];
