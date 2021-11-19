@@ -299,14 +299,14 @@
                                     </div>
                                 </div>
 
-                                <div style="display: none">
+                                <!-- <div style="display: none">
                                     <mat-form-field [hidden]="true">
-                                        <input matInput formControlName="coordenada_x">
+                                        <input matInput formControlName="coordenadas_x">
                                     </mat-form-field>
                                     <mat-form-field [hidden]="true">
-                                        <input matInput formControlName="coordenada_y">
+                                        <input matInput formControlName="coordenadas_y">
                                     </mat-form-field>
-                                </div>
+                                </div> -->
                             </ng-container>
                         </div>
                         <div style="padding: 0 2px 26px 2px;">
@@ -318,43 +318,58 @@
                                         <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
                                     </aol-view>
 
-                                    <aol-control-defaults></aol-control-defaults>
 
-                                    <aol-interaction-default></aol-interaction-default>
 
                                     <aol-layer-tile>
                                         <aol-source-osm></aol-source-osm>
                                     </aol-layer-tile>
 
-                                    <aol-layer-vector *ngIf="datos_form" [opacity]="1" (click)="onClick($event)">
-                                        <aol-source-vector #ubicacionPredio>
 
-                                            <aol-feature>
-                                                <aol-geometry-point>
-                                                    <aol-coordinate
-                                                        [x]="datos_form.coordonadas_x"
-                                                        [y]="datos_form.coordonadas_y"
-                                                        [srid]="'EPSG:4326'">
-                                                    </aol-coordinate>
-                                                </aol-geometry-point>
-                                                <aol-style>
-                                                    <aol-style-circle [radius]="10">
-                                                        <aol-style-stroke [color]="'black'"
-                                                                          [width]="2"></aol-style-stroke>
-                                                        <aol-style-fill [color]="'green'"></aol-style-fill>
-                                                    </aol-style-circle>
-                                                    <aol-style-icon
-                                                        [img]="'./assets/icons/visor/location_icon.png'"
-                                                        [size]="50"
+                                    <div *ngIf="datos_form">
+                                        <aol-layer-vector [opacity]="1" (click)="onClick($event)">
+                                            <aol-source-vector #ubicacionPredio>
+
+                                                <aol-feature #feature>
+                                                    <aol-geometry-point>
+                                                        <aol-coordinate
+                                                            [x]="datos_form.coordonadas_x"
+                                                            [y]="datos_form.coordonadas_y"
+                                                            [srid]="'EPSG:4326'">
+                                                        </aol-coordinate>
+                                                    </aol-geometry-point>
+                                                    <aol-style>
+                                                        <aol-style-icon
+                                                            [src]="'./assets/icons/visor/location_icon.png'"
+                                                            [anchor]="[0.496, 0.18]"
+                                                            [anchorXUnits]="'fraction'"
+                                                            [anchorYUnits]="'fraction'"
+                                                            [scale]="1"
+                                                            [anchorOrigin]="'bottom-left'"
                                                         >
-                                                    </aol-style-icon>
+                                                        </aol-style-icon>
+                                                    </aol-style>
+                                                </aol-feature>
 
-                                                </aol-style>
-                                            </aol-feature>
-                                        </aol-source-vector>
-                                    </aol-layer-vector>
+                                            </aol-source-vector>
+                                        </aol-layer-vector>
 
+                                        <aol-interaction-modify [source]="ubicacionPredio.instance" [features]="feature"
+                                                                (onModifyEnd)="onDragEnd($event)">
+                                            <!--
+                                            <aol-style>
+                                                <aol-style-circle [radius]="10">
+                                                    <aol-style-stroke [color]="'black'" [width]="width"></aol-style-stroke>
+                                                    <aol-style-fill [color]="'green'"></aol-style-fill>
+                                                </aol-style-circle>
+                                            </aol-style>
+                                            -->
+                                        </aol-interaction-modify>
 
+                                    </div>
+
+                                    <aol-control-defaults></aol-control-defaults>
+
+                                    <aol-interaction-default></aol-interaction-default>
                                 </aol-map>
 
                             </div>

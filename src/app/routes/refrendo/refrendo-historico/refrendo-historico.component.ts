@@ -128,8 +128,8 @@ export class RefrendoHistoricoComponent implements OnInit {
             cp_predio: [null, Validators.required],
             id: [null],
             clave_cas: [null, Validators.required],
-            coordenada_x: [null],
-            coordenada_y: [null]
+            coordenadas_x: [null],
+            coordenadas_y: [null]
         });
         this.filterForm_step4 = this.fb4.group({
             tipo_inmueble: [null, Validators.required],
@@ -235,10 +235,10 @@ export class RefrendoHistoricoComponent implements OnInit {
 
         this._LicenciaSevice.copyTramiteHis(folio).subscribe((res: any) => {
             this.datos_form = res.data[0];
-            this.step1_completed = (this.datos_form.step_1 == 1) ? true : false;
-            this.step2_completed = (this.datos_form.step_2 == 1) ? true : false;
-            this.step3_completed = (this.datos_form.step_3 == 1) ? true : false;
-            this.step4_completed = (this.datos_form.step_4 == 1) ? true : false;
+            this.step1_completed = (this.datos_form.step_1 == 1);
+            this.step2_completed = (this.datos_form.step_2 == 1);
+            this.step3_completed = (this.datos_form.step_3 == 1);
+            this.step4_completed = (this.datos_form.step_4 == 1);
 
             this.filterForm.patchValue({
                 nombre: this.datos_form.nombre_titular,
@@ -283,8 +283,8 @@ export class RefrendoHistoricoComponent implements OnInit {
                 cp_predio: this.datos_form.cp_predio,
                 num_int_predio: this.datos_form.num_int_predio,
                 clave_cas: this.datos_form.clave_catastral,
-                coordenada_x: this.datos_form.coordenada_x,
-                coordenada_y: this.datos_form.coordenada_y,
+                coordenadas_x: this.datos_form.coordenadas_x,
+                coordenadas_y: this.datos_form.coordenadas_y,
             });
 
             let scian = this.datos_form.SCIAN === null ? this.datos_form.descripcion_detallada : this.datos_form.SCIAN;
@@ -321,7 +321,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                         // @ts-ignore
                         const data = datos.data
                         console.log("datos", data)
-                        if ((!data.coordenada_x || !data.coordenada_y) &&
+                        if ((!data.coordenadas_x || !data.coordenadas_y) &&
                             (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
                                 this.datos_form.num_ext_predio && this.datos_form.cp_predio)) {
                             const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio} ${this.datos_form.cp_predio}`
@@ -336,10 +336,10 @@ export class RefrendoHistoricoComponent implements OnInit {
                                 }
                             })
                             console.log("aqui", this.datos_form)
-                        } else if (data.coordenada_x && data.coordenada_y) {
-                            this.aolview.instance.setCenter([data.coordenada_x, data.coordenada_y])
-                            this.datos_form.coordonadas_x = data.coordenada_x
-                            this.datos_form.coordonadas_y = data.coordenada_y
+                        } else if (data.coordenadas_x && data.coordenadas_y) {
+                            this.aolview.instance.setCenter([data.coordenadas_x, data.coordenadas_y])
+                            this.datos_form.coordonadas_x = data.coordenadas_x
+                            this.datos_form.coordonadas_y = data.coordenadas_y
                         } else {
                             const centroide = turf.centroid(turf.polygon([geom4326])).geometry.coordinates
                             this.aolview.instance.setCenter(centroide);
@@ -355,6 +355,16 @@ export class RefrendoHistoricoComponent implements OnInit {
 
     onClick(event) {
         console.log(event)
+        this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
+        this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
+    }
+
+    onDragEnd(event) {
+        console.log(event)
+        console.log(this.datos_form)
+        this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
+        this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
+
     }
 
 
