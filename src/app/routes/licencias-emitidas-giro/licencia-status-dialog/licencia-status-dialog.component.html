@@ -7,7 +7,18 @@
             </button>
         </mat-toolbar-row>
     </mat-toolbar>
-    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>      
+    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>   
+        
+        <mat-card class="example-card">
+
+        <mat-card-content>
+        <p>Estatus:{{motivo}}</p>
+        <p>Motivo: {{motivo}}</p>
+        <p>Archivo: <a href="public/{{fileDescarga}}">Descargar</a>   </p>
+        </mat-card-content>
+
+        </mat-card>
+
         <form [formGroup]="checkoutForm" class="formulario"  (ngSubmit)="onSubmit()" >
             <div class="vu">
               <mat-form-field appearance="fill">

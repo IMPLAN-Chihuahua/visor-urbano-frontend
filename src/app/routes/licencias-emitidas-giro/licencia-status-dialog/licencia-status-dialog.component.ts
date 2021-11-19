@@ -11,6 +11,8 @@ import { HistoricoLicenciaService } from 'app/services/historico/historico-licen
 })
 export class LicenciaStatusDialogComponent implements OnInit {
     errors = [];
+    motivo;
+    fileDescarga;
     btnCss = {
         "background-color": "#70CE68",
         color: "white",
