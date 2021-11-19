@@ -17,6 +17,9 @@ import { FuseUtils } from '@fuse/utils';
 import { MatChipInputEvent } from '@angular/material/chips';
 import { COMMA, ENTER } from '@angular/cdk/keycodes';
 import { environment } from '@env/environment';
+import * as turf from "@turf/turf";
+import proj4 from 'proj4';
+import * as ol from "openlayers";
 
 export interface User {
   SCIAN: string;
@@ -40,6 +43,8 @@ export class RefrendoHistoricoComponent implements OnInit {
   step2_completed = false;
   step3_completed = false;
   step4_completed = false;
+  coordenadas_x;
+  coordenadas_y;
   loading = true;
   mensaje = '';
   archivos: any;
@@ -70,11 +75,16 @@ export class RefrendoHistoricoComponent implements OnInit {
   description: string;
   folio = '';
   datos_form: any;
+  municipio: any;
   tipoEdit = '';
   dialogRef;
   d: any;
+  id2;
   @ViewChild('img') imagen;
   @ViewChild('attachments') attachment: any;
+
+  @ViewChild('aolview') aolview: any;
+  @ViewChild('aolmap') aolmap: any;
 
   constructor(private fb: FormBuilder,
     private fb4: FormBuilder,
@@ -89,6 +99,7 @@ export class RefrendoHistoricoComponent implements OnInit {
     private _LicenciaSevice: LicenciaStatusService,
     private router: Router,
     private mapaService: MapaService,
+    private _mapaService: MapaService,
     private _resumenService: ResumenService) {
     this.filesForm = this.fbDinamic.group({
       name: '',
@@ -116,7 +127,9 @@ export class RefrendoHistoricoComponent implements OnInit {
       num_ext_predio: [null, Validators.required],
       cp_predio: [null, Validators.required],
       id: [null],
-      clave_cas: [null, Validators.required]
+      clave_cas: [null, Validators.required],
+      coordenadas_x: [null],
+      coordenadas_y: [null]
 
     });
     this.filterForm_step4 = this.fb4.group({
@@ -195,6 +208,9 @@ export class RefrendoHistoricoComponent implements OnInit {
     this.mapaService.getGirosMunicipio(1).subscribe(r => {
       this.d = r;
     });
+    if (!this.d) {
+      this.d = []  /// quitar pq solo es para que no salga el error en la consola
+    }
 
     this.filteredOptions = this.myControl.valueChanges.pipe(
       startWith(''),
@@ -207,7 +223,9 @@ export class RefrendoHistoricoComponent implements OnInit {
     }
     this._LicenciaSevice.copyTramiteHis(folio).subscribe(
       (res: any) => {
+       
         this.datos_form = res.data[0];
+        this.id2 = this.datos_form.id;
         this.step1_completed = (this.datos_form.step_1 == 1) ? true : false;
         this.step2_completed = (this.datos_form.step_2 == 1) ? true : false;
         this.step3_completed = (this.datos_form.step_3 == 1) ? true : false;
@@ -255,6 +273,8 @@ export class RefrendoHistoricoComponent implements OnInit {
           cp_predio: this.datos_form.cp_predio,
           num_int_predio: this.datos_form.num_int_predio,
           clave_cas: this.datos_form.clave_catastral,
+          coordenadas_x: this.datos_form.coordenadas_x,
+          coordenadas_y: this.datos_form.coordenadas_y
         });
 
         let scian = this.datos_form.SCIAN === null ? this.datos_form.descripcion_detallada : this.datos_form.SCIAN;
@@ -269,6 +289,63 @@ export class RefrendoHistoricoComponent implements OnInit {
           numero_cajones: this.datos_form.numero_cajones,
           tipo_inmueble: this.datos_form.tipo_inmueble,
         });
+        proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
+        proj4('EPSG:32613');
+        this._mapaService.getWFSFeature(
+          `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=id=${this.datos_form.id_municipio}`
+      ).subscribe(municipio_wfs => {
+          if (municipio_wfs.features && municipio_wfs.features.length > 0) {
+              this.municipio = municipio_wfs.features[0].properties
+              let geom4326 = []
+              municipio_wfs.features[0].geometry.coordinates[0].forEach(val => {
+                  geom4326.push(proj4('EPSG:32613', 'EPSG:4326', val));
+              });
+              this.aolview.instance.fit(turf.bbox(turf.polygon([geom4326])));
+              this.aolview.instance.setZoom(16)
+              this._LicenciaSevice.getInfoLicenciaDatos(this.id2).subscribe(datos => {
+                  // @ts-ignore
+                  const data = datos.data
+                  console.log("data", data)
+                  if (data.coordonadas_x && data.coordonadas_y) {
+                      console.log("si hay coordenadas")
+
+                      this.datos_form.coordonadas_x = data.coordonadas_x
+                      this.datos_form.coordonadas_y = data.coordonadas_y
+                      this.coordenadas_x =  data.coordonadas_x;
+                      this.coordenadas_y =  data.coordonadas_y;
+                      this.aolview.instance.setCenter([parseFloat(data.coordonadas_x), parseFloat(data.coordonadas_y)])
+                  } else if ((!data.coordonadas_x || !data.coordonadas_y) &&
+                      (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
+                          this.datos_form.num_ext_predio && this.datos_form.cp_predio)) {
+                      const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio} ${this.datos_form.cp_predio}`
+                      this._mapaService.getGoogleMapsGeo(
+                          `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+                      ).subscribe(gres => {
+                          if (gres.results && gres.results.length > 0) {
+                              const loc = gres.results[0].geometry.location
+                              this.aolview.instance.setCenter([loc.lng, loc.lat])
+                              this.datos_form.coordonadas_x = loc.lng
+                              this.datos_form.coordonadas_y = loc.lat
+                              this.coordenadas_x = loc.lng;
+                              this.coordenadas_y = loc.lat;
+                          }
+                      })
+                      console.log("aqui", this.datos_form)
+                  } else {
+                      console.log("else")
+                      const centroide = turf.centroid(turf.polygon([geom4326])).geometry.coordinates
+                      this.aolview.instance.setCenter(centroide);
+                      this.datos_form.coordonadas_x = centroide[0]
+                      this.datos_form.coordonadas_y = centroide[1]
+                      this.coordenadas_x =centroide[0];
+                      this.coordenadas_y =centroide[1];
+
+                  }
+                  console.log("this.datos_form", this.datos_form)
+              })
+          }
+      })
+        
       },
       error => {
       }
@@ -282,6 +359,49 @@ export class RefrendoHistoricoComponent implements OnInit {
       }
     );
   }
+
+  onClick(event) {
+    console.log(event)
+    this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
+    this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
+}
+
+onModifyEnd(event) {
+    console.log(event)
+    this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
+    this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
+    this.coordenadas_x = this.datos_form.coordonadas_x;
+    this.coordenadas_y = this.datos_form.coordonadas_y;
+}
+setModifyStyle() {
+    const style = [
+        new ol.style.Style({
+            image: new ol.style.Circle({
+                snapToPixel: false,
+                radius: 15,
+                stroke: new ol.style.Stroke({
+                    color: 'rgb(66,134,61)',
+                    width: 2,
+                }),
+                fill: new ol.style.Fill({
+                    color: 'rgb(126,221,118,0.2)',
+                }),
+            }),
+        }),
+        new ol.style.Style({
+            image: new ol.style.Icon({
+                src: './assets/icons/visor/location_icon.png',
+                anchor: [0.496, 0.18],
+                anchorXUnits: 'fraction',
+                anchorYUnits: 'fraction',
+                scale: 1.3,
+                anchorOrigin: 'bottom-left'
+            })
+        })
+    ]
+    return style
+}
+
   onFileChanged(event: any) {
     if (this.description != '') {
       this.desValida = true;
@@ -388,7 +508,11 @@ export class RefrendoHistoricoComponent implements OnInit {
 
     }
     if (step == 3) {
-      this.filterForm_step3.patchValue({ id: this.id });
+       this.filterForm_step3.patchValue({
+          id: this.id,
+          coordenadas_x: this.coordenadas_x,
+          coordenadas_y: this.coordenadas_y
+      });
       filter_form = this.filterForm_step3.value;
       let contadorInvalidos = 0;
       this.getErrosForm(this.filterForm_step3.controls, this.camposLabel3);
