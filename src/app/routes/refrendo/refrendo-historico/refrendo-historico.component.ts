@@ -234,7 +234,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         if (atob(tipo) == 'edicion') {
             this.id = atob(folio);
         }
-          
+
         this._LicenciaSevice.copyTramiteHis(folio).subscribe((res: any) => {
             this.datos_form = res.data[0];
             this.step1_completed = (this.datos_form.step_1 == 1);
@@ -322,10 +322,15 @@ export class RefrendoHistoricoComponent implements OnInit {
                     this._LicenciaSevice.getInfoLicenciaDatos(this.id).subscribe(datos => {
                         // @ts-ignore
                         const data = datos.data
-                        console.log("datos", data)
-                        if ((!data.coordenadas_x || !data.coordenadas_y) &&
+                        if (data.coordenadas_x && data.coordenadas_y) {
+                            console.log("si hay coordenadas")
+                            this.aolview.instance.setCenter([data.coordenadas_x, data.coordenadas_y])
+                            this.datos_form.coordonadas_x = data.coordenadas_x
+                            this.datos_form.coordonadas_y = data.coordenadas_y
+                        } else if ((!data.coordenadas_x && !data.coordenadas_y) &&
                             (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
                                 this.datos_form.num_ext_predio && this.datos_form.cp_predio)) {
+                            console.log("meh")
                             const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio} ${this.datos_form.cp_predio}`
                             this._mapaService.getGoogleMapsGeo(
                                 `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
@@ -338,11 +343,8 @@ export class RefrendoHistoricoComponent implements OnInit {
                                 }
                             })
                             console.log("aqui", this.datos_form)
-                        } else if (data.coordenadas_x && data.coordenadas_y) {
-                            this.aolview.instance.setCenter([data.coordenadas_x, data.coordenadas_y])
-                            this.datos_form.coordonadas_x = data.coordenadas_x
-                            this.datos_form.coordonadas_y = data.coordenadas_y
                         } else {
+                            console.log("else")
                             const centroide = turf.centroid(turf.polygon([geom4326])).geometry.coordinates
                             this.aolview.instance.setCenter(centroide);
                             this.datos_form.coordonadas_x = centroide[0]
@@ -363,7 +365,7 @@ export class RefrendoHistoricoComponent implements OnInit {
 
     onModifyEnd(event) {
         console.log(event)
-       
+
         this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
         this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
         this.coordenadas_x = this.datos_form.coordonadas_x;
@@ -371,28 +373,33 @@ export class RefrendoHistoricoComponent implements OnInit {
     }
 
     setModifyStyle() {
-        const style = new ol.style.Style({
-            fill: new ol.style.Fill({
-                color: 'rgba(255, 255, 255, 0.2)',
-            }),
-            stroke: new ol.style.Stroke({
-                color: 'rgba(0, 0, 0, 0.5)',
-                lineDash: [10, 10],
-                width: 2,
-            }),
-            image: new ol.style.Circle({
-                radius: 5,
-                stroke: new ol.style.Stroke({
-                    color: 'rgba(0, 0, 0, 0.7)',
-                }),
-                fill: new ol.style.Fill({
-                    color: 'rgba(255, 255, 255, 0.2)',
+        const style = [
+            new ol.style.Style({
+                image: new ol.style.Circle({
+                    snapToPixel: false,
+                    radius: 15,
+                    stroke: new ol.style.Stroke({
+                        color: 'rgb(66,134,61)',
+                        width: 2,
+                    }),
+                    fill: new ol.style.Fill({
+                        color: 'rgb(126,221,118,0.2)',
+                    }),
                 }),
             }),
-        })
+            new ol.style.Style({
+                image: new ol.style.Icon({
+                    src: './assets/icons/visor/location_icon.png',
+                    anchor: [0.496, 0.18],
+                    anchorXUnits: 'fraction',
+                    anchorYUnits: 'fraction',
+                    scale: 1.3,
+                    anchorOrigin: 'bottom-left'
+                })
+            })
+        ]
         return style
     }
-
 
     onFileChanged(event: any) {
         if (this.description != '') {
@@ -491,7 +498,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         }
         if (step == 2) {
             this.filterForm_step2.patchValue({id: this.id});
-            
+
             filter_form = this.filterForm_step2.value;
             this.getErrosForm(this.filterForm_step2.controls, this.camposLabel2);
             valido = this.validador(this.filterForm_step2);
@@ -501,8 +508,12 @@ export class RefrendoHistoricoComponent implements OnInit {
 
         }
         if (step == 3) {
-          
-            this.filterForm_step3.patchValue({id: this.id,coordenadas_x:this.coordenadas_x,coordenadas_y:this.coordenadas_y});
+
+            this.filterForm_step3.patchValue({
+                id: this.id,
+                coordenadas_x: this.coordenadas_x,
+                coordenadas_y: this.coordenadas_y
+            });
             filter_form = this.filterForm_step3.value;
             let contadorInvalidos = 0;
             this.getErrosForm(this.filterForm_step3.controls, this.camposLabel3);
