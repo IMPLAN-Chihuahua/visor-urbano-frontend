@@ -307,6 +307,7 @@
                                         <input matInput formControlName="coordenadas_y">
                                     </mat-form-field>
                                 </div> -->
+                                <p>Si la ubicación del marcador en el mapa no corresponde con el domicilio registrado, se puede corregir arrastrando el marcador a la posición correcta y a continuación guardar cambios.</p>
                             </ng-container>
                         </div>
                         <div style="padding: 0 2px 26px 2px;">
@@ -354,15 +355,8 @@
                                         </aol-layer-vector>
 
                                         <aol-interaction-modify [source]="ubicacionPredio.instance" [features]="feature"
-                                                                (onModifyEnd)="onDragEnd($event)">
-                                            <!--
-                                            <aol-style>
-                                                <aol-style-circle [radius]="10">
-                                                    <aol-style-stroke [color]="'black'" [width]="width"></aol-style-stroke>
-                                                    <aol-style-fill [color]="'green'"></aol-style-fill>
-                                                </aol-style-circle>
-                                            </aol-style>
-                                            -->
+                                                                [style]="setModifyStyle()"
+                                                                (onModifyEnd)="onModifyEnd($event)">
                                         </aol-interaction-modify>
 
                                     </div>

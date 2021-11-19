@@ -19,7 +19,7 @@ import {COMMA, ENTER} from '@angular/cdk/keycodes';
 import {environment} from "@env/environment";
 import * as turf from "@turf/turf";
 import proj4 from 'proj4';
-
+import * as ol from "openlayers";
 
 export interface User {
     SCIAN: string;
@@ -359,12 +359,34 @@ export class RefrendoHistoricoComponent implements OnInit {
         this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
     }
 
-    onDragEnd(event) {
+    onModifyEnd(event) {
         console.log(event)
         console.log(this.datos_form)
         this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
         this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
+    }
 
+    setModifyStyle() {
+        const style = new ol.style.Style({
+            fill: new ol.style.Fill({
+                color: 'rgba(255, 255, 255, 0.2)',
+            }),
+            stroke: new ol.style.Stroke({
+                color: 'rgba(0, 0, 0, 0.5)',
+                lineDash: [10, 10],
+                width: 2,
+            }),
+            image: new ol.style.Circle({
+                radius: 5,
+                stroke: new ol.style.Stroke({
+                    color: 'rgba(0, 0, 0, 0.7)',
+                }),
+                fill: new ol.style.Fill({
+                    color: 'rgba(255, 255, 255, 0.2)',
+                }),
+            }),
+        })
+        return style
     }
 
 
