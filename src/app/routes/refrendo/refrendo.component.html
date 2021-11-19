@@ -19,7 +19,7 @@
                 <mat-expansion-panel-header>
                     <mat-panel-title>
                         <img class="ico" src="assets/images/icons/ico_predio.svg">
-                        <h3>Información del Solicitante</h3>
+                        <h3>Información del solicitante</h3>
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
@@ -304,8 +304,7 @@
                                 <br>
                                 <p><b>Importante</b>: Si son correctos, reitera la información, en caso de un error,
                                     señala los correctos </p>
-                                <a mat-raised-button onclick="openDialogMap()" color="primary">Actuliazar
-                                    Geolocalizacion</a>
+
                             </mat-card>
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of camposDinamicos; let i = index">
@@ -538,73 +537,89 @@
                     </div>
                 </div>
             </mat-expansion-panel>
-        </mat-accordion>
-        <mat-card id="resoluciones_dependencias" style="margin-top: 1%;" *ngIf="resolucionRevisores.length>0">
-            <div class="informacion" fxLayout="row">
-                <!-- <img class="icon" src="assets/icons/visor/ico_help.svg" /> -->
-                <div class="font-size-40 m-12">
-                    <mat-icon [inline]="true" color="green">history</mat-icon>
-                </div>
-                <h3> Historial de resoluciones</h3>
-            </div>
-            <table mat-table #tableRev id="tableRev" [dataSource]="resolucionRevisores">
-                <ng-container matColumnDef="columnR">
-                    <th mat-header-cell *matHeaderCellDef> Usuario </th>
-                    <td mat-cell *matCellDef="let row"> {{row.rolename |uppercase}}</td>
-                </ng-container>
-                <ng-container matColumnDef="columnR2">
-                    <th mat-header-cell *matHeaderCellDef>
-                        <p>Resolución</p>
-                    </th>
-                    <td mat-cell *matCellDef="let row">
-                        <div [ngSwitch]="row.status_actual">
-                            <p *ngSwitchCase="null">
-                                Pendiente
-                            </p>
-                            <p *ngSwitchCase="1">
-                                Aprobado
-                            </p>
-                            <p *ngSwitchCase="2">
-                                Desechado
-                            </p>
-                            <p *ngSwitchCase="3">
-                                Prevenido
-                            </p>
-                        </div>
-                    </td>
-                </ng-container>
-                <ng-container matColumnDef="columnR3">
-                    <th mat-header-cell *matHeaderCellDef> Archivo </th>
-                    <td mat-cell *matCellDef="let row">
-                        <div *ngIf="row.archivo_actual!=null; else elseTemplateArchivo">
-                            <a href="{{row.archivo_actual}}" target="_blank" rel="noopener noreferrer">Ver archivo</a>
-                        </div>
-                        <ng-template #elseTemplateArchivo>
-                            Sin resolución adjunta
-                        </ng-template>
 
-                    </td>
-                </ng-container>
-                <tr mat-header-row *matHeaderRowDef="['columnR','columnR2','columnR3']"></tr>
-                <tr mat-row *matRowDef="let row; columns: ['columnR','columnR2','columnR3'];"></tr>
-            </table>
-        </mat-card>
-        <mat-card id="" style="margin-top: 1%;" *ngIf="resolucionRevisores.length>0">
-            <div class="container">
-                <div class="informacion" fxLayout="row">
-                    <!-- <img class="icon" src="assets/icons/visor/ico_help.svg" /> -->
-                    <div class="font-size-40 m-12">
-                        <mat-icon [inline]="true" color="green">files</mat-icon>
+            <mat-expansion-panel [expanded]="isExpanded4" *ngIf="step4_visible">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        <mat-icon [inline]="true" style="margin-top: 5%; font-size: 178%;" color="green">history</mat-icon>
+                        <h3>Historial de resoluciones</h3>
+                    </mat-panel-title>
+                    <mat-panel-description>
+                    </mat-panel-description>
+                    <span class="material-icons estilos" *ngIf="!step4_completed">info</span>
+                   
+                </mat-expansion-panel-header>
+                <div class="pt-20 ">
+                    <div fxLayout="row" fxLayoutAlign="space-between">
+                        <table mat-table #tableRev id="tableRev" [dataSource]="resolucionRevisores">
+                            <ng-container matColumnDef="columnR">
+                                <th mat-header-cell *matHeaderCellDef> Usuario </th>
+                                <td mat-cell *matCellDef="let row"> {{row.rolename |uppercase}}</td>
+                            </ng-container>
+                            <ng-container matColumnDef="columnR2">
+                                <th mat-header-cell *matHeaderCellDef>
+                                    <p>Resolución</p>
+                                </th>
+                                <td mat-cell *matCellDef="let row">
+                                    <div [ngSwitch]="row.status_actual">
+                                        <p *ngSwitchCase="null">
+                                            Pendiente
+                                        </p>
+                                        <p *ngSwitchCase="1">
+                                            Aprobado
+                                        </p>
+                                        <p *ngSwitchCase="2">
+                                            Desechado
+                                        </p>
+                                        <p *ngSwitchCase="3">
+                                            Prevenido
+                                        </p>
+                                    </div>
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="columnR3">
+                                <th mat-header-cell *matHeaderCellDef> Archivo </th>
+                                <td mat-cell *matCellDef="let row">
+                                    <div *ngIf="row.archivo_actual!=null; else elseTemplateArchivo">
+                                        <a href="{{row.archivo_actual}}" target="_blank" rel="noopener noreferrer">Ver
+                                            archivo</a>
+                                    </div>
+                                    <ng-template #elseTemplateArchivo>
+                                        Sin resolución adjunta
+                                    </ng-template>
+
+                                </td>
+                            </ng-container>
+                            <tr mat-header-row *matHeaderRowDef="['columnR','columnR2','columnR3']"></tr>
+                            <tr mat-row *matRowDef="let row; columns: ['columnR','columnR2','columnR3'];"></tr>
+                        </table>
                     </div>
-                    <h3> Agregar Archivos Adicionales</h3>
                 </div>
+            </mat-expansion-panel>
+   
+        <mat-expansion-panel [expanded]="isExpanded4" *ngIf="step4_visible">
+            <mat-expansion-panel-header>
+                <mat-panel-title>
+                    <mat-icon [inline]="true" style="margin-top: 5%; font-size: 178%;" color="green">attach_file</mat-icon>
+                    <h3>  Agregar archivos adicionales</h3>
+                </mat-panel-title>
+                <mat-panel-description>
+                </mat-panel-description>
+                <span class="material-icons estilos" *ngIf="!step4_completed">info</span>
+               
+            </mat-expansion-panel-header>
+            <div class="pt-20 ">
+               
+
+       
+         
                 <div style="margin-left: 5%;">
                     <mat-form-field class="example-full-width" style="margin-right: 5%;" appearance="fill">
-                        <mat-label>Descripcion de Archivos</mat-label>
+                        <mat-label>Etiqueta</mat-label>
                         <input matInput [(ngModel)]="description">
                     </mat-form-field>
                     <button mat-raised-button [disabled]="!description" (click)="fileInput.click()">Agregar
-                        Archivo</button>
+                        archivo</button>
                     <input style="display: none" #attachments type="file" (change)="onFileChanged($event)" #fileInput
                         multiple="true">
                     <div *ngFor="let selected of listOfFiles;let index = index">
@@ -621,25 +636,24 @@
                                 </button></mat-grid-tile>
                             <mat-divider></mat-divider>
                         </mat-grid-list>
-
-
                     </div>
-
-                </div>
-
                 <div class="botones" fxLayout="row">
 
                     <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
                         <div fxLayout="row" fxLayoutAlign="space-between center">
                             <button mat-raised-button [disabled]="!desValida" class="button-visor-confirm"
                                 (click)="uploadFiles()" fxFlex="30">
-                                Guardar Archivos
+                                Guardar archivos
                             </button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </mat-card>
+        
+        </div>
+    </div>
+</mat-expansion-panel>
+</mat-accordion>
+  
         <div class="botones" style="margin-top: 10px;" fxLayout="row" *ngIf="!loading">
             <div class="regresarbtn" style="cursor: pointer" fxLayout="column" fxLayoutAlign="space-between center"
                 fxFlex *ngIf="

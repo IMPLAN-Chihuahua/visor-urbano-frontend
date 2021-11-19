@@ -16,6 +16,7 @@ import { HistoricoStatusDialogComponent } from './historico-status-dialog/histor
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
+
 const routes = [
 
   { path: '', component: HistoricoLicenciaComponent },

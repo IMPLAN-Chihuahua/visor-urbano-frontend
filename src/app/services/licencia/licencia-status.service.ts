@@ -29,7 +29,8 @@ export class LicenciaStatusService {
    
     console.log(data);
     formData.append('id',data.id ?? 0);
-    formData.append('status_licencia',data.status);
+    formData.append('status_licencia',data.status)
+    formData.append('id_municipio',data.id_municipio);
     formData.append('motivo',data.motivo);
     formData.append('file',data.file);
 
@@ -74,7 +75,4 @@ export class LicenciaStatusService {
       };
       return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCampos/${id}`,httpOptions);
     } 
-
-
-
 }

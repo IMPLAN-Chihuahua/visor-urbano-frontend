@@ -52,7 +52,7 @@ export class RolesDialogComponent implements OnInit {
         .subscribe(resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });
@@ -71,7 +71,7 @@ export class RolesDialogComponent implements OnInit {
       .subscribe(resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });

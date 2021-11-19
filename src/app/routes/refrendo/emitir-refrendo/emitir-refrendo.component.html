@@ -1,7 +1,7 @@
 <div class="dialog-content-wrapper">
     <mat-toolbar matDialogTitle class="fuse-visor-50 m-0">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
-            <span class="title dialog-title">Emitir Refrendo de negocio</span>
+            <span class="title dialog-title">Refrendo de licencia de negocio</span>
             <button mat-icon-button (click)="matDialogRef.close()" aria-label="Close dialog">
                 <mat-icon>close</mat-icon>
             </button>
@@ -9,10 +9,12 @@
     </mat-toolbar>
 
     <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
-        <span class="mat-subheading-2">Selecciona la opción deseada.<br />
-            Posteriormente da clic en "Emitir Refrendo" para notificar al
+        <div>
+        <span class="mat-subheading-2">
+        Da clic en "Emitir refrendo" para notificar al
             ciudadano.</span>
         <br /><br />
+    </div>
         <mat-tab-group mat-align-tabs="center" dynamicHeight>
             <mat-tab label="Generar por Visor Urbano">
                 <form action="" [formGroup]="generarForm">
@@ -43,7 +45,7 @@
                     <div fxLayout="row" fxLayoutAlign="end center">
                         <button mat-button class="save-button" (click)="generarLicencia()" aria-label="SAVE"
                             [ngStyle]="btnCss">
-                            Emitir Refrendo
+                            Emitir refrendo
                         </button>
                         <button mat-button class="save-button" (click)="matDialogRef.close()" aria-label="cancelar"
                             [ngStyle]="btnCssCancel">

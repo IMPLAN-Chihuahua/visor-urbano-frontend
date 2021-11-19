@@ -54,7 +54,7 @@ export class DialogUserRoleComponent implements OnInit {
       .subscribe(resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
           }).then((result) => {
@@ -91,7 +91,7 @@ export class DialogUserRoleComponent implements OnInit {
       .subscribe(resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });

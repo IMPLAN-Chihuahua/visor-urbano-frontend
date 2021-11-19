@@ -31,41 +31,55 @@ export class HistoricoStatusDialogComponent implements OnInit {
  
   checkoutForm: FormGroup;
   fileStatus:any = null;
+  
+  motivo:any;
+  status:any ;
+  file:any;
+  fileDescarga:any;
+  id_municipio;
+
   ngOnInit(): void {
-    console.log(this._data);
+    this.motivo = this._data.id['motivo'];
+    this.status = this._data.id['status_licencia'];
+    this.id_municipio = this._data.id['id_municipio'];
+    this.fileDescarga = this._data.id['archivo_motivo'];
+    
     this.checkoutForm = this.formBuilder.group({
       status:'',
       motivo:  [null,Validators.required],
-      file: ''
+      file: '',
+      id_municipio: ''
+
+
     }); 
   }
 
   InputChange(e){
-    this.fileStatus = e.target.files;
-    this.checkoutForm.patchValue({
-      file:  this.fileStatus 
-    
-    });
+    this.fileStatus = e.target.files[0];
+  
+   
   }
     get f() { return this.checkoutForm.controls; }
     
     onSubmit() {
+      console.log(this.fileStatus);
+
       this.checkoutForm.patchValue({
-        file:  this.fileStatus 
-     
+        file:  this.fileStatus ,
+        id_municipio:  this.id_municipio 
+
       });
      
-      console.log(this.checkoutForm.value);
       this.submitted = true;  
       if (this.checkoutForm.invalid) {
          return;
       }
-      this.licenciaService.updateStatusHistorico(this.checkoutForm.value,this._data.id).subscribe(
+      this.licenciaService.updateStatusHistorico(this.checkoutForm.value,this._data.id['id']).subscribe(
           resp=>{  
              
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });

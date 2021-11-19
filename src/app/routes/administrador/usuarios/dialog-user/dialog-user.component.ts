@@ -99,7 +99,7 @@ export class DialogUserComponent implements OnInit {
           resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });
@@ -113,7 +113,7 @@ export class DialogUserComponent implements OnInit {
         result => {
           Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });

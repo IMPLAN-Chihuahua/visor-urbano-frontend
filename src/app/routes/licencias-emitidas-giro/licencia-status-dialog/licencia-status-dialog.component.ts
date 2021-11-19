@@ -60,7 +60,7 @@ export class LicenciaStatusDialogComponent implements OnInit {
              
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });

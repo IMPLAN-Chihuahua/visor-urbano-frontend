@@ -158,7 +158,7 @@ export class HistoricoLicenciaComponent implements OnInit {
   }
   delHistorico(data) {
     Swal.fire({
-      title: '<strong>¿Estas Seguro que deseas eliminar el historico?</strong>',
+      title: '<strong>¿Estás seguro que deseas eliminar el histórico?</strong>',
       icon: 'info',
       showCancelButton: true,
       focusConfirm: false,
@@ -218,7 +218,7 @@ export class HistoricoLicenciaComponent implements OnInit {
   }
   deleteAll(event) {
     Swal.fire({
-      title: '<strong>¿Estas Seguro que quieres eliminar todos los historicos?"</strong>',
+      title: '<strong>¿Estás seguro que deseas eliminar el histórico?"</strong>',
       icon: 'info',
       showCancelButton: true,
       focusConfirm: false,

@@ -24,7 +24,7 @@
     <div class="content p-24">
         <div class="m-28" fxLayout="row" fxLayoutAlign="center center">
             <mat-tab-group>
-                <mat-tab label="Licencias Emitidas por Visor Urbano">
+                <mat-tab label="Licencias emitidas por Visor Urbano">
                     <mtx-grid style="margin-top: 13px;" [data]="list2" [showToolbar]="true" [rowStriped]="true"
                         [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTpl" noResultText="Sin datos"
                         [columns]="columns" [length]="total" [expandable]="true" [expansionTemplate]="expansionTpl"
@@ -32,8 +32,7 @@
                         [pageIndex]="query.page" [pageSizeOptions]="[10]" pageSize="10">
                     </mtx-grid>
                 </mat-tab>
-                <mat-tab label="Historico Licencias">
-                   
+                <mat-tab label="Histórico licencias">
                     <mtx-grid style="position: inherit; margin-top: 1%;" [showToolbar]="true"
                         [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTplHis" [data]="listHistorico"
                         noResultText="Sin datos" [columns]="columnsHistorico" [length]="totalHistorico"
@@ -51,7 +50,6 @@
     <div *ngIf="list">
         <div *ngFor="let user of list; index as i; first as isFirst">
             <div class="mat-table" *ngIf="user.folio == row.folio">
-
                 <div class="mat-row">
                     <div class="mat-cell">{{t(user.numero_lic)}}</div>
                     <div class="mat-cell">{{user.folio}}</div>
@@ -82,7 +80,6 @@
                             matTooltip="Ver licencia">
                             <mat-icon>picture_as_pdf</mat-icon>
                         </a>
-
                         <button mat-icon-button (click)="subirPdfEscaneado(user)"
                             *ngIf="!user.pdf_escaneado && user.status_baja==0" matTooltip="Subir pdf escaneado">
                             <mat-icon><img src="assets/images/icons/ico_upload.svg" alt="" srcset=""></mat-icon>
@@ -94,21 +91,18 @@
                             <mat-menu #userMenu="matMenu">
                                 <button mat-menu-item (click)="UpdateStatusLicencia(user)">
                                     <mat-icon>updated</mat-icon>
-                                    Cambiar Status
+                                    Cambiar estatus
                                 </button>
                                 <button mat-menu-item color="primary"
                                     routerLink="/tramites/detalle/{{btoaf(user.folio)}}" matTooltip="Ver detalle">
                                     <mat-icon>visibility</mat-icon>
-                                    Ver Detalle
+                                    Ver detalle
                                 </button>
                             </mat-menu>
                         </div>
                     </div>
                 </div>
             </div>
-
-
-
             <div *ngIf="list.length === 0">No Existen Antecedentes de esta licencia</div>
         </div>
     </div>
@@ -126,6 +120,7 @@
         </mat-slide-toggle>
     </section>
 </ng-template>
+
 <ng-template #statusTplPagoHis let-row let-index="index" let-col="colDef">
     <section class="example-section">
         <mat-slide-toggle color="primary" [checked]="row.status_pago==1" [disabled]="row.status_pago==1"
@@ -157,7 +152,7 @@
         <mat-menu #userMenu="matMenu">
             <button mat-menu-item (click)="UpdateStatusLicencia(row)">
                 <mat-icon>updated</mat-icon>
-                Cambiar Status
+                Cambiar estatus
             </button>
             <button mat-menu-item (click)="refrendar(btoaf(row.folio),row.id_municipio,row)">
                 <mat-icon>home</mat-icon>
@@ -166,17 +161,14 @@
             <button mat-menu-item color="primary" routerLink="/tramites/detalle/{{btoaf(row.folio)}}"
                 matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
-                Ver Detalle
+                Ver detalle
             </button>
-
             <button mat-menu-item (click)="editarLicencia(btoaf(row.folio),row.id_municipio,row)">
                 <mat-icon>delete</mat-icon>
-                <span>Editar Licencia</span>
+                <span>Editar licencia</span>
             </button>
-
         </mat-menu>
     </div>
-
 </ng-template>
 <ng-template #statusBaja let-row let-index="index" let-col="colDef">
     <ng-container *ngIf="row.status_baja==1; else elseTemplateBaja">
@@ -254,7 +246,7 @@
         <mat-menu #userMenu="matMenu">
             <button mat-menu-item (click)="UpdateStatusLicenciaHis(row)">
                 <mat-icon>updated</mat-icon>
-                Cambiar Status
+                Cambiar estatus
             </button>
             <button mat-menu-item (click)="refrendarHis(btoaf(row.folio),row.id_municipio,row)">
                 <mat-icon>home</mat-icon>
@@ -263,11 +255,11 @@
             <button mat-menu-item color="primary" routerLink="/refrendo/detalle/{{btoaf(row.id)}}"
                 matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
-                Ver Detalle
+                Ver detalle
             </button>
             <button mat-menu-item (click)="editarLicenciaHist(btoaf(row.folio),row.id_municipio,row)">
                 <mat-icon>delete</mat-icon>
-                <span>Editar Licencia</span>
+                <span>Editar licencia</span>
             </button>
         </mat-menu>
     </div>
@@ -317,17 +309,17 @@
                             <mat-menu #userMenu="matMenu">
                                 <button mat-menu-item (click)="UpdateStatusLicenciaHis(user)">
                                     <mat-icon>updated</mat-icon>
-                                    Cambiar Status
+                                    Cambiar estatus
                                 </button>
                                 <button mat-menu-item color="primary" routerLink="/refrendo/detalle/{{btoaf(user.id)}}"
                                     matTooltip="Ver detalle">
                                     <mat-icon>visibility</mat-icon>
-                                    Ver Detalle
+                                    Ver detalle
                                 </button>
                                 <button mat-menu-item
                                     (click)="editarLicenciaHist(btoaf(user.folio),row.id_municipio,user)">
                                     <mat-icon>delete</mat-icon>
-                                    <span>Editar Licencia</span>
+                                    <span>Editar licencia</span>
                                 </button>
                             </mat-menu>
                         </div>
@@ -336,7 +328,5 @@
             </div>
         </div>
     </div>
-
     <div *ngIf="listHistorico2.length === 0"> No Existen Antecedentes de esta licencia</div>
-
 </ng-template>

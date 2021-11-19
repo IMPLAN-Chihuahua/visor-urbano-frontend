@@ -8,6 +8,7 @@ import { PageEvent } from "@angular/material/paginator";
 import { environment } from "@env/environment";
 import Swal from "sweetalert2";
 import { HistoricoDialogComponent } from "app/routes/historico/historico-dialog/historico-dialog.component";
+
 import { HistoricoLicenciaDialogComponent } from "app/routes/historico/historico-licencia-dialog/historico-licencia-dialog.component";
 import { LicenciaStatusDialogComponent } from "app/routes/licencias-emitidas-giro/licencia-status-dialog/licencia-status-dialog.component";
 import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";
@@ -30,6 +31,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   @ViewChild("statusTplPagoHis", { static: true }) statusTplPagoHis: TemplateRef<any>;
   @ViewChild("statusBaja", { static: true }) statusBaja: TemplateRef<any>;
   @ViewChild('statusTplHis', { static: true }) statusTplHis: TemplateRef<any>;
+  @ViewChild('statusTplStatus', { static: true }) statusTplStatus: TemplateRef<any>;
 
   //Variables Licencias Visor Urbano
   updateUser = false;
@@ -42,7 +44,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   isLoading = true;
   page = 0;
   queryHis = {
-    
+
     page: 0,
     per_page: 500,
   };
@@ -52,7 +54,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     order: "desc",
     page: 0,
   };
- 
+
   //Historico licencias Variables  
   dialogRef;
   listHistorico = [];
@@ -73,7 +75,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     // ${environment.SERVER_ORIGIN}
     this.columns = [
       {
-        header: "Folio Licencia",
+        header: "Folio licencia",
         field: "numero_lic",
         showExpand: true,
         formatter: (data) => {
@@ -82,20 +84,20 @@ export class LicenciasEmitidasListComponent implements OnInit {
         }
       },
       {
-        header: "Folio consulta requisitos",
+        header: "Folio lista requisitos",
         field: "folio",
       },
       { header: "Actividad comercial", field: "actividad_comercial" },
       {
-        header: "Solicitantes",
+        header: "Solicitante/Titular",
         field: "dueno",
         formatter: (data) => {
           return data.dueno + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
         }
       },
-      { header: "Dirección", field: "calle" },
-      { header: "tipo Licencia", field: "tipo_licencia" },
-      { header: "Status Licencia", field: "status_licencia" },
+      { header: "Domicilio", field: "calle" },
+      { header: "Tipo licencia", field: "tipo_licencia" },
+      { header: "Estatus licencia", field: "status_licencia" },
       {
         header: "Fecha de emisión",
         field: "fecha_emision",
@@ -164,21 +166,21 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.getData();
     this.columnsHistorico = [
       {
-        header: 'Folio Licencia',
+        header: 'Folio licencia',
         field: 'folio_licencia',
         showExpand: true
       },
       {
-        header: 'Giro',
+        header: 'Actividad comercial',
         field: 'giro'
       },
       {
-        header: 'Solicitante',
+        header: 'Solicitante/Titular',
         field: "nombre_titular",
         formatter: (data) => {
           return data.nombre_titular + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
         }
-      
+
       },
       {
         header: 'Domicilio',
@@ -186,7 +188,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
 
       },
       {
-        header: 'Tipo Licencia',
+        header: 'Tipo licencia',
         field: 'tipo_licencia',
 
       },
@@ -195,15 +197,17 @@ export class LicenciasEmitidasListComponent implements OnInit {
         field: 'fecha_emision'
       },
       {
-        header: 'Status Licencia',
-        field: 'status_licencia'
+        header: 'Estatus licencia',
+        field: 'status_licencia',
       },
+     
+      
       {
         header: "Estatus pago",
         field: "status_pago",
         cellTemplate: this.statusTplPagoHis,
       },
-
+     
       {
         header: "Acciones",
         field: "municipio",
@@ -211,8 +215,13 @@ export class LicenciasEmitidasListComponent implements OnInit {
       }
     ];
     this.getDataHistorico();
-   
+
   }
+
+  verDetalle(d){
+
+  }
+  
   async seguro($event, row) {
     if (row.status_pago == 1) return;
     $event.returnValue = false;
@@ -237,7 +246,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     });
   }
   async seguroHis($event, row) {
-    console.log(row);
+
     if (row.status_pago == 1) return;
     $event.returnValue = false;
     await Swal.fire({
@@ -277,7 +286,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     })
     if (file) {
       Swal.showLoading();
-      // console.log(file.target.files);
+
       const formData = new FormData();
       formData.append("licencia", file);
       this._historicoLicencia.licenciaEscaneada(row.id, formData).subscribe(
@@ -296,7 +305,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     const url = this.router.serializeUrl(
       this.router.createUrlTree([`/custompage`])
     );
-    console.log(environment.SERVER_ORIGIN + '/' + 'formato-visor-historico.xlsx');
+
     window.open(environment.SERVER_ORIGIN + '' + 'formato-visor-historico.xlsx', '_blank');
   }
   downloadExcel(data) {
@@ -341,8 +350,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
   deleteAll(event) {
     Swal.fire({
-      title: '<strong>¿Estas Seguro que quieres eliminar todos los historicos?"</strong>',
+      title: '<strong>¿Estás seguro que deseas eliminar el histórico?',
       icon: 'info',
+      text: 'IMPORTANTE: Una vez borrado el histórico, no se podrán recuperar los archivos digitales de ningún expediente electrónico.',
       showCancelButton: true,
       focusConfirm: false,
       confirmButtonText:
@@ -440,43 +450,43 @@ export class LicenciasEmitidasListComponent implements OnInit {
     return a + ' ' + (b ?? '') + ' ' + (c ?? '');
   }
   async bajaLicencia(row) {
-  
 
-      this.isLoading = true;
-      let text = '';
-      this._historicoLicencia.bajaLicencia(row.id, { motivo: text }).subscribe(
-        (r: any) => {
-          console.log(r)
-          this.isLoading = false;
-        }, e => {
-          console.error(e)
-          this.isLoading = false;
-        });
-      row.status_baja = 1;
-      row.motivo_baja = text;
-      console.log(row)
-      Swal.fire(text)
 
-    
+    this.isLoading = true;
+    let text = '';
+    this._historicoLicencia.bajaLicencia(row.id, { motivo: text }).subscribe(
+      (r: any) => {
+
+        this.isLoading = false;
+      }, e => {
+        console.error(e)
+        this.isLoading = false;
+      });
+    row.status_baja = 1;
+    row.motivo_baja = text;
+
+    Swal.fire(text)
+
+
   }
   redireccionar(folio) {
   }
   refrendar(folio, municipio_id, row) {
 
-    console.log(folio);
-    this.prepRefendo(folio, municipio_id,row['numero_lic']);
+
+    this.prepRefendo(folio, municipio_id, row['numero_lic']);
     folio = this.id_tramite_refrendo;
   }
   refrendarHis(id, municipio_id, row) {
 
-    console.log(btoa(row.id));
+
     this.router.navigate(['refrendo/historico-refrendo/' + btoa(row.id) + '/' + btoa('refrendo')]);
 
   }
   async UpdateStatusLicencia(row) {
     this.dialogRef = this._matDialog.open(LicenciaStatusDialogComponent, {
       data: {
-        id: row.id,
+        id: row,
         action: 'edit'
       }
     });
@@ -486,10 +496,10 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
 
   async UpdateStatusLicenciaHis(row) {
- 
+
     this.dialogRef = this._matDialog.open(HistoricoStatusDialogComponent, {
       data: {
-        id: row.id,
+        id: row,
         action: 'edit'
       }
     });
@@ -498,7 +508,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     })
   }
   editarLicencia(folio, municipio_id, data) {
-    console.log(folio);
+
     this.router.navigate(['/tramite/nuevo-tramite/' + folio]);
   }
   editarLicenciaHist(folio, id, row) {
@@ -544,8 +554,8 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.query.page = e.pageIndex;
     this.getData();
   }
-getNextPageHis(e: PageEvent) {
-    console.log(e);
+  getNextPageHis(e: PageEvent) {
+
     this.queryHis.page = e.pageIndex;
     this.queryHis.per_page = e.pageSize;
     this.getDataHistorico();
@@ -554,7 +564,7 @@ getNextPageHis(e: PageEvent) {
     return btoa(f);
   }
   editarCapa(data) {
-    console.log(data);
+
     this.dialogRef = this._matDialog.open(HistoricoDialogComponent, {
       data: {
         data,
@@ -567,12 +577,11 @@ getNextPageHis(e: PageEvent) {
   }
   getDataHistorico() {
     this.isLoadingHistorico = true;
-    console.log(this.queryHis.page)
     this._historicoLicencia.getHistorico(this.queryHis.page, this.filter.value).subscribe(
       (res: any) => {
         const repeditos3 = res.data["data"];
         this.totalHistorico = res.data['total'];
-        console.log(this.totalHistorico);
+
         this.listHistorico = res.data['data'];
         const repeditos2 = [];
         const array2 = new Array();;
@@ -588,7 +597,7 @@ getNextPageHis(e: PageEvent) {
         });
         this.listHistorico2 = array3;
         this.listHistorico = array2;
-       // this.totalHistorico = res.total;
+        // this.totalHistorico = res.total;
         this.isLoadingHistorico = false;
       },
       error => {
@@ -605,7 +614,7 @@ getNextPageHis(e: PageEvent) {
   delHistorico(data) {
 
     Swal.fire({
-      title: '<strong>¿Estas Seguro que deseas eliminar el historico?</strong>',
+      title: '<strong>¿Estas seguro que deseas eliminar el historico?</strong>',
       icon: 'info',
       showCancelButton: true,
       focusConfirm: false,
@@ -633,12 +642,10 @@ getNextPageHis(e: PageEvent) {
       }
     })
   }
-  prepRefendo(folio, municipio_id,n) {
-    this._LicenciaSevice.copyTramite(folio, municipio_id,n).subscribe(
+  prepRefendo(folio, municipio_id, n) {
+    this._LicenciaSevice.copyTramite(folio, municipio_id, n).subscribe(
       (res: any) => {
         var id = res.data;
-
-        console.log(id)
         this.router.navigate(['/refrendo/' + btoa(id)]);
       },
       error => {

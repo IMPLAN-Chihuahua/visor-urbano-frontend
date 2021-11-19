@@ -1,7 +1,7 @@
 <div class="dialog-content-wrapper">
     <mat-toolbar matDialogTitle class="mat-accent m-0" [ngStyle]="btnCss">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center" >
-            <span class="title dialog-title">Actualizar Status Licencias</span>
+            <span class="title dialog-title">Actualizar estatus de licencia</span>
             <button mat-icon-button  aria-label="Close dialog">
                 <mat-icon>close</mat-icon>
             </button>
@@ -11,7 +11,7 @@
         <form [formGroup]="checkoutForm" class="formulario"  (ngSubmit)="onSubmit()" >
             <div class="vu">
               <mat-form-field appearance="fill">
-                <mat-label>Status Licencia</mat-label>
+                <mat-label>Estatus de licencia</mat-label>
                 <select matNativeControl required formControlName="status"  >
                   <option value="Cancelada">Cancelada</option>
                   <option value="Suspendida">Suspendida</option>

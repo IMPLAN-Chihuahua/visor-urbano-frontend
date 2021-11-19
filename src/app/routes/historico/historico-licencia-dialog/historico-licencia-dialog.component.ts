@@ -135,7 +135,7 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
           resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });
@@ -148,7 +148,7 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
       .subscribe(resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });

@@ -651,7 +651,7 @@ export class RequisitosDialogComponent implements OnInit {
             this.requisitoService.storeRequisitos(form).subscribe((resp) => {
                 Swal.fire({
                     title: "¡Éxito!",
-                    text: "Guardado Correctamente!",
+                    text: "Guardado correctamente!",
                     icon: "success",
                     confirmButtonText: "Ok",
                 });
