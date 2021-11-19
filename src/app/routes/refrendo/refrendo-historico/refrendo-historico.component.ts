@@ -65,6 +65,8 @@ export class RefrendoHistoricoComponent implements OnInit {
     filterForm_step2: FormGroup;
     filterForm_step3: FormGroup;
     filterForm_step4: FormGroup;
+    coordenadas_x;
+    coordenadas_y;
     camposLabel = [];
     camposLabel2 = [];
     camposLabel3 = [];
@@ -232,7 +234,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         if (atob(tipo) == 'edicion') {
             this.id = atob(folio);
         }
-
+          
         this._LicenciaSevice.copyTramiteHis(folio).subscribe((res: any) => {
             this.datos_form = res.data[0];
             this.step1_completed = (this.datos_form.step_1 == 1);
@@ -361,9 +363,11 @@ export class RefrendoHistoricoComponent implements OnInit {
 
     onModifyEnd(event) {
         console.log(event)
-        console.log(this.datos_form)
+       
         this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
         this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
+        this.coordenadas_x = this.datos_form.coordonadas_x;
+        this.coordenadas_y = this.datos_form.coordonadas_y;
     }
 
     setModifyStyle() {
@@ -487,6 +491,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         }
         if (step == 2) {
             this.filterForm_step2.patchValue({id: this.id});
+            
             filter_form = this.filterForm_step2.value;
             this.getErrosForm(this.filterForm_step2.controls, this.camposLabel2);
             valido = this.validador(this.filterForm_step2);
@@ -496,7 +501,8 @@ export class RefrendoHistoricoComponent implements OnInit {
 
         }
         if (step == 3) {
-            this.filterForm_step3.patchValue({id: this.id});
+          
+            this.filterForm_step3.patchValue({id: this.id,coordenadas_x:this.coordenadas_x,coordenadas_y:this.coordenadas_y});
             filter_form = this.filterForm_step3.value;
             let contadorInvalidos = 0;
             this.getErrosForm(this.filterForm_step3.controls, this.camposLabel3);
