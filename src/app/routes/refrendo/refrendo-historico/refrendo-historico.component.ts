@@ -322,15 +322,16 @@ export class RefrendoHistoricoComponent implements OnInit {
                     this._LicenciaSevice.getInfoLicenciaDatos(this.id).subscribe(datos => {
                         // @ts-ignore
                         const data = datos.data
-                        if (data.coordenadas_x && data.coordenadas_y) {
+                        console.log("data", data)
+                        if (data.coordonadas_x && data.coordonadas_y) {
                             console.log("si hay coordenadas")
-                            this.aolview.instance.setCenter([data.coordenadas_x, data.coordenadas_y])
-                            this.datos_form.coordonadas_x = data.coordenadas_x
-                            this.datos_form.coordonadas_y = data.coordenadas_y
-                        } else if ((!data.coordenadas_x && !data.coordenadas_y) &&
+
+                            this.datos_form.coordonadas_x = data.coordonadas_x
+                            this.datos_form.coordonadas_y = data.coordonadas_y
+                            this.aolview.instance.setCenter([parseFloat(data.coordonadas_x), parseFloat(data.coordonadas_y)])
+                        } else if ((!data.coordonadas_x || !data.coordonadas_y) &&
                             (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
                                 this.datos_form.num_ext_predio && this.datos_form.cp_predio)) {
-                            console.log("meh")
                             const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio} ${this.datos_form.cp_predio}`
                             this._mapaService.getGoogleMapsGeo(
                                 `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
