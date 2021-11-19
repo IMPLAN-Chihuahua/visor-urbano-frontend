@@ -11,23 +11,24 @@ export class LicenciaStatusService {
   constructor(private http: HttpClient, private _token: TokenService) { }
   
   updateStatus( data,id) {
+    console.log(data);
     const formData = new FormData();
     formData.append('id',data.id ?? 0);
+    formData.append('id_municipio',id['id_municipio'] ?? 0);
     formData.append('status_licencia',data.status);
     formData.append('motivo',data.motivo);
-
+    formData.append('file',data.file);
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/update-licencias-status/${id}`,formData,httpOptions);
+    return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/update-licencias-status/${id['id']}`,formData,httpOptions);
   }
 
   updateStatusHistorico( data,id) {
     const formData = new FormData();
-   
-    console.log(data);
+
     formData.append('id',data.id ?? 0);
     formData.append('status_licencia',data.status)
     formData.append('id_municipio',data.id_municipio);

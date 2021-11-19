@@ -42,12 +42,15 @@ export class LicenciaStatusDialogComponent implements OnInit {
   }
 
   InputChange(e){
-    this.fileStatus = e.target.files;
+    this.fileStatus = e.target.files[0];
     return;
   }
     get f() { return this.checkoutForm.controls; }
     onSubmit() {
       
+      this.checkoutForm.patchValue({
+        file:  this.fileStatus 
+      });
       console.log(this.checkoutForm.value);
       this.submitted = true;  
       if (this.checkoutForm.invalid) {
@@ -56,7 +59,7 @@ export class LicenciaStatusDialogComponent implements OnInit {
       this.licenciaService.updateStatus(this.checkoutForm.value,this._data.id).subscribe(
           resp=>{
             if(this.checkoutForm.value['status']=='Baja'){
-              this.bajaLicencia(this._data.id);
+              this.bajaLicencia(this._data.id['id']);
             }
             
              

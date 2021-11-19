@@ -56,8 +56,7 @@ export class HistoricoStatusDialogComponent implements OnInit {
 
   InputChange(e){
     this.fileStatus = e.target.files[0];
-  
-   
+
   }
     get f() { return this.checkoutForm.controls; }
     
