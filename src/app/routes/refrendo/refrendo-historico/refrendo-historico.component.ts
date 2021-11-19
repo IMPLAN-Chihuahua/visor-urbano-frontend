@@ -328,6 +328,8 @@ export class RefrendoHistoricoComponent implements OnInit {
 
                             this.datos_form.coordonadas_x = data.coordonadas_x
                             this.datos_form.coordonadas_y = data.coordonadas_y
+                            this.coordenadas_y = data.coordenadas_y;
+                            this.coordenadas_x = data.coordenadas_x;
                             this.aolview.instance.setCenter([parseFloat(data.coordonadas_x), parseFloat(data.coordonadas_y)])
                         } else if ((!data.coordonadas_x || !data.coordonadas_y) &&
                             (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
@@ -341,6 +343,8 @@ export class RefrendoHistoricoComponent implements OnInit {
                                     this.aolview.instance.setCenter([loc.lng, loc.lat])
                                     this.datos_form.coordonadas_x = loc.lng
                                     this.datos_form.coordonadas_y = loc.lat
+                                    this.coordenadas_y = loc.lat;
+                                    this.coordenadas_x = loc.lng;
                                 }
                             })
                             console.log("aqui", this.datos_form)
