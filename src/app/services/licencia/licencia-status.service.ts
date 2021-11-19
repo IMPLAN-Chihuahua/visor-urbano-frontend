@@ -68,6 +68,7 @@ export class LicenciaStatusService {
     };
     return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/copy-tramite`,formData,httpOptions);
   }
+
   getInfoLicencia(id): Observable<any[]> { 
       const httpOptions = {
         headers: new HttpHeaders({
@@ -75,5 +76,26 @@ export class LicenciaStatusService {
         }),
       };
       return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCampos/${id}`,httpOptions);
-    } 
+    }
+
+    getInfoLicenciaDatos(id): Observable<any[]> {
+        const httpOptions = {
+            headers: new HttpHeaders({
+                'Authorization': this._token.get().token,
+            }),
+        };
+        return  this.http.get<any[]>(environment.SERVER_ORIGIN +`get-historico-licencia/${id}`,httpOptions);
+    }
+
+    setInfoLicenciaCoordenadas(id, x, y): Observable<any[]> {
+        const httpOptions = {
+            headers: new HttpHeaders({
+                'Authorization': this._token.get().token,
+            }),
+        };
+        return  this.http.get<any[]>(environment.SERVER_ORIGIN +`get-historico-licencia/${id}`,httpOptions);
+    }
+
+
+
 }

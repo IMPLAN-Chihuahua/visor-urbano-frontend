@@ -43,10 +43,8 @@ export class RefrendoHistoricoComponent implements OnInit {
   loading = true;
   mensaje = '';
   archivos: any;
-
   giro_desc = new FormControl();
   imageContainer = [];
-
   isExpanded1 = true;
   separatorKeysCodes: number[] = [ENTER, COMMA];
   isExpanded2 = false;

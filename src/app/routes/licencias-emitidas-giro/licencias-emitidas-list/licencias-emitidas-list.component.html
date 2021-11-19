@@ -1,6 +1,6 @@
 <style>
     .mtx-grid .mtx-grid-expansion-detail {
-        align-items: c;
+        align-items: center;
         display: list-item !important;
         min-height: 57px;
         overflow: hidden;
@@ -32,8 +32,8 @@
                         [pageIndex]="query.page" [pageSizeOptions]="[10]" pageSize="10">
                     </mtx-grid>
                 </mat-tab>
-                <mat-tab label="Histórico licencias">
-                    <mtx-grid style="position: inherit; margin-top: 1%;" [showToolbar]="true"
+                <mat-tab label="Historico Licencias">
+                    <mtx-grid style="position: inherit; margin-top: 13px;" [showToolbar]="true"
                         [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTplHis" [data]="listHistorico"
                         noResultText="Sin datos" [columns]="columnsHistorico" [length]="totalHistorico"
                         [loading]="isLoadingHistorico" [expandable]="true" [expansionTemplate]="expansionTplHis"

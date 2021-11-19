@@ -20,6 +20,7 @@ import { RefrendoHistoricoComponent } from './refrendo-historico/refrendo-histor
 import { EmitirRefrendoHistoricoComponent } from './emitir-refrendo-historico/emitir-refrendo-historico.component';
 import { DetalleComponent } from './detalle/detalle.component';
 import { ResumenComponent } from './resumen/resumen.component';
+import {AngularOpenlayersModule} from "ngx-openlayers";
 const routes = [
   {
       path: ":folio",
@@ -34,9 +35,9 @@ const routes = [
 
 @NgModule({
   declarations: [RefrendoComponent, EmitirRefrendoComponent, DialogMapaComponent, RefrendoHistoricoComponent, EmitirRefrendoHistoricoComponent, DetalleComponent, ResumenComponent],
-  imports: [
-    CommonModule,
-    FuseSharedModule,    
+    imports: [
+        CommonModule,
+        FuseSharedModule,
         FuseSharedModule,
         MtxGridModule,
         NgxDatatableModule,
@@ -48,9 +49,10 @@ const routes = [
         MatInputModule,
         SharedModule,
         MatGridListModule,
-      
-    RouterModule.forChild(routes),
-  ],
+
+        RouterModule.forChild(routes),
+        AngularOpenlayersModule,
+    ],
   exports: [RefrendoComponent],
 })
 export class RefrendoModule { }

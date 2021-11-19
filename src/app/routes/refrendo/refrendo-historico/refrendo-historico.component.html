@@ -1,13 +1,16 @@
+<link rel="stylesheet" href="https://openlayers.org/en/v6.4.3/css/ol.css" type="text/css">
+
 <div id="tramite" class="page-layout simple fullwidth">
     <!-- HEADER -->
     <div class="header fuse-visor-50 p-24 h-120" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
-        fxLayoutAlign.gt-xs="space-between center">
+         fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
                 <span class="secondary-text">Refrendo</span>
             </div>
             <div class="h2 mt-16">
-                Refrendo</div>
+                Refrendo
+            </div>
         </div>
     </div>
     <div class="content p-24">
@@ -21,9 +24,9 @@
                 <mat-panel-description>
                 </mat-panel-description>
                 <span class="material-icons estilos" *ngIf="!step1_completed"
-                    matTooltip="Formulario incompleto">info</span>
+                      matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step1_completed"
-                    matTooltip="Formulario completo">check_circle</span>
+                      matTooltip="Formulario completo">check_circle</span>
             </mat-expansion-panel-header>
             <div class="pt-40 h-100-p">
                 <div fxLayout="row" fxLayoutAlign="space-between">
@@ -151,9 +154,9 @@
                 <mat-panel-description>
                 </mat-panel-description>
                 <span class="material-icons estilos" *ngIf="!step2_completed"
-                    matTooltip="Formulario incompleto">info</span>
+                      matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step2_completed"
-                    matTooltip="Formulario completo">check_circle</span>
+                      matTooltip="Formulario completo">check_circle</span>
             </mat-expansion-panel-header>
             <div class="pt-40 h-100-p">
                 <div fxLayout="row" fxLayoutAlign="space-between">
@@ -254,7 +257,8 @@
                             </ng-container>
                         </div>
                         <button mat-raised-button [disabled]="!step1_completed" type="submit" color="primary">Guardar y
-                            continuar</button>
+                            continuar
+                        </button>
                     </form>
                 </div>
             </div>
@@ -268,9 +272,9 @@
                 <mat-panel-description>
                 </mat-panel-description>
                 <span class="material-icons estilos" *ngIf="!step3_completed"
-                    matTooltip="Formulario incompleto">info</span>
+                      matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step3_completed"
-                    matTooltip="Formulario completo">check_circle</span>
+                      matTooltip="Formulario completo">check_circle</span>
             </mat-expansion-panel-header>
             <div class="pt-40 h-100-p">
                 <div fxLayout="row" fxLayoutAlign="space-between">
@@ -307,6 +311,7 @@
                                     </div>
 
                                 </div>
+
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
@@ -317,15 +322,82 @@
                                             <mat-label>Clave castatral</mat-label>
                                             <input matInput formControlName="clave_cas">
                                         </mat-form-field>
+                                    </div>
+                                </div>
+
+                                <div style="display: none">
+                                    <mat-form-field [hidden]="true">
+                                        <input matInput formControlName="coordenadas_x">
+                                    </mat-form-field>
+                                    <mat-form-field [hidden]="true">
+                                        <input matInput formControlName="coordenadas_y">
+                                    </mat-form-field>
+                                </div>
+                                <p>Si la ubicación del marcador en el mapa no corresponde con el domicilio registrado, se puede corregir arrastrando el marcador a la posición correcta y a continuación guardar cambios.</p>
+                            </ng-container>
+                        </div>
+                        <div style="padding: 0 2px 26px 2px;">
+                            <div class="map-container">
+
+                                <aol-map #aolmap [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
+                                    <aol-view #aolview [zoom]="10" [maxZoom]="22" [minZoom]="7"
+                                              [projection]="'EPSG:4326'">
+                                        <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
+                                    </aol-view>
+
+
+
+                                    <aol-layer-tile>
+                                        <aol-source-osm></aol-source-osm>
+                                    </aol-layer-tile>
+
+
+                                    <div *ngIf="datos_form">
+                                        <aol-layer-vector [opacity]="1" (click)="onClick($event)">
+                                            <aol-source-vector #ubicacionPredio>
+
+                                                <aol-feature #feature>
+                                                    <aol-geometry-point>
+                                                        <aol-coordinate
+                                                            [x]="datos_form.coordonadas_x"
+                                                            [y]="datos_form.coordonadas_y"
+                                                            [srid]="'EPSG:4326'">
+                                                        </aol-coordinate>
+                                                    </aol-geometry-point>
+                                                    <aol-style>
+                                                        <aol-style-icon
+                                                            [src]="'./assets/icons/visor/location_icon.png'"
+                                                            [anchor]="[0.496, 0.18]"
+                                                            [anchorXUnits]="'fraction'"
+                                                            [anchorYUnits]="'fraction'"
+                                                            [scale]="1"
+                                                            [anchorOrigin]="'bottom-left'"
+                                                        >
+                                                        </aol-style-icon>
+                                                    </aol-style>
+                                                </aol-feature>
+
+                                            </aol-source-vector>
+                                        </aol-layer-vector>
+
+                                        <aol-interaction-modify [source]="ubicacionPredio.instance" [features]="feature"
+                                                                [style]="setModifyStyle()"
+                                                                (onModifyEnd)="onModifyEnd($event)">
+                                        </aol-interaction-modify>
 
                                     </div>
 
-                                </div>
-                            </ng-container>
-                        </div>
-                        <button mat-raised-button [disabled]="!step2_completed" type="submit" color="primary">Guardar y
-                            continuar</button>
+                                    <aol-control-defaults></aol-control-defaults>
 
+                                    <aol-interaction-default></aol-interaction-default>
+                                </aol-map>
+
+                            </div>
+                        </div>
+
+                        <button mat-raised-button [disabled]="!step2_completed" type="submit" color="primary">Guardar y
+                            continuar
+                        </button>
                     </form>
                 </div>
             </div>
@@ -339,9 +411,9 @@
                 <mat-panel-description>
                 </mat-panel-description>
                 <span class="material-icons estilos" *ngIf="!step4_completed"
-                    matTooltip="Formulario incompleto">info</span>
+                      matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step4_completed"
-                    matTooltip="Formulario completo">check_circle</span>
+                      matTooltip="Formulario completo">check_circle</span>
             </mat-expansion-panel-header>
             <div class="pt-40 h-100-p">
                 <div fxLayout="row" fxLayoutAlign="space-between">
@@ -393,12 +465,14 @@
                                 <div class="vu">
 
 
-
                                     <mat-form-field class="example-full-width" appearance="fill">
                                         <mat-label>Actividad(es) detallada(s) a realizar</mat-label>
-                                        <input type="text" formControlName="giro_desc" placeholder="Pick one"
-                                            aria-label="Number" matInput [formControl]="myControl"
-                                            [matAutocomplete]="auto">
+                                        <input type="text" formControlName="giro_desc"
+                                               placeholder="Pick one"
+                                               aria-label="Number"
+                                               matInput
+                                               [formControl]="myControl"
+                                               [matAutocomplete]="auto">
                                         <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
                                             <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
                                                 {{option.name}}
@@ -432,7 +506,8 @@
                             </ng-container>
                         </div>
                         <button mat-raised-button [disabled]="!step3_completed" type="submit" color="primary">Guardar y
-                            continuar</button>
+                            continuar
+                        </button>
 
                     </form>
                 </div>
@@ -463,9 +538,10 @@
                                 <input matInput [(ngModel)]="description">
                             </mat-form-field>
                             <button mat-raised-button [disabled]="!description" (click)="fileInput.click()">Agregar
-                                archivo</button>
+                                Archivo
+                            </button>
                             <input style="display: none" #attachments type="file" (change)="onFileChanged($event)"
-                                #fileInput multiple="true">
+                                   #fileInput multiple="true">
                             <div *ngFor="let selected of listOfFiles;let index = index">
                                 <mat-grid-list cols="3" class="grid-mat">
                                     <mat-grid-tile class="grid-title">
@@ -474,10 +550,12 @@
                                     <mat-grid-tile class="grid-title">
                                         <mat-list-item>{{selected.name}}</mat-list-item>
                                     </mat-grid-tile>
-                                    <mat-grid-tile class="grid-title"> <button mat-icon-button
-                                            (click)="removeSelectedFile(index)">
+                                    <mat-grid-tile class="grid-title">
+                                        <button mat-icon-button
+                                                (click)="removeSelectedFile(index)">
                                             <mat-icon>delete</mat-icon>
-                                        </button></mat-grid-tile>
+                                        </button>
+                                    </mat-grid-tile>
                                     <mat-divider></mat-divider>
                                 </mat-grid-list>
                             </div>
