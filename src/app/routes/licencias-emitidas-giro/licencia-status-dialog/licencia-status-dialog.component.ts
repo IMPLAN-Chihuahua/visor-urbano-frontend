@@ -13,9 +13,11 @@ import { environment } from '@env/environment';
 export class LicenciaStatusDialogComponent implements OnInit {
     errors = [];
     motivo;
+    motivo2;
     fecha_cambio_status;
     fileDescarga;
     status_licencia;
+    status_licencia2;
     btnCss = {
         "background-color": "#70CE68",
         color: "white",
@@ -36,16 +38,6 @@ export class LicenciaStatusDialogComponent implements OnInit {
   checkoutForm: FormGroup;
   fileStatus:any = null;
   ngOnInit(): void {
-    console.log(this._data.id);
-   
-   
-  
-    
-    this.motivo =  this._data.id['motivo']
-    this.fecha_cambio_status = this._data.id['fecha_cambio_status'].slice(0, -8);
-    this.fileDescarga = this._data.id['archivo_motivo']
-    this.status_licencia =  this._data.id['status_licencia']
-
     
     console.log('g');
     this.checkoutForm = this.formBuilder.group({
@@ -53,6 +45,11 @@ export class LicenciaStatusDialogComponent implements OnInit {
       motivo:  [null,Validators.required],
       file: ''
     }); 
+
+    this.motivo2 =  this._data.id['motivo']
+    this.fecha_cambio_status = this._data.id['fecha_cambio_status'].slice(0, -8);
+    this.fileDescarga = this._data.id['archivo_motivo']
+    this.status_licencia2 =  this._data.id['status_licencia']
   }
 
   onClick(e){
@@ -69,7 +66,7 @@ export class LicenciaStatusDialogComponent implements OnInit {
       this.checkoutForm.patchValue({
         file:  this.fileStatus 
       });
-      console.log(this.checkoutForm.value);
+   
       this.submitted = true;  
       if (this.checkoutForm.invalid) {
          return;

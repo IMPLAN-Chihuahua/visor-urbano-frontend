@@ -37,7 +37,10 @@
 
 .mat-cell,
 .mat-header-cell {
-  flex: 1;
+  flex: 2;
   overflow: hidden;
   word-wrap: break-word;
+  width: 150px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

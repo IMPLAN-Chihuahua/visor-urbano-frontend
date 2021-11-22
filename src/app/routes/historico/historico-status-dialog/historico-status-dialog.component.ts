@@ -34,26 +34,30 @@ export class HistoricoStatusDialogComponent implements OnInit {
   fileStatus:any = null;
   
   motivo:any;
+  motivo2:any;
   status:any ;
+  status2:any ;
   file:any;
   fecha_cambio_status:any;
   fileDescarga:any;
   id_municipio;
-
+  id_municipio2;
   ngOnInit(): void {
     console.log(this._data);
-    this.motivo = this._data.id['motivo'];
-    this.status = this._data.id['status_licencia'];
-    this.id_municipio = this._data.id['id_municipio'];
-    this.fecha_cambio_status = this._data.id['fecha_cambio_status'].slice(0, -8);
-    this.fileDescarga = this._data.id['archivo_motivo'];
-    
+  
     this.checkoutForm = this.formBuilder.group({
       status:'',
       motivo:  [null,Validators.required],
       file: '',
       id_municipio: ''
     }); 
+
+    this.motivo2 = this._data.id['motivo'];
+    this.status2 = this._data.id['status_licencia'];
+    this.id_municipio2 = this._data.id['id_municipio'];
+    this.fecha_cambio_status = this._data.id['fecha_cambio_status'].slice(0, -8);
+    this.fileDescarga = this._data.id['archivo_motivo'];
+    
   }
   InputChange(e){
     this.fileStatus = e.target.files[0];
