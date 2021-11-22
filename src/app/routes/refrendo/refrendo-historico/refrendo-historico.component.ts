@@ -77,6 +77,7 @@ export class RefrendoHistoricoComponent implements OnInit {
   datos_form: any;
   municipio: any;
   tipoEdit = '';
+  tipoRefrendo;
   dialogRef;
   d: any;
   id2;
@@ -226,10 +227,21 @@ export class RefrendoHistoricoComponent implements OnInit {
        
         this.datos_form = res.data[0];
         this.id2 = this.datos_form.id;
-        this.step1_completed = (this.datos_form.step_1 == 1) ? true : false;
-        this.step2_completed = (this.datos_form.step_2 == 1) ? true : false;
-        this.step3_completed = (this.datos_form.step_3 == 1) ? true : false;
-        this.step4_completed = (this.datos_form.step_4 == 1) ? true : false;
+        if (atob(tipo) == 'edicion') {
+          this.step1_completed =  true;
+          this.step2_completed =  true;
+          this.step3_completed =  true;
+          this.step4_completed =  true;
+          this.tipoRefrendo = 'Edición ';
+
+        }else{
+          this.step1_completed =  false;
+          this.step2_completed =  false;
+          this.step3_completed =  false;
+          this.step4_completed =  false;
+          this.tipoRefrendo = 'Nuevo ';
+        }
+      
         this.filterForm.patchValue({
           nombre: this.datos_form.nombre_titular,
           apellido_m: this.datos_form.apellido_m,

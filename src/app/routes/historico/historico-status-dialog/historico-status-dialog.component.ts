@@ -63,6 +63,7 @@ export class HistoricoStatusDialogComponent implements OnInit {
     window.open(`${environment.SERVER_ORIGIN}${this.fileDescarga }`,'_blank')
   }
 
+  
     get f() { return this.checkoutForm.controls; }
     
     onSubmit() {
