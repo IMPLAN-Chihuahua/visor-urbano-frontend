@@ -12,9 +12,10 @@
         <mat-card class="example-card">
 
         <mat-card-content>
-        <p>Estatus:{{motivo}}</p>
+        <p>Estatus:{{status_licencia}}</p>
         <p>Motivo: {{motivo}}</p>
-        <p>Archivo: <a href="public/{{fileDescarga}}">Descargar</a>   </p>
+        <p>Fecha Cambio: {{fecha_cambio_status}}</p>  
+        <p>Archivo: <a  (click)="onClick($event)">Descargar</a>   </p>
         </mat-card-content>
 
         </mat-card>

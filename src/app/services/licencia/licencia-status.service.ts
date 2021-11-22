@@ -29,7 +29,7 @@ export class LicenciaStatusService {
   updateStatusHistorico( data,id) {
     const formData = new FormData();
 
-    formData.append('id',data.id ?? 0);
+    formData.append('id',id ?? 0);
     formData.append('status_licencia',data.status)
     formData.append('id_municipio',data.id_municipio);
     formData.append('motivo',data.motivo);

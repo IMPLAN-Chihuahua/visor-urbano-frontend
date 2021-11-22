@@ -4,6 +4,7 @@ import {MatDialog, MatDialogRef, MAT_DIALOG_DATA} from '@angular/material/dialog
 import {LicenciaStatusService} from '../../../services/licencia/licencia-status.service'
 import Swal from 'sweetalert2';
 import { HistoricoLicenciaService } from 'app/services/historico/historico-licencia.service';
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-licencia-status-dialog',
   templateUrl: './licencia-status-dialog.component.html',
@@ -12,7 +13,9 @@ import { HistoricoLicenciaService } from 'app/services/historico/historico-licen
 export class LicenciaStatusDialogComponent implements OnInit {
     errors = [];
     motivo;
+    fecha_cambio_status;
     fileDescarga;
+    status_licencia;
     btnCss = {
         "background-color": "#70CE68",
         color: "white",
@@ -33,7 +36,18 @@ export class LicenciaStatusDialogComponent implements OnInit {
   checkoutForm: FormGroup;
   fileStatus:any = null;
   ngOnInit(): void {
-    console.log(this._data);
+    console.log(this._data.id);
+   
+   
+  
+    
+    this.motivo =  this._data.id['motivo']
+    this.fecha_cambio_status = this._data.id['fecha_cambio_status'].slice(0, -8);
+    this.fileDescarga = this._data.id['archivo_motivo']
+    this.status_licencia =  this._data.id['status_licencia']
+
+    
+    console.log('g');
     this.checkoutForm = this.formBuilder.group({
       status:'',
       motivo:  [null,Validators.required],
@@ -41,6 +55,10 @@ export class LicenciaStatusDialogComponent implements OnInit {
     }); 
   }
 
+  onClick(e){
+    console.log(e);
+    window.open(`${environment.SERVER_ORIGIN}${this.fileDescarga }`,'_blank')
+  }
   InputChange(e){
     this.fileStatus = e.target.files[0];
     return;

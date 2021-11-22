@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { environment } from '@env/environment';
 import { LicenciaStatusDialogComponent } from 'app/routes/licencias-emitidas-giro/licencia-status-dialog/licencia-status-dialog.component';
 import { LicenciaStatusService } from 'app/services/licencia/licencia-status.service';
 import Swal from 'sweetalert2';
@@ -35,13 +36,16 @@ export class HistoricoStatusDialogComponent implements OnInit {
   motivo:any;
   status:any ;
   file:any;
+  fecha_cambio_status:any;
   fileDescarga:any;
   id_municipio;
 
   ngOnInit(): void {
+    console.log(this._data);
     this.motivo = this._data.id['motivo'];
     this.status = this._data.id['status_licencia'];
     this.id_municipio = this._data.id['id_municipio'];
+    this.fecha_cambio_status = this._data.id['fecha_cambio_status'].slice(0, -8);
     this.fileDescarga = this._data.id['archivo_motivo'];
     
     this.checkoutForm = this.formBuilder.group({
@@ -49,15 +53,16 @@ export class HistoricoStatusDialogComponent implements OnInit {
       motivo:  [null,Validators.required],
       file: '',
       id_municipio: ''
-
-
     }); 
   }
-
   InputChange(e){
     this.fileStatus = e.target.files[0];
-
   }
+  onClick(e){
+    console.log(e);
+    window.open(`${environment.SERVER_ORIGIN}${this.fileDescarga }`,'_blank')
+  }
+
     get f() { return this.checkoutForm.controls; }
     
     onSubmit() {
