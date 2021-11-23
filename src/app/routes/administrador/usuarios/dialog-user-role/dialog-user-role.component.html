@@ -1,3 +1,12 @@
+<style>
+.cdk-global-overlay-wrapper {
+  display: flex;
+  position: absolute;
+  z-index: 1000;
+  overflow: auto;
+  pointer-events: auto;  
+}
+</style>
 <div class="dialog-content-wrapper">
     <mat-toolbar matDialogTitle class="mat-accent m-0" [ngStyle]="titulo">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
@@ -10,7 +19,7 @@
 
   
     
-  <div mat-dialog-content class="p-24 pb-0 m-0"  *ngFor="let option of list; let i = index">
+  <div mat-dialog-content class="p-24 pb-0 m-0"   *ngFor="let option of list; let i = index">
          
        <mat-checkbox [checked]="selected === i" (change)="selected = i; selectedItem( $event,option.id,option.id_municipio,i)"> {{option.name}}</mat-checkbox>       
         <!-- <ul *ngFor="let optionrole of list_subrole; let j = index">
