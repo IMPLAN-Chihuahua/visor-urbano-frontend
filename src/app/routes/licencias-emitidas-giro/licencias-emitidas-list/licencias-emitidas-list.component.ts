@@ -504,7 +504,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
       }
     });
     this.dialogRef.afterClosed().subscribe(e => {
-      this.getData()
+      this.getDataHistorico()
     })
   }
   editarLicencia(folio, municipio_id, data) {
