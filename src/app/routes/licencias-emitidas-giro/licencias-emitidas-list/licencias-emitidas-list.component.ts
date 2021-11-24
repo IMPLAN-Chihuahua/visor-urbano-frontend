@@ -8,7 +8,6 @@ import { PageEvent } from "@angular/material/paginator";
 import { environment } from "@env/environment";
 import Swal from "sweetalert2";
 import { HistoricoDialogComponent } from "app/routes/historico/historico-dialog/historico-dialog.component";
-
 import { HistoricoLicenciaDialogComponent } from "app/routes/historico/historico-licencia-dialog/historico-licencia-dialog.component";
 import { LicenciaStatusDialogComponent } from "app/routes/licencias-emitidas-giro/licencia-status-dialog/licencia-status-dialog.component";
 import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";

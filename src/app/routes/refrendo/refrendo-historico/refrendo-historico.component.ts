@@ -124,11 +124,11 @@ export class RefrendoHistoricoComponent implements OnInit {
     this.filterForm_step3 = this.fb.group({
       calle_predio: [null, Validators.required],
       colonia_predio: [null, Validators.required],
-      num_int_predio: [null, Validators.required],
+      num_int_predio: [null],
       num_ext_predio: [null, Validators.required],
       cp_predio: [null, Validators.required],
       id: [null],
-      clave_cas: [null, Validators.required],
+      clave_cas: [null],
       coordenadas_x: [null],
       coordenadas_y: [null]
 
@@ -232,7 +232,7 @@ export class RefrendoHistoricoComponent implements OnInit {
           this.step2_completed =  true;
           this.step3_completed =  true;
           this.step4_completed =  true;
-          this.tipoRefrendo = 'Edición ';
+          this.tipoRefrendo = 'Edición de licencia ';
 
         }else{
           this.step1_completed =  false;
