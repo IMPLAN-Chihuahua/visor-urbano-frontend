@@ -537,17 +537,17 @@
                     </div>
                 </div>
             </mat-expansion-panel>
-
             <mat-expansion-panel [expanded]="isExpanded4" *ngIf="step4_visible">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
-                        <mat-icon [inline]="true" style="margin-top: 5%; font-size: 178%;" color="green">history</mat-icon>
+                        <mat-icon [inline]="true" style="margin-top: 5%; font-size: 178%;" color="green">history
+                        </mat-icon>
                         <h3>Historial de resoluciones</h3>
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
                     <span class="material-icons estilos" *ngIf="!step4_completed">info</span>
-                   
+
                 </mat-expansion-panel-header>
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
@@ -596,64 +596,63 @@
                     </div>
                 </div>
             </mat-expansion-panel>
-   
-        <mat-expansion-panel [expanded]="isExpanded4" *ngIf="step4_visible">
-            <mat-expansion-panel-header>
-                <mat-panel-title>
-                    <mat-icon [inline]="true" style="margin-top: 5%; font-size: 178%;" color="green">attach_file</mat-icon>
-                    <h3>  Agregar archivos adicionales</h3>
-                </mat-panel-title>
-                <mat-panel-description>
-                </mat-panel-description>
-                <span class="material-icons estilos" *ngIf="!step4_completed">info</span>
-               
-            </mat-expansion-panel-header>
-            <div class="pt-20 ">
-               
+            <mat-expansion-panel [expanded]="isExpanded4" *ngIf="step4_visible">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        <mat-icon [inline]="true" style="margin-top: 5%; font-size: 178%;" color="green">attach_file
+                        </mat-icon>
+                        <h3> Agregar archivos adicionales</h3>
+                    </mat-panel-title>
+                    <mat-panel-description>
+                    </mat-panel-description>
+                    <span class="material-icons estilos" *ngIf="!step4_completed">info</span>
 
-       
-         
-                <div style="margin-left: 5%;">
-                    <mat-form-field class="example-full-width" style="margin-right: 5%;" appearance="fill">
-                        <mat-label>Etiqueta</mat-label>
-                        <input matInput [(ngModel)]="description">
-                    </mat-form-field>
-                    <button mat-raised-button [disabled]="!description" (click)="fileInput.click()">Agregar
-                        archivo</button>
-                    <input style="display: none" #attachments type="file" (change)="onFileChanged($event)" #fileInput
-                        multiple="true">
-                    <div *ngFor="let selected of listOfFiles;let index = index">
-                        <mat-grid-list cols="3" class="grid-mat">
-                            <mat-grid-tile class="grid-title">
-                                <mat-list-item>{{selected.description}}</mat-list-item>
-                            </mat-grid-tile>
-                            <mat-grid-tile class="grid-title">
-                                <mat-list-item>{{selected.name}}</mat-list-item>
-                            </mat-grid-tile>
-                            <mat-grid-tile class="grid-title"> <button mat-icon-button
-                                    (click)="removeSelectedFile(index)">
-                                    <mat-icon>delete</mat-icon>
-                                </button></mat-grid-tile>
-                            <mat-divider></mat-divider>
-                        </mat-grid-list>
-                    </div>
-                <div class="botones" fxLayout="row">
+                </mat-expansion-panel-header>
+                <div class="pt-20 ">
 
-                    <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
-                        <div fxLayout="row" fxLayoutAlign="space-between center">
-                            <button mat-raised-button [disabled]="!desValida" class="button-visor-confirm"
-                                (click)="uploadFiles()" fxFlex="30">
-                                Guardar archivos
-                            </button>
+
+
+
+                    <div style="margin-left: 5%;">
+                        <mat-form-field class="example-full-width" style="margin-right: 5%;" appearance="fill">
+                            <mat-label>Etiqueta</mat-label>
+                            <input matInput [(ngModel)]="description">
+                        </mat-form-field>
+                        <button mat-raised-button [disabled]="!description" (click)="fileInput.click()">Agregar
+                            archivo</button>
+                        <input style="display: none" #attachments type="file" (change)="onFileChanged($event)"
+                            #fileInput multiple="true">
+                        <div *ngFor="let selected of listOfFiles;let index = index">
+                            <mat-grid-list cols="3" class="grid-mat">
+                                <mat-grid-tile class="grid-title">
+                                    <mat-list-item>{{selected.description}}</mat-list-item>
+                                </mat-grid-tile>
+                                <mat-grid-tile class="grid-title">
+                                    <mat-list-item>{{selected.name}}</mat-list-item>
+                                </mat-grid-tile>
+                                <mat-grid-tile class="grid-title"> <button mat-icon-button
+                                        (click)="removeSelectedFile(index)">
+                                        <mat-icon>delete</mat-icon>
+                                    </button></mat-grid-tile>
+                                <mat-divider></mat-divider>
+                            </mat-grid-list>
                         </div>
+                        <div class="botones" fxLayout="row">
+
+                            <div class="mb-16" fxLayout="column" fxLayoutAlign="space-between center" fxFlex>
+                                <div fxLayout="row" fxLayoutAlign="space-between center">
+                                    <button mat-raised-button [disabled]="!desValida" class="button-visor-confirm"
+                                        (click)="uploadFiles()" fxFlex="30">
+                                        Guardar archivos
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
-        
-        </div>
-    </div>
-</mat-expansion-panel>
-</mat-accordion>
-  
+            </mat-expansion-panel>
+        </mat-accordion>
         <div class="botones" style="margin-top: 10px;" fxLayout="row" *ngIf="!loading">
             <div class="regresarbtn" style="cursor: pointer" fxLayout="column" fxLayoutAlign="space-between center"
                 fxFlex *ngIf="
