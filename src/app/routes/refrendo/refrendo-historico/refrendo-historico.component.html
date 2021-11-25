@@ -6,8 +6,10 @@
          fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
+                <a routerLink="/licencias-emitidas"> <mat-icon>keyboard_return</mat-icon></a>
                 <span class="secondary-text">Refrendo</span>
             </div>
+           
             <div class="h2 mt-16">
                {{tipoRefrendo}} refrendo
             </div>
@@ -280,13 +282,13 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Calle oficial del predio</mat-label>
-                                            <input matInput formControlName="calle_predio">
+                                            <input matInput  tabindex="25" formControlName="calle_predio">
                                         </mat-form-field>
                                     </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Colonia</mat-label>
-                                            <input matInput formControlName="colonia_predio">
+                                            <input matInput tabindex="28"  formControlName="colonia_predio">
                                         </mat-form-field>
                                     </div>
 
@@ -295,13 +297,13 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Numero exterior y/o letra</mat-label>
-                                            <input matInput formControlName="num_ext_predio">
+                                            <input matInput tabindex="26" formControlName="num_ext_predio">
                                         </mat-form-field>
                                     </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Código postal</mat-label>
-                                            <input matInput formControlName="cp_predio">
+                                            <input matInput  tabindex="28" formControlName="cp_predio">
                                         </mat-form-field>
                                     </div>
 
@@ -311,11 +313,11 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Num interio y/o letras</mat-label>
-                                            <input matInput formControlName="num_int_predio">
+                                            <input matInput  tabindex="27" formControlName="num_int_predio">
                                         </mat-form-field>
                                         <mat-form-field appearance="outline">
                                             <mat-label>Clave castatral</mat-label>
-                                            <input matInput formControlName="clave_cas">
+                                            <input matInput tabindex="29" formControlName="clave_cas">
                                         </mat-form-field>
                                     </div>
                                 </div>
@@ -418,11 +420,11 @@
                                 <div class="vu">
                                     <mat-form-field appearance="outline">
                                         <mat-label>Código giro (SCIAN)</mat-label>
-                                        <input matInput formControlName="giro_codigo">
+                                        <input matInput tabindex="29" formControlName="giro_codigo">
                                     </mat-form-field>
                                     <mat-form-field appearance="fill">
                                         <mat-label>Tipo inmueble</mat-label>
-                                        <select matNativeControl required formControlName="tipo_inmueble">
+                                        <select matNativeControl tabindex="32" required formControlName="tipo_inmueble">
                                             <option [value]="'1'">
                                                 Casa
                                             </option>
@@ -449,12 +451,12 @@
                                 <div class="vu">
                                     <mat-form-field appearance="outline">
                                         <mat-label>Actividad comercial solicitada (SCIAN)</mat-label>
-                                        <input matInput formControlName="giro">
+                                        <input matInput tabindex="30" formControlName="giro">
                                     </mat-form-field>
 
                                     <mat-form-field appearance="outline">
                                         <mat-label>Nombre del negocio</mat-label>
-                                        <input matInput formControlName="nombre_negocio">
+                                        <input matInput tabindex="32" formControlName="nombre_negocio">
                                     </mat-form-field>
                                 </div>
                                 <div class="vu">
@@ -462,40 +464,31 @@
 
                                     <mat-form-field class="example-full-width" appearance="fill">
                                         <mat-label>Actividad(es) detallada(s) a realizar</mat-label>
-                                        <input type="text" formControlName="giro_desc"
-                                               placeholder="Pick one"
-                                               aria-label="Number"
-                                               matInput
-                                               [formControl]="myControl"
-                                               [matAutocomplete]="auto">
-                                        <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
-                                            <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
-                                                {{option.name}}
-                                            </mat-option>
-                                        </mat-autocomplete>
+                                        <input  tabindex="30" type="text" formControlName="giro_desc" matInput>
+                                     
                                     </mat-form-field>
 
                                     <mat-form-field appearance="outline">
                                         <mat-label>Numero de empleados</mat-label>
-                                        <input matInput formControlName="numero_empleado">
+                                        <input tabindex="33" matInput formControlName="numero_empleado">
                                     </mat-form-field>
 
                                 </div>
                                 <div class="vu">
                                     <mat-form-field appearance="outline">
                                         <mat-label>Numero de cajones</mat-label>
-                                        <input matInput formControlName="numero_cajones">
+                                        <input matInput  tabindex="31" formControlName="numero_cajones">
                                     </mat-form-field>
 
                                     <mat-form-field appearance="outline">
                                         <mat-label>Inversion estimada</mat-label>
-                                        <input matInput formControlName="inversion">
+                                        <input matInput tabindex="34" formControlName="inversion">
                                     </mat-form-field>
                                 </div>
                                 <div class="vu">
                                     <mat-form-field appearance="outline">
                                         <mat-label>Superficie giro</mat-label>
-                                        <input matInput formControlName="superficie">
+                                        <input matInput tabindex="35" formControlName="superficie">
                                     </mat-form-field>
                                 </div>
                             </ng-container>

@@ -76,7 +76,7 @@
                     </div>
                     <div class="mat-cell" style="margin-left: 100px;">
                         <a mat-icon-button color="accent" target="_blank"
-                            href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(1)}}"
+                            href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(user.tipo_licencia=='Refrendo'?2:1)}}"
                             matTooltip="Ver licencia">
                             <mat-icon>picture_as_pdf</mat-icon>
                         </a>
@@ -135,8 +135,9 @@
     </section>
 </ng-template>
 <ng-template #statusTpl let-row let-index="index" let-col="colDef">
+   
     <a mat-icon-button color="accent" target="_blank"
-        href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(2)}}"
+        href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(row.tipo_licencia=='Refrendo'?2:1)}}"
         matTooltip="Ver licencia">
         <mat-icon>picture_as_pdf</mat-icon>
     </a>
@@ -230,7 +231,7 @@
 </ng-template>
 <ng-template #statusTplHis let-row let-index="index" let-col="colDef" style="    background-color: lightgray;">
     <a mat-icon-button color="accent" target="_blank"
-        href="{{server}}licenciaGiroHistorico/{{btoaf(row.id)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(1)}}"
+        href="{{server}}licenciaGiroHistorico/{{btoaf(row.id)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(row.tipo_licencia=='Refrendo'?2:1)}}"
         matTooltip="Ver licencia">
         <mat-icon>picture_as_pdf</mat-icon>
     </a>
@@ -293,7 +294,7 @@
                     </div>
                     <div class="mat-cell" style="margin-left: 100px;">
                         <a mat-icon-button color="accent" target="_blank"
-                            href="{{server}}licenciaGiroHistorico/{{btoaf(user.id)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(1)}}"
+                            href="{{server}}licenciaGiroHistorico/{{btoaf(user.id)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(row.tipo_licencia=='Refrendo'?2:1)}}"
                             matTooltip="Ver licencia">
                             <mat-icon>picture_as_pdf</mat-icon>
                         </a>

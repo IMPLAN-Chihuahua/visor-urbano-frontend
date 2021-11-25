@@ -291,8 +291,8 @@ export class RefrendoHistoricoComponent implements OnInit {
 
         let scian = this.datos_form.SCIAN === null ? this.datos_form.descripcion_detallada : this.datos_form.SCIAN;
         this.filterForm_step4.patchValue({
-          giro: this.datos_form.giro,
-          giro_desc: scian,
+          giro: scian,
+          giro_desc: this.datos_form.giro ,
           giro_codigo: this.datos_form.codigo_giro,
           superficie: this.datos_form.superficie_giro,
           inversion: this.datos_form.inversion,
