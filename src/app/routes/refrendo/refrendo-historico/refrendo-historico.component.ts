@@ -306,8 +306,8 @@ export class RefrendoHistoricoComponent implements OnInit {
 
             console.log(this.datos_form.id_municipio);
             console.log(this.filterForm_step3);
-            console.log(this.filterForm_step3.value);
-            console.log(this.id);
+
+
             this._mapaService.getWFSFeature(
                 `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=id=${this.datos_form.id_municipio}`
             ).subscribe(municipio_wfs => {
