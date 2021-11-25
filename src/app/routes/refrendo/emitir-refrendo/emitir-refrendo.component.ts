@@ -100,18 +100,19 @@ export class EmitirRefrendoComponent implements OnInit {
   }
   generate(){
     Swal.showLoading();
-    console.log( this.row);
-  
+
       this._emitir.generarRefrendo(this.row, this.generarForm.value).subscribe((r: any) => {
         this.error = '';
+        
+        let url = r.data+'/'+btoa('2');
         Swal.close();
         Swal.fire({
           title: '¡Éxito!',
-          html: `¡Licencia emitida! <br> <a href="${r.data}" target="_blank">Clic para descargar</a>`,
+          html: `¡Licencia emitida! <br> <a href="${url}" target="_blank">Clic para descargar</a>`,
           icon: 'success',
           confirmButtonText: 'Ok'
         });
-        window.open(`${r.data}`, '_blank');
+        window.open(`${url}`, '_blank');
         this.matDialogRef.close({ status: true });
       }, e => {
         Swal.close();
