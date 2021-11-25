@@ -94,7 +94,12 @@ export class LicenciasEmitidasListComponent implements OnInit {
           return data.dueno + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
         }
       },
-      { header: "Domicilio", field: "calle" },
+      {
+        header: "Domicilio", field: "calle",
+        formatter: (data) => {
+          return data.calle + ' ' + (data.colonia ?? '');
+        }
+      },
       { header: "Tipo licencia", field: "tipo_licencia" },
       { header: "Estatus licencia", field: "status_licencia" },
       {
@@ -199,14 +204,14 @@ export class LicenciasEmitidasListComponent implements OnInit {
         header: 'Estatus licencia',
         field: 'status_licencia',
       },
-     
-      
+
+
       {
         header: "Estatus pago",
         field: "status_pago",
         cellTemplate: this.statusTplPagoHis,
       },
-     
+
       {
         header: "Acciones",
         field: "municipio",
@@ -217,10 +222,10 @@ export class LicenciasEmitidasListComponent implements OnInit {
 
   }
 
-  verDetalle(d){
+  verDetalle(d) {
 
   }
-  
+
   async seguro($event, row) {
     if (row.status_pago == 1) return;
     $event.returnValue = false;

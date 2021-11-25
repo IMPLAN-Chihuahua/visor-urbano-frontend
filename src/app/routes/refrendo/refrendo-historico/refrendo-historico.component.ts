@@ -78,6 +78,7 @@ export class RefrendoHistoricoComponent implements OnInit {
   municipio: any;
   tipoEdit = '';
   tipoRefrendo;
+  tituloFilesRefrendo;
   dialogRef;
   d: any;
   id2;
@@ -233,6 +234,7 @@ export class RefrendoHistoricoComponent implements OnInit {
           this.step3_completed =  true;
           this.step4_completed =  true;
           this.tipoRefrendo = 'Edición de licencia ';
+          this.tituloFilesRefrendo ='Archivos adicionales para edición';
 
         }else{
           this.step1_completed =  false;
@@ -240,6 +242,7 @@ export class RefrendoHistoricoComponent implements OnInit {
           this.step3_completed =  false;
           this.step4_completed =  false;
           this.tipoRefrendo = 'Nuevo ';
+          this.tituloFilesRefrendo ='Archivos adicionales para refrendo';
         }
       
         this.filterForm.patchValue({
