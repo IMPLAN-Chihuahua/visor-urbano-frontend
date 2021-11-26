@@ -145,6 +145,7 @@ export class HistoricoLicenciaComponent implements OnInit {
       this.getData();
     }
   }
+  
   downloadExcel(data) {
     this.dialogRef = this._matDialog.open(HistoricoDialogComponent, {
       data: {

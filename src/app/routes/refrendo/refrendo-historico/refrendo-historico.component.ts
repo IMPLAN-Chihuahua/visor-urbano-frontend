@@ -291,12 +291,11 @@ export class RefrendoHistoricoComponent implements OnInit {
           coordenadas_y: this.datos_form.coordenadas_y
         });
 
-        let scian = this.datos_form.SCIAN === null ? this.datos_form.descripcion_detallada : this.datos_form.SCIAN;
+        let scian = this.datos_form.SCIAN === null ? this.datos_form.giro : this.datos_form.SCIAN;
         this.filterForm_step4.patchValue({
           giro: scian,
-          giro_desc: this.datos_form.giro ,
+          giro_desc: this.datos_form.descripcion_detallada,
           giro_codigo: this.datos_form.codigo_giro,
-          superficie: this.datos_form.superficie_giro,
           inversion: this.datos_form.inversion,
           numero_empleado: this.datos_form.numero_empleado,
           nombre_negocio: this.datos_form.nombre_negocio,

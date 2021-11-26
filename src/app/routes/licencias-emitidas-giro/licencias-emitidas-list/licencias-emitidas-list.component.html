@@ -33,12 +33,18 @@
                     </mtx-grid>
                 </mat-tab>
                 <mat-tab label="Historico Licencias">
-                    <mtx-grid [sortActive]="true"  style="position: inherit; margin-top: 13px;" [showToolbar]="true"
+                    <mtx-grid style="position: inherit; margin-top: 13px;" [showToolbar]="true"
                         [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTplHis" [data]="listHistorico"
                         noResultText="Sin datos" [columns]="columnsHistorico" [length]="totalHistorico"
                         [loading]="isLoadingHistorico" [expandable]="true" [expansionTemplate]="expansionTplHis"
                         [pageOnFront]="false" [showPaginator]="true" (page)="getNextPageHis($event)"
-                        [pageIndex]="queryHis.page" [pageSizeOptions]="[9]" pageSize="queryHis.page">
+                        [pageIndex]="queryHis.page" [pageSizeOptions]="[9]"  [sortOnFront]="true"
+                        sortActive="name"
+                        sortDirection="asc"
+                        [sortDisableClear]="true"
+                        [sortDisabled]="false"
+                        sortStart="asc"
+                        (sortChange)="log($event)"  pageSize="queryHis.page">
                     </mtx-grid>
                 </mat-tab>
             </mat-tab-group>
@@ -217,14 +223,12 @@
         </button>
     </div>
 
-    <form name="buscarUsuarioForm">
+    <form name="buscarUsuarioFormHis">
         <div class="example-header pl-24 pt-4" style="position: relative;">
             <mat-form-field>
-                <input matInput placeholder="Buscar Histórico" type="email" [formControl]="filter">
+                <input matInput placeholder="Buscar Histórico" (keyup)="getDataHistorico()" type="email" [formControl]="filter">
             </mat-form-field>
-            <button mat-raised-button color="accent" class="submit-button ml-8" (keyup)="buscar()">
-                Buscar
-            </button>
+           
         </div>
     </form>
 

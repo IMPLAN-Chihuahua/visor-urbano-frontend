@@ -1,4 +1,4 @@
-import { Component, OnInit, TemplateRef, ViewChild } from "@angular/core";
+import { Component, Input, OnInit, TemplateRef, ViewChild } from "@angular/core";
 import { FormControl, FormGroup, FormBuilder } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { Router } from "@angular/router";
@@ -31,7 +31,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   @ViewChild("statusBaja", { static: true }) statusBaja: TemplateRef<any>;
   @ViewChild('statusTplHis', { static: true }) statusTplHis: TemplateRef<any>;
   @ViewChild('statusTplStatus', { static: true }) statusTplStatus: TemplateRef<any>;
-
+  
   //Variables Licencias Visor Urbano
   updateUser = false;
   list = [];
@@ -77,6 +77,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
         header: "Folio licencia",
         field: "numero_lic",
         showExpand: true,
+       
         
         formatter: (data) => {
           let d = data.numero_lic.toString();
@@ -175,11 +176,12 @@ export class LicenciasEmitidasListComponent implements OnInit {
       {
         header: 'Folio licencia',
         field: 'folio_licencia',
-        showExpand: true
+        showExpand: true,
       },
       {
         header: 'Actividad comercial',
-        field: 'giro'
+        field: 'giro',
+       
       },
       {
         header: 'Solicitante/Titular',
@@ -191,8 +193,10 @@ export class LicenciasEmitidasListComponent implements OnInit {
       },
       {
         header: 'Domicilio',
-        field: 'calle',
-
+        field: 'calle_predio',
+        formatter: (data) => {
+          return data.calle_predio + 'no.' + (data.num_ext_predio ?? '') + ' ' + (data.num_int_predio ?? '');
+        }
       },
       {
         header: 'Tipo licencia',
@@ -325,6 +329,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.dialogRef.afterClosed().subscribe(e => {
       this.getDataHistorico()
     })
+  }
+  log(e: any) {
+    console.log(e);
   }
   edtiHistorial(user) {
     this.dialogRef = this._matDialog.open(HistoricoLicenciaDialogComponent, {
