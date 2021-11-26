@@ -195,7 +195,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
         header: 'Domicilio',
         field: 'calle_predio',
         formatter: (data) => {
-          return data.calle_predio + 'no. ' + (data.num_ext_predio ?? '') + ' ' + (data.num_int_predio ?? '')+ ' ' + (data.colonia_predio ?? '');
+          return data.calle_predio + ' no. ' + (data.num_ext_predio ?? '') + ' ' + (data.num_int_predio ?? '')+ ' ' + (data.colonia_predio ?? '');
         }
       },
       {

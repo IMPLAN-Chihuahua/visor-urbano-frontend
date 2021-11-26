@@ -127,7 +127,7 @@ export class RefrendoHistoricoComponent implements OnInit {
       colonia_predio: [null, Validators.required],
       num_int_predio: [null],
       num_ext_predio: [null, Validators.required],
-      cp_predio: [null, Validators.required],
+      cp_predio: [null],
       id: [null],
       clave_cas: [null],
       coordenadas_x: [null],

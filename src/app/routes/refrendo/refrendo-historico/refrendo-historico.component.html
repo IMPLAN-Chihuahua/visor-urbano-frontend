@@ -12,7 +12,7 @@
             </div>
            
             <div class="h2 mt-16">
-               {{tipoRefrendo}} refrendo
+               {{tipoRefrendo}} 
             </div>
         </div>
     </div>
@@ -377,14 +377,11 @@
 
                                             </aol-source-vector>
                                         </aol-layer-vector>
-
                                         <aol-interaction-modify [source]="ubicacionPredio.instance" [features]="feature"
                                                                 [style]="setModifyStyle()"
                                                                 (onModifyEnd)="onModifyEnd($event)">
                                         </aol-interaction-modify>
-
                                     </div>
-
                                     <aol-interaction-dragpan></aol-interaction-dragpan>
                                     <aol-interaction-dragzoom></aol-interaction-dragzoom>
                                     <aol-interaction-doubleclickzoom></aol-interaction-doubleclickzoom>
