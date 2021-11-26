@@ -77,6 +77,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
         header: "Folio licencia",
         field: "numero_lic",
         showExpand: true,
+        
         formatter: (data) => {
           let d = data.numero_lic.toString();
           return d.padStart(5, "0");
@@ -85,6 +86,8 @@ export class LicenciasEmitidasListComponent implements OnInit {
       {
         header: "Folio lista requisitos",
         field: "folio",
+       
+        
       },
       { header: "Actividad comercial", field: "actividad_comercial" },
       {

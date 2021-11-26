@@ -139,12 +139,12 @@ export class RefrendoHistoricoComponent implements OnInit {
       nombre_negocio: [null, Validators.required],
       inversion: [null, Validators.required],
       numero_empleado: [null, Validators.required],
-      numero_cajones: [null, Validators.required],
+      numero_cajones: [null],
       id: [null],
       giro: [null, Validators.required],
       giro_desc: [null, Validators.required],
       giro_codigo: [null, Validators.required],
-      superficie: [null, Validators.required],
+      superficie: [null],
 
     });
     this.filterForm = this.fb.group({
@@ -244,7 +244,6 @@ export class RefrendoHistoricoComponent implements OnInit {
           this.tipoRefrendo = 'Nuevo ';
           this.tituloFilesRefrendo ='Archivos adicionales para refrendo';
         }
-      
         this.filterForm.patchValue({
           nombre: this.datos_form.nombre_titular,
           apellido_m: this.datos_form.apellido_m,

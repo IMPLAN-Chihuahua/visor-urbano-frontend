@@ -16,8 +16,17 @@
         <mat-tab-group mat-align-tabs="center" dynamicHeight>
             <mat-tab label="Generar por Visor Urbano">
                 <form action="" [formGroup]="generarForm">
-                <div fxLayout="column" fxLayoutAlign="center center" class="p-16">
-                   
+                <div fxLayout="column" fxLayoutAlign="center center">
+                     <mat-form-field appearance="outline">
+                        <mat-label>Año a Refrendar</mat-label>
+                        <select matNativeControl  formControlName="anio"  required>
+                          <option value="2022">2022</option>
+                          <option value="2021">2021</option>
+                          <option value="2020">2020</option>
+                          <option value="2019">2019</option>
+                          <option value="2018">2018</option>
+                        </select>
+                      </mat-form-field>
                         <div >
                             <mat-form-field appearance="outline">
                                 <mat-label>Superficie a autorizar</mat-label>

@@ -58,6 +58,7 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
       hora_a: ['', Validators.required],
       hora_c: ['', Validators.required],
       folio: [this.lic_v ],
+      anio: [''],
     });
 
     this.getInfoRefrendo();

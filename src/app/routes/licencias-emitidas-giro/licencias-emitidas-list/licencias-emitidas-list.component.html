@@ -33,7 +33,7 @@
                     </mtx-grid>
                 </mat-tab>
                 <mat-tab label="Historico Licencias">
-                    <mtx-grid style="position: inherit; margin-top: 13px;" [showToolbar]="true"
+                    <mtx-grid [sortActive]="true"  style="position: inherit; margin-top: 13px;" [showToolbar]="true"
                         [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTplHis" [data]="listHistorico"
                         noResultText="Sin datos" [columns]="columnsHistorico" [length]="totalHistorico"
                         [loading]="isLoadingHistorico" [expandable]="true" [expansionTemplate]="expansionTplHis"
