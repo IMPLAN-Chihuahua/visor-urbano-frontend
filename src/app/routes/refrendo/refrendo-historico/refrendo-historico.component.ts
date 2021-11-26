@@ -143,7 +143,7 @@ export class RefrendoHistoricoComponent implements OnInit {
       id: [null],
       giro: [null, Validators.required],
       giro_desc: [null, Validators.required],
-      giro_codigo: [null, Validators.required],
+      giro_codigo: [null],
       superficie: [null],
 
     });
