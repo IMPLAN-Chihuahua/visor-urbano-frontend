@@ -456,8 +456,10 @@ export class LicenciasEmitidasListComponent implements OnInit {
     let d = word.toString();
     return d.padStart(5, "0")
   }
-  date(date) {
-    let f = new Date(date);
+  date(date,i) {
+    console.log(date,i);
+    //let f = new Date(date);
+    var f = new Date(date.replace(/-/g, '/'));
     return `${f.getDate()}/${f.getMonth() + 1}/${f.getFullYear()}`;
   }
   solicitante(a, b, c) {

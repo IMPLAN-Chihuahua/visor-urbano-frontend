@@ -208,7 +208,7 @@ export class RefrendoHistoricoComponent implements OnInit {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     var tipo = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.tipo;
 
-    this.mapaService.getGirosMunicipio(1).subscribe(r => {
+    this.mapaService.getGirosMunicipios().subscribe(r => {
       this.d = r;
     });
     if (!this.d) {
@@ -250,7 +250,7 @@ export class RefrendoHistoricoComponent implements OnInit {
           apellido_m: this.datos_form.apellido_m,
           apellido_p: this.datos_form.apellido_p,
           razon_social: this.datos_form.razon_social,
-          domicilio: this.datos_form.calle,
+          domicilio: this.datos_form.calle_titular,
           curp: this.datos_form.curp,
           rfc: this.datos_form.rfc,
           correo: this.datos_form.email,
@@ -317,7 +317,7 @@ export class RefrendoHistoricoComponent implements OnInit {
               this._LicenciaSevice.getInfoLicenciaDatos(this.id2).subscribe(datos => {
                   // @ts-ignore
                   const data = datos.data
-                  console.log("data", data)
+                 
                   if (data.coordonadas_x && data.coordonadas_y) {
                       console.log("si hay coordenadas")
 
@@ -328,8 +328,8 @@ export class RefrendoHistoricoComponent implements OnInit {
                       this.aolview.instance.setCenter([parseFloat(data.coordonadas_x), parseFloat(data.coordonadas_y)])
                   } else if ((!data.coordonadas_x || !data.coordonadas_y) &&
                       (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
-                          this.datos_form.num_ext_predio && this.datos_form.cp_predio)) {
-                      const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio} ${this.datos_form.cp_predio}`
+                          this.datos_form.num_ext_predio )) {
+                      const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio}`
                       this._mapaService.getGoogleMapsGeo(
                           `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
                       ).subscribe(gres => {
@@ -344,9 +344,10 @@ export class RefrendoHistoricoComponent implements OnInit {
                       })
                       console.log("aqui", this.datos_form)
                   } else {
-                      console.log("else")
+                    
                       const centroide = turf.centroid(turf.polygon([geom4326])).geometry.coordinates
                       this.aolview.instance.setCenter(centroide);
+                      console.log(centroide)
                       this.datos_form.coordonadas_x = centroide[0]
                       this.datos_form.coordonadas_y = centroide[1]
                       this.coordenadas_x =centroide[0];

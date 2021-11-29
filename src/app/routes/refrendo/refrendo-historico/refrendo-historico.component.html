@@ -343,11 +343,9 @@
 
                                 <aol-map #aolmap [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
                                     <aol-view #aolview [zoom]="10" [maxZoom]="22" [minZoom]="7"
-                                        [projection]="'EPSG:4326'">
+                                              [projection]="'EPSG:4326'">
                                         <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
                                     </aol-view>
-
-
 
                                     <aol-layer-tile>
                                         <aol-source-osm></aol-source-osm>
@@ -360,25 +358,37 @@
 
                                                 <aol-feature #feature>
                                                     <aol-geometry-point>
-                                                        <aol-coordinate [x]="datos_form.coordonadas_x"
-                                                            [y]="datos_form.coordonadas_y" [srid]="'EPSG:4326'">
+                                                        <aol-coordinate
+                                                            [x]="datos_form.coordonadas_x"
+                                                            [y]="datos_form.coordonadas_y"
+                                                            [srid]="'EPSG:4326'">
                                                         </aol-coordinate>
                                                     </aol-geometry-point>
                                                     <aol-style>
-                                                        <aol-style-icon [src]="'./assets/icons/visor/location_icon.png'"
-                                                            [anchor]="[0.496, 0.18]" [anchorXUnits]="'fraction'"
-                                                            [anchorYUnits]="'fraction'" [scale]="1"
-                                                            [anchorOrigin]="'bottom-left'">
+                                                        <aol-style-icon
+                                                            [src]="'./assets/icons/visor/location_icon.png'"
+                                                            [anchor]="[0.496, 0.18]"
+                                                            [anchorXUnits]="'fraction'"
+                                                            [anchorYUnits]="'fraction'"
+                                                            [scale]="1"
+                                                            [anchorOrigin]="'bottom-left'"
+                                                        >
                                                         </aol-style-icon>
                                                     </aol-style>
                                                 </aol-feature>
 
                                             </aol-source-vector>
                                         </aol-layer-vector>
+
                                         <aol-interaction-modify [source]="ubicacionPredio.instance" [features]="feature"
-                                            [style]="setModifyStyle()" (onModifyEnd)="onModifyEnd($event)">
+                                                                [style]="setModifyStyle()"
+                                                                (onModifyEnd)="onModifyEnd($event)">
                                         </aol-interaction-modify>
+
                                     </div>
+
+                                    <aol-control-defaults></aol-control-defaults>
+
                                     <aol-interaction-dragpan></aol-interaction-dragpan>
                                     <aol-interaction-dragzoom></aol-interaction-dragzoom>
                                     <aol-interaction-doubleclickzoom></aol-interaction-doubleclickzoom>
