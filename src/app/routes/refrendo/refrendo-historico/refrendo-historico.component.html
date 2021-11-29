@@ -1,18 +1,19 @@
-
 <link rel="stylesheet" href="https://openlayers.org/en/v6.4.3/css/ol.css" type="text/css">
 
 <div id="tramite" class="page-layout simple fullwidth">
     <!-- HEADER -->
     <div class="header fuse-visor-50 p-24 h-120" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
-         fxLayoutAlign.gt-xs="space-between center">
+        fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
-                <a routerLink="/licencias-emitidas"> <mat-icon>keyboard_return</mat-icon></a>
+                <a routerLink="/licencias-emitidas">
+                    <mat-icon>keyboard_return</mat-icon>
+                </a>
                 <span class="secondary-text">Refrendo</span>
             </div>
-           
+
             <div class="h2 mt-16">
-               {{tipoRefrendo}} 
+                {{tipoRefrendo}}
             </div>
         </div>
     </div>
@@ -27,9 +28,9 @@
                 <mat-panel-description>
                 </mat-panel-description>
                 <span class="material-icons estilos" *ngIf="!step1_completed"
-                      matTooltip="Formulario incompleto">info</span>
+                    matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step1_completed"
-                      matTooltip="Formulario completo">check_circle</span>
+                    matTooltip="Formulario completo">check_circle</span>
             </mat-expansion-panel-header>
             <div class="pt-40 h-100-p">
                 <div fxLayout="row" fxLayoutAlign="space-between">
@@ -47,18 +48,18 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Segundo apellido</mat-label>
-                                            <input matInput  tabindex="4" formControlName="apellido_m">
+                                            <input matInput tabindex="4" formControlName="apellido_m">
                                         </mat-form-field>
                                     </div>
-                                 
-                                   
+
+
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Teléfono</mat-label>
                                             <input matInput tabindex="7" formControlName="telefono">
                                         </mat-form-field>
                                     </div>
-                                 
+
                                 </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
@@ -67,13 +68,13 @@
                                             <input matInput tabindex="2" formControlName="nombre">
                                         </mat-form-field>
                                     </div>
-                                     
+
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>CURP</mat-label>
                                             <input tabindex="5" matInput formControlName="curp">
                                         </mat-form-field>
-                                    </div>                        
+                                    </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Correo</mat-label>
@@ -85,7 +86,7 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Primer apellido </mat-label>
-                                            <input matInput  tabindex="3" formControlName="apellido_p">
+                                            <input matInput tabindex="3" formControlName="apellido_p">
                                         </mat-form-field>
                                     </div>
                                     <div class="vu">
@@ -97,11 +98,11 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Calle</mat-label>
-                                            <input  tabindex="9" matInput formControlName="domicilio">
+                                            <input tabindex="9" matInput formControlName="domicilio">
                                         </mat-form-field>
-                                    </div>  
+                                    </div>
                                 </div>
-                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100"> 
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>No. exterior y/o letra</mat-label>
@@ -116,7 +117,7 @@
                                             <input tabindex="11" matInput formControlName="num_int">
                                         </mat-form-field>
                                     </div>
-                            </div>
+                                </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
@@ -126,13 +127,13 @@
                                     </div>
                                 </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
-                                   
-                                  
+
+
 
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Código postal</mat-label>
-                                            <input matInput  tabindex="13" formControlName="cp">
+                                            <input matInput tabindex="13" formControlName="cp">
                                         </mat-form-field>
                                     </div>
                                 </div>
@@ -152,9 +153,9 @@
                 <mat-panel-description>
                 </mat-panel-description>
                 <span class="material-icons estilos" *ngIf="!step2_completed"
-                      matTooltip="Formulario incompleto">info</span>
+                    matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step2_completed"
-                      matTooltip="Formulario completo">check_circle</span>
+                    matTooltip="Formulario completo">check_circle</span>
             </mat-expansion-panel-header>
             <div class="pt-40 h-100-p">
                 <div fxLayout="row" fxLayoutAlign="space-between">
@@ -174,7 +175,7 @@
                                             <input matInput tabindex="17" formControlName="curp_propietario">
                                         </mat-form-field>
                                     </div>
-                                   
+
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Correo</mat-label>
@@ -186,7 +187,8 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Primer apellido</mat-label>
-                                            <input matInput  tabindex="15" formControlName="apellido_p_propietario" value="hola">
+                                            <input matInput tabindex="15" formControlName="apellido_p_propietario"
+                                                value="hola">
                                         </mat-form-field>
                                     </div>
                                     <div class="vu">
@@ -198,7 +200,7 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Calle</mat-label>
-                                            <input matInput  tabindex="20" formControlName="domicilio_propietario">
+                                            <input matInput tabindex="20" formControlName="domicilio_propietario">
                                         </mat-form-field>
                                     </div>
                                 </div>
@@ -219,13 +221,13 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>No. exterior y/o letra</mat-label>
-                                            <input matInput  tabindex="21" formControlName="num_ext_propietario">
+                                            <input matInput tabindex="21" formControlName="num_ext_propietario">
                                         </mat-form-field>
                                     </div>
 
                                 </div>
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
-    
+
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>No. interior y/o letra</mat-label>
@@ -233,8 +235,8 @@
                                         </mat-form-field>
                                     </div>
                                 </div>
-                                    <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
-                                    
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Colonia</mat-label>
@@ -244,7 +246,7 @@
                                 </div>
 
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
-                                   
+
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Código postal</mat-label>
@@ -270,9 +272,9 @@
                 <mat-panel-description>
                 </mat-panel-description>
                 <span class="material-icons estilos" *ngIf="!step3_completed"
-                      matTooltip="Formulario incompleto">info</span>
+                    matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step3_completed"
-                      matTooltip="Formulario completo">check_circle</span>
+                    matTooltip="Formulario completo">check_circle</span>
             </mat-expansion-panel-header>
             <div class="pt-40 h-100-p">
                 <div fxLayout="row" fxLayoutAlign="space-between">
@@ -283,13 +285,13 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Calle oficial del predio</mat-label>
-                                            <input matInput  tabindex="25" formControlName="calle_predio">
+                                            <input matInput tabindex="25" formControlName="calle_predio">
                                         </mat-form-field>
                                     </div>
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Colonia</mat-label>
-                                            <input matInput tabindex="28"  formControlName="colonia_predio">
+                                            <input matInput tabindex="28" formControlName="colonia_predio">
                                         </mat-form-field>
                                     </div>
 
@@ -304,7 +306,7 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Código postal</mat-label>
-                                            <input matInput  tabindex="28" formControlName="cp_predio">
+                                            <input matInput tabindex="28" formControlName="cp_predio">
                                         </mat-form-field>
                                     </div>
 
@@ -314,7 +316,7 @@
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
                                             <mat-label>Num interio y/o letras</mat-label>
-                                            <input matInput  tabindex="27" formControlName="num_int_predio">
+                                            <input matInput tabindex="27" formControlName="num_int_predio">
                                         </mat-form-field>
                                         <mat-form-field appearance="outline">
                                             <mat-label>Clave castatral</mat-label>
@@ -331,7 +333,9 @@
                                         <input matInput formControlName="coordenadas_y">
                                     </mat-form-field>
                                 </div>
-                                <p>Si la ubicación del marcador en el mapa no corresponde con el domicilio registrado, se puede corregir arrastrando el marcador a la posición correcta y a continuación guardar cambios.</p>
+                                <p>Si la ubicación del marcador en el mapa no corresponde con el domicilio registrado,
+                                    se puede corregir arrastrando el marcador a la posición correcta y a continuación
+                                    guardar cambios.</p>
                             </ng-container>
                         </div>
                         <div style="padding: 0 2px 26px 2px;">
@@ -339,7 +343,7 @@
 
                                 <aol-map #aolmap [loadTilesWhileAnimating]="true" [loadTilesWhileInteracting]="true">
                                     <aol-view #aolview [zoom]="10" [maxZoom]="22" [minZoom]="7"
-                                              [projection]="'EPSG:4326'">
+                                        [projection]="'EPSG:4326'">
                                         <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
                                     </aol-view>
 
@@ -356,21 +360,15 @@
 
                                                 <aol-feature #feature>
                                                     <aol-geometry-point>
-                                                        <aol-coordinate
-                                                            [x]="datos_form.coordonadas_x"
-                                                            [y]="datos_form.coordonadas_y"
-                                                            [srid]="'EPSG:4326'">
+                                                        <aol-coordinate [x]="datos_form.coordonadas_x"
+                                                            [y]="datos_form.coordonadas_y" [srid]="'EPSG:4326'">
                                                         </aol-coordinate>
                                                     </aol-geometry-point>
                                                     <aol-style>
-                                                        <aol-style-icon
-                                                            [src]="'./assets/icons/visor/location_icon.png'"
-                                                            [anchor]="[0.496, 0.18]"
-                                                            [anchorXUnits]="'fraction'"
-                                                            [anchorYUnits]="'fraction'"
-                                                            [scale]="1"
-                                                            [anchorOrigin]="'bottom-left'"
-                                                        >
+                                                        <aol-style-icon [src]="'./assets/icons/visor/location_icon.png'"
+                                                            [anchor]="[0.496, 0.18]" [anchorXUnits]="'fraction'"
+                                                            [anchorYUnits]="'fraction'" [scale]="1"
+                                                            [anchorOrigin]="'bottom-left'">
                                                         </aol-style-icon>
                                                     </aol-style>
                                                 </aol-feature>
@@ -378,14 +376,13 @@
                                             </aol-source-vector>
                                         </aol-layer-vector>
                                         <aol-interaction-modify [source]="ubicacionPredio.instance" [features]="feature"
-                                                                [style]="setModifyStyle()"
-                                                                (onModifyEnd)="onModifyEnd($event)">
+                                            [style]="setModifyStyle()" (onModifyEnd)="onModifyEnd($event)">
                                         </aol-interaction-modify>
                                     </div>
                                     <aol-interaction-dragpan></aol-interaction-dragpan>
                                     <aol-interaction-dragzoom></aol-interaction-dragzoom>
                                     <aol-interaction-doubleclickzoom></aol-interaction-doubleclickzoom>
-                                   
+
                                 </aol-map>
 
                             </div>
@@ -407,90 +404,106 @@
                 <mat-panel-description>
                 </mat-panel-description>
                 <span class="material-icons estilos" *ngIf="!step4_completed"
-                      matTooltip="Formulario incompleto">info</span>
+                    matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step4_completed"
-                      matTooltip="Formulario completo">check_circle</span>
+                    matTooltip="Formulario completo">check_circle</span>
             </mat-expansion-panel-header>
             <div class="pt-40 h-100-p">
                 <div fxLayout="row" fxLayoutAlign="space-between">
+
                     <form [formGroup]="filterForm_step4" class="filter-form w-100-p" (ngSubmit)="Submit(4,$event)">
                         <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                             <ng-container>
-                                <div class="vu">
-                                    <mat-form-field appearance="outline">
-                                        <mat-label>Código giro (SCIAN)</mat-label>
-                                        <input matInput tabindex="29" formControlName="giro_codigo">
-                                    </mat-form-field>
-                                    <mat-form-field appearance="fill">
-                                        <mat-label>Tipo inmueble</mat-label>
-                                        <select matNativeControl tabindex="32" required formControlName="tipo_inmueble">
-                                            <option [value]="'1'">
-                                                Casa
-                                            </option>
-                                            <option [value]="'2'">
-                                                Edificio
-                                            </option>
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                    <div class="vu">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Código giro (SCIAN)</mat-label>
+                                            <input matInput tabindex="29" formControlName="giro_codigo">
+                                        </mat-form-field>
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Tipo inmueble</mat-label>
+                                            <select matNativeControl tabindex="32" required
+                                                formControlName="tipo_inmueble">
+                                                <option [value]="'1'">
+                                                    Casa
+                                                </option>
+                                                <option [value]="'2'">
+                                                    Edificio
+                                                </option>
 
-                                            <option [value]="'3'">
-                                                Mercado
-                                            </option>
-                                            <option [value]="'4'">
-                                                Plaza
-                                            </option>
-                                            <option [value]="'5'">
-                                                Lote sin construir
-                                            </option>
-                                            <option [value]="'6'">
-                                                Local
-                                            </option>
+                                                <option [value]="'3'">
+                                                    Mercado
+                                                </option>
+                                                <option [value]="'4'">
+                                                    Plaza
+                                                </option>
+                                                <option [value]="'5'">
+                                                    Lote sin construir
+                                                </option>
+                                                <option [value]="'6'">
+                                                    Local
+                                                </option>
 
-                                        </select>
-                                    </mat-form-field>
+                                            </select>
+                                        </mat-form-field>
+                                       
+                                      
+                                    </div>
+
                                 </div>
-                                <div class="vu">
-                                    <mat-form-field appearance="outline">
-                                        <mat-label>Actividad comercial solicitada (SCIAN)</mat-label>
-                                        <input matInput tabindex="30" formControlName="giro">
-                                    </mat-form-field>
-
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                    <div class="vu">
+                                        <mat-form-field appearance="outline">
+                                            <mat-label>Actividad comercial solicitada (SCIAN)</mat-label>
+                                            <input type="text" placeholder="Actividad comercial solicitada (SCIAN)"
+                                                matInput formControlName="giro" [matAutocomplete]="auto">
+                                            <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+                                                <mat-option *ngFor="let option of filteredOptions | async"
+                                                    (click)="setCode(option.codigo)" [value]="option.SCIAN">
+                                                    {{option.SCIAN}}
+                                                </mat-option>
+                                            </mat-autocomplete>
+                                        </mat-form-field>
                                     <mat-form-field appearance="outline">
                                         <mat-label>Nombre del negocio</mat-label>
                                         <input matInput tabindex="32" formControlName="nombre_negocio">
                                     </mat-form-field>
+                               
+                                   
                                 </div>
-                                <div class="vu">
-
-
-                                    <mat-form-field class="example-full-width" appearance="fill">
+                                </div>
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                    <mat-form-field class="example-full-width" appearance="outline">
                                         <mat-label>Actividad(es) detallada(s) a realizar</mat-label>
-                                        <input  tabindex="30" type="text" formControlName="giro_desc" matInput>
-                                     
+                                        <input tabindex="30" type="text" formControlName="giro_desc" matInput>
                                     </mat-form-field>
-
                                     <mat-form-field appearance="outline">
                                         <mat-label>Numero de empleados</mat-label>
                                         <input tabindex="33" matInput formControlName="numero_empleado">
                                     </mat-form-field>
-
                                 </div>
-                                <div class="vu">
+                                
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <mat-form-field appearance="outline">
                                         <mat-label>Numero de cajones</mat-label>
-                                        <input matInput  tabindex="31" formControlName="numero_cajones">
+                                        <input matInput tabindex="31" formControlName="numero_cajones">
                                     </mat-form-field>
-
                                     <mat-form-field appearance="outline">
                                         <mat-label>Inversion estimada</mat-label>
                                         <input matInput tabindex="34" formControlName="inversion">
                                     </mat-form-field>
+                                    <button mat-raised-button [disabled]="!step3_completed" type="submit"
+                                    color="primary">Guardar y
+                                    continuar
+                                </button>
+                                
                                 </div>
                                
+                                
+                                
+
                             </ng-container>
                         </div>
-                        <button mat-raised-button [disabled]="!step3_completed" type="submit" color="primary">Guardar y
-                            continuar
-                        </button>
-
                     </form>
                 </div>
             </div>
@@ -522,7 +535,7 @@
                                 Archivo
                             </button>
                             <input style="display: none" #attachments type="file" (change)="onFileChanged($event)"
-                                   #fileInput multiple="true">
+                                #fileInput multiple="true">
                             <div *ngFor="let selected of listOfFiles;let index = index">
                                 <mat-grid-list cols="3" class="grid-mat">
                                     <mat-grid-tile class="grid-title">
@@ -532,8 +545,7 @@
                                         <mat-list-item>{{selected.name}}</mat-list-item>
                                     </mat-grid-tile>
                                     <mat-grid-tile class="grid-title">
-                                        <button mat-icon-button
-                                                (click)="removeSelectedFile(index)">
+                                        <button mat-icon-button (click)="removeSelectedFile(index)">
                                             <mat-icon>delete</mat-icon>
                                         </button>
                                     </mat-grid-tile>
@@ -545,9 +557,9 @@
                                     <div style="display:contents">
                                         <mat-selection-list #shoes>
                                             <mat-list-item *ngFor="let shoe of archivos ">
-                                                <a (click)="download(shoe)">{{shoe.description}}</a>  
+                                                <a (click)="download(shoe)">{{shoe.description}}</a>
                                             </mat-list-item>
-                                          </mat-selection-list>
+                                        </mat-selection-list>
                                     </div>
                                 </div>
                                 <br />

@@ -33,6 +33,7 @@ export interface User {
 
 export class RefrendoHistoricoComponent implements OnInit {
   myControl = new FormControl();
+  code    = new FormControl();
   options: string[] = ['One', 'Two', 'Three'];
   filteredOptions: Observable<any[]>;
   step1_visible = false;
@@ -197,11 +198,11 @@ export class RefrendoHistoricoComponent implements OnInit {
     return
   }
   displayFn(user: User): string {
-    return user && user.codigo ? user.codigo : '';
+    return user && user.SCIAN ? user.SCIAN : '';
   }
   private _filter(name: string): User[] {
     const filterValue = name.toLowerCase();
-    return this.d.filter(option => option.codigo.toLowerCase().includes(filterValue));
+    return this.d.filter(option => option.SCIAN.toLowerCase().includes(filterValue));
   }
   ngOnInit(): void {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
@@ -214,11 +215,12 @@ export class RefrendoHistoricoComponent implements OnInit {
       this.d = []  /// quitar pq solo es para que no salga el error en la consola
     }
 
-    this.filteredOptions = this.myControl.valueChanges.pipe(
+    this.filteredOptions =  this.filterForm_step4.controls.giro.valueChanges.pipe(
       startWith(''),
-      map(value => (typeof value === 'string' ? value : value.name)),
+      map(value => (typeof value === 'string' ? value : value.SCIAN)),
       map(SCIAN => (SCIAN ? this._filter(SCIAN) : this.d.slice())),
     );
+   
     this.tipoEdit = atob(tipo);
     if (atob(tipo) == 'edicion') {
       this.id = atob(folio);
@@ -235,7 +237,6 @@ export class RefrendoHistoricoComponent implements OnInit {
           this.step4_completed =  true;
           this.tipoRefrendo = 'Edición de licencia ';
           this.tituloFilesRefrendo ='Archivos adicionales para edición';
-
         }else{
           this.step1_completed =  false;
           this.step2_completed =  false;
@@ -276,8 +277,6 @@ export class RefrendoHistoricoComponent implements OnInit {
           num_int_propietario: this.datos_form.numero_int,
           cp_propietario: this.datos_form.cp_solicitante,
           id: this.id,
-
-
           /* ... */
         });
         this.filterForm_step3.patchValue({
@@ -377,6 +376,15 @@ export class RefrendoHistoricoComponent implements OnInit {
     console.log(event)
     this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
     this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
+}
+
+
+setCode(code){
+   console.log(code)
+   this.filterForm_step4.patchValue({
+    giro_codigo : code
+ });
+
 }
 
 onModifyEnd(event) {
