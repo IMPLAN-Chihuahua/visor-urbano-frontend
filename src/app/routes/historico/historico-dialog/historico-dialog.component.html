@@ -13,13 +13,13 @@
         <form  class="formulario"  [formGroup]="roleForm">     
             <div class="file">
                 <span class=ellipsis
-                    matTooltip="">Formato admitido:.xlsx (archivo excel)</span><br />
+                    matTooltip="">Formato admitido:.csv (archivo excel)</span><br />
                 <div fxLayout="row">  
                     
                     <label fxFlex="90%">
                         <input type="file" formControlName="fileExcel" 
                             class="vu-file-upload"  data-max-size="2048"
-                            accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel"
+                            accept=".csv"
                             (change)="fileChangeEvent($event,'file')">
                     </label>
                 </div>

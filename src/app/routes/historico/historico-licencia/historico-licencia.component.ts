@@ -263,8 +263,8 @@ export class HistoricoLicenciaComponent implements OnInit {
     const url = this.router.serializeUrl(
       this.router.createUrlTree([`/custompage`])
     );
-    console.log(environment.SERVER_ORIGIN + '/' + 'formato-visor-historico.xlsx');
-    window.open(environment.SERVER_ORIGIN + '' + 'formato-visor-historico.xlsx', '_blank');
+   
+    window.open(environment.SERVER_ORIGIN + '' + 'formato-visor-historico.csv', '_blank');
   }
   getData() {
     this.isLoading = true;

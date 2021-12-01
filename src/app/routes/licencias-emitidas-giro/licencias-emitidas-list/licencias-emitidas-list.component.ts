@@ -317,7 +317,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
       this.router.createUrlTree([`/custompage`])
     );
 
-    window.open(environment.SERVER_ORIGIN + '' + 'formato-visor-historico.xlsx', '_blank');
+    window.open(environment.SERVER_ORIGIN + '' + 'formato-visor-historico.csv', '_blank');
   }
   downloadExcel(data) {
     this.dialogRef = this._matDialog.open(HistoricoDialogComponent, {
