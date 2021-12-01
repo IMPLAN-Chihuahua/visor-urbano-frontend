@@ -105,7 +105,8 @@
                                 <p class="ellipsis" [matTooltip]="">
                                     <b>Nombre solicitante: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.nombre_titular }} {{infoTramite.apellido_p}}  {{infoTramite.apellido_m}}</span>
+                                    <span class="font-weight-100">{{ infoTramite.nombre_titular }}
+                                        {{infoTramite.apellido_p}} {{infoTramite.apellido_m}}</span>
                                 </p>
                             </div>
                         </div>
@@ -150,7 +151,7 @@
                                 <p class="ellipsis" [matTooltip]="infoTramite.calle">
                                     <b>Calle: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.calle }}</span>
+                                    <span class="font-weight-100">{{ infoTramite.calle_titular }}</span>
                                 </p>
                             </div>
                         </div>
@@ -191,21 +192,22 @@
                                 <p class="ellipsis" [matTooltip]="">
                                     <b>Nombre Propietario: </b>
                                     <br>
-                                    <span class="font-weight-100">{{ infoTramite.nombre_solicitante }} {{ infoTramite.apellido_solicitante_p }} {{ infoTramite.apellido_solicitante_m }}</span>
-                   
-                                               </p>
+                                    <span class="font-weight-100">{{ infoTramite.nombre_solicitante }} {{
+                                        infoTramite.apellido_solicitante_p }} {{ infoTramite.apellido_solicitante_m }}</span>
+
+                                </p>
                             </div>
                         </div>
-                        
+
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="infoTramite.curp">
                                     <b>Curp Propietario: </b>
                                     <br>
-                                    
+
                                     <span class="font-weight-100">{{ infoTramite.curp_solicitante }}</span>
-                          
-                                      </p>
+
+                                </p>
                             </div>
                         </div>
                         <div fxFlex="33">
@@ -231,7 +233,7 @@
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="infoTramite.telefono_solicitante">
                                     <b>Teléfono del propietario:
-                                     </b>
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.telefono_solicitante }}</span>
                                 </p>
@@ -268,7 +270,7 @@
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="infoTramite.numero_ext">
                                     <b>No. exterior y/o letra:
-                                     </b>
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.numero_ext }}</span>
                                 </p>
@@ -302,7 +304,7 @@
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="">
                                     <b>Calle oficial del predio:
-                                        </b>
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.calle_predio }}</span>
                                 </p>
@@ -313,7 +315,7 @@
                                 <p class="ellipsis" [matTooltip]="infoTramite.num_ext_predio">
                                     <b>
                                         Número exterior y/o letra:
-                                     </b>
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.num_ext_predio }}</span>
                                 </p>
@@ -323,19 +325,19 @@
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="infoTramite.num_int_predio">
                                     <b>Número interior y/o letra:
-                                         </b>
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.num_int_predio }}</span>
                                 </p>
                             </div>
                         </div>
-                 
+
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="infoTramite.colonia_predio">
                                     <b>
                                         Colonia:
-                                         </b>
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.colonia_predio }}</span>
                                 </p>
@@ -345,14 +347,14 @@
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="infoTramite.cp_predio">
                                     <b>Código postal:
-                                        
-                                         </b>
+
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.cp_predio }}</span>
                                 </p>
                             </div>
                         </div>
-              
+
                     </ng-container>
                 </div>
 
@@ -370,6 +372,34 @@
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="">
+                                    <b>Código giro (SCIAN): </b>
+                                    <br>
+                                    <span class="font-weight-100">{{ infoTramite.codigo_giro }}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div fxFlex="33">
+                            <div class="arch" style="display: inline-block">
+                                <p class="ellipsis" [matTooltip]="">
+                                    <b>Actividad comercial solicitada (SCIAN): </b>
+                                    <br>
+                                    <span class="font-weight-100">{{ infoTramite.giro }}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div fxFlex="33">
+                            <div class="arch" style="display: inline-block">
+                                <p class="ellipsis" [matTooltip]="infoTramite.descripcion_detallada">
+                                    <b>Descripción de actividad a realizar:
+                                    </b>
+                                    <br>
+                                    <span class="font-weight-100">{{ infoTramite.descripcion_detallada }}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div fxFlex="33">
+                            <div class="arch" style="display: inline-block">
+                                <p class="ellipsis" [matTooltip]="">
                                     <b>Tipo del inmueble: </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.tipo_inmueble }}</span>
@@ -381,7 +411,18 @@
                                 <p class="ellipsis" [matTooltip]="infoTramite.nombre_negocio">
                                     <b>
                                         Nombre del negocio:
-                                     </b>
+                                    </b>
+                                    <br>
+                                    <span class="font-weight-100">{{ infoTramite.nombre_negocio }}</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div fxFlex="33">
+                            <div class="arch" style="display: inline-block">
+                                <p class="ellipsis" [matTooltip]="infoTramite.nombre_negocio">
+                                    <b>
+                                        Nombre del negocio:
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.nombre_negocio }}</span>
                                 </p>
@@ -410,23 +451,14 @@
                                 <p class="ellipsis" [matTooltip]="infoTramite.numero_cajones">
                                     <b>
                                         No. Cajones de estacionamientos:
-                                         </b>
+                                    </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.numero_cajones }}</span>
                                 </p>
                             </div>
                         </div>
-                        <div fxFlex="33">
-                            <div class="arch" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="infoTramite.calle_solicitante">
-                                    <b>Descripción de actividad a realizar:
-                                         </b>
-                                    <br>
-                                    <span class="font-weight-100">{{ infoTramite.calle_solicitante }}</span>
-                                </p>
-                            </div>
-                        </div>
-              
+                      
+
                     </ng-container>
                 </div>
 
@@ -443,9 +475,9 @@
                     <div style="display:contents">
                         <mat-selection-list #shoes>
                             <mat-list-item *ngFor="let shoe of archivos ">
-                                <a (click)="download(shoe)">{{shoe.description}}</a>  
+                                <a (click)="download(shoe)">{{shoe.description}}</a>
                             </mat-list-item>
-                          </mat-selection-list>
+                        </mat-selection-list>
                     </div>
                 </div>
                 <br />

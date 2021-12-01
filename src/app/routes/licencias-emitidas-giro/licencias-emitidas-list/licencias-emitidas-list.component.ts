@@ -187,7 +187,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
         header: 'Solicitante/Titular',
         field: "nombre_titular",
         formatter: (data) => {
-          return data.nombre_titular + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
+          return   data.razon_solcial ?  data.razon_solcial: data.nombre_titular + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
         }
 
       },
@@ -457,8 +457,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     return d.padStart(5, "0")
   }
   date(date,i) {
-    console.log(date,i);
-    //let f = new Date(date);
+  
     var f = new Date(date.replace(/-/g, '/'));
     return `${f.getDate()}/${f.getMonth() + 1}/${f.getFullYear()}`;
   }

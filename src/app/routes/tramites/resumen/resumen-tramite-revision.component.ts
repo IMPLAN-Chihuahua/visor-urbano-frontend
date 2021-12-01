@@ -20,6 +20,7 @@ export class ResumenTramiteRevisionComponent implements OnInit {
   @Output() loadingOff = new EventEmitter(); 
   id_tramite  ;
   cadena=''  ;
+  archivos;
   curp  ;
   infoTramite:ConsultaRequisitos;
   loading=true;
@@ -54,6 +55,15 @@ export class ResumenTramiteRevisionComponent implements OnInit {
         console.error(e);
       }
     );
+    this._resumenService.getFilesResume(this.folio).subscribe(
+      (r: any) => {
+        this.archivos = r.data;
+        console.log(this.archivos);
+      }, e => {
+        console.error(e);
+      }
+    );
+
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
         //////console.log(res);

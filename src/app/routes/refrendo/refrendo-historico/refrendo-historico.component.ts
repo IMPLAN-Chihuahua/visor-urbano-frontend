@@ -33,7 +33,7 @@ export interface User {
 
 export class RefrendoHistoricoComponent implements OnInit {
   myControl = new FormControl();
-  code    = new FormControl();
+  code = new FormControl();
   options: string[] = ['One', 'Two', 'Three'];
   filteredOptions: Observable<any[]>;
   step1_visible = false;
@@ -215,35 +215,35 @@ export class RefrendoHistoricoComponent implements OnInit {
       this.d = []  /// quitar pq solo es para que no salga el error en la consola
     }
 
-    this.filteredOptions =  this.filterForm_step4.controls.giro.valueChanges.pipe(
+    this.filteredOptions = this.filterForm_step4.controls.giro.valueChanges.pipe(
       startWith(''),
       map(value => (typeof value === 'string' ? value : value.SCIAN)),
       map(SCIAN => (SCIAN ? this._filter(SCIAN) : this.d.slice())),
     );
-   
+
     this.tipoEdit = atob(tipo);
     if (atob(tipo) == 'edicion') {
       this.id = atob(folio);
     }
     this._LicenciaSevice.copyTramiteHis(folio).subscribe(
       (res: any) => {
-       
+
         this.datos_form = res.data[0];
         this.id2 = this.datos_form.id;
         if (atob(tipo) == 'edicion') {
-          this.step1_completed =  true;
-          this.step2_completed =  true;
-          this.step3_completed =  true;
-          this.step4_completed =  true;
+          this.step1_completed = true;
+          this.step2_completed = true;
+          this.step3_completed = true;
+          this.step4_completed = true;
           this.tipoRefrendo = 'Edición de licencia ';
-          this.tituloFilesRefrendo ='Archivos adicionales para edición';
-        }else{
-          this.step1_completed =  false;
-          this.step2_completed =  false;
-          this.step3_completed =  false;
-          this.step4_completed =  false;
+          this.tituloFilesRefrendo = 'Archivos adicionales para edición';
+        } else {
+          this.step1_completed = false;
+          this.step2_completed = false;
+          this.step3_completed = false;
+          this.step4_completed = false;
           this.tipoRefrendo = 'Nuevo ';
-          this.tituloFilesRefrendo ='Archivos adicionales para refrendo';
+          this.tituloFilesRefrendo = 'Archivos adicionales para refrendo';
         }
         this.filterForm.patchValue({
           nombre: this.datos_form.nombre_titular,
@@ -305,60 +305,60 @@ export class RefrendoHistoricoComponent implements OnInit {
         proj4('EPSG:32613');
         this._mapaService.getWFSFeature(
           `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=id=${this.datos_form.id_municipio}`
-      ).subscribe(municipio_wfs => {
+        ).subscribe(municipio_wfs => {
           if (municipio_wfs.features && municipio_wfs.features.length > 0) {
-              this.municipio = municipio_wfs.features[0].properties
-              let geom4326 = []
-              municipio_wfs.features[0].geometry.coordinates[0].forEach(val => {
-                  geom4326.push(proj4('EPSG:32613', 'EPSG:4326', val));
-              });
-              this.aolview.instance.fit(turf.bbox(turf.polygon([geom4326])));
-              this.aolview.instance.setZoom(16)
-              this._LicenciaSevice.getInfoLicenciaDatos(this.id2).subscribe(datos => {
-                  // @ts-ignore
-                  const data = datos.data
-                 
-                  if (data.coordonadas_x && data.coordonadas_y) {
-                      console.log("si hay coordenadas")
+            this.municipio = municipio_wfs.features[0].properties
+            let geom4326 = []
+            municipio_wfs.features[0].geometry.coordinates[0].forEach(val => {
+              geom4326.push(proj4('EPSG:32613', 'EPSG:4326', val));
+            });
+            this.aolview.instance.fit(turf.bbox(turf.polygon([geom4326])));
+            this.aolview.instance.setZoom(16)
+            this._LicenciaSevice.getInfoLicenciaDatos(this.id2).subscribe(datos => {
+              // @ts-ignore
+              const data = datos.data
 
-                      this.datos_form.coordonadas_x = data.coordonadas_x
-                      this.datos_form.coordonadas_y = data.coordonadas_y
-                      this.coordenadas_x =  data.coordonadas_x;
-                      this.coordenadas_y =  data.coordonadas_y;
-                      this.aolview.instance.setCenter([parseFloat(data.coordonadas_x), parseFloat(data.coordonadas_y)])
-                  } else if ((!data.coordonadas_x || !data.coordonadas_y) &&
-                      (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
-                          this.datos_form.num_ext_predio )) {
-                      const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio}`
-                      this._mapaService.getGoogleMapsGeo(
-                          `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
-                      ).subscribe(gres => {
-                          if (gres.results && gres.results.length > 0) {
-                              const loc = gres.results[0].geometry.location
-                              this.aolview.instance.setCenter([loc.lng, loc.lat])
-                              this.datos_form.coordonadas_x = loc.lng
-                              this.datos_form.coordonadas_y = loc.lat
-                              this.coordenadas_x = loc.lng;
-                              this.coordenadas_y = loc.lat;
-                          }
-                      })
-                      console.log("aqui", this.datos_form)
-                  } else {
-                    
-                      const centroide = turf.centroid(turf.polygon([geom4326])).geometry.coordinates
-                      this.aolview.instance.setCenter(centroide);
-                      console.log(centroide)
-                      this.datos_form.coordonadas_x = centroide[0]
-                      this.datos_form.coordonadas_y = centroide[1]
-                      this.coordenadas_x =centroide[0];
-                      this.coordenadas_y =centroide[1];
+              if (data.coordonadas_x && data.coordonadas_y) {
+                console.log("si hay coordenadas")
 
+                this.datos_form.coordonadas_x = data.coordonadas_x
+                this.datos_form.coordonadas_y = data.coordonadas_y
+                this.coordenadas_x = data.coordonadas_x;
+                this.coordenadas_y = data.coordonadas_y;
+                this.aolview.instance.setCenter([parseFloat(data.coordonadas_x), parseFloat(data.coordonadas_y)])
+              } else if ((!data.coordonadas_x || !data.coordonadas_y) &&
+                (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
+                  this.datos_form.num_ext_predio)) {
+                const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio}`
+                this._mapaService.getGoogleMapsGeo(
+                  `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+                ).subscribe(gres => {
+                  if (gres.results && gres.results.length > 0) {
+                    const loc = gres.results[0].geometry.location
+                    this.aolview.instance.setCenter([loc.lng, loc.lat])
+                    this.datos_form.coordonadas_x = loc.lng
+                    this.datos_form.coordonadas_y = loc.lat
+                    this.coordenadas_x = loc.lng;
+                    this.coordenadas_y = loc.lat;
                   }
-                  console.log("this.datos_form", this.datos_form)
-              })
+                })
+                console.log("aqui", this.datos_form)
+              } else {
+
+                const centroide = turf.centroid(turf.polygon([geom4326])).geometry.coordinates
+                this.aolview.instance.setCenter(centroide);
+                console.log(centroide)
+                this.datos_form.coordonadas_x = centroide[0]
+                this.datos_form.coordonadas_y = centroide[1]
+                this.coordenadas_x = centroide[0];
+                this.coordenadas_y = centroide[1];
+
+              }
+              console.log("this.datos_form", this.datos_form)
+            })
           }
-      })
-        
+        })
+
       },
       error => {
       }
@@ -377,52 +377,52 @@ export class RefrendoHistoricoComponent implements OnInit {
     console.log(event)
     this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
     this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
-}
+  }
 
 
-setCode(code){
-   console.log(code)
-   this.filterForm_step4.patchValue({
-    giro_codigo : code
- });
+  setCode(code) {
+    console.log(code)
+    this.filterForm_step4.patchValue({
+      giro_codigo: code
+    });
 
-}
+  }
 
-onModifyEnd(event) {
+  onModifyEnd(event) {
     console.log(event)
     this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
     this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
     this.coordenadas_x = this.datos_form.coordonadas_x;
     this.coordenadas_y = this.datos_form.coordonadas_y;
-}
-setModifyStyle() {
+  }
+  setModifyStyle() {
     const style = [
-        new ol.style.Style({
-            image: new ol.style.Circle({
-                snapToPixel: false,
-                radius: 15,
-                stroke: new ol.style.Stroke({
-                    color: 'rgb(66,134,61)',
-                    width: 2,
-                }),
-                fill: new ol.style.Fill({
-                    color: 'rgb(126,221,118,0.2)',
-                }),
-            }),
+      new ol.style.Style({
+        image: new ol.style.Circle({
+          snapToPixel: false,
+          radius: 15,
+          stroke: new ol.style.Stroke({
+            color: 'rgb(66,134,61)',
+            width: 2,
+          }),
+          fill: new ol.style.Fill({
+            color: 'rgb(126,221,118,0.2)',
+          }),
         }),
-        new ol.style.Style({
-            image: new ol.style.Icon({
-                src: './assets/icons/visor/location_icon.png',
-                anchor: [0.496, 0.18],
-                anchorXUnits: 'fraction',
-                anchorYUnits: 'fraction',
-                scale: 1.3,
-                anchorOrigin: 'bottom-left'
-            })
+      }),
+      new ol.style.Style({
+        image: new ol.style.Icon({
+          src: './assets/icons/visor/location_icon.png',
+          anchor: [0.496, 0.18],
+          anchorXUnits: 'fraction',
+          anchorYUnits: 'fraction',
+          scale: 1.3,
+          anchorOrigin: 'bottom-left'
         })
+      })
     ]
     return style
-}
+  }
 
   onFileChanged(event: any) {
     if (this.description != '') {
@@ -530,10 +530,10 @@ setModifyStyle() {
 
     }
     if (step == 3) {
-       this.filterForm_step3.patchValue({
-          id: this.id,
-          coordenadas_x: this.coordenadas_x,
-          coordenadas_y: this.coordenadas_y
+      this.filterForm_step3.patchValue({
+        id: this.id,
+        coordenadas_x: this.coordenadas_x,
+        coordenadas_y: this.coordenadas_y
       });
       filter_form = this.filterForm_step3.value;
       let contadorInvalidos = 0;
