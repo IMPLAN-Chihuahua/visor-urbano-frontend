@@ -36,6 +36,14 @@ export class ResumenService {
     };
     return  this.http.get<any[]>(environment.SERVER_ORIGIN +`get-historico-files/${folio}`,httpOptions);
   }
+  getFilesTipo(folio): Observable<any[]> { 
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`getFileTipo/${folio}`,httpOptions);
+  }
   getFilesResume(folio): Observable<any[]> { 
     const httpOptions = {
       headers: new HttpHeaders({
@@ -53,6 +61,16 @@ export class ResumenService {
     return  this.http.get<any[]>(environment.SERVER_ORIGIN +`info-tramite/${btoa(folio)}`,httpOptions);
   }
 
+  getInfoTramiteTipo(folio): Observable<any[]> { 
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return  this.http.get<any[]>(environment.SERVER_ORIGIN +`info-tramite/tipo/${btoa(folio)}`,httpOptions);
+  }
+
+  
   getInfoHistorico(folio): Observable<any[]> { 
     const httpOptions = {
       headers: new HttpHeaders({

@@ -361,6 +361,7 @@
                         </div>
                     </ng-container>
                 </div>
+               
 
                 <!--div class="row parteRadio"   style="margin-top: 40px;">
                 <ng-container *ngFor="let item of campos_dinamicos;">
@@ -378,6 +379,11 @@
                     <p>Archivos adjuntos</p>
                 </div>
                 <div >
+                    <mat-selection-list #shoes>
+                        <mat-list-item *ngFor="let shoe of archivos ">
+                            <a (click)="download(shoe)">{{shoe.description}}</a>
+                        </mat-list-item>
+                    </mat-selection-list>
                     <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
                         <ng-container *ngFor="let item of campos_dinamicos"   >
                             <div *ngIf="

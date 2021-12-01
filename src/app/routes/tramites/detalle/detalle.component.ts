@@ -15,6 +15,7 @@ import Swal from 'sweetalert2';
 })
 export class DetalleComponent implements OnInit {
   folio = '';
+  tipo = '';
   id_tramite;
   curp;
   loading = true;
@@ -36,6 +37,7 @@ export class DetalleComponent implements OnInit {
   ) {
     this.folio64 = this.route.snapshot.params.folio;
     this.folio = atob(this.route.snapshot.params.folio);
+    this.tipo = this.route.snapshot.params.tipo;
     this.role = this._token.get().role;
 
   }

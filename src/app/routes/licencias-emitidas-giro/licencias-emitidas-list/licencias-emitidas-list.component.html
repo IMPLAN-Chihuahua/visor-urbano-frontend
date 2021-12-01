@@ -61,12 +61,11 @@
                     <div class="mat-cell">{{user.folio}}</div>
                     <div class="mat-cell">{{user.actividad_comercial}}</div>
                     <div class="mat-cell">{{solicitante(user.dueno,user.apellido_p,user.apellido_m)}}</div>
-                    <div class="mat-cell">{{user.colonia}}</div>
+                    <div class="mat-cell"  style="margin-left:40px;">{{user.calle}} no.  {{user.num_ext}} {{user.colonia}}</div>
+                 
                     <div class="mat-cell">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{user.status_licencia}}</div>
-                    <div class="mat-cell">{{user.codigo_scian}}</div>
-                    <div class="mat-cell">{{user.fecha_emision}}</div>
-                    <div class="mat-cell">{{user.anio_licencia}}</div>
+                    <div class="mat-cell">{{date(user.fecha_emision,1)}}</div>
                     <div class="mat-cell">
                         <section class="example-section">
                             <mat-slide-toggle color="primary" [checked]="user.status_pago==1"
@@ -165,11 +164,17 @@
                 <mat-icon>home</mat-icon>
                 Refrendar
             </button>
-            <button mat-menu-item color="primary" routerLink="/tramites/detalle/{{btoaf(row.folio)}}"
+           
+            <button mat-menu-item color="primary" *ngIf="row.tipo_licencia=='Refrendo'" routerLink="/tramites/detalle/{{btoaf(row.folio)}}/1"
                 matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
-                Ver detalle
+                Ver detalless
             </button>
+            <button mat-menu-item color="primary" *ngIf="row.tipo_licencia=='Nueva'" routerLink="/tramites/detalle/{{btoaf(row.folio)}}"
+            matTooltip="Ver detalle">
+            <mat-icon>visibility</mat-icon>
+            Ver detalles
+        </button>
             <button mat-menu-item (click)="editarLicencia(btoaf(row.folio),row.id_municipio,row)">
                 <mat-icon>delete</mat-icon>
                 <span>Editar licencia</span>

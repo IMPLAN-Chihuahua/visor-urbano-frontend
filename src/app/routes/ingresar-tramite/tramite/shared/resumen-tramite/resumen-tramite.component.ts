@@ -14,11 +14,13 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 export class ResumenTramiteComponent implements OnInit {
   campos_dinamicos: [];
   @Input() folio :string ;
+  @Input() tipo :string ;
   @Input() necesitaCadena :boolean =false ;
   @Output() cadenaAfirmar = new EventEmitter(); 
   @Output() loadingOff = new EventEmitter(); 
   id_tramite  ;
   cadena=''  ;
+  archivos;
   curp  ;
   infoTramite:ConsultaRequisitos;
   loading=true;
@@ -32,7 +34,16 @@ export class ResumenTramiteComponent implements OnInit {
     }
 
   ngOnInit(): void {
+   //
+   
+    console.log(this.tipo);
+  if(this.tipo == '1'){
+    this.getDataTipo();
+  }else{
     this.getData();
+  }
+  
+   console.log(this.folio);
     if(this.necesitaCadena){
       this.generateCadena();
     }
@@ -68,6 +79,57 @@ export class ResumenTramiteComponent implements OnInit {
     );
    
   }
+  download(row) {
+    window.open(
+      `${environment.SERVER_ORIGIN}${row.archivo}`,
+      "_blank"
+    );
+  }
+  getDataTipo(){
+          
+    this._resumenService.getInfoTramiteTipo(this.folio).subscribe(
+      (r:any)=>{
+        ////console.log(this.folio);
+        //console.log(r);
+        this.infoTramite = r.data.info;
+        this.id_tramite = r.data.info.id;
+        ////console.log(this.infoTramite)
+        this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
+        this.loading = false;
+        this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.info.carta_responsiva || 0,lic_v:r.data.lic_v});
+    //    this.generateCadena();
+   
+
+    this._resumenService.getFilesTipo(this.id_tramite).subscribe(
+      (r:any)=>{
+        this.archivos = r.data;
+      
+      },e=>{
+      }
+    );
+
+
+
+    
+      },e=>{
+        console.error(e);
+      }
+    );
+    this._campoDinamico.getCamposDinamicos().subscribe(
+      (res: any) => {
+        //console.log(res);
+        this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
+        ////console.log(this.campos_dinamicos)
+        this.loadingCampos=false;
+      },
+      error => {
+        this.loadingCampos=false;
+      }
+    );
+   
+  }
+
+
 
   generateCadena(){
     const inter =setInterval(()=>{
