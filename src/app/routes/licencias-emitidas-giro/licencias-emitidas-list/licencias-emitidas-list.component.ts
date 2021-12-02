@@ -234,9 +234,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
 
   async seguro($event, row) {
-    if(row.tipo_licencia =='Refrendo'){
-        this.seguroHis($event, row);
-    }else{
+    
       if (row.status_pago == 1) return;
       $event.returnValue = false;
       await Swal.fire({
@@ -258,7 +256,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
           return false;
         }
       });
-    }
+    
 
 
     
