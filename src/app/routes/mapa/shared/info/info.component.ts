@@ -123,7 +123,8 @@ export class InfoComponent implements OnInit {
             giro,
             folio: folio,
             geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
-            area: turf.area(turf.polygon([this.predioCoords]))
+            area: turf.area(turf.polygon([this.predioCoords])),
+            municipio: this.municipio.id
         }
         // area: turf.area(turf.polygon([this.predioCoords]))
         return this.apivujService.guardarRegistroTramite(data)
@@ -187,7 +188,7 @@ export class InfoComponent implements OnInit {
                 c.push(proj4('EPSG:4326', 'EPSG:32613', val));
             });
             console.log(c);
-            let domicilio = (this.datosPredio.domicilio.formatted_address);
+            let domicilio = this.datosPredio.domicilio.formatted_address || ''
             let metros = (JSON.stringify({ area:this.datosPredio.area_predio,construccion:this.datosPredio.area_construccion }));
             let img = (this.datosPredio.url_uso);
             let coords = btoa(JSON.stringify(c))
@@ -202,6 +203,7 @@ export class InfoComponent implements OnInit {
             console.log(data)
             this.apivujService.registrarFicha(data).subscribe((r:any)=>{
                 this._splash.hide();
+                console.log(r)
                 if(r.data.uuid){
                     window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${r.data.uuid}`,'_blank')
                 }

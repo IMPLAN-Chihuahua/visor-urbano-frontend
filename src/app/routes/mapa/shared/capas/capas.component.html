@@ -110,14 +110,20 @@
                         <mat-icon style="margin-right: 10px;" svgIcon="ruler-square-compass"></mat-icon>
                         Medir área (polígono)
                     </mat-button-toggle>
+                    <mat-button-toggle [value]="'subir_archivo'">
+                        <mat-icon style="margin-right: 10px;">cloud_upload</mat-icon>
+                        Subir archivo de predio
+                    </mat-button-toggle>
                     <mat-button-toggle [value]="'obtener_info'">
                         <mat-icon style="margin-right: 10px;">info</mat-icon>
                         Info de objeto espacial
                     </mat-button-toggle>
                     <!-- <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button *ngIf="sourceMediciones.getFeatures().length > 0" (click)="updateMapaInteraccion('limpiar_medicion')"><mat-icon style="margin-right: 10px;">clear</mat-icon>Limpiar mediciones</button> -->
                     <button style="padding: 4px 14px; text-align: left; font-weight: 500" mat-raised-button
-                            *ngIf="mapaInteraccion == 'obtener_info' || sourceMediciones.getFeatures().length > 0"
-                            (click)="updateMapaInteraccion('seleccionar_predio')">
+                            *ngIf="(mapaInteraccion === 'obtener_info' && WMSInfo.mostrar) ||
+                            predioCoords.length > 0 ||
+                             sourceMediciones.getFeatures().length > 0"
+                            (click)="setLimpiarMapa()">
                         <mat-icon style="margin-right: 10px;">cancel</mat-icon>
                         Limpiar
                     </button>

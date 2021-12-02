@@ -1,6 +1,6 @@
 const PROXY_CONFIG = {
     '**': {
-        target: 'http://localhost:8000/',
+        target: 'http://10.60.224.126:8000/',
         changeOrigin: true,
         secure: false,
         logLevel: 'debug',

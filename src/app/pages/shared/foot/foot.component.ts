@@ -1,6 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { MediaObserver, MediaChange } from '@angular/flex-layout';
 import { MatDialog } from '@angular/material/dialog';
+import { fuseAnimations } from '@fuse/animations';
 import { DialogAvisosPrivacidadComponent } from "app/pages/dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component";
 import { DialogScianComponent } from "app/pages/dialogs/dialog-scian/dialog-scian.component";
 import { Subscription } from 'rxjs';
@@ -8,7 +9,9 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'landing-footer',
   templateUrl: './foot.component.html',
-  styleUrls: ['./foot.component.scss']
+  styleUrls: ['./foot.component.scss'],
+  encapsulation: ViewEncapsulation.None,
+  animations: fuseAnimations
 })
 export class FootComponent implements OnInit {
 

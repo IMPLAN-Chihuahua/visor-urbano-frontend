@@ -29,6 +29,7 @@ import { BlogComponent } from "./navigation/blog/blog.component";
 import { ManagerComponent } from "./navigation/manager/manager.component";
 import { FootComponent } from './shared/foot/foot.component';
 import { NoticiaPopComponent } from './shared/noticia-pop/noticia-pop.component';
+import { TutorialesComponent } from './navigation/tutoriales/tutoriales.component';
 
 const routes = [
     {
@@ -47,6 +48,10 @@ const routes = [
         path: "sare",
         component: UtilidadesMunicipiosComponent,
     },
+    {
+      path: "tutoriales",
+      component: TutorialesComponent,
+  },
     {
         path: "blog/:id",
         component: BlogComponent,
@@ -74,6 +79,7 @@ const routes = [
         ManagerComponent,
         FootComponent,
         NoticiaPopComponent,
+        TutorialesComponent,
     ],
     imports: [
         RouterModule.forChild(routes),
