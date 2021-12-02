@@ -50,6 +50,16 @@ export class HistoricoLicenciaService {
       );
     }
 
+    licenciaPagadaHis(id,data){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+
+        return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/pagarHis/${id}`,data,httpOptions);
+    }
+
     licenciaPagada(id,data){
       const httpOptions = {
         headers: new HttpHeaders({
@@ -76,6 +86,15 @@ export class HistoricoLicenciaService {
       };
 
         return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/pdf_firmado/${id}`,data,httpOptions);
+    }
+
+    licenciaEscaneadaHist(id,data){
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+        return this.http.post(environment.SERVER_ORIGIN +`generarLicencia/pdf_firmado_hist/${id}`,data,httpOptions);
     }
 
 

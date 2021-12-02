@@ -29,6 +29,7 @@ const routes = [
   { path: '', component: TramitesComponent },
   { path: 'revision/:folio', component: RevisionComponent },
   { path: 'detalle/:folio', component: DetalleComponent },
+  { path: 'detalle/:folio/:tipo', component: DetalleComponent },
 ];
 
 @NgModule({

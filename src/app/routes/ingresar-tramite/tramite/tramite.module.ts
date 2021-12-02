@@ -25,11 +25,11 @@ import { SharedModule } from '../../../shared/shared.module';
 
 const routes: Routes = [
   { path: 'nuevo-tramite/:folio', component: TramiteComponent ,canActivate:[IniciarTramiteGuard]},
+  { path: 'editar-licencia/:folio', component: TramiteComponent ,canActivate:[IniciarTramiteGuard]},
   { path: 'iniciar-tramite', component: IniciarTramiteComponent },
   { path: 'iniciar-tramite/:folio', component: IniciarTramiteComponent },
   { path: 'lista', component: ListaComponent  },
   { path: 'resumen/:folio', component: ResumenComponent, canActivate:[ResumenGuard] },
-
 
 ];
 

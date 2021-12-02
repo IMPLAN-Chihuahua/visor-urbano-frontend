@@ -24,6 +24,14 @@ export class CamposTramiteServiceService {
     };
     return this.http.post<any>(environment.SERVER_ORIGIN + `tramites/ingreso`, formData, httpOptions);  
   }
+  public validarIngresoRefrendo(formData){
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post<any>(environment.SERVER_ORIGIN + `tramites/ingresoRefrendo`, formData, httpOptions);  
+  }
   public validarResumenI(formData){
     const httpOptions = {
       headers: new HttpHeaders({
@@ -50,6 +58,27 @@ export class CamposTramiteServiceService {
   }
   
    
+     
+  public uploadDataRefrendo(formData) {
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    this.activatedRoute.snapshot.params.folio;
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text_refrendo`, formData, httpOptions);  
+  }
+  public uploadDataRefrendoHistorico(formData) {
+    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    this.activatedRoute.snapshot.params.folio;
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_historico_refrendo`, formData, httpOptions);  
+  }
   public uploadData(formData) {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     this.activatedRoute.snapshot.params.folio;
@@ -68,7 +97,6 @@ export class CamposTramiteServiceService {
  
   }else{
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
- 
   } 
     const httpOptions = {
       headers: new HttpHeaders({
@@ -77,4 +105,18 @@ export class CamposTramiteServiceService {
     };
     return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCampos/${folio}`,httpOptions);
   }
+
+  getCamposDinamicosRefrendo(): Observable<any[]> { 
+    if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
+      var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
+    }else{
+      var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    } 
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCamposRefrendo/${folio}`,httpOptions);
+    }
 }

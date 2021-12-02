@@ -11,7 +11,7 @@
             <div class="h2 mt-16">
                 Nuevo trámite</div>
         </div>
-        
+
     </div>
     <!-- / HEADER -->
     <!-- CONTENT -->
@@ -28,8 +28,10 @@
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
-                    <span class="material-icons estilos" *ngIf="!step1_completed" matTooltip="Formulario incompleto">info</span>
-                    <span class="material-icons estilos2"  *ngIf="step1_completed" matTooltip="Formulario completo">check_circle</span>
+                    <span class="material-icons estilos" *ngIf="!step1_completed"
+                        matTooltip="Formulario incompleto">info</span>
+                    <span class="material-icons estilos2" *ngIf="step1_completed"
+                        matTooltip="Formulario completo">check_circle</span>
                 </mat-expansion-panel-header>
                 <div class="pt-40 h-100-p">
                     <div fxLayout="row" fxLayoutAlign="space-between">
@@ -53,7 +55,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%" fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -67,7 +69,7 @@
                                                     *ngIf="progress > 0 && mostrarbar ==  item.name">
                                                     <mat-progress-bar mode="query"></mat-progress-bar>
                                                 </div>
-                                             
+
                                                 <div class="doc" *ngIf="item.value">
                                                     <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
@@ -76,20 +78,20 @@
                                             </div>
 
                                             <div *ngIf="item.name != 'anexo_1'">
-                                            <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted )"
-                                                class="alert">
-                                                <div *ngIf="filterForm.controls[item.name].errors.required">
-                                                    Seleccione archivo {{item.description}}
+                                                <div *ngIf="filterForm.controls[item.name].invalid && (filterForm.controls[item.name].dirty || filterForm.controls[item.name].touched || submitted )"
+                                                    class="alert">
+                                                    <div *ngIf="filterForm.controls[item.name].errors.required">
+                                                        Seleccione archivo {{item.description}}
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
                                         </div>
                                         <div *ngSwitchCase="'multifile'" class="vu">
                                             <div class="file">
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%" fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -103,7 +105,6 @@
                                                     *ngIf="progress > 0 && mostrarbar ==  item.name">
                                                     <mat-progress-bar mode="query"></mat-progress-bar>
                                                 </div>
-                                             
                                                 <div class="doc" *ngIf="item.value">
                                                     <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
@@ -158,8 +159,10 @@
                     <mat-panel-description>
                     </mat-panel-description>
 
-                    <span class="material-icons estilos" *ngIf="!step2_completed"  matTooltip="Formulario incompleto">info</span>
-                    <span class="material-icons estilos2"  *ngIf="step2_completed"  matTooltip="Formulario completo">check_circle</span>
+                    <span class="material-icons estilos" *ngIf="!step2_completed"
+                        matTooltip="Formulario incompleto">info</span>
+                    <span class="material-icons estilos2" *ngIf="step2_completed"
+                        matTooltip="Formulario completo">check_circle</span>
                 </mat-expansion-panel-header>
                 <div class="pt-20">
                     <div fxLayout="row" fxLayoutAlign="space-between">
@@ -172,7 +175,7 @@
                                     <div [ngSwitch]="item.type" *ngIf="item.step==2" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
                                         <div *ngSwitchCase="'file'" class="vu" fxFlex="100">
-                                       
+
                                             <div class="file">
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
@@ -197,13 +200,13 @@
                                                 </div>
                                             </div>
                                             <div *ngIf="item.name != 'anexo_2'">
-                                            <div *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted)"
-                                                class="alert">
-                                                <div *ngIf="filterForm_step2.controls[item.name].errors.required">
-                                                    Seleccione archivo {{item.description}}
+                                                <div *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted)"
+                                                    class="alert">
+                                                    <div *ngIf="filterForm_step2.controls[item.name].errors.required">
+                                                        Seleccione archivo {{item.description}}
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
 
                                         </div>
                                         <div *ngSwitchCase="'multifile'" class="vu" fxFlex="100">
@@ -230,14 +233,14 @@
                                                         <span>Ver archivo</span></a>
                                                 </div>
                                             </div>
-                                          
-                                            <div  *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted )"
+
+                                            <div *ngIf="filterForm_step2.controls[item.name].invalid && (filterForm_step2.controls[item.name].dirty || filterForm_step2.controls[item.name].touched || submitted )"
                                                 class="alert">
                                                 <div *ngIf="filterForm_step2.controls[item.name].errors.required">
                                                     Seleccione archivo {{item.description}}
                                                 </div>
-                                           
-                                        </div>
+
+                                            </div>
 
                                         </div>
 
@@ -247,7 +250,7 @@
                                                 <input matInput formControlName="{{item.name}}">
                                             </mat-form-field>
                                         </div>
-                                       
+
                                         <div *ngSwitchCase="'select'" class="vu">
                                             <mat-form-field appearance="fill">
                                                 <mat-label>{{item.description}}</mat-label>
@@ -270,11 +273,11 @@
                                                     {{controlText}}
                                                 </mat-radio-button>
                                             </mat-radio-group>
-                                        </div>         
+                                        </div>
                                     </div>
-                                   
+
                                 </ng-container>
-                              
+
                             </div>
                             <button mat-raised-button type="submit" color="primary">Guardar y continuar</button>
                         </form>
@@ -289,19 +292,23 @@
                     </mat-panel-title>
                     <mat-panel-description>
                     </mat-panel-description>
-                    <span class="material-icons estilos" *ngIf="!step3_completed"  matTooltip="Formulario incompleto">info</span>
-                    <span class="material-icons estilos2" *ngIf="step3_completed"  matTooltip="Formulario completo">check_circle</span>
+                    <span class="material-icons estilos" *ngIf="!step3_completed"
+                        matTooltip="Formulario incompleto">info</span>
+                    <span class="material-icons estilos2" *ngIf="step3_completed"
+                        matTooltip="Formulario completo">check_circle</span>
                 </mat-expansion-panel-header>
                 <div class="pt-20 ">
                     <div fxLayout="row" fxLayoutAlign="space-between">
                         <form [formGroup]="filterForm_step3" class="filter-form w-100-p" (ngSubmit)="Submit(3,$event)">
-                            <mat-card>El domicilio del predio obtenido del mapa es el siguiente: <p>{{calle}}, {{colonia}}</p>
-                            <br>
-                            <p><b>Importante</b>: Si son correctos, reitera la información, en caso de un error, señala los correctos </p>
+                            <mat-card>El domicilio del predio obtenido del mapa es el siguiente: <p>{{calle}},
+                                    {{colonia}}</p>
+                                <br>
+                                <p><b>Importante</b>: Si son correctos, reitera la información, en caso de un error,
+                                    señala los correctos </p>
                             </mat-card>
                             <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                                 <ng-container *ngFor="let item of camposDinamicos; let i = index">
-                
+
                                     <div [ngSwitch]="item.type" *ngIf="item.step==3" fxFlex="30" fxFlex.sm="45"
                                         fxFlex.xs="100">
                                         <div *ngSwitchCase="'file'" class="vu">
@@ -309,7 +316,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%" fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -318,21 +325,22 @@
                                                     </label>
 
                                                 </div>
-                                               
+
                                                 <div class="doc" *ngIf="item.value">
-                                                    
+
                                                     <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
                                                         <span>Ver archivo</span></a>
                                                 </div>
                                                 <div *ngIf="item.name != 'anexo_3'">
-                                                <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)"
-                                                    class="alert">
-                                                    <div *ngIf="filterForm_step3.controls[item.name].errors.required">
-                                                        Seleccione archivo {{item.description}}
+                                                    <div *ngIf="filterForm_step3.controls[item.name].invalid && (filterForm_step3.controls[item.name].dirty || filterForm_step3.controls[item.name].touched || submitted)"
+                                                        class="alert">
+                                                        <div
+                                                            *ngIf="filterForm_step3.controls[item.name].errors.required">
+                                                            Seleccione archivo {{item.description}}
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
                                             </div>
 
                                         </div>
@@ -366,14 +374,14 @@
                                                 </mat-radio-button>
                                             </mat-radio-group>
                                         </div>
-                                         <div *ngSwitchCase="'multifile'" class="vu">
+                                        <div *ngSwitchCase="'multifile'" class="vu">
                                             <div class="file">
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
 
 
-                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%" fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -382,9 +390,9 @@
                                                     </label>
 
                                                 </div>
-                                               
+
                                                 <div class="doc" *ngIf="item.value">
-                                                    
+
                                                     <a href="{{env}}{{item.value}}" target="_blank"><img
                                                             src="assets/images/icons/ico-file.svg">
                                                         <span>Ver archivo</span></a>
@@ -442,7 +450,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%" fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -456,13 +464,14 @@
                                                         <span>Ver archivo</span></a>
                                                 </div>
                                                 <div *ngIf="item.name != 'anexo_4'">
-                                                <div *ngIf="filterForm_step4.controls[item.name].invalid && (filterForm_step4.controls[item.name].dirty || filterForm_step4.controls[item.name].touched || submitted)"
-                                                    class="alert">
-                                                    <div *ngIf="filterForm_step4.controls[item.name].errors.required">
-                                                        Seleccione archivo {{item.description}}
+                                                    <div *ngIf="filterForm_step4.controls[item.name].invalid && (filterForm_step4.controls[item.name].dirty || filterForm_step4.controls[item.name].touched || submitted)"
+                                                        class="alert">
+                                                        <div
+                                                            *ngIf="filterForm_step4.controls[item.name].errors.required">
+                                                            Seleccione archivo {{item.description}}
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
                                             </div>
                                         </div>
                                         <div *ngSwitchCase="'input'" class="vu">
@@ -476,7 +485,7 @@
                                                 <span class=ellipsis
                                                     matTooltip="{{item.description}}">{{item.description}}</span><br />
                                                 <div fxLayout="row">
-                                                    <img fxFlex="10%" fxFlex.lg="8%"fxFlex.xl="8%"
+                                                    <img fxFlex="10%" fxFlex.lg="8%" fxFlex.xl="8%"
                                                         [src]="item.imgUrl != null ? item.imgUrl :  'assets/images/icons/ico_upload.svg'">
                                                     <label fxFlex="90%">
                                                         <input type="file" formControlName="{{item.name}}"
@@ -530,7 +539,8 @@
             </mat-expansion-panel>
         </mat-accordion>
         <div class="terms" *ngIf="formCompleted" fxLayout="row" fxLayoutAlign="center center">
-            <button type="button" mat-button class="button-visor-confirm" (click)="verResumen()">Finalizar captura</button>
+            <button type="button" mat-button class="button-visor-confirm" (click)="verResumen()">Finalizar
+                captura</button>
         </div>
     </div>
     <!-- / CONTENT -->

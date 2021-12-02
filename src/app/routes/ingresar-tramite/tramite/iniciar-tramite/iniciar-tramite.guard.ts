@@ -11,8 +11,6 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 import { truncate } from 'lodash';
 import { Observable } from 'rxjs';
 import { IniciarTramiteService } from '../../../../services/tramite/iniciar-tramite/iniciar-tramite.service';
-
-
 @Injectable({
   providedIn: 'root'
 })
@@ -31,20 +29,15 @@ export class IniciarTramiteGuard implements CanActivate, CanActivateChild, CanLo
         'Authorization': this.token.get().token,
       }),
     };
-
-
     this._resumenService.getInfoTramite(atob(folio)).toPromise().then
       (res => {
         this.id_municipio_tramite = res['data'].info['id_municipio'];
         this.f_user               = res['data'].info['f_user'];
         
         if(this.f_user == ""){
-          console.log('vacion');
-        }
         
-      });
-
-   
+        }
+    });
     return new Promise((resolve) => {
       setTimeout(() => {
       
@@ -66,11 +59,7 @@ export class IniciarTramiteGuard implements CanActivate, CanActivateChild, CanLo
         resolve(a);
       }, 2000);
     })
-
-
   }
-
-
   constructor(
 
     private token: TokenService,

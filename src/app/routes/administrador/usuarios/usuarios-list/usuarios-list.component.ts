@@ -180,6 +180,8 @@ export class UsuariosListComponent implements OnInit {
   setRoleUser(user){
   
         this.dialogRef = this._matDialog.open(DialogUserRoleComponent, {
+          autoFocus: false,
+          maxHeight: '190vh' ,
           panelClass: 'contact-form-dialog',
           data      : {
               user,

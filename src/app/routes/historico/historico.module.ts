@@ -12,12 +12,17 @@ import { MatInputModule } from '@angular/material/input';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {MatToolbarModule} from '@angular/material/toolbar'; 
 import { HistoricoLicenciaDialogComponent } from './historico-licencia-dialog/historico-licencia-dialog.component';
+import { HistoricoStatusDialogComponent } from './historico-status-dialog/historico-status-dialog.component';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
+
 const routes = [
 
   { path: '', component: HistoricoLicenciaComponent },
 ];
 @NgModule({
-  declarations: [HistoricoLicenciaComponent, HistoricoDialogComponent, HistoricoLicenciaDialogComponent],
+  declarations: [HistoricoLicenciaComponent, HistoricoDialogComponent, HistoricoLicenciaDialogComponent, HistoricoStatusDialogComponent],
   imports: [
     CommonModule,
     MatCardModule,
@@ -29,7 +34,9 @@ const routes = [
     FormsModule,
     MatToolbarModule,
     ReactiveFormsModule,
+    MatProgressSpinnerModule,
     RouterModule.forChild(routes)
-  ]
+  ] ,
+  schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
 })
 export class HistoricoModule { }

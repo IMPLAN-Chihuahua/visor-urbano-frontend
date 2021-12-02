@@ -190,6 +190,17 @@ export class MapaService {
                 })
             );
     }
+    getGirosMunicipios() {
+        return this.httpClient
+            .get<any>(
+                `${environment.SERVER_ORIGIN}giros_public/getEncendidos`
+            )
+            .pipe(
+                map((data) => {
+                    return data.data;
+                })
+            );
+    }
 
     registrarFicha(data){
 

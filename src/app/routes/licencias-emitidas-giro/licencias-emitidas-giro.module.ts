@@ -13,18 +13,26 @@ import { RouterModule } from '@angular/router';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MaterialModule } from '../../material.module';
 import {MatTooltipModule} from '@angular/material/tooltip';
+import {MatTabsModule} from '@angular/material/tabs';
+import { MatMenuModule } from '@angular/material/menu';
+import { LicenciaStatusDialogComponent } from './licencia-status-dialog/licencia-status-dialog.component';
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { MatTableModule } from '@angular/material/table';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 const routes = [
 
   { path: '', component: LicenciasEmitidasListComponent },
+  
 ];
 @NgModule({
-  declarations: [LicenciasEmitidasListComponent],
+  declarations: [LicenciasEmitidasListComponent, LicenciaStatusDialogComponent],
   imports: [
     CommonModule,
     MatCardModule,
     MtxGridModule,
     MatIconModule,
+    MatTableModule,
     MatButtonModule,
     MatFormFieldModule,
     MatInputModule,
@@ -33,7 +41,11 @@ const routes = [
     MatSlideToggleModule,
     ReactiveFormsModule,
     MatTooltipModule,
+    MatTabsModule,
+    MatMenuModule,
+    MatProgressSpinnerModule,
     RouterModule.forChild(routes)
-  ]
+  ],
+   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class LicenciasEmitidasGiroModule { }

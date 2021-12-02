@@ -17,7 +17,7 @@ import { SeguimientoLicenciaComponent } from "./seguimiento-licencia/seguimiento
     declarations: [
         ResumenTramiteRevisionComponent,
         ResumenTramiteComponent,
-        SeguimientoLicenciaComponent,
+        SeguimientoLicenciaComponent,  
     ],
     // providers:[ResumenTramiteRevisionComponent],
     exports: [

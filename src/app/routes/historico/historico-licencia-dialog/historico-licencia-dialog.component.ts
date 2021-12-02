@@ -50,19 +50,15 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
             this.dialogTitle = 'Editar Historico';
             this.historico = this._data.user;
             console.log(this.userForm);
-            this.userForm = this.editeuserForm();
-
-      
+            this.userForm = this.editeuserForm();    
    }
   
-
   ngOnInit(): void {
     this.getData(); 
   }
   createuserForm(): FormGroup
   {
-      return this._formBuilder.group({
-                  
+      return this._formBuilder.group({               
            folio_licencia: [this.historico.folio_licencia], 
            fecha_emision:  [this.historico.fecha_emision], 
            giro:  [this.historico.giro], 
@@ -139,7 +135,7 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
           resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });
@@ -152,7 +148,7 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
       .subscribe(resp=>{   
         Swal.fire({
             title: '¡Éxito!',
-            text: 'Guardado Correctamente!',
+            text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
         });

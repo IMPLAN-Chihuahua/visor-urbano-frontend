@@ -1,0 +1,55 @@
+<div class="dialog-content-wrapper">
+    <mat-toolbar matDialogTitle class="mat-accent m-0" [ngStyle]="btnCss">
+        <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center" >
+            <span class="title dialog-title">Estatus Licencias</span>
+            <button mat-icon-button  aria-label="Close dialog">
+                <mat-icon>close</mat-icon>
+            </button>
+        </mat-toolbar-row>
+    </mat-toolbar>
+    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>     
+    <mat-card class="example-card">
+    
+               <mat-card-content>
+                <p>Estatus:{{status2}}</p>
+                <p>Motivo: {{motivo2}}</p>
+                <p>Fecha Cambio: {{fecha_cambio_status}}</p>  
+                <p>Archivo: <a  (click)="onClick($event)">Descargar</a>   </p>
+        </mat-card-content>
+      
+      </mat-card>
+<br>
+        <form [formGroup]="checkoutForm" class="formulario"  (ngSubmit)="onSubmit()" >
+            <div class="vu">
+              <mat-form-field appearance="fill">
+                <mat-label>Estatus Licencia</mat-label>
+                <select matNativeControl required formControlName="status"  >
+                  <option value="Cancelada">Cancelada</option>
+                  <option value="Suspendida">Suspendida</option>
+                  <option value="Vigente">Vigente</option>
+                  <option value="Baja">Baja</option>
+                  <option value="Sancion">Sanción</option>
+                  <option value="Adeudo">Adeudo</option>
+                  <option value="Renovar">Renovar</option>
+                </select>
+              </mat-form-field>
+            </div>
+            <mat-form-field class="example-full-width" appearance="fill">
+                <mat-label>Motivos</mat-label>
+                <textarea matInput formControlName="motivo"></textarea>
+              </mat-form-field>
+            <div style="margin-left: 25%;">
+                <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="InputChange($event)" />
+                <a style="background-color: darkgrey;" mat-flat-button color="primary" (click)="csvInput.click()">Subir Archivo </a>
+            </div>       
+              <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
+                <button  mat-button  type="submit" class="save-button"  [ngStyle]="btnCss">
+                    Agregar
+                </button>
+                <button  mat-button class="cancel-button" (click)="updateStatus()" aria-label="SAVE" [ngStyle]="btnCssCancel">
+                    Cancelar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

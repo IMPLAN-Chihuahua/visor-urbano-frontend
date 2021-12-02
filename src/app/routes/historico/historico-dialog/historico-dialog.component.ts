@@ -7,15 +7,18 @@ import { HistoricoLicenciaService } from 'app/services/historico/historico-licen
 import { of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import Swal from 'sweetalert2';
+
 @Component({
   selector: 'app-historico-dialog',
   templateUrl: './historico-dialog.component.html',
   styleUrls: ['./historico-dialog.component.scss']
 })
+
 export class HistoricoDialogComponent implements OnInit {
   public capaForm: FormGroup;
   public roleForm   :FormGroup;
   public modelRole  :Role = new Role(); 
+  loading = false;
   btnCss = {
     'background-color': '#70CE68',
      'color': 'white' 
@@ -24,7 +27,6 @@ export class HistoricoDialogComponent implements OnInit {
     'background-color': 'red',
      'color': 'white' 
   };
-  
   constructor(public matDialogRef: MatDialogRef<HistoricoDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private fb         : FormBuilder,
@@ -34,18 +36,33 @@ export class HistoricoDialogComponent implements OnInit {
       fileExcel         :['',Validators.required],     
     })
   }
-
+  GuardarFiles(){
+    this.matDialogRef.close();
+  }
   fileChangeEvent(event, keyName): void {
-  
       var numero_files = event.target.files.length;
       this.uploadFile(event.target.files[0], keyName)
-            
   }
-
   uploadFile(file, argument) {
-  
+    this.loading = true;
     const formData = new FormData();
     formData.append("file", file);
+    var fileSize = file;;
+    if(fileSize.size>=8913637){
+     
+       Swal.fire({
+        title: "Error al subir archivo",
+        text: 'El archivo no puede pesar mas de 8MB"',
+        icon: "error",
+      
+  
+      }).then((result) => {
+       
+      });
+      this.loading = false;
+      return false;
+    }
+
     this._historicoLicencia.upload(formData, argument).pipe(
       map(event => {
         switch (event.type) {
@@ -53,8 +70,11 @@ export class HistoricoDialogComponent implements OnInit {
             break;
           case HttpEventType.ResponseHeader:
             break;       
-          case HttpEventType.Response:   
-        }
+          case HttpEventType.Response:
+            this.loading = false;
+            console.log(HttpEventType.Response)
+            this.matDialogRef.close();     
+        }    
       }),
       catchError((error: HttpErrorResponse) => {
         var Error = error.error.error;
@@ -64,10 +84,11 @@ export class HistoricoDialogComponent implements OnInit {
           icon: 'error',
           confirmButtonText: 'Ok'
         });
-
         file.inProgress = false;
         return of(`${argument} upload failed.`);
       })).subscribe((event: any) => {
+        
+        console.log(this.loading);
         if (typeof (event) === 'object') {
         }
       });
