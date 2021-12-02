@@ -234,27 +234,34 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
 
   async seguro($event, row) {
-    if (row.status_pago == 1) return;
-    $event.returnValue = false;
-    await Swal.fire({
-      title: "Confirmar pago",
-      text: 'Actualizar el estatus de la licencia a "Pagada"',
-      icon: "question",
-      showCancelButton: true,
-      confirmButtonColor: "#70CE68",
-      cancelButtonColor: "#757575",
-      confirmButtonText: "Confirmar",
-      cancelButtonText: "Cancelar",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        $event.returnValue = true;
-        //row.status_pago=1;
-        this.pagada(row);
-        return true;
-      } else {
-        return false;
-      }
-    });
+    if(row.tipo_licencia =='Refrendo'){
+        this.seguroHis($event, row);
+    }else{
+      if (row.status_pago == 1) return;
+      $event.returnValue = false;
+      await Swal.fire({
+        title: "Confirmar pago",
+        text: 'Actualizar el estatus de la licencia a "Pagada"',
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#70CE68",
+        cancelButtonColor: "#757575",
+        confirmButtonText: "Confirmar",
+        cancelButtonText: "Cancelar",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          $event.returnValue = true;
+          //row.status_pago=1;
+          this.pagada(row);
+          return true;
+        } else {
+          return false;
+        }
+      });
+    }
+
+
+    
   }
   async seguroHis($event, row) {
 
