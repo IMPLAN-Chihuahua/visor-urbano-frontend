@@ -642,7 +642,7 @@ export class RefrendoHistoricoComponent implements OnInit {
       disableClose: true,
       data: {
         action: 'new',
-        data: atob(this.id),
+        data: this.id,
         num_licencia: this.id
       }
     });
