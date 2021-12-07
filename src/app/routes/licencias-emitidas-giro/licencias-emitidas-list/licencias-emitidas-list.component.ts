@@ -470,8 +470,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
     return a + ' ' + (b ?? '') + ' ' + (c ?? '');
   }
   async bajaLicencia(row) {
-
-
     this.isLoading = true;
     let text = '';
     this._historicoLicencia.bajaLicencia(row.id, { motivo: text }).subscribe(
@@ -484,27 +482,20 @@ export class LicenciasEmitidasListComponent implements OnInit {
       });
     row.status_baja = 1;
     row.motivo_baja = text;
-
     Swal.fire(text)
-
-
   }
   redireccionar(folio) {
   }
   refrendar(folio, municipio_id, row) {
-
-
     this.prepRefendo(folio, municipio_id, row['numero_lic']);
     folio = this.id_tramite_refrendo;
   }
   refrendarHis(id, municipio_id, row) {
-
-
     this.router.navigate(['refrendo/historico-refrendo/' + btoa(row.id) + '/' + btoa('refrendo')]);
-
   }
   async UpdateStatusLicencia(row) {
     this.dialogRef = this._matDialog.open(LicenciaStatusDialogComponent, {
+      width:'30%',
       data: {
         id: row,
         action: 'edit'
@@ -518,6 +509,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   async UpdateStatusLicenciaHis(row) {
 
     this.dialogRef = this._matDialog.open(HistoricoStatusDialogComponent, {
+      width:'30%',
       data: {
         id: row,
         action: 'edit'

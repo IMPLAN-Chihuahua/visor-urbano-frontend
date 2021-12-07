@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpEventType } from '@angular/common/http';
 import { Component, Inject, OnInit } from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 import { Role } from 'app/models/administrador/role';
 import { HistoricoLicenciaService } from 'app/services/historico/historico-licencia.service';
 import { of } from 'rxjs';
@@ -30,7 +31,8 @@ export class HistoricoDialogComponent implements OnInit {
   constructor(public matDialogRef: MatDialogRef<HistoricoDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private fb         : FormBuilder,
-    private _historicoLicencia: HistoricoLicenciaService) { }
+    private _historicoLicencia: HistoricoLicenciaService,
+    private _splash: FuseSplashScreenService) { }
   ngOnInit(): void {
     this.roleForm = this.fb.group({
       fileExcel         :['',Validators.required],     
@@ -44,7 +46,7 @@ export class HistoricoDialogComponent implements OnInit {
       this.uploadFile(event.target.files[0], keyName)
   }
   uploadFile(file, argument) {
-    this.loading = true;
+   this._splash.show();
     const formData = new FormData();
     formData.append("file", file);
     var fileSize = file;;
@@ -59,7 +61,7 @@ export class HistoricoDialogComponent implements OnInit {
       }).then((result) => {
        
       });
-      this.loading = false;
+      this._splash.hide();
       return false;
     }
 
@@ -71,7 +73,7 @@ export class HistoricoDialogComponent implements OnInit {
           case HttpEventType.ResponseHeader:
             break;       
           case HttpEventType.Response:
-            this.loading = false;
+            this._splash.hide();
             console.log(HttpEventType.Response)
             this.matDialogRef.close();     
         }    

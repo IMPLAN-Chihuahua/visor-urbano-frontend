@@ -64,9 +64,8 @@
                                         <p>
                                             <b>Solicitante:</b>
                                         </p>
-                                        <span>{{
-                                            infoTramite.id
-                                            }}</span>
+                                        <span class="font-weight-100">{{ infoTramite.nombre_titular }}
+                                            {{infoTramite.apellido_p}} {{infoTramite.apellido_m}}</span>
                                     </div>
                                 </div>
                                 <div fxFlex="100%">
@@ -83,9 +82,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div fxFlex="40%" fxLayoutAlign="center" style="
-                                border-left: 10px solid #70ce68 !important;
-                            ">
+                        <div fxFlex="40%" fxLayoutAlign="center" style="border-left: 10px solid #70ce68 !important;">
                             <img [src]="infoTramite.url_minimapa" style="width: 250px; height: 250px" alt="" />
                         </div>
                     </div>
