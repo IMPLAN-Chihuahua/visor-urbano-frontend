@@ -5,6 +5,12 @@
         min-height: 57px;
         overflow: hidden;
     }
+    .mtx-grid {
+   margin-left:3px;
+   margin-right:10px;
+   
+}
+    
 </style>
 
 <div id="tramite" class="page-layout simple fullwidth">
@@ -32,7 +38,7 @@
                         [pageIndex]="query.page" [pageSizeOptions]="[10]" pageSize="10">
                     </mtx-grid>
                 </mat-tab>
-                <mat-tab label="Historico Licencias">
+                <mat-tab label="Histórico licencias">
                     <mtx-grid style="position: inherit; margin-top: 13px;" [showToolbar]="true"
                         [showColumnMenuButton]="false" [toolbarTemplate]="toolbarTplHis" [data]="listHistorico"
                         noResultText="Sin datos" [columns]="columnsHistorico" [length]="totalHistorico"
@@ -108,7 +114,7 @@
                     </div>
                 </div>
             </div>
-            <div *ngIf="list.length === 0">   No Existen Antecedentes de esta licencia</div>
+            <div *ngIf="list.length === 0"> &nbsp;&nbsp;&nbsp;  No existen antecedentes de esta licencia</div>
         </div>
     </div>
 </ng-template>
@@ -168,7 +174,7 @@
             <button mat-menu-item color="primary" *ngIf="row.tipo_licencia=='Refrendo'" routerLink="/tramites/detalle/{{btoaf(row.folio)}}/1"
                 matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
-                Ver detalless
+                Ver detalles
             </button>
             <button mat-menu-item color="primary" *ngIf="row.tipo_licencia=='Nueva'" routerLink="/tramites/detalle/{{btoaf(row.folio)}}"
             matTooltip="Ver detalle">
@@ -338,5 +344,5 @@
             </div>
         </div>
     </div>
-    <div *ngIf="listHistorico2.length === 0">   No Existen Antecedentes de esta licencia</div>
+    <div *ngIf="listHistorico2.length === 0"> &nbsp;&nbsp;  &nbsp;No existen antecedentes de esta licencia</div>
 </ng-template>
