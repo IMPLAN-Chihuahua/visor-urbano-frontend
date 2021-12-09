@@ -27,7 +27,7 @@ import {RequisitosService} from "../../../services/administrador/requisitos/requ
 import {values} from "lodash";
 import Swal from "sweetalert2";
 
-import * as JSZip from 'JSZip'
+import * as JSZip from 'jszip'
 
 
 @Component({
@@ -974,7 +974,7 @@ export class MapaViewComponent implements OnInit {
     }
 
     municipioSelected(pan): void {
-        this.limpiarMapa()
+        this.limpiarMapa(null)
 
 
         this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
