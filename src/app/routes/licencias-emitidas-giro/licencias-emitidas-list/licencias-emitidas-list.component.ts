@@ -44,7 +44,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   page = 0;
   queryHis = {
 
-    page: 0,
+    page: 1,
     per_page: 500,
   };
 
@@ -177,6 +177,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
         header: 'Folio licencia',
         field: 'folio_licencia',
         showExpand: true,
+       
       },
       {
         header: 'Actividad comercial',
