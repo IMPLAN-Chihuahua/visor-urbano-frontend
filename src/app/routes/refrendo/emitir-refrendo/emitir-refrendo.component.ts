@@ -56,6 +56,7 @@ export class EmitirRefrendoComponent implements OnInit {
     }
     this.generarForm = this.fb.group({
       superficie: ['', Validators.required],
+      anio: ['', Validators.required],
       hora_a: ['', Validators.required],
       hora_c: ['', Validators.required],
       folio: [this.lic_v ],
