@@ -143,7 +143,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
       {
         field: "dueno",
         formatter: (data) => {
-          return data.dueno + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
+          let d = data.dueno + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
+       
+          return d; 
         }
       },
       { field: "calle" },
@@ -188,7 +190,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
         header: 'Solicitante/Titular',
         field: "nombre_titular",
         formatter: (data) => {
-          return   data.razon_solcial ?  data.razon_solcial: data.nombre_titular + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
+          return   data.razon_social ?  data.razon_social: data.nombre_titular + ' ' + (data.apellido_p ?? '') + ' ' + (data.apellido_m ?? '');
         }
 
       },
