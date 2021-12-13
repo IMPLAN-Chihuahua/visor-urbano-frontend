@@ -137,7 +137,7 @@ export class RefrendoHistoricoComponent implements OnInit {
     });
     this.filterForm_step4 = this.fb4.group({
       tipo_inmueble: [null, Validators.required],
-      nombre_negocio: [null, Validators.required],
+      nombre_negocio: [null],
       inversion: [null, Validators.required],
       numero_empleado: [null, Validators.required],
       numero_cajones: [null],
@@ -217,7 +217,7 @@ export class RefrendoHistoricoComponent implements OnInit {
 
     this.filteredOptions = this.filterForm_step4.controls.giro.valueChanges.pipe(
       startWith(''),
-      map(value => (typeof value === 'string' ? value : value.SCIAN)),
+     // map(value => (typeof value === 'string' ? value : value.SCIAN)),
       map(SCIAN => (SCIAN ? this._filter(SCIAN) : this.d.slice())),
     );
 
