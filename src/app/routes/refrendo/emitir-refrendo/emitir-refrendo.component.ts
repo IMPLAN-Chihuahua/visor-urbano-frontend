@@ -105,10 +105,10 @@ export class EmitirRefrendoComponent implements OnInit {
     Swal.showLoading();
 
       this._emitir.generarRefrendo(this.row, this.generarForm.value).subscribe((r: any) => {
-        console.log(r.data);
+        console.log(r);
         this.error = '';
         
-        let url = r.data;
+        let url = r.data+'/'+btoa('2');
         Swal.close();
         Swal.fire({
           title: '¡Éxito!',
@@ -117,7 +117,7 @@ export class EmitirRefrendoComponent implements OnInit {
           confirmButtonText: 'Ok'
         });
         window.open(`${url}`, '_blank');
-        this.router.navigate(['/licencias-emitidas']);
+       this.router.navigate(['/licencias-emitidas']);
         this.matDialogRef.close({ status: true });
       }, e => {
         Swal.close();
