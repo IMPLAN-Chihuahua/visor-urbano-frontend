@@ -5,6 +5,7 @@ import { EmitirLicenciaComponent } from 'app/routes/tramites/emitir-licencia/emi
 import Swal from 'sweetalert2';
 import { EmitirService } from '../../tramites/emitir-licencia/emitir.service';
 import { LicenciaStatusService } from '../../../services/licencia/licencia-status.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-emitir-refrendo',
@@ -39,7 +40,8 @@ export class EmitirRefrendoComponent implements OnInit {
     private fb: FormBuilder,
     private _emitir: EmitirService,
     private _getLienciaInfo: LicenciaStatusService,
-    private _matDialog: MatDialog
+    private _matDialog: MatDialog,
+    private router: Router
   ) {
     this.action = _data.action;
     this.row = _data.data;
@@ -103,9 +105,10 @@ export class EmitirRefrendoComponent implements OnInit {
     Swal.showLoading();
 
       this._emitir.generarRefrendo(this.row, this.generarForm.value).subscribe((r: any) => {
+        console.log(r.data);
         this.error = '';
         
-        let url = r.data+'/'+btoa('2');
+        let url = r.data;
         Swal.close();
         Swal.fire({
           title: '¡Éxito!',
@@ -114,6 +117,7 @@ export class EmitirRefrendoComponent implements OnInit {
           confirmButtonText: 'Ok'
         });
         window.open(`${url}`, '_blank');
+        this.router.navigate(['/licencias-emitidas']);
         this.matDialogRef.close({ status: true });
       }, e => {
         Swal.close();

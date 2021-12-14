@@ -102,6 +102,7 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
     Swal.showLoading();
    
       this._emitir.generarRefrendoHistorico(this.row, this.generarForm.value).subscribe((r: any) => {
+        console.log(r);
         this.error = '';
         Swal.close();
         Swal.fire({
