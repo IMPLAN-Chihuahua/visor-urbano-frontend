@@ -18,6 +18,7 @@ export class LicenciaStatusDialogComponent implements OnInit {
     fileDescarga;
     status_licencia;
     status_licencia2;
+    archivoNombre = null;
     btnCss = {
         "background-color": "#70CE68",
         color: "white",
@@ -58,6 +59,7 @@ export class LicenciaStatusDialogComponent implements OnInit {
   }
   InputChange(e){
     this.fileStatus = e.target.files[0];
+    console.log(this.archivoNombre = this.fileStatus.name)
     return;
   }
     get f() { return this.checkoutForm.controls; }

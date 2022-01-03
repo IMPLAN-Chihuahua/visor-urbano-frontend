@@ -131,7 +131,6 @@
         </mat-slide-toggle>
     </section>
 </ng-template>
-
 <ng-template #statusTplPagoHis let-row let-index="index" let-col="colDef">
     <section class="example-section">
         <mat-slide-toggle color="primary" [checked]="row.status_pago==1" [disabled]="row.status_pago==1"
@@ -288,7 +287,7 @@
 
                     <div class="mat-cell ">{{user.folio_licencia}}</div>
                     <div class="mat-cell">{{user.giro}}</div>
-                    <div class="mat-cell" style="margin-left:40px;"> {{solicitante(user.nombre_titular,user.apellido_p,user.apellido_m)}}</div>
+                    <div class="mat-cell" style="margin-left:40px;"> {{user.razon_social ? user.razon_social : solicitante(user.nombre_titular,user.apellido_p,user.apellido_m)}}</div>
                     <div class="mat-cell"  style="margin-left:40px;">{{user.calle_predio}} no.  {{user.num_ext_predio}} {{user.colonia_predio}}</div>
                     <div class="mat-cell"  style="margin-left:40px;">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{user.fecha_emision}}</div>

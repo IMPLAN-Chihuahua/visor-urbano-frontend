@@ -138,8 +138,8 @@ export class RefrendoHistoricoComponent implements OnInit {
     this.filterForm_step4 = this.fb4.group({
       tipo_inmueble: [null, Validators.required],
       nombre_negocio: [null],
-      inversion: [null, Validators.required],
-      numero_empleado: [null, Validators.required],
+      inversion: [null],
+      numero_empleado: [null],
       numero_cajones: [null],
       id: [null],
       giro: [null, Validators.required],
