@@ -146,9 +146,10 @@
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
         <aol-layer-tile>
-            <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'"
+            <!-- <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'"
                                 [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
-            </aol-source-tilewms>
+            </aol-source-tilewms> -->
+            <aol-source-osm></aol-source-osm>
         </aol-layer-tile>
 
         <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index"
