@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { environment } from '@env/environment';
 import { fuseAnimations } from '@fuse/animations';
 import { ConsultaRequisitos } from 'app/models/administrador/consulta_requisito.models';
+import { RevisionService } from 'app/routes/tramites/revision/services/revision.service';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { ResumenService } from 'app/services/tramite/resumen.service';
 
@@ -27,9 +28,15 @@ export class ResumenTramiteComponent implements OnInit {
   loadingCampos=true;
   consultaPDF = '';
   env=environment.SERVER_ORIGIN;
+  dataRevision;
+  dataResolucion;
+  dataSolventacion;
+  resolucionRevisores;
+  modelRequsito;
   constructor(
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
+    private _revision: RevisionService,
     ) {
     }
 
@@ -126,6 +133,28 @@ export class ResumenTramiteComponent implements OnInit {
         this.loadingCampos=false;
       }
     );
+
+    
+    this._revision
+      .getDataRevision(this.folio)
+      .toPromise()
+      .then((r: any) => {
+        console.log(r);
+        this.dataRevision = r.data.revision;
+        this.dataResolucion = r.data.resolucion;
+        this.dataSolventacion = r.data.solventacion;
+        this.resolucionRevisores = r.data.resolucion_revisores;
+        
+        this.modelRequsito.resolucion =
+          r.data.resolucion.length > 0 ? r.data.resolucion[0].resolucion_text : '';
+        this.modelRequsito.status_resolucion =
+          r.data.resolucion.length ? r.data.resolucion[0].resolucion_status.toString() : "";
+
+      }).catch(e => {
+        console.log(e);
+      });
+
+
    
   }
 

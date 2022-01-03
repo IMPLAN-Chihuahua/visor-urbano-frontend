@@ -1,7 +1,7 @@
 <div class="dialog-content-wrapper">
     <mat-toolbar matDialogTitle class="mat-accent m-0" [ngStyle]="btnCss">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center" >
-            <span class="title dialog-title">Estatus Licencias</span>
+          <span class="title dialog-title">Actualizar estatus de licencia</span>
             <button mat-icon-button  aria-label="Close dialog">
                 <mat-icon>close</mat-icon>
             </button>
@@ -41,6 +41,8 @@
             <div style="margin-left: 25%;">
                 <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="InputChange($event)" />
                 <a style="background-color: darkgrey;" mat-flat-button color="primary" (click)="csvInput.click()">Subir Archivo </a>
+                <mat-divider> <p>{{archivoNombre}}</p></mat-divider>
+                
             </div>       
               <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
                 <button  mat-button  type="submit" class="save-button"  [ngStyle]="btnCss">

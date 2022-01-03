@@ -64,9 +64,8 @@
                                         <p>
                                             <b>Solicitante:</b>
                                         </p>
-                                        <span>{{
-                                            infoTramite.id
-                                            }}</span>
+                                        <span class="font-weight-100">{{ infoTramite.nombre_titular }}
+                                            {{infoTramite.apellido_p}} {{infoTramite.apellido_m}}</span>
                                     </div>
                                 </div>
                                 <div fxFlex="100%">
@@ -75,19 +74,15 @@
                                             <b>Ubicación del predio:</b>
                                         </p>
                                         <span>{{
-                                            infoTramite.calle
-                                            }}</span>
+                                            infoTramite.calle_predio 
+                                            }}  {{infoTramite.num_ext_predio}} {{infoTramite.colonia_predio}}</span>
                                     </div>
                                     <br>
 
                                 </div>
                             </div>
                         </div>
-                        <div fxFlex="40%" fxLayoutAlign="center" style="
-                                border-left: 10px solid #70ce68 !important;
-                            ">
-                            <img [src]="infoTramite.url_minimapa" style="width: 250px; height: 250px" alt="" />
-                        </div>
+                     
                     </div>
                 </div>
             </div>
@@ -113,7 +108,7 @@
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="infoTramite.curp">
-                                    <b>Curp: </b>
+                                    <b>CURP: </b>
                                     <br>
                                     <span class="font-weight-100">{{ infoTramite.curp }}</span>
                                 </p>
@@ -202,7 +197,7 @@
                         <div fxFlex="33">
                             <div class="arch" style="display: inline-block">
                                 <p class="ellipsis" [matTooltip]="infoTramite.curp">
-                                    <b>Curp Propietario: </b>
+                                    <b>CURP Propietario: </b>
                                     <br>
 
                                     <span class="font-weight-100">{{ infoTramite.curp_solicitante }}</span>

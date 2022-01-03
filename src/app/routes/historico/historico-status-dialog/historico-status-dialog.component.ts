@@ -37,6 +37,7 @@ export class HistoricoStatusDialogComponent implements OnInit {
   motivo2:any;
   status:any ;
   status2:any ;
+  archivoNombre = null;
   file:any;
   fecha_cambio_status:any;
   fileDescarga:any;
@@ -60,7 +61,9 @@ export class HistoricoStatusDialogComponent implements OnInit {
     
   }
   InputChange(e){
+  
     this.fileStatus = e.target.files[0];
+    console.log(this.archivoNombre = this.fileStatus.name)
   }
   onClick(e){
     console.log(e);

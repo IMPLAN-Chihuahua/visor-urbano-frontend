@@ -40,11 +40,11 @@
                                     <div>
                                         <p>
                                             <b>Superficie del
-                                                giro 
+                                                giro
                                                 solicitado:</b>
                                         </p>
                                         <span>{{
-                                                infoTramite.superficie_actividad
+                                            infoTramite.superficie_actividad
                                             }}
                                             mts<sup>2</sup></span>
                                     </div>
@@ -54,7 +54,7 @@
                                                 propiedad:</b>
                                         </p>
                                         <span>{{
-                                                infoTramite.superficie_propiedad
+                                            infoTramite.superficie_propiedad
                                             }}
                                             mts<sup>2</sup></span>
                                     </div>
@@ -67,7 +67,7 @@
                                         </p>
                                         <span>{{
                                             infoTramite.tipo_persona
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                     <div class="mt-10">
                                         <p>
@@ -76,7 +76,7 @@
                                         </p>
                                         <span>{{
                                             infoTramite.caracter_solicitante
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                 </div>
                                 <div fxFlex="100%">
@@ -86,7 +86,7 @@
                                         </p>
                                         <span>{{
                                             infoTramite.calle
-                                        }}</span>
+                                            }}</span>
                                     </div>
                                     <br>
                                     <div class="mt-10">
@@ -95,7 +95,8 @@
                                                 requisitos:</b>
                                         </p>
                                         <div class="doc" fxLayout="row" fxLayoutAlign="center center">
-                                            <a [href]="consultaPDF" target="_blank"><img class="pl-4" src="assets/images/icons/ico-file.svg" /> Ver PDF</a>
+                                            <a [href]="consultaPDF" target="_blank"><img class="pl-4"
+                                                    src="assets/images/icons/ico-file.svg" /> Ver PDF</a>
                                         </div>
                                     </div>
                                 </div>
@@ -123,7 +124,9 @@
                 <div fxLayout="row wrap" fxLayoutAlign="space-between">
                     <ng-container *ngFor="let item of campos_dinamicos">
 
-                        <div class="mt-12" *ngIf="['nombre_dueno_negocio','razon_social_dueno_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)" fxFlex="100">
+                        <div class="mt-12"
+                            *ngIf="['nombre_dueno_negocio','razon_social_dueno_moral','nombre_arrendatario','nombre_apoderado','nombre_apoderado_moral'].includes(item.name)"
+                            fxFlex="100">
                             <H2>{{ item.description }}</H2>
                         </div>
                         <div [ngSwitch]="item.type" *ngIf="item.step == 1 && item.type != 'file'" fxFlex="33">
@@ -138,14 +141,14 @@
                                 <p class="ellipsis">
                                     <b>{{ item.description }}: </b>
                                     <br>
-                                    <span class="font-weight-100">  {{radioOption(item)}}  </span>
+                                    <span class="font-weight-100"> {{radioOption(item)}} </span>
                                 </p>
                             </div>
                             <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
                                 <p class="ellipsis">
                                     <b>{{ item.description }}: </b>
                                     <br>
-                                    <span class="font-weight-100">  {{radioOption(item)}}  </span>
+                                    <span class="font-weight-100"> {{radioOption(item)}} </span>
                                 </p>
                             </div>
                         </div>
@@ -156,14 +159,14 @@
                 <div class="row archivos" style="margin-top: 50px">
                     <p>Archivos adjuntos</p>
                 </div>
-                <div >
-                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
-                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
+                <div>
+                    <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px">
+                        <ng-container *ngFor="let item of campos_dinamicos" fxFlex="40">
                             <div *ngIf="
                                     item.step == 1 &&
                                     item.type == 'file'
-                                " >
-                                <div class="arch" style="display: inline-block" >
+                                ">
+                                <div class="arch" style="display: inline-block">
                                     <!-- {{item | json}} -->
                                     <p class="ellipsis" matTooltip="{{
                                             item.description
@@ -181,185 +184,188 @@
                         </ng-container>
                     </div>
                 </div>
-        </div>
-        <!-- Inicio informacion del propietario -->
-        <div id="informacion-propietario" *ngIf="!loadingCampos">
-            <div class="informacion" fxLayout="row">
-                <img class="ico" src="assets/images/icons/ico_predio.svg" />
-                <h3>Información del propietario</h3>
             </div>
-            <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
-                <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
-            </div>
-            <div class="m-28" *ngIf="!loadingCampos">
-                <div fxLayout="row wrap" fxLayoutAlign="space-between">
-                    <ng-container *ngFor="let item of campos_dinamicos">
-                        <div class="mt-12" *ngIf="['nombre_propietario','razon_social'].includes(item.name)" fxFlex="100">
-                            <H2>{{ item.description }}</H2>
-                        </div>
-                        <div [ngSwitch]="item.type" *ngIf="item.step == 2 && item.type != 'file'" fxFlex="33">
-                            <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="item.value">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">{{ item.value }}</span>
-                                </p>
-                            </div>
-                            <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
-                                <p class="ellipsis">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">  {{radioOption(item)}}  </span>
-                                </p>
-                            </div>
-                            <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
-                                <p class="ellipsis">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">  {{radioOption(item)}}  </span>
-                                </p>
-                            </div>
-                        </div>
-                    </ng-container>
+            <!-- Inicio informacion del propietario -->
+            <div id="informacion-propietario" *ngIf="!loadingCampos">
+                <div class="informacion" fxLayout="row">
+                    <img class="ico" src="assets/images/icons/ico_predio.svg" />
+                    <h3>Información del propietario</h3>
                 </div>
-                <br />
-                <div class="row archivos" style="margin-top: 50px">
-                    <p>Archivos adjuntos asd</p>
+                <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
+                    <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
                 </div>
-                <div >
-                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
-                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
-                            <div *ngIf="
+                <div class="m-28" *ngIf="!loadingCampos">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                        <ng-container *ngFor="let item of campos_dinamicos">
+                            <div class="mt-12" *ngIf="['nombre_propietario','razon_social'].includes(item.name)"
+                                fxFlex="100">
+                                <H2>{{ item.description }}</H2>
+                            </div>
+                            <div [ngSwitch]="item.type" *ngIf="item.step == 2 && item.type != 'file'" fxFlex="33">
+                                <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
+                                    <p class="ellipsis" [matTooltip]="item.value">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100">{{ item.value }}</span>
+                                    </p>
+                                </div>
+                                <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
+                                    <p class="ellipsis">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100"> {{radioOption(item)}} </span>
+                                    </p>
+                                </div>
+                                <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
+                                    <p class="ellipsis">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100"> {{radioOption(item)}} </span>
+                                    </p>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+                    <br />
+                    <div class="row archivos" style="margin-top: 50px">
+                        <p>Archivos adjuntos asd</p>
+                    </div>
+                    <div>
+                        <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px">
+                            <ng-container *ngFor="let item of campos_dinamicos" fxFlex="40">
+                                <div *ngIf="
                                     item.step == 2 &&
                                     item.type == 'file'
-                                " >
-                                <div class="arch" style="display: inline-block" >
-                                    <!-- {{item | json}} -->
-                                    <p class="ellipsis" matTooltip="{{
+                                ">
+                                    <div class="arch" style="display: inline-block">
+                                        <!-- {{item | json}} -->
+                                        <p class="ellipsis" matTooltip="{{
                                             item.description
                                         }}">
-                                        <b>{{ item.description }}</b>
-                                    </p>
-                                    <div class="doc" fxLayout="row" fxLayoutAlign="center center">
-                                        <a [href]="env+''+item.value" target="_blank">
-                                            <!--span>{{item.value}}</span-->
-                                            <span><img src="assets/images/icons/ico-file.svg" /> Ver documento</span>
-                                        </a>
+                                            <b>{{ item.description }}</b>
+                                        </p>
+                                        <div class="doc" fxLayout="row" fxLayoutAlign="center center">
+                                            <a [href]="env+''+item.value" target="_blank">
+                                                <!--span>{{item.value}}</span-->
+                                                <span><img src="assets/images/icons/ico-file.svg" /> Ver
+                                                    documento</span>
+                                            </a>
+                                        </div>
                                     </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Inicio informacion del predio -->
+            <div id="informacion-predio" *ngIf="!loadingCampos">
+                <div class="informacion" fxLayout="row">
+                    <img class="ico" src="assets/images/icons/ico-predio.svg" />
+                    <h3>Información del predio</h3>
+                </div>
+                <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
+                    <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
+                </div>
+                <div class="m-28" *ngIf="!loadingCampos">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                        <ng-container *ngFor="let item of campos_dinamicos">
+                            <div [ngSwitch]="item.type" *ngIf="item.step == 3 && item.type != 'file'" fxFlex="33">
+                                <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
+                                    <p class="ellipsis" [matTooltip]="item.value">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100">{{ item.value }}</span>
+                                    </p>
+                                </div>
+                                <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
+                                    <p class="ellipsis">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100"> {{radioOption(item)}} </span>
+                                    </p>
+                                </div>
+                                <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
+                                    <p class="ellipsis">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100"> {{radioOption(item)}} </span>
+                                    </p>
                                 </div>
                             </div>
                         </ng-container>
                     </div>
-                </div>
-            </div>
-        </div>
-        <!-- Inicio informacion del predio -->
-        <div id="informacion-predio" *ngIf="!loadingCampos">
-            <div class="informacion" fxLayout="row">
-                <img class="ico" src="assets/images/icons/ico-predio.svg" />
-                <h3>Información del predio</h3>
-            </div>
-            <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
-                <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
-            </div>
-            <div class="m-28" *ngIf="!loadingCampos">
-                <div fxLayout="row wrap" fxLayoutAlign="space-between">
-                    <ng-container *ngFor="let item of campos_dinamicos">
-                        <div [ngSwitch]="item.type" *ngIf="item.step == 3 && item.type != 'file'" fxFlex="33">
-                            <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="item.value">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">{{ item.value }}</span>
-                                </p>
-                            </div>
-                            <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
-                                <p class="ellipsis">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">  {{radioOption(item)}}  </span>
-                                </p>
-                            </div>
-                            <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
-                                <p class="ellipsis">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">  {{radioOption(item)}}  </span>
-                                </p>
-                            </div>
-                        </div>
-                    </ng-container>
-                </div>
-                <br />
-                <div class="row archivos" style="margin-top: 50px">
-                    <p>Archivos adjuntos</p>
-                </div>
-                <div >
-                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
-                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
-                            <div *ngIf="
+                    <br />
+                    <div class="row archivos" style="margin-top: 50px">
+                        <p>Archivos adjuntos</p>
+                    </div>
+                    <div>
+                        <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px">
+                            <ng-container *ngFor="let item of campos_dinamicos" fxFlex="40">
+                                <div *ngIf="
                                     item.step == 3 &&
                                     item.type == 'file'
-                                " >
-                                <div class="arch" style="display: inline-block" >
-                                    <!-- {{item | json}} -->
-                                    <p class="ellipsis" matTooltip="{{
+                                ">
+                                    <div class="arch" style="display: inline-block">
+                                        <!-- {{item | json}} -->
+                                        <p class="ellipsis" matTooltip="{{
                                             item.description
                                         }}">
-                                        <b>{{ item.description }}</b>
-                                    </p>
-                                    <div class="doc" fxLayout="row" fxLayoutAlign="center center">
-                                        <a [href]="env+''+item.value" target="_blank">
-                                            <!--span>{{item.value}}</span-->
-                                            <span><img src="assets/images/icons/ico-file.svg" /> Ver documento</span>
-                                        </a>
+                                            <b>{{ item.description }}</b>
+                                        </p>
+                                        <div class="doc" fxLayout="row" fxLayoutAlign="center center">
+                                            <a [href]="env+''+item.value" target="_blank">
+                                                <!--span>{{item.value}}</span-->
+                                                <span><img src="assets/images/icons/ico-file.svg" /> Ver
+                                                    documento</span>
+                                            </a>
+                                        </div>
                                     </div>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Inicio informacion del establecimiento -->
+            <div id="informacion-establecimiento" class="mb-48" *ngIf="!loadingCampos">
+                <div class="informacion" fxLayout="row">
+                    <img class="ico" src="assets/images/icons/ico-establecimiento.svg" />
+                    <h3>Información del establecimiento</h3>
+                </div>
+                <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
+                    <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
+                </div>
+                <div class="m-28" *ngIf="!loadingCampos">
+                    <div fxLayout="row wrap" fxLayoutAlign="space-between">
+                        <ng-container *ngFor="let item of campos_dinamicos">
+                            <div [ngSwitch]="item.type" *ngIf="item.step == 4 && item.type != 'file'" fxFlex="33">
+                                <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
+                                    <p class="ellipsis" [matTooltip]="item.value">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100">{{ item.value }}</span>
+                                    </p>
+                                </div>
+                                <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
+                                    <p class="ellipsis">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100"> {{radioOption(item)}} </span>
+                                    </p>
+                                </div>
+                                <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
+                                    <p class="ellipsis">
+                                        <b>{{ item.description }}: </b>
+                                        <br>
+                                        <span class="font-weight-100"> {{radioOption(item)}} </span>
+                                    </p>
                                 </div>
                             </div>
                         </ng-container>
                     </div>
-                </div>
-            </div>
-        </div>
-        <!-- Inicio informacion del establecimiento -->
-        <div id="informacion-establecimiento" class="mb-48" *ngIf="!loadingCampos">
-            <div class="informacion" fxLayout="row">
-                <img class="ico" src="assets/images/icons/ico-establecimiento.svg" />
-                <h3>Información del establecimiento</h3>
-            </div>
-            <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
-                <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
-            </div>
-            <div class="m-28" *ngIf="!loadingCampos">
-                <div fxLayout="row wrap" fxLayoutAlign="space-between">
-                    <ng-container *ngFor="let item of campos_dinamicos">
-                        <div [ngSwitch]="item.type" *ngIf="item.step == 4 && item.type != 'file'" fxFlex="33">
-                            <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
-                                <p class="ellipsis" [matTooltip]="item.value">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">{{ item.value }}</span>
-                                </p>
-                            </div>
-                            <div class="arch" *ngSwitchCase="'radio'" style="display: inline-block">
-                                <p class="ellipsis">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">  {{radioOption(item)}}  </span>
-                                </p>
-                            </div>
-                            <div class="arch" *ngSwitchCase="'select'" style="display: inline-block">
-                                <p class="ellipsis">
-                                    <b>{{ item.description }}: </b>
-                                    <br>
-                                    <span class="font-weight-100">  {{radioOption(item)}}  </span>
-                                </p>
-                            </div>
-                        </div>
-                    </ng-container>
-                </div>
 
-                <!--div class="row parteRadio"   style="margin-top: 40px;">
+                    <!--div class="row parteRadio"   style="margin-top: 40px;">
                 <ng-container *ngFor="let item of campos_dinamicos;">
                     <div [ngSwitch]="item.type" *ngIf="item.step==1">
                         <div *ngSwitchCase="'radio'"  style="display: inline-block; padding-top: 10px;">
@@ -370,40 +376,44 @@
                     </div>
                 </ng-container>
             </div-->
-                <br />
-                <div class="row archivos mt-40 mb-40">
-                    <p>Archivos adjuntos</p>
-                </div>
-                <div >
-                    <div class="row file parte1"  fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px"  >
-                        <ng-container *ngFor="let item of campos_dinamicos"   fxFlex="40" >
-                            <div *ngIf="
+                    <br />
+                    <div class="row archivos mt-40 mb-40">
+                        <p>Archivos adjuntos</p>
+                    </div>
+                    <div>
+                        <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px">
+                            <ng-container *ngFor="let item of campos_dinamicos" fxFlex="40">
+                                <div *ngIf="
                                     item.step == 4 &&
                                     item.type == 'file'
-                                " >
-                                <div class="arch" style="display: inline-block" >
-                                    <!-- {{item | json}} -->
-                                    <p class="ellipsis" matTooltip="{{
+                                ">
+                                    <div class="arch" style="display: inline-block">
+                                        <!-- {{item | json}} -->
+                                        <p class="ellipsis" matTooltip="{{
                                             item.description
                                         }}">
-                                        <b>{{ item.description }}</b>
-                                    </p>
-                                    <div class="doc" fxLayout="row" fxLayoutAlign="center center">
-                                        <a [href]="env+''+item.value" target="_blank">
-                                            <!--span>{{item.value}}</span-->
-                                            <span><img src="assets/images/icons/ico-file.svg" /> Ver documento</span>
-                                        </a>
+                                            <b>{{ item.description }}</b>
+                                        </p>
+                                        <div class="doc" fxLayout="row" fxLayoutAlign="center center">
+                                            <a [href]="env+''+item.value" target="_blank">
+                                                <!--span>{{item.value}}</span-->
+                                                <span><img src="assets/images/icons/ico-file.svg" /> Ver
+                                                    documento</span>
+                                            </a>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </ng-container>
+                            </ng-container>
+                        </div>
                     </div>
                 </div>
             </div>
+
+            
+            
+
+
+
+
         </div>
-
-      
-    
-
     </div>
-</div>
