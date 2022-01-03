@@ -32,7 +32,7 @@
                    [WMSInfo]="WMSInfo"
                    (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
                    (limpiarMapa)="limpiarMapa($event)" >
-        ></app-capas>
+            ></app-capas>
     </div>
 </div>
 
@@ -146,10 +146,16 @@
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
         <aol-layer-tile>
-            <!-- <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'"
+            <!--<aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'"
                                 [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
             </aol-source-tilewms> -->
-            <aol-source-osm></aol-source-osm>
+            <aol-source-xyz [url]="'http://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png'"></aol-source-xyz>
+        </aol-layer-tile>
+
+        <aol-layer-tile>
+            <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'"
+                                [params]="{LAYERS: 'VUJ:mapa_base_2022', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
+            </aol-source-tilewms>
         </aol-layer-tile>
 
         <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index"
@@ -167,7 +173,7 @@
                                     CQL_FILTER: capa.cql_filter
                                 }" #SourceWMS>
             </aol-source-tilewms>
-            <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms' && capa.value === 'ppdu-jal'"
+            <aol-source-tilewms (change)="changeee($event)" *ngIf="capa.visible && capa.type === 'wms' && capa.value === 'ppdu-jal'"
                                 [url]="capa.url" [projection]="capa.projection"
                                 [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
                                 [params]="{
@@ -177,15 +183,15 @@
                                     CRS: capa.projection,
                                     VERSION: capa.version,
                                     TILED: true,
-                                    CQL_FILTER: 'municipio_id=' + this.municipioId
-                                }" #SourceWMS>
+                                    CQL_FILTER: 'municipio_id=' + this.municipio.id
+                                }" #PPDUWMS>
             </aol-source-tilewms>
 
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 16"
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 14"
                             [url]="capa.url"
                             [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"></aol-source-xyz>
 
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.value === 'vuelo2020'" [url]="capa.url"
+            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && this.mapZoom > 12 && capa.value === 'vuelo2020'" [url]="capa.url"
                             [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
                             [maxZoom]="21">
             </aol-source-xyz>
