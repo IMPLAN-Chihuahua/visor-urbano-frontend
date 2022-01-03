@@ -53,5 +53,4 @@ export class CapasComponent implements OnChanges {
     ngOnChanges(changes: SimpleChanges) {
         this.updateCapasMunicipio();
     }
-
 }
