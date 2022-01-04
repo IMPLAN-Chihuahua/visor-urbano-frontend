@@ -104,7 +104,14 @@
                     <mat-form-field appearance="outline" fxFlex>
                         <mat-label>Dias para solventar</mat-label>
                         <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
-                        <input name="dias_solventar" type="number" formControlName="dias_solventar" matInput required />
+                        <input name="dias_solventar" type="number" formControlName="dias_solventar" matInput  />
+                    </mat-form-field>
+                </div>
+                <div fxLayout="row" fxLayoutAlign="start start">
+                    <mat-form-field appearance="outline" fxFlex>
+                        <mat-label>Folio inicial(Las licencias emitidas a través de la plataforma empezarán a ser foliadas a partir del número señalado)</mat-label>
+                        <mat-icon matSuffix class="secondary-text">account_circle</mat-icon>
+                        <input name="folio_init" type="number"  formControlName="folio_init" matInput  />
                     </mat-form-field>
                 </div>
                 <div fxLayout="row" fxLayoutAlign="start start">
