@@ -237,7 +237,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
 
   async seguro($event, row) {
-    
+   
       if (row.status_pago == 1) return;
       $event.returnValue = false;
       await Swal.fire({
@@ -435,15 +435,21 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
   pagada(row) {
     this.isLoading = true;
-    this._historicoLicencia.licenciaPagada(row.id, 1).subscribe(
-      (r: any) => {
-        row.status_pago = 1;
-        this.isLoading = false;
-      },
-      (e) => {
-        this.isLoading = false;
-      }
-    );
+  
+    if(row.tipo_licencia =="Refrendo"){
+      this.pagadaHis(row);
+    }else{
+      this._historicoLicencia.licenciaPagada(row.id, 1).subscribe(
+        (r: any) => {
+          row.status_pago = 1;
+          this.isLoading = false;
+        },
+        (e) => {
+          this.isLoading = false;
+        }
+      );
+    }
+  
   }
   pagadaHis(row) {
     this.isLoading = true;
