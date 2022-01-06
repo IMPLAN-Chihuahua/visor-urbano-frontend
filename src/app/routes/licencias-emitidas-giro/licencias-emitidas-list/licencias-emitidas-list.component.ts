@@ -435,8 +435,8 @@ export class LicenciasEmitidasListComponent implements OnInit {
   }
   pagada(row) {
     this.isLoading = true;
-  
-    if(row.tipo_licencia =="Refrendo"){
+   
+    if(row.tipo_licencia =="Refrendo" &&  typeof  row.folio !='string'){
       this.pagadaHis(row);
     }else{
       this._historicoLicencia.licenciaPagada(row.id, 1).subscribe(
