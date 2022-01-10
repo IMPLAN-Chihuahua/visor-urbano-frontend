@@ -89,12 +89,29 @@ export class CamposTramiteServiceService {
     };
     return this.http.post<any>(environment.SERVER_ORIGIN + `licencias_giro/folio_tramite_text`, formData, httpOptions);  
   }
+  
+  getCamposDinamicosId(): Observable<any[]> { 
     
+    if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
+      var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
+      var id =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.id;
+   
+    }else{
+      var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+      var id = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.id;
+    } 
+  
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        }),
+      };
+      return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCampos/${folio}/${id}`,httpOptions);
+    }
   getCamposDinamicos(): Observable<any[]> { 
     
   if(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0] == undefined){
     var folio =this.activatedRoute.snapshot['_routerState']._root.children[0].value.params.folio;
- 
   }else{
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
   } 

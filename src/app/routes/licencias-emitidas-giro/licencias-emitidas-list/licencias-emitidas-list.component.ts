@@ -529,8 +529,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     })
   }
   editarLicencia(folio, municipio_id, data) {
-
-    this.router.navigate(['/tramite/nuevo-tramite/' + folio]);
+      this.router.navigate(['/tramite/nuevo-tramites/' + folio+'/'+data.ids]);      
   }
   editarLicenciaHist(folio, id, row) {
     this.router.navigate(['/refrendo/historico-refrendo/' + btoa(row.id) + '/' + btoa('edicion')]);
@@ -576,7 +575,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.getData();
   }
   getNextPageHis(e: PageEvent) {
-
     this.queryHis.page = e.pageIndex;
     this.queryHis.per_page = e.pageSize;
     this.getDataHistorico();
@@ -585,11 +583,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
     return btoa(f);
   }
   editarCapa(data) {
-
     this.dialogRef = this._matDialog.open(HistoricoDialogComponent, {
       data: {
         data,
-
       }
     });
     this.dialogRef.afterClosed().subscribe(e => {

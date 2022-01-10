@@ -66,9 +66,8 @@
                     <div class="mat-cell">{{t(user.numero_lic)}}</div>
                     <div class="mat-cell">{{user.folio}}</div>
                     <div class="mat-cell">{{user.actividad_comercial}}</div>
-                    <div class="mat-cell">{{solicitante(user.dueno,user.apellido_p,user.apellido_m)}}</div>
+                    <div class="mat-cell">{{solicitante(user.dueno,user.apellido_p,user.apellido_m)}} ---</div>
                     <div class="mat-cell"  style="margin-left:40px;">{{user.calle}} no.  {{user.num_ext}} {{user.colonia}}</div>
-                 
                     <div class="mat-cell">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{user.status_licencia}}</div>
                     <div class="mat-cell">{{date(user.fecha_emision,1)}}</div>
@@ -87,7 +86,7 @@
                     </div>
                     <div class="mat-cell" style="margin-left: 100px;">
                         <a mat-icon-button color="accent" target="_blank"
-                            href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(user.tipo_licencia=='Refrendo'?2:1)}}"
+                            href="{{server}}licenciaGiros/{{btoaf(row.folio)}}/{{btoaf(user.anio_licencia)}}/{{btoaf(user.tipo_licencia=='Refrendo'?2:1)}}/{{btoaf(row.ids)}}"
                             matTooltip="Ver licencia">
                             <mat-icon>picture_as_pdf</mat-icon>
                         </a>
@@ -147,7 +146,7 @@
 <ng-template #statusTpl let-row let-index="index" let-col="colDef">
    
     <a mat-icon-button color="accent" target="_blank"
-        href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(row.tipo_licencia=='Refrendo'?2:1)}}"
+        href="{{server}}licenciaGiros/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(row.tipo_licencia=='Refrendo'?2:1)}}/{{btoaf(row.ids)}}"
         matTooltip="Ver licencia">
         <mat-icon>picture_as_pdf</mat-icon>
     </a>
@@ -284,7 +283,6 @@
         <div *ngFor="let user of listHistorico2; index as i; first as isFirst">
             <div class="mat-table" *ngIf="user.folio_licencia == row.folio_licencia">
                 <div class="mat-row ">
-
                     <div class="mat-cell ">{{user.folio_licencia}}</div>
                     <div class="mat-cell">{{user.giro}}</div>
                     <div class="mat-cell" style="margin-left:40px;"> {{user.razon_social ? user.razon_social : solicitante(user.nombre_titular,user.apellido_p,user.apellido_m)}}</div>
@@ -292,7 +290,6 @@
                     <div class="mat-cell"  style="margin-left:40px;">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{user.fecha_emision}}</div>
                     <div class="mat-cell">{{user.status_licencia}}</div>
-
                     <div class="mat-cell" style="width: 250px;">
                         <section class="example-section">
                             <mat-slide-toggle color="primary" [checked]="user.status_pago==1"

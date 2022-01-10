@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Routes, RouterModule } from '@angular/router';
 import { TramiteComponent } from './tramite.component';
+import { TramiteEditComponent } from './tramite-edit/tramite-edit.component';
 import { FuseSharedModule } from '@fuse/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { MtxGridModule, MtxLoaderModule } from '@ng-matero/extensions';
@@ -22,9 +23,9 @@ import { ResumenGuard } from './resumen/resumen.guard';
 import { IniciarTramiteGuard } from './iniciar-tramite/iniciar-tramite.guard';
 import { SharedModule } from '../../../shared/shared.module';
 
-
 const routes: Routes = [
   { path: 'nuevo-tramite/:folio', component: TramiteComponent ,canActivate:[IniciarTramiteGuard]},
+  { path: 'nuevo-tramites/:folio/:id', component: TramiteEditComponent ,canActivate:[IniciarTramiteGuard]},
   { path: 'editar-licencia/:folio', component: TramiteComponent ,canActivate:[IniciarTramiteGuard]},
   { path: 'iniciar-tramite', component: IniciarTramiteComponent },
   { path: 'iniciar-tramite/:folio', component: IniciarTramiteComponent },
@@ -35,7 +36,7 @@ const routes: Routes = [
 
 @NgModule({
 
-  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent, ],
+  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent, TramiteEditComponent, ],
   imports: [
     CommonModule,
     TranslateModule,
