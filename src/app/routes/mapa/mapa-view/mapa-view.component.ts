@@ -27,7 +27,7 @@ import {RequisitosService} from "../../../services/administrador/requisitos/requ
 import {values} from "lodash";
 import Swal from "sweetalert2";
 
-import * as JSZip from 'JSZip'
+import * as JSZip from 'jszip'
 
 
 @Component({
@@ -113,7 +113,8 @@ export class MapaViewComponent implements OnInit {
     municipioId = 0;
     municipio = {
         id: 0,
-        nombre: ''
+        nombre: '',
+        tiene_zonificacion: false
     };
     denueFilter = '';
     buscar_domicilio = "";
@@ -176,6 +177,7 @@ export class MapaViewComponent implements OnInit {
             this.createHelpTooltip();
 
             this.aolmap.instance.on('moveend', (e) => {
+                console.log("moveend", e)
                 this.mapZoom = e.map.getView().getZoom()
                 const center = e.map.getView().getCenter()
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
@@ -190,7 +192,6 @@ export class MapaViewComponent implements OnInit {
                     if (this.predioCoords.length > 0) {
                         this.limpiarMapa(null)
                     }
-                    //this.limpiarMapa(null)
                 }
                 if (this.mapZoom < 14) {
                     this.herramientaActiva = 'capas'
@@ -206,7 +207,7 @@ export class MapaViewComponent implements OnInit {
                                 let idActualIngresado = mun.properties.id.toString().replace(/-/g, " ")
                                 let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
                                 this.municipio = i[0];
-                                this.municipio = {id: mun.properties.id, nombre: mun.properties.nombre}
+                                this.municipio = mun.properties
                                 this.municipioId = mun.properties.id
                                 this.municipioSelected(false)
                             }
@@ -396,7 +397,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     setNuevoPoligonoID(id): void {
-        console.log("setNuevoPoligonoID", id)
         this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', id)
         this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', id)
     }
@@ -555,24 +555,18 @@ export class MapaViewComponent implements OnInit {
     }
 
     guardarPoligonoArchivo(poligono): Observable<any> {
-        console.log("poligono", poligono)
         const data = {
             giro: null,
             folio: 'ficha',
             geom: {"type": "Polygon", "coordinates": poligono},
             area: turf.area(turf.polygon(poligono))
         }
-        console.log("data", data)
         return this.apivujService.guardarRegistroTramite(data)
     }
 
     seleccionarPoligonoArchivo(poligono) {
 
-        console.log("seleccionarPoligonoArchivo")
-
         this.guardarPoligonoArchivo(poligono).subscribe(response => {
-            console.log("ID", response.id)
-
             this.actividaddSeleccionada = '';
             this.datosDinamicosActual = {};
             this.barraIOpen = false;
@@ -589,8 +583,6 @@ export class MapaViewComponent implements OnInit {
 
 
             const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
-            console.log("centroide32613", centroide32613)
-            console.log("datosPredio", this.datosPredio)
 
             const wktstr = 'POLYGON (' +
                 poligono.map((ring) => {
@@ -618,13 +610,10 @@ export class MapaViewComponent implements OnInit {
 
             const bbox = turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'}))
 
-            console.log("bbox", bbox)
 
             this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
 
-            console.log("url_minimapa", this.datosPredio.url_minimapa)
-            console.log("url_uso", this.datosPredio.url_uso)
             this.cargandoMunicipio = true;
             this.datosPredio.vectorial = poligono;
             this.barraIOpen = true
@@ -656,7 +645,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     setMapaInteraccion(event) {
-        console.log("setMapaInteraccion", event)
         this.aolmap.instance.removeInteraction(this.drawMedicion)
         if (event === 'limpiar_mapa') {
             this.limpiarMapa(event)
@@ -680,7 +668,6 @@ export class MapaViewComponent implements OnInit {
 
             if (this.aolInteraction === 'subir_archivo') {
                 this.helpMsg = 'subir archivo'
-                console.log("Subir Archivo")
                 this.helpTooltipElement.classList.add('hidden');
 
                 Swal.fire({
@@ -965,7 +952,7 @@ export class MapaViewComponent implements OnInit {
         this.busquedaDomicilioCoords = [];
         this.router.navigate([`/mapa/`]);
         this.municipioId = 0;
-        this.municipio = {id: 0, nombre: ''};
+        this.municipio = {id: 0, nombre: '', tiene_zonificacion: false};
         this.buscar_domicilio = "";
         this.municipioCoords = [];
         this.capasMunicipio = undefined;
@@ -973,14 +960,20 @@ export class MapaViewComponent implements OnInit {
         this.limpiarMapa(null)
     }
 
+    changeee(evt) {
+        console.log("changeee", evt)
+    }
+
     municipioSelected(pan): void {
-        this.limpiarMapa()
-
-
-        this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
-           
-            this.girosDisponibles = r;
-        });
+        this.municipioId = this.municipio.id
+        if (!pan) {
+            this.limpiarMapa(null)
+        }
+        if (this.municipioId > 0) {
+            this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
+                this.girosDisponibles = r;
+            });
+        }
 
         this.filteredGiros = this.girosCtrl.valueChanges.pipe(startWith(null), map(value => this._filterGiro(value)));
         this.direccionInput = false;
@@ -989,7 +982,6 @@ export class MapaViewComponent implements OnInit {
         this.pasoT = 1;
         this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
         this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
-           
             this.cargandoMunicipio = true;
             this.actividadesEconomicas = response;
             this.filteredActividades = response;
@@ -1000,7 +992,6 @@ export class MapaViewComponent implements OnInit {
             response => {
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
-                    console.log(val);
                     this.municipioCoords.push(proj4('EPSG:32613', 'EPSG:4326', val));
                 });
                 if (pan) {
@@ -1520,7 +1511,6 @@ export class MapaViewComponent implements OnInit {
                 duration: 500,
                 padding: [0, 0, 0, 300]
             });
-            console.log("Aqui")
             this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.dibujoPredio.instance.clear()
@@ -1550,4 +1540,5 @@ export class MapaViewComponent implements OnInit {
         return cadena;
     }
 }
+
 
