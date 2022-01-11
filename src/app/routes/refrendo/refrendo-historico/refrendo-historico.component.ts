@@ -83,6 +83,9 @@ export class RefrendoHistoricoComponent implements OnInit {
   dialogRef;
   d: any;
   id2;
+  superficie;
+  hora_c;
+  hora_a;
   @ViewChild('img') imagen;
   @ViewChild('attachments') attachment: any;
 
@@ -304,6 +307,7 @@ export class RefrendoHistoricoComponent implements OnInit {
           tipo_inmueble: this.datos_form.tipo_inmueble,
           hora_a: this.datos_form.hora_a,
           hora_c: this.datos_form.hora_c,
+          superficie:this.datos_form.superficie_giro
         });
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
         proj4('EPSG:32613');
@@ -640,6 +644,7 @@ export class RefrendoHistoricoComponent implements OnInit {
   }
   emitirDialog(row) {
 
+ 
     this.dialogRef = this._matDialog.open(EmitirRefrendoHistoricoComponent, {
       panelClass: 'emitir-form-dialog',
       width: '50%',
@@ -647,7 +652,11 @@ export class RefrendoHistoricoComponent implements OnInit {
       data: {
         action: 'new',
         data: this.id,
-        num_licencia: this.id
+        num_licencia: this.id,
+        superficie: this.superficie,
+        hora_c: this.hora_c,
+        hora_a: this.hora_a,
+        
       }
     });
     this.dialogRef.afterClosed()

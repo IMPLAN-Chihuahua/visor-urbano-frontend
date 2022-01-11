@@ -498,27 +498,38 @@
                                         <input tabindex="33" matInput formControlName="numero_empleado">
                                     </mat-form-field>
                                     
-                                        <mat-form-field appearance="outline">
-                                            <mat-label>Hora de apertura</mat-label>
-                                            <input matInput formControlName="hora_a" type="time" placeholder="Hora de apertura" autocomplete="off" min="1" value=""  />
-                                        </mat-form-field>
+                                    <mat-form-field appearance="outline">
+                                        <mat-label>Superficie a autorizar</mat-label>
+                                        <input matInput formControlName="superficie"  [(ngModel)]="superficie" placeholder="Superficie" type="number" value=""  />
+                                        <span matSuffix>mts<sup>2</sup></span>
+                                    </mat-form-field>
 
-                                     
                                 </div>
-                                
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <mat-form-field appearance="outline">
-                                        <mat-label>Hora de cierre</mat-label>
-                                        <input matInput formControlName="hora_c" type="time" placeholder="Hora de cierre" value="" />
+                                        <mat-label>Hora de apertura</mat-label>
+                                        <input matInput formControlName="hora_a"   [(ngModel)]="hora_a" type="time" placeholder="Hora de apertura" autocomplete="off" min="1" value=""  />
                                     </mat-form-field>
-                                  
+                                
                                     <button mat-raised-button [disabled]="!step3_completed" type="submit"
                                     color="primary">Guardar y
                                     continuar
                                 </button>
-                                
                                 </div>
                                
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                    
+                                    <mat-form-field appearance="outline" style="margin-top:-20px">
+                                        <mat-label>Hora de cierre</mat-label>
+                                        <input matInput formControlName="hora_c"   [(ngModel)]="hora_c" type="time" placeholder="Hora de cierre" value="" />
+                                    </mat-form-field>
+                                  
+                                    
+                                
+                                </div>
+                                <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
+                                 
+                                </div>
                                 
                                 
 
