@@ -16,6 +16,9 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
   public generarForm: FormGroup;
   public emitirForm: FormGroup;
   public action: string;
+  hora_a;
+  hora_c;
+  superficie;
   public row;
   public lic_v;
   public type: number = 1;
@@ -41,6 +44,9 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
     private router: Router
   ) {
     this.action = _data.action;
+    this.hora_c = _data.hora_c;
+    this.hora_a = _data.hora_a;
+    this.superficie = _data.superficie;
     this.row = _data.data;
     this.lic_v = _data.num_licencia;
     console.log(this.lic_v);
@@ -54,9 +60,9 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
     if (this._data.action == 'new') {
     }
     this.generarForm = this.fb.group({
-      superficie: [''],
-      hora_a: [''],
-      hora_c: [''],
+      superficie: [this.superficie],
+      hora_a: [this.hora_a],
+      hora_c: [this.hora_c],
       folio: [this.lic_v ],
       anio: [''],
     });
