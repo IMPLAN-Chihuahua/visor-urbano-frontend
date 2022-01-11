@@ -138,6 +138,8 @@ export class RefrendoHistoricoComponent implements OnInit {
     this.filterForm_step4 = this.fb4.group({
       tipo_inmueble: [null, Validators.required],
       nombre_negocio: [null],
+      hora_a: [null],
+      hora_c: [null],
       inversion: [null],
       numero_empleado: [null],
       numero_cajones: [null],
@@ -300,6 +302,8 @@ export class RefrendoHistoricoComponent implements OnInit {
           nombre_negocio: this.datos_form.nombre_negocio,
           numero_cajones: this.datos_form.numero_cajones,
           tipo_inmueble: this.datos_form.tipo_inmueble,
+          hora_a: this.datos_form.hora_a,
+          hora_c: this.datos_form.hora_c,
         });
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
         proj4('EPSG:32613');
