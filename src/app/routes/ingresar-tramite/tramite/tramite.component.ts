@@ -10,6 +10,7 @@ import { ResumenService } from 'app/services/tramite/resumen.service';
 import { environment } from '@env/environment';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 import { TokenService } from '@core/authentication/token.service';
+import { noRequeridos } from './norequeridos';
 @Component({
   selector: 'app-tramite',
   templateUrl: './tramite.component.html',
@@ -71,6 +72,8 @@ export class TramiteComponent implements OnInit {
     private activatedRoute: ActivatedRoute,
     private splash: FuseSplashScreenService,
     private _token: TokenService) {
+
+      this.role = _token.get().role;
     this.filterForm_step2 = this.fb.group({
       test: [null]
     });
@@ -105,12 +108,12 @@ export class TramiteComponent implements OnInit {
             // this.step4_completed = false;
           }
         });
-        this.folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+        this.folio = this.activatedRoute.snapshot.params.folio;
         this.filterForm = this.generateFilterForm(1);
         this.filterForm_step2 = this.generateFilterForm(2);
         this.filterForm_step4 = this.generateFilterForm(4);
         this.filterForm_step3 = this.generateFilterForm(3);
-        this.role = _token.get().role;
+        
         console.log(this.role);
         this.getInfoConsultaRequisitos();
       },
@@ -157,14 +160,14 @@ export class TramiteComponent implements OnInit {
     }
   }
   verResumen() {
-    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-    this.route2.navigate([`tramite/resumen/${folio}`])
+    // var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    this.route2.navigate([`tramite/resumen/${this.folio}`])
   }
   uploadFile(file, argument) {
-    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    // var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     const formData = new FormData();
     formData.append("file", file);
-    formData.append("folio", folio);
+    formData.append("folio", this.folio);
 
     this._campoDinamico.upload(formData, argument).pipe(
       map(event => {
@@ -238,8 +241,8 @@ export class TramiteComponent implements OnInit {
     Object.keys(object).forEach(key =>
       formData.append(key, object[key])
     );
-    var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
-    formData.append("folio", folio);
+    // var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
+    formData.append("folio", this.folio);
     formData.append("step_actual", this.step_actual);
 
     return formData;
@@ -338,9 +341,6 @@ export class TramiteComponent implements OnInit {
       this.getErrosForm(this.filterForm_step4.controls, this.camposLabel4);
       valido = this.validador(this.filterForm_step4);
       this.step_actual = 4;
-      if (this._token.get().role == 4) {
-        valido = true;
-      }
     }
     this.submitted = true;
     if (valido) {
@@ -436,27 +436,32 @@ export class TramiteComponent implements OnInit {
           if (field.value == null) {
             if (field.name != 'anexo_1' || field.name != 'anexo_2' || field.name != 'anexo_3' || field.name != 'anexo_4') {
              
-              if (this._token.get().role > 1) {
-              
-                if(field.requerido_funcionario == 1){
-                  baseForm.addControl(field.name, new FormControl('', [Validators.required]));
-                }else{
-                  baseForm.addControl(field.name, new FormControl(''));
-                }
-               
+              if (this.role > 1) {
+                  baseForm.addControl(field.name, new FormControl(''));   
               } else {
                 baseForm.addControl(field.name, new FormControl('', [Validators.required]));
               }
             } else {
+              
               baseForm.addControl(field.name, new FormControl('', null));
             }
           } else {
-            baseForm.addControl(field.name, new FormControl('', null));
+            if (this.role > 1) {
+                baseForm.addControl(field.name, new FormControl(''));
+            } else{
+              baseForm.addControl(field.name, new FormControl('', null));
+            }
+            
           }
         } else {
-         
-          var required = null;
-          if (this.role == 4) {
+         console.log(field.name,field.type,noRequeridos.indexOf(field.name));
+          let required = null;
+          // console.log(noRequeridos.indexOf(field.name));
+          // console.log(this.role,'role');
+          // console.log(field.name);
+          if (this.role > 1 && !noRequeridos.indexOf(field.name)) {
+
+            console.log(123);
             required = null;
           } else {
             required = Validators.required;
@@ -489,23 +494,34 @@ export class TramiteComponent implements OnInit {
               }
             } else {
               if (this._token.get().role > 1) {
-                if(field.requerido_funcionario == 1){
-                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
+                if(noRequeridos.indexOf(field.name)>0){
+                  console.log(field.name, 'Existe en array',noRequeridos.indexOf(field.name));
+                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
                 }else{
-                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
+                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.required,Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
                 }   
               } else {
-                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
               }
             }
           }else{
-            console.log(field.type,field.name);
-            baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')));
+            if (this._token.get().role > 1) {
+              if(noRequeridos.indexOf(field.name)>0){
+                console.log(field.name, 'Existe en array',noRequeridos.indexOf(field.name));
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
+              }else{
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.required,Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
+              }   
+            }else{  
+              baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
+            }
           }
         }
       }
     });
     this.loading = false;
+
+    console.log(baseForm);
     return baseForm;
   }
 
