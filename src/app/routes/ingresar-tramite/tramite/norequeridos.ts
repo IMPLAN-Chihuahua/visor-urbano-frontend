@@ -33,5 +33,4 @@ export const noRequeridos = [
 'numero_cajones',
 'cp_predio',
 'numero_interior_predio',
-'colonia_predio',
 ];
