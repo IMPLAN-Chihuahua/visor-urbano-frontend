@@ -337,19 +337,7 @@ export class RefrendoHistoricoComponent implements OnInit {
               } else if ((!data.coordonadas_x || !data.coordonadas_y) &&
                 (this.datos_form.calle_predio && this.datos_form.colonia_predio &&
                   this.datos_form.num_ext_predio)) {
-                const domicilio = `${this.datos_form.calle_predio} ${this.datos_form.num_ext_predio}, ${this.datos_form.colonia_predio}`
-                this._mapaService.getGoogleMapsGeo(
-                  `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
-                ).subscribe(gres => {
-                  if (gres.results && gres.results.length > 0) {
-                    const loc = gres.results[0].geometry.location
-                    this.aolview.instance.setCenter([loc.lng, loc.lat])
-                    this.datos_form.coordonadas_x = loc.lng
-                    this.datos_form.coordonadas_y = loc.lat
-                    this.coordenadas_x = loc.lng;
-                    this.coordenadas_y = loc.lat;
-                  }
-                })
+                this.buscarDir();
                 console.log("aqui", this.datos_form)
               } else {
 
@@ -379,6 +367,24 @@ export class RefrendoHistoricoComponent implements OnInit {
         console.error(e);
       }
     );
+  }
+
+  buscarDir(){
+    let val = this.filterForm_step3.value;
+
+    const domicilio = `${val.calle_predio} ${val.num_ext_predio}, ${val.colonia_predio}`
+                this._mapaService.getGoogleMapsGeo(
+                  `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+                ).subscribe(gres => {
+                  if (gres.results && gres.results.length > 0) {
+                    const loc = gres.results[0].geometry.location
+                    this.aolview.instance.setCenter([loc.lng, loc.lat])
+                    this.datos_form.coordonadas_x = loc.lng
+                    this.datos_form.coordonadas_y = loc.lat
+                    this.coordenadas_x = loc.lng;
+                    this.coordenadas_y = loc.lat;
+                  }
+                })
   }
 
   onClick(event) {
