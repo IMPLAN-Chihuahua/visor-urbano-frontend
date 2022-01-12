@@ -47,9 +47,9 @@ export class EmitirLicenciaComponent implements OnInit {
     if (this._data.action == 'new') {
     }
     this.generarForm = this.fb.group({
-      superficie: ['', Validators.required],
-      hora_a: ['', Validators.required],
-      hora_c: ['', Validators.required],
+      superficie: ['', ],
+      hora_a: ['', ],
+      hora_c: ['', ],
     });
   }
   subirLicencia(event) {
