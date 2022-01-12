@@ -2,7 +2,7 @@
 export const noRequeridos = [
 'rfc_propietario',
 'domicilio_propietario',
-'no_exterior_propietario',
+'no_interior_propietario',
 'colonia_propietario',
 'cp_propietario',
 'domicilio_arrendatario',
@@ -30,4 +30,7 @@ export const noRequeridos = [
 'cp_dueno_moral',
 'nombre_negocio',
 'numero_cajones',
+'cp_predio',
+'numero_interior_predio',
+'colonia_predio',
 ];
