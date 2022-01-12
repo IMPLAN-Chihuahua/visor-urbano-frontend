@@ -477,9 +477,15 @@ export class TramiteComponent implements OnInit {
               maximo_char = 18;
               minimo_char = 18;
             }
+            
+            
             if (field.name.indexOf('rfc') > -1) {
               maximo_char = 13;
               minimo_char = 12;
+            }
+            if (field.name.indexOf('rfc') > -1 && this.role > 1) {
+              maximo_char = 18;
+              minimo_char = 0;
             }
             if (field.name.indexOf('correo') > -1) {
               if (this._token.get().role > 1) {
