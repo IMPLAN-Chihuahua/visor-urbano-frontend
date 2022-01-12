@@ -114,13 +114,13 @@ export class RevisionComponent implements OnInit {
     data.archivo_url = this.urlArchivo;
     // (dataRevision.status_actual==3 || dataRevision.status_actual==null && role !=4) || (role==4 && dataRevision.status_actual==1)
     if(this.role == 4){
-      if(this.queryP!=''  && this.aprobado_director==0 && data.status_resolucion!='' && data.resolucion != '' && data.archivo_url !=''){
+      if(this.queryP!=''  && this.aprobado_director==0 && data.status_resolucion!='' && data.resolucion != ''){
         return true;
       }else{
         return false;
       }
     }else{
-      if(data.status_resolucion != '' && data.archivo_url !='' && data.resolucion != '' && (this.dataRevision.status_actual==3 || this.dataRevision.status_actual==null)){
+      if(data.status_resolucion != '' && data.resolucion != '' && (this.dataRevision.status_actual==3 || this.dataRevision.status_actual==null)){
         return true
       }else{
         return false;
