@@ -2,6 +2,7 @@
 export const noRequeridos = [
 'rfc_propietario',
 'domicilio_propietario',
+'no_exterior_propietario',
 'no_interior_propietario',
 'colonia_propietario',
 'cp_propietario',
