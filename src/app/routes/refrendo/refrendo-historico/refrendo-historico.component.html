@@ -37,7 +37,6 @@
                     <form [formGroup]="filterForm" class="filter-form w-100-p" (ngSubmit)="Submit(1,$event)">
                         <div fxLayout="row wrap" fxLayoutAlign="start center" fxLayoutGap="10px">
                             <ng-container>
-
                                 <div fxFlex="30" fxFlex.sm="45" fxFlex.xs="100">
                                     <div class="vu">
                                         <mat-form-field appearance="outline">
@@ -152,6 +151,7 @@
                 </mat-panel-title>
                 <mat-panel-description>
                 </mat-panel-description>
+               
                 <span class="material-icons estilos" *ngIf="!step2_completed"
                     matTooltip="Formulario incompleto">info</span>
                 <span class="material-icons estilos2" *ngIf="step2_completed"
@@ -258,6 +258,8 @@
                         </div>
                         <button mat-raised-button [disabled]="!step1_completed" type="submit" color="primary">Guardar y
                             continuar
+                        </button>
+                        <button  type="button" (click)="copyData()" mat-raised-button style="color:white; background-color: gray; margin-left:2%" >Llenar con información del solicitante 
                         </button>
                     </form>
                 </div>
