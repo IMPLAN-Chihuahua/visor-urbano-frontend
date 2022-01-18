@@ -648,6 +648,29 @@ export class RefrendoHistoricoComponent implements OnInit {
       });
     })
   }
+
+  copyData(){
+
+
+   
+    this.filterForm_step2.patchValue(
+      {
+       nombre_propietario: this.filterForm.controls['nombre'].value ,
+       apellido_m_propietario: this.filterForm.controls['apellido_m'].value,
+       apellido_p_propietario: this.filterForm.controls['apellido_p'].value,
+       domicilio_propietario: this.filterForm.controls['domicilio'].value,
+       num_ext_propietario: this.filterForm.controls['num_ext'].value,
+       num_int_propietario: this.filterForm.controls['num_int'].value,
+       rfc_propietario: this.filterForm.controls['rfc'].value,
+       curp_propietario: this.filterForm.controls['curp'].value,
+       colonia_propietario: this.filterForm.controls['colonia'].value,
+       cp_propietario: this.filterForm.controls['cp'].value,
+       correo_propietario: this.filterForm.controls['correo'].value,
+       telefono_propietario: this.filterForm.controls['telefono'].value }
+      );
+   
+  }
+
   emitirDialog(row) {
 
  
