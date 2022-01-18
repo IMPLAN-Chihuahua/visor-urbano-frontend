@@ -3,7 +3,7 @@ import { RouterModule } from "@angular/router";
 
 import { CommonModule } from "@angular/common";
 import { LandingComponent } from "./landing/landing.component";
-import { HeaderComponent } from "./navigation/header/header.component";
+import { HeaderComponent, BottomSheetIdiomaComponent } from "./navigation/header/header.component";
 import { VuComponent } from "./navigation/vu/vu.component";
 
 import { MatToolbarModule } from "@angular/material/toolbar";
@@ -30,6 +30,7 @@ import { ManagerComponent } from "./navigation/manager/manager.component";
 import { FootComponent } from './shared/foot/foot.component';
 import { NoticiaPopComponent } from './shared/noticia-pop/noticia-pop.component';
 import { TutorialesComponent } from './navigation/tutoriales/tutoriales.component';
+import { TranslateModule } from "@ngx-translate/core";
 
 const routes = [
     {
@@ -80,6 +81,7 @@ const routes = [
         FootComponent,
         NoticiaPopComponent,
         TutorialesComponent,
+        BottomSheetIdiomaComponent
     ],
     imports: [
         RouterModule.forChild(routes),
@@ -96,6 +98,7 @@ const routes = [
         EditorModule,
         FormsModule,
         ReactiveFormsModule,
+        TranslateModule.forRoot(),
     ],
     exports: [
         LandingComponent,

@@ -3,14 +3,25 @@ import { MatDialog } from "@angular/material/dialog";
 import { fuseAnimations } from "@fuse/animations";
 import { ContentService } from "./content.service";
 
+
+import { FuseTranslationLoaderService } from '@fuse/services/translation-loader.service';
+
+import {locale as  english} from '../../i18n/en'
+import {locale as esp } from '../../i18n/esp'
+import {locale as pg } from '../../i18n/pg'
+
 @Component({
     selector: "app-content",
     templateUrl: "./content.component.html",
     styleUrls: ["./content.component.scss"],
     animations: fuseAnimations,
 })
+
 export class ContentComponent {
-    constructor(public dialog: MatDialog, public _content: ContentService) {}
+    constructor(public dialog: MatDialog, public _content: ContentService,
+        private _fuseTranslationLoaderService: FuseTranslationLoaderService) {
+            this._fuseTranslationLoaderService.loadTranslations(esp, english,pg);
+        }
     noti: { data };
     isLoading = true;
     ngOnInit(): void {

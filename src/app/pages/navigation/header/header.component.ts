@@ -3,6 +3,9 @@ import { FuseConfigService } from '@fuse/services/config.service';
 import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { MediaChange, MediaObserver } from '@angular/flex-layout';
+import { TranslateService } from '@ngx-translate/core';
+import { MatBottomSheet, MatBottomSheetRef } from '@angular/material/bottom-sheet';
+import { LocalStorageService } from '@shared/services/storage.service';
 
 
 @Component({
@@ -20,8 +23,9 @@ export class HeaderComponent implements OnInit {
     private _fuseConfigService: FuseConfigService ,
     public dialog: MatDialog,
     public mediaObserver: MediaObserver,
-
-    
+    private _translateService: TranslateService,
+    private _bottomSheet: MatBottomSheet,
+    private store: LocalStorageService
 ) {
     // Configure the layout
     this._fuseConfigService.config = {
@@ -41,9 +45,19 @@ export class HeaderComponent implements OnInit {
         }
     };
 }
+sheetIdioma(){
+  this._bottomSheet.open(BottomSheetIdiomaComponent);
+}
 
+idioma(lang){
+  this.store.set('lang',lang)
+  this._translateService.use(lang);
+}
 
   ngOnInit(): void {
+
+    const lang = this.store.get('lang')
+    this._translateService.use(lang);
     this.mediaSub = this.mediaObserver.media$.subscribe((res: MediaChange) => {
         this.deviceXs = res.mqAlias === "xs" ? true : false;
       })
@@ -58,4 +72,23 @@ export class HeaderComponent implements OnInit {
       }
   }
 
+}
+
+
+@Component({
+  selector: 'bottom-sheet-idioma',
+  templateUrl: './bottom-sheet-idioma.component.html',
+  styleUrls: ['./header.component.scss',"../../landing/landing.component.scss",],
+  encapsulation: ViewEncapsulation.None,
+
+})
+export class BottomSheetIdiomaComponent{
+  constructor(private store: LocalStorageService,private _translateService: TranslateService,private _bottomSheetRef: MatBottomSheetRef<BottomSheetIdiomaComponent>) {}
+
+  idioma(lang){
+    this.store.set('lang',lang)
+    this._translateService.use(lang);
+    this._bottomSheetRef.dismiss();
+    event.preventDefault();
+  }
 }

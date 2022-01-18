@@ -119,16 +119,27 @@ export class AppComponent implements OnInit, OnDestroy
         // this._fuseNavigationService.setCurrentNavigation('main');
 
         // Add languages
-        this._translateService.addLangs(['en', 'tr','esp']);
+        this._translateService.addLangs(['en', 'pg','esp']);
 
         // Set the default language
         this._translateService.setDefaultLang('esp');
 
         // Set the navigation translations
-        this._fuseTranslationLoaderService.loadTranslations(navigationEs,navigationEnglish, navigationTurkish);
+        // this._fuseTranslationLoaderService.loadTranslations(navigationEs,navigationEnglish, navigationTurkish);
 
         // Use a language
-        this._translateService.use('esp');
+        let nLeg = window.navigator.language;
+        if(nLeg.includes('es')){
+            this._translateService.use('esp');
+        }else if(nLeg.includes('en')){
+            this._translateService.use('en');
+        }else if(nLeg.includes('pt')){
+            this._translateService.use('pg');
+        }else{
+            this._translateService.use('esp');
+        }
+        
+
 
         /**
          * ----------------------------------------------------------------------------------------------------

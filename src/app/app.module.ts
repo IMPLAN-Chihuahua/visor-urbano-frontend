@@ -30,6 +30,7 @@ import { AngularOpenlayersModule } from "ngx-openlayers";
 import { MapaModule } from "./routes/mapa/mapa.module";
 import { AuthModule } from "./routes/auth/auth.module";
 import { NotificacionesModule } from "./routes/notificaciones/notificaciones.module";
+import { CommonModule } from "@angular/common";
 
 const routerOptions: ExtraOptions = {
     anchorScrolling: "enabled",
@@ -145,8 +146,8 @@ const appRoutes: Routes = [
         MaterialExtensionsModule,
         // ScrollToModule.forRoot(),
         NotificacionesModule,
-
         // PdfViewerModule
+        CommonModule
     ],
     bootstrap: [AppComponent],
     providers: [

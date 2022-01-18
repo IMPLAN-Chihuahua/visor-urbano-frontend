@@ -39,7 +39,7 @@ export class FuseTranslationLoaderService
         locales.forEach((locale) => {
             // use setTranslation() with the third argument set to true
             // to append translations instead of replacing them
-        //    console.log(locale);
+            // console.log(locale);
             this._translateService.setTranslation(locale.lang, locale.data, true);
         });
     }

@@ -7,6 +7,11 @@ import { fuseAnimations } from '@fuse/animations';
 import { DialogAvisosPrivacidadComponent } from 'app/pages/dialogs/dialog-avisos-privacidad/dialog-avisos-privacidad.component';
 import { DialogScianComponent } from 'app/pages/dialogs/dialog-scian/dialog-scian.component';
 
+import { FuseTranslationLoaderService } from '@fuse/services/translation-loader.service';
+
+import {locale as  english} from '../../i18n/en'
+import {locale as esp } from '../../i18n/esp'
+import {locale as pg } from '../../i18n/pg'
 
 @Component({
   selector: 'app-vu',
@@ -26,7 +31,9 @@ export class VuComponent implements OnInit, OnDestroy {
     private _fuseConfigService: FuseConfigService ,
     public mediaObserver: MediaObserver,
     public dialog: MatDialog,
-  ) { 
+    private _fuseTranslationLoaderService: FuseTranslationLoaderService) {
+    this._fuseTranslationLoaderService.loadTranslations(esp, english,pg);
+  
     this._fuseConfigService.config = {
       layout: {
           navbar: {
