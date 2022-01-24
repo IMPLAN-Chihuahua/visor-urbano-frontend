@@ -43,6 +43,14 @@ export class RevisionService {
       })
     });  
   }
+  deleteHistoricoFiles(id){
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return  this.http.delete<any[]>(environment.SERVER_ORIGIN +`eliminarFile/${id}`,httpOptions);
+  }
   uploadDataRevisionDir(folio,data){
     return this.http.post<any>(environment.SERVER_ORIGIN + `revision/updateDir/${btoa(folio)}`, data ,{
       headers: new HttpHeaders({
