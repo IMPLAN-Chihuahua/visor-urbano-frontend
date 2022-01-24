@@ -593,9 +593,14 @@
                                 <div>
                                     <div style="display:contents">
                                         <mat-selection-list #shoes>
-                                            <mat-list-item *ngFor="let shoe of archivos ">
+                                            <mat-list-item *ngFor="let shoe of archivos ; let index = index">
                                                 <a (click)="download(shoe)">{{shoe.description}}</a>
+                                                <button mat-icon-button (click)="removeSelected(shoe.id,index)">
+                                                    <mat-icon>delete</mat-icon>
+                                                </button>
                                             </mat-list-item>
+                                           
+                                            
                                         </mat-selection-list>
                                     </div>
                                 </div>

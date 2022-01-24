@@ -460,6 +460,47 @@ export class RefrendoHistoricoComponent implements OnInit {
     // delete file from FileList
     this.fileList.splice(index, 1);
   }
+  removeSelected(id,index) {
+   console.log(index);
+     // Delete the item from fileNames list
+   
+
+          Swal.fire({
+          title: '¿Estas seguro que deseas eliminar este archivo?',
+        
+          showCancelButton: true,
+          confirmButtonText: 'Eliminar',
+        
+          }).then((result) => {
+          /* Read more about isConfirmed, isDenied below */
+          if (result.isConfirmed) {
+            this.archivos.splice(index, 1);
+            // delete file from FileList
+            this.fileList.splice(index, 1);
+            this._revision.deleteHistoricoFiles(id).subscribe(r => {
+              Swal.fire({
+                title: 'Archivos eliminado Correctamente',
+                icon: 'success',
+                confirmButtonText: 'Continuar'
+              }).then(e => {
+        
+              })
+            }, e => {
+              Swal.fire({
+                title: '¡Algo a ocurrido!',
+                text: 'Intentar más tarde o contactar al soporte',
+                icon: 'error',
+                confirmButtonText: 'Continuar'
+              })
+            });
+        
+          } else if (result.isDenied) {
+           }
+          })
+
+
+ 
+  }
   download(row) {
     window.open(
       `${environment.SERVER_ORIGIN}${row.archivo}`,
