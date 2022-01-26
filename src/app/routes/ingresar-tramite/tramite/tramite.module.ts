@@ -22,6 +22,7 @@ import { ResumenTramiteComponent } from './shared/resumen-tramite/resumen-tramit
 import { ResumenGuard } from './resumen/resumen.guard';
 import { IniciarTramiteGuard } from './iniciar-tramite/iniciar-tramite.guard';
 import { SharedModule } from '../../../shared/shared.module';
+import { DialogHistorialComponent } from './shared/dialog-historial/dialog-historial.component';
 
 const routes: Routes = [
   { path: 'nuevo-tramite/:folio', component: TramiteComponent ,canActivate:[IniciarTramiteGuard]},
@@ -36,7 +37,7 @@ const routes: Routes = [
 
 @NgModule({
 
-  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent, TramiteEditComponent, ],
+  declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent, TramiteEditComponent, DialogHistorialComponent, ],
   imports: [
     CommonModule,
     TranslateModule,

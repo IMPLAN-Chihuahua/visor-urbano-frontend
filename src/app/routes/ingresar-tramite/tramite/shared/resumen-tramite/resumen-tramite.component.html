@@ -424,22 +424,33 @@
                 </div>
                 <h3>Historial de resoluciones</h3>
             </div>
-           
-            
-               
-            
-                        <table mat-table #tableRev id="tableRev" style="width:100%" [dataSource]="resolucionRevisores">
-                            <ng-container matColumnDef="columnR">
+                        <table mat-table #tableRev id="tableRev" style="width:100%" [dataSource]="dataResolucion">
+                            <ng-container matColumnDef="columnR" >
                                 <th mat-header-cell *matHeaderCellDef> Role </th>
-                                <td mat-cell *matCellDef="let row"> {{row.rolename |uppercase}}</td>
+                                <td mat-cell *matCellDef="let row" style="padding-right:10px;"> {{row.name |uppercase}}</td>
+                            </ng-container>
+                            <ng-container matColumnDef="columnR2">
+                                <th mat-header-cell *matHeaderCellDef> email </th>
+                                <td mat-cell *matCellDef="let row"  style="padding-right:10px;"> {{row.email |uppercase}}</td>
+                            </ng-container>
+                            <ng-container matColumnDef="columnR3">
+                                <th mat-header-cell *matHeaderCellDef> fecha </th>
+                                <td mat-cell *matCellDef="let row"  style="padding-right:10px;"> {{row.created_at |uppercase}}</td>
+                            </ng-container>
+                            <ng-container matColumnDef="columnR31">
+                                <th mat-header-cell *matHeaderCellDef> Detalle </th>
+                                <td mat-cell *matCellDef="let row"  style="padding-right:10px;  text-align:justify; width:19g0px; "> 
+                                    <a (click)="openDialog(row.resolucion_text)">Ver Detalles</a>
+                                
+                               </td>
                             </ng-container>
                            
-                            <ng-container matColumnDef="columnR2">
+                            <ng-container matColumnDef="columnR4">
                                 <th mat-header-cell *matHeaderCellDef>
                                     <p>Resolución</p>
                                 </th>
-                                <td mat-cell *matCellDef="let row">
-                                    <div [ngSwitch]="row.status_actual">
+                                <td mat-cell *matCellDef="let row"  style="padding-right:10px;">
+                                    <div [ngSwitch]="row.resolucion_status">
                                         <p *ngSwitchCase="null">
                                             Pendiente
                                         </p>
@@ -455,11 +466,11 @@
                                     </div>
                                 </td>
                             </ng-container>
-                            <ng-container matColumnDef="columnR3">
+                            <ng-container matColumnDef="columnR5">
                                 <th mat-header-cell *matHeaderCellDef> Archivo </th>
-                                <td mat-cell *matCellDef="let row">
-                                    <div *ngIf="row.archivo_actual!=null; else elseTemplateArchivo">
-                                        <a href="{{row.archivo_actual}}" target="_blank" rel="noopener noreferrer">Ver
+                                <td mat-cell *matCellDef="let row"  style="padding-right:10px;">
+                                    <div *ngIf="row.resolucion_archivo!=null; else elseTemplateArchivo">
+                                        <a href="{{row.resolucion_archivo}}" target="_blank" rel="noopener noreferrer">Ver
                                             archivo</a>
                                     </div>
                                     <ng-template #elseTemplateArchivo>
@@ -468,8 +479,8 @@
 
                                 </td>
                             </ng-container>
-                            <tr mat-header-row *matHeaderRowDef="['columnR','columnR2','columnR3']"></tr>
-                            <tr mat-row *matRowDef="let row; columns: ['columnR','columnR2','columnR3'];"></tr>
+                            <tr mat-header-row *matHeaderRowDef="['columnR','columnR2','columnR3','columnR31','columnR4','columnR5']"></tr>
+                            <tr mat-row *matRowDef="let row; columns: ['columnR','columnR2','columnR3','columnR31','columnR4','columnR5'];"></tr>
                         </table>
                     
         </div>
