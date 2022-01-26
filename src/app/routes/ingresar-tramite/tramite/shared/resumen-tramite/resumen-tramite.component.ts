@@ -1,10 +1,12 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { environment } from '@env/environment';
 import { fuseAnimations } from '@fuse/animations';
 import { ConsultaRequisitos } from 'app/models/administrador/consulta_requisito.models';
 import { RevisionService } from 'app/routes/tramites/revision/services/revision.service';
 import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
 import { ResumenService } from 'app/services/tramite/resumen.service';
+import { DialogHistorialComponent } from '../dialog-historial/dialog-historial.component';
 
 @Component({
   selector: 'visor-resumen-tramite',
@@ -34,6 +36,7 @@ export class ResumenTramiteComponent implements OnInit {
   resolucionRevisores;
   modelRequsito;
   constructor(
+    public dialog: MatDialog,
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
     private _revision: RevisionService,
@@ -50,10 +53,9 @@ export class ResumenTramiteComponent implements OnInit {
     this.getData();
   }
   
-   console.log(this.folio);
-    if(this.necesitaCadena){
+  if(this.necesitaCadena){
       this.generateCadena();
-    }
+  }
   }
 
   getData(){
@@ -91,6 +93,14 @@ export class ResumenTramiteComponent implements OnInit {
       `${environment.SERVER_ORIGIN}${row.archivo}`,
       "_blank"
     );
+  }
+
+  openDialog(row){
+    this.dialog.open(DialogHistorialComponent, {
+      data: {
+        detalle: row,
+      },
+    });
   }
   getDataTipo(){
           
