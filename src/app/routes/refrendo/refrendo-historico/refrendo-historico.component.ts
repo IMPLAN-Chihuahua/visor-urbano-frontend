@@ -607,8 +607,6 @@ export class RefrendoHistoricoComponent implements OnInit {
             const Bbox = turf.bbox(turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 50, {units: 'meters'}));
             const bbox = `${Bbox[0]},${Bbox[1]},${Bbox[2]},${Bbox[3]}`
             const geom = turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 8, {units: 'meters'});
-
-
             let datos = {
                 id_historico: this.id,
                 folio: this.folio,
@@ -631,8 +629,8 @@ export class RefrendoHistoricoComponent implements OnInit {
                 })
             })
 
-
         }
+
         if (step == 4) {
             this.filterForm_step4.patchValue({id: this.id});
             filter_form = this.filterForm_step4.value;
@@ -640,7 +638,6 @@ export class RefrendoHistoricoComponent implements OnInit {
             valido = this.validador(this.filterForm_step4);
             this.step_actual = 4;
             this.step4_completed = true;
-
         }
         this.submitted = true;
         if (valido) {
@@ -653,7 +650,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                             this.id = result;
                             console.log(this.id);
                             this.splash.hide();
-                            // this.isExpanded2     = true;
+                            // this.isExpanded2 = true;
                             this.extandex(this.step_actual);
                             Swal.fire({
                                 title: 'Sección completada',
@@ -675,6 +672,18 @@ export class RefrendoHistoricoComponent implements OnInit {
                             });
                         }
                     );
+
+                let datos = {
+                    id: this.id,
+                    giro: this.filterForm_step4.value.giro_desc
+                }
+
+                this._mapaService.guardarGiroTramiteHistorico(datos).subscribe(res => {
+                    console.log("giro", res)
+                })
+
+
+
             });
         } else {
             this.splash.hide();

@@ -64,6 +64,24 @@ export class MapaService {
         );
     }
 
+    guardarGiroTramiteHistorico(data) {
+        console.log("guardarGiroTramiteHistorico", data)
+        if (data.id) {
+            let datos = {
+                giro: data.giro
+            };
+            return this.httpClient.patch<any>(
+                `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite/${data.id}/`,
+                datos,
+                {
+                    headers: {
+                        Authorization: `Token ${environment.DJANGO_AUTH_TOKEN}`,
+                    },
+                }
+            );
+        }
+    }
+
     guardarRegistroTramiteHistorico(data) {
         console.log("guardarRegistroTramiteHistorico", data)
         if (data.id) {
