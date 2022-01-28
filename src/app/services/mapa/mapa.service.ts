@@ -1,16 +1,17 @@
-import { Injectable } from "@angular/core";
-import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { CapaMapa } from "app/models/mapa/CapaMapa";
-import { MapaBase } from "app/models/mapa/MapaBase";
-import { Municipio } from "app/models/mapa/Muinicipio";
-import { environment } from "@env/environment";
-import { map } from "rxjs/operators";
+import {Injectable} from "@angular/core";
+import {HttpClient, HttpHeaders} from "@angular/common/http";
+import {CapaMapa} from "app/models/mapa/CapaMapa";
+import {MapaBase} from "app/models/mapa/MapaBase";
+import {Municipio} from "app/models/mapa/Muinicipio";
+import {environment} from "@env/environment";
+import {map} from "rxjs/operators";
 
 @Injectable({
     providedIn: "root",
 })
 export class MapaService {
-    constructor(private httpClient: HttpClient) {}
+    constructor(private httpClient: HttpClient) {
+    }
 
     getMunicipios(): any {
         return this.httpClient.get<Municipio[]>(
@@ -42,11 +43,9 @@ export class MapaService {
         return this.httpClient.post<any>(
             `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/subir-vectores-predio/`,
             data,
-            {
-            }
+            {}
         );
     }
-
 
 
     getWFSFeature(url: string): any {
@@ -69,14 +68,14 @@ export class MapaService {
         console.log("guardarRegistroTramiteHistorico", data)
         if (data.id) {
             let datos = {
-
-                    id_historico: data.id_historico,
-                    folio: data.folio,
-                    area : 0,
-                    tipo_tramite: 'refrendo',
-                    origen_tramite: 'importado',
-                    bbox: data.bbox,
-                    geom: {"type": "Polygon", "coordinates": data.geom}
+                id_historico: data.id_historico,
+                folio: data.folio,
+                area: 0,
+                tipo_tramite: 'refrendo',
+                origen_tramite: 'importado',
+                bbox: data.bbox,
+                municipio: data.municipio,
+                geom: {"type": "Polygon", "coordinates": data.geom}
 
             };
             return this.httpClient.patch<any>(
@@ -90,13 +89,14 @@ export class MapaService {
             );
         }
         let datosnuevos = {
-                id_historico: data.id_historico,
-                folio: data.folio,
-                area : 0,
-                tipo_tramite: 'refrendo',
-                origen_tramite: 'importado',
-                bbox: data.bbox,
-                geom: {"type": "Polygon", "coordinates": data.geom}
+            id_historico: data.id_historico,
+            folio: data.folio,
+            area: 0,
+            tipo_tramite: 'refrendo',
+            origen_tramite: 'importado',
+            bbox: data.bbox,
+            municipio: data.municipio,
+            geom: {"type": "Polygon", "coordinates": data.geom}
         }
         console.log("datosnuevos", datosnuevos)
         return this.httpClient.post<any>(
@@ -110,14 +110,13 @@ export class MapaService {
         );
     }
 
-
     guardarRegistroTramite(data) {
         if (data.id) {
             let d = {
-                properties: { 
-                    folio: data.folio, 
+                properties: {
+                    folio: data.folio,
                     giro: data.giro,
-                    area : data.area,
+                    area: data.area,
                     municipio: data.municipio_id
                 },
             };
@@ -180,7 +179,7 @@ export class MapaService {
 
     getWMSCapabilities(url) {
         // @ts-ignore
-        return this.httpClient.get<any>(url, { responseType: "text" });
+        return this.httpClient.get<any>(url, {responseType: "text"});
     }
 
     actualizarCapaMunicipio(data) {
@@ -221,7 +220,7 @@ export class MapaService {
         return this.httpClient.post<any>(
             `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos`,
             data,
-            { headers: { "Content-Type": "application/json" } }
+            {headers: {"Content-Type": "application/json"}}
         );
     }
 
@@ -236,6 +235,7 @@ export class MapaService {
                 })
             );
     }
+
     getGirosMunicipios() {
         return this.httpClient
             .get<any>(
@@ -248,7 +248,7 @@ export class MapaService {
             );
     }
 
-    registrarFicha(data){
+    registrarFicha(data) {
 
         return this.httpClient.post(
             `${environment.SERVER_ORIGIN}/ficha_tecnica`,
