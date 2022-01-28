@@ -12,6 +12,7 @@ import { map } from 'lodash';
 import { of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import Swal from 'sweetalert2';
+import { DialogHistorialComponent } from '../ingresar-tramite/tramite/shared/dialog-historial/dialog-historial.component';
 import { RevisionM } from '../tramites/revision/revision.models';
 import { RevisionService } from '../tramites/revision/services/revision.service';
 import { EmitirRefrendoComponent } from './emitir-refrendo/emitir-refrendo.component';
@@ -85,6 +86,7 @@ export class RefrendoComponent implements OnInit {
   role = 0;
   numero_licencia= 0;
   resolucionRevisores = [];
+  resolucion = [];
   dialogRef;  aprobado_director = 0;
   public modelRequsito: RevisionM = new RevisionM();
   options: FormGroup;
@@ -225,6 +227,13 @@ export class RefrendoComponent implements OnInit {
     return formData;
   }, new FormData());
 
+  openDialog(row){
+    this.dialog.open(DialogHistorialComponent, {
+      data: {
+        detalle: row,
+      },
+    });
+  }
   getFormData(object) {
     const formData = new FormData();
     Object.keys(object).forEach(key =>
@@ -580,6 +589,7 @@ export class RefrendoComponent implements OnInit {
         .toPromise()
         .then((r: any) => {
           this.resolucionRevisores = r.data.resolucion_revisores;
+          this.resolucion = r.data.resolucion;
         
           if(this.role==4){
             this.aprobado_director = r.data.tramite.aprobado_director ?? 0;
