@@ -672,7 +672,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                             });
                         }
                     );
-
+                if(step == 4){
                 let datos = {
                     id: this.id,
                     giro: this.filterForm_step4.value.giro_desc
@@ -681,7 +681,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                 this._mapaService.guardarGiroTramiteHistorico(datos).subscribe(res => {
                     console.log("giro", res)
                 })
-
+              }
 
 
             });

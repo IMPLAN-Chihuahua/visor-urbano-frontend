@@ -4,7 +4,7 @@ export const navigationTec: FuseNavigation[] = [
     {
         id       : 'applications',
         title    : 'Menu',
-        translate: 'NAV.APPLICATIONS',
+        // translate: 'NAV.APPLICATIONS',
         type     : 'group',
         children : [
            /* {
