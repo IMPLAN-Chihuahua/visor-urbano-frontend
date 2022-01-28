@@ -110,7 +110,6 @@ export class MapaService {
         );
     }
 
-
     guardarRegistroTramite(data) {
         if (data.id) {
             let d = {
