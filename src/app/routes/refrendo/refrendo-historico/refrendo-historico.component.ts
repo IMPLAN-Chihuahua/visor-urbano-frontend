@@ -607,7 +607,7 @@ export class RefrendoHistoricoComponent implements OnInit {
             // validar datos de este objeto:
 
             const Bbox = turf.bbox(turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 50, {units: 'meters'}));
-            const bbox = `${Bbox[0]},${Bbox[1]},${Bbox[2]},${Bbox[3]}`
+            const bbox = `${Bbox[1]},${Bbox[0]},${Bbox[3]},${Bbox[2]}`;
             const geom = turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 8, {units: 'meters'});
             let datos = {
                 id_historico: this.id,
