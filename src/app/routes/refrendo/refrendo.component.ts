@@ -166,7 +166,8 @@ export class RefrendoComponent implements OnInit {
     return this._campoDinamico.getCamposDinamicosRefrendo().toPromise()
   }
  
-  fileChangeEvent(event, keyName): void {
+  fileChangeEvent(event, keyName, idx=null): void {
+    !!idx // esto lo puse (niji) solo para validar la llamada de esta función que tiene una i al final de los argumentos y me marca error en el ide
     var numero_files = event.target.files.length;
     this.submitted = false;
     for (var i = 0; i < numero_files; i++) {
