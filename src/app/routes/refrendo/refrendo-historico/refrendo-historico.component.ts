@@ -611,7 +611,7 @@ export class RefrendoHistoricoComponent implements OnInit {
             const geom = turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 8, {units: 'meters'});
             let datos = {
                 id_historico: this.id,
-                folio: atob(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio),
+                folio: this.datos_form.folio_licencia,
                 area: 0,
                 tipo_tramite: 'refrendo',
                 origen_tramite: 'importado',
@@ -679,7 +679,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                 let datos = {
                     id: this.idMapaRef,
                     id_historico: this.id,
-                    folio: atob(this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio),
+                    folio: this.datos_form.folio_licencia,
                     giro: this.filterForm_step4.value.giro
                 }
                 this._mapaService.guardarGiroTramiteHistorico(datos).subscribe(res => {
