@@ -88,6 +88,8 @@ export class RefrendoHistoricoComponent implements OnInit {
     superficie;
     hora_c;
     hora_a;
+    
+    idMapaRef;
     @ViewChild('img') imagen;
     @ViewChild('attachments') attachment: any;
 
@@ -623,6 +625,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                 console.log("response", response)
                 if (response.numberReturned > 0) {
                     datos['id'] = response.features[0].properties.id
+                    this.idMapaRef = response.features[0].properties.id
                 }
                 this._mapaService.guardarRegistroTramiteHistorico(datos).subscribe(hist => {
                     console.log("hist", hist)
@@ -674,6 +677,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                     );
                 if(step == 4){
                 let datos = {
+                    id: this.idMapaRef,
                     id_historico: this.id,
                     giro: this.filterForm_step4.value.giro_desc
                 }
