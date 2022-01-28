@@ -674,10 +674,9 @@ export class RefrendoHistoricoComponent implements OnInit {
                     );
                 if(step == 4){
                 let datos = {
-                    id: this.id,
+                    id_historico: this.id,
                     giro: this.filterForm_step4.value.giro_desc
                 }
-
                 this._mapaService.guardarGiroTramiteHistorico(datos).subscribe(res => {
                     console.log("giro", res)
                 })
