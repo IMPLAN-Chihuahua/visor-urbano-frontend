@@ -545,15 +545,20 @@ export class RefrendoHistoricoComponent implements OnInit {
         if (step == 5) {
             step = 4;
         }
-        var max1 = (step == 1) ? true : false;
-        var max2 = (step == 2) ? true : false;
-        var max3 = (step == 3) ? true : false;
-        var max4 = (step == 4) ? true : false;
+        var max1 = (step === 1);
+        var max2 = (step === 2);
+        var max3 = (step === 3);
+        var max4 = (step === 4);
 
         this.isExpanded1 = max1;
         this.isExpanded2 = max2;
         this.isExpanded3 = max3;
         this.isExpanded4 = max4;
+    }
+
+    guardarPoligonoTramiteHistorico(data): Observable<any> {
+        console.log("guardarPoligonoTramiteHistorico", data)
+        return this._mapaService.guardarRegistroTramiteHistorico(data)
     }
 
     Submit(step, event): void {
@@ -595,7 +600,38 @@ export class RefrendoHistoricoComponent implements OnInit {
             // actualizar geometria, pedir geom tramite por id; si existe actualizar los datos
             // y si no existe crearlo, con los datos
             //
-            //
+            console.log("step 3")
+
+            // validar datos de este objeto:
+
+            const Bbox = turf.bbox(turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 50, {units: 'meters'}));
+            const bbox = `${Bbox[0]},${Bbox[1]},${Bbox[2]},${Bbox[3]}`
+            const geom = turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 8, {units: 'meters'});
+
+
+            let datos = {
+                id_historico: this.id,
+                folio: this.folio,
+                area: 0,
+                tipo_tramite: 'refrendo',
+                origen_tramite: 'importado',
+                municipio: this.municipio.id,
+                geom: geom.geometry.coordinates,
+                bbox: bbox
+            }
+
+            const url = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:licencias&outputFormat=application/json&cql_filter=id_historico=${this.id}`
+            this._mapaService.getWFSFeature(url).subscribe(response => {
+                console.log("response", response)
+                if (response.numberReturned > 0) {
+                    datos['id'] = response.features[0].properties.id
+                }
+                this._mapaService.guardarRegistroTramiteHistorico(datos).subscribe(hist => {
+                    console.log("hist", hist)
+                })
+            })
+
+
         }
         if (step == 4) {
             this.filterForm_step4.patchValue({id: this.id});

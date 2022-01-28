@@ -65,6 +65,52 @@ export class MapaService {
         );
     }
 
+    guardarRegistroTramiteHistorico(data) {
+        console.log("guardarRegistroTramiteHistorico", data)
+        if (data.id) {
+            let datos = {
+
+                    id_historico: data.id_historico,
+                    folio: data.folio,
+                    area : 0,
+                    tipo_tramite: 'refrendo',
+                    origen_tramite: 'importado',
+                    bbox: data.bbox,
+                    geom: {"type": "Polygon", "coordinates": data.geom}
+
+            };
+            return this.httpClient.patch<any>(
+                `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite/${data.id}/`,
+                datos,
+                {
+                    headers: {
+                        Authorization: `Token ${environment.DJANGO_AUTH_TOKEN}`,
+                    },
+                }
+            );
+        }
+        let datosnuevos = {
+                id_historico: data.id_historico,
+                folio: data.folio,
+                area : 0,
+                tipo_tramite: 'refrendo',
+                origen_tramite: 'importado',
+                bbox: data.bbox,
+                geom: {"type": "Polygon", "coordinates": data.geom}
+        }
+        console.log("datosnuevos", datosnuevos)
+        return this.httpClient.post<any>(
+            `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite/`,
+            datosnuevos,
+            {
+                headers: {
+                    Authorization: `Token ${environment.DJANGO_AUTH_TOKEN}`,
+                },
+            }
+        );
+    }
+
+
     guardarRegistroTramite(data) {
         if (data.id) {
             let d = {
