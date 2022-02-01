@@ -218,6 +218,10 @@
         width: 100%;
         position: absolute;
         left: 80%;">
+         <!-- <button style="background-color:#70CE68" (click)="exportExcel($event)" mat-mini-fab color="warn"
+          aria-label="Example icon button with a filter list icon">
+          <mat-icon>file_download</mat-icon>
+      </button>-->
         <button style="background-color:#70CE68" (click)="downloadExcel($event)" mat-mini-fab color="warn"
             aria-label="Example icon button with a filter list icon">
             <mat-icon>cloud_upload</mat-icon>
@@ -248,6 +252,11 @@
         matTooltip="Ver licencia">
         <mat-icon>picture_as_pdf</mat-icon>
     </a>
+    <a mat-icon-button color="accent" target="_blank" *ngIf="row.pdf_escaneado"
+    href="{{row.pdf_escaneado}}"
+    matTooltip="Ver PDF escaneado">
+    <mat-icon>cloud_download</mat-icon>
+</a>
     <!-- <button mat-icon-button  (click)="subirPdfEscaneado(row)"   matTooltip="Subir pdf escaneado" > -->
     <button mat-icon-button (click)="subirPdfEscaneadoHis(row)" *ngIf="!row.pdf_escaneado && row.status_baja==0"
         matTooltip="Subir pdf escaneado">
