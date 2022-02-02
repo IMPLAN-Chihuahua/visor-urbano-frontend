@@ -613,13 +613,13 @@ export class LicenciasEmitidasListComponent implements OnInit {
     })
   }
 
-  exportExcel(){
+ /* exportExcel(){
     let filename = "/Path/to/your/report.xlsx";
     this._historicoLicencia.downloadReport(filename)
     .subscribe(data => window.open(window.URL.createObjectURL(data)),
     error => console.log("Error downloading the file."),
     () => console.log('Completed file download.'));
-  }
+  }*/
   getDataHistorico() {
     this.isLoadingHistorico = true;
     this._historicoLicencia.getHistorico(this.queryHis.page, this.filter.value).subscribe(
