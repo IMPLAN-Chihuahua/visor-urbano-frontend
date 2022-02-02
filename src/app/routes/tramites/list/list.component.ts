@@ -143,10 +143,10 @@ export class ListComponent implements OnInit {
                     return '<li class="text-success">Licencia emitida en resumen por Ventanilla</li>';
                     break;
                 case 8:
-                    return '<li class="text-success">Licencia emitida en resumen por Ventanilla</li>';
+                    return '<li class="text-success">Licencia emitida en resumen por Revisor</li>';
                     break;
                 case 9:
-                    return '<li class="text-success">Licencia emitida en resumen por Ventanilla</li>';
+                    return '<li class="text-success">Licencia emitida en resumen por Director</li>';
                     break;
                 case 9:
                     return '<li class="text-success">Licencia emitida en resumen</li>';
