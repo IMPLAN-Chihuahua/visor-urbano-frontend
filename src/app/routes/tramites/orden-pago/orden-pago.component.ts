@@ -34,6 +34,7 @@ export class OrdenPagoComponent implements OnInit {
   ) {
     this.action = _data.action;
     this.row = _data.data;
+    console.log(this.row);
   }
 
   ngOnInit(): void {
@@ -57,9 +58,9 @@ export class OrdenPagoComponent implements OnInit {
     }
     const formData = new FormData();
     formData.append("orden", this.orden);
-    formData.append("folio", this.row.folio);
+    formData.append("id", this.row.id);
     Swal.showLoading();
-    this._orden.subirRecibo(this.row.folio, formData).subscribe((r: any) => {
+    this._orden.subirRecibo(this.row.id, formData).subscribe((r: any) => {
       this.error = '';
 
       Swal.close();

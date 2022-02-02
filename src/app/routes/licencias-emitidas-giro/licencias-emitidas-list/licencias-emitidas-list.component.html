@@ -5,12 +5,12 @@
         min-height: 57px;
         overflow: hidden;
     }
+
     .mtx-grid {
-   margin-left:3px;
-   margin-right:10px;
-   
-}
-    
+        margin-left: 3px;
+        margin-right: 10px;
+
+    }
 </style>
 
 <div id="tramite" class="page-layout simple fullwidth">
@@ -44,13 +44,9 @@
                         noResultText="Sin datos" [columns]="columnsHistorico" [length]="totalHistorico"
                         [loading]="isLoadingHistorico" [expandable]="true" [expansionTemplate]="expansionTplHis"
                         [pageOnFront]="false" [showPaginator]="true" (page)="getNextPageHis($event)"
-                        [pageIndex]="queryHis.page" [pageSizeOptions]="[20]"  [sortOnFront]="true"
-                        sortActive="name"
-                        sortDirection="asc"
-                        [sortDisableClear]="true"
-                        [sortDisabled]="false"
-                        sortStart="asc"
-                        (sortChange)="log($event)"  pageSize="queryHis.page">
+                        [pageIndex]="queryHis.page" [pageSizeOptions]="[20]" [sortOnFront]="true" sortActive="name"
+                        sortDirection="asc" [sortDisableClear]="true" [sortDisabled]="false" sortStart="asc"
+                        (sortChange)="log($event)" pageSize="queryHis.page">
                     </mtx-grid>
                 </mat-tab>
             </mat-tab-group>
@@ -67,11 +63,13 @@
                     <div class="mat-cell">{{user.folio}}</div>
                     <div class="mat-cell">{{user.actividad_comercial}}</div>
                     <div class="mat-cell">{{solicitante(user.dueno,user.apellido_p,user.apellido_m)}} ---</div>
-                    <div class="mat-cell"  style="margin-left:40px;">{{user.calle}} no.  {{user.num_ext}} {{user.colonia}}</div>
+                    <div class="mat-cell" style="margin-left:40px;">{{user.calle}} no. {{user.num_ext}} {{user.colonia}}
+                    </div>
                     <div class="mat-cell">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{user.status_licencia}}</div>
                     <div class="mat-cell">{{date(user.fecha_emision,1)}}</div>
                     <div class="mat-cell">
+
                         <section class="example-section">
                             <mat-slide-toggle color="primary" [checked]="user.status_pago==1"
                                 [disabled]="user.status_pago==1" (click)="seguro($event,user)">
@@ -83,6 +81,19 @@
                                 </ng-template>
                             </mat-slide-toggle>
                         </section>
+
+                        <button mat-icon-button color="accent" (click)="ordenDialog(user)" *ngIf="user.status_pago && user.archivo_compobante_pago==null"
+                        matTooltip="Subir recibo de pago">
+                        <mat-icon>monetization_on</mat-icon>
+                    </button>
+                    <button mat-icon-button color="primary" (click)="verOrden(user)" *ngIf="user && user.archivo_compobante_pago!=null"
+                        matTooltip="Ver orden pago">
+                        <mat-icon>monetization_on</mat-icon>
+                    </button>
+            
+            
+
+
                     </div>
                     <div class="mat-cell" style="margin-left: 100px;">
                         <a mat-icon-button color="accent" target="_blank"
@@ -113,7 +124,7 @@
                     </div>
                 </div>
             </div>
-            <div *ngIf="list.length === 0"> &nbsp;&nbsp;&nbsp;  No existen antecedentes de esta licencia</div>
+            <div *ngIf="list.length === 0"> &nbsp;&nbsp;&nbsp; No existen antecedentes de esta licencia</div>
         </div>
     </div>
 </ng-template>
@@ -128,6 +139,16 @@
                 Sin pagar
             </ng-template>
         </mat-slide-toggle>
+        <button mat-icon-button color="accent" (click)="ordenDialog(row)" *ngIf="row.status_pago && row.archivo_compobante_pago==null"
+            matTooltip="Subir recibo de pago">
+            <mat-icon>monetization_on</mat-icon>
+        </button>
+        <button mat-icon-button color="primary" (click)="verOrden(row)" *ngIf="row && row.archivo_compobante_pago!=null"
+            matTooltip="Ver orden pago">
+            <mat-icon>monetization_on</mat-icon>
+        </button>
+
+
     </section>
 </ng-template>
 <ng-template #statusTplPagoHis let-row let-index="index" let-col="colDef">
@@ -144,7 +165,7 @@
     </section>
 </ng-template>
 <ng-template #statusTpl let-row let-index="index" let-col="colDef">
-   
+
     <a mat-icon-button color="accent" target="_blank"
         href="{{server}}licenciaGiros/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}/{{btoaf(row.tipo_licencia=='Refrendo'?2:1)}}/{{btoaf(row.ids)}}"
         matTooltip="Ver licencia">
@@ -168,17 +189,17 @@
                 <mat-icon>home</mat-icon>
                 Refrendar
             </button>
-           
-            <button mat-menu-item color="primary" *ngIf="row.tipo_licencia=='Refrendo'" routerLink="/tramites/detalle/{{btoaf(row.folio)}}/1"
-                matTooltip="Ver detalle">
+
+            <button mat-menu-item color="primary" *ngIf="row.tipo_licencia=='Refrendo'"
+                routerLink="/tramites/detalle/{{btoaf(row.folio)}}/1" matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
                 Ver detalles
             </button>
-            <button mat-menu-item color="primary" *ngIf="row.tipo_licencia=='Nueva'" routerLink="/tramites/detalle/{{btoaf(row.folio)}}"
-            matTooltip="Ver detalle">
-            <mat-icon>visibility</mat-icon>
-            Ver detalles
-        </button>
+            <button mat-menu-item color="primary" *ngIf="row.tipo_licencia=='Nueva'"
+                routerLink="/tramites/detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
+                <mat-icon>visibility</mat-icon>
+                Ver detalles
+            </button>
             <button mat-menu-item (click)="editarLicencia(btoaf(row.folio),row.id_municipio,row)">
                 <mat-icon>delete</mat-icon>
                 <span>Editar licencia</span>
@@ -218,10 +239,10 @@
         width: 100%;
         position: absolute;
         left: 80%;">
-         <!-- <button style="background-color:#70CE68" (click)="exportExcel($event)" mat-mini-fab color="warn"
-          aria-label="Example icon button with a filter list icon">
-          <mat-icon>file_download</mat-icon>
-      </button>-->
+      <!-- <button style="background-color:#70CE68" (click)="exportExcel($event)" mat-mini-fab color="warn"
+            aria-label="Example icon button with a filter list icon">
+            <mat-icon>settings_backup_restore</mat-icon>
+        </button>-->
         <button style="background-color:#70CE68" (click)="downloadExcel($event)" mat-mini-fab color="warn"
             aria-label="Example icon button with a filter list icon">
             <mat-icon>cloud_upload</mat-icon>
@@ -239,9 +260,10 @@
     <form name="buscarUsuarioFormHis">
         <div class="example-header pl-24 pt-4" style="position: relative;">
             <mat-form-field>
-                <input matInput placeholder="Buscar Histórico" (keyup)="getDataHistorico()" type="email" [formControl]="filter">
+                <input matInput placeholder="Buscar Histórico" (keyup)="getDataHistorico()" type="email"
+                    [formControl]="filter">
             </mat-form-field>
-           
+
         </div>
     </form>
 
@@ -252,11 +274,10 @@
         matTooltip="Ver licencia">
         <mat-icon>picture_as_pdf</mat-icon>
     </a>
-    <a mat-icon-button color="accent" target="_blank" *ngIf="row.pdf_escaneado"
-    href="{{row.pdf_escaneado}}"
-    matTooltip="Ver PDF escaneado">
-    <mat-icon>cloud_download</mat-icon>
-</a>
+    <a mat-icon-button color="accent" target="_blank" *ngIf="row.pdf_escaneado" href="{{row.pdf_escaneado}}"
+        matTooltip="Ver PDF escaneado">
+        <mat-icon>cloud_download</mat-icon>
+    </a>
     <!-- <button mat-icon-button  (click)="subirPdfEscaneado(row)"   matTooltip="Subir pdf escaneado" > -->
     <button mat-icon-button (click)="subirPdfEscaneadoHis(row)" *ngIf="!row.pdf_escaneado && row.status_baja==0"
         matTooltip="Subir pdf escaneado">
@@ -294,9 +315,11 @@
                 <div class="mat-row ">
                     <div class="mat-cell ">{{user.folio_licencia}}</div>
                     <div class="mat-cell">{{user.giro}}</div>
-                    <div class="mat-cell" style="margin-left:40px;"> {{user.razon_social ? user.razon_social : solicitante(user.nombre_titular,user.apellido_p,user.apellido_m)}}</div>
-                    <div class="mat-cell"  style="margin-left:40px;">{{user.calle_predio}} no.  {{user.num_ext_predio}} {{user.colonia_predio}}</div>
-                    <div class="mat-cell"  style="margin-left:40px;">{{user.tipo_licencia}}</div>
+                    <div class="mat-cell" style="margin-left:40px;"> {{user.razon_social ? user.razon_social :
+                        solicitante(user.nombre_titular,user.apellido_p,user.apellido_m)}}</div>
+                    <div class="mat-cell" style="margin-left:40px;">{{user.calle_predio}} no. {{user.num_ext_predio}}
+                        {{user.colonia_predio}}</div>
+                    <div class="mat-cell" style="margin-left:40px;">{{user.tipo_licencia}}</div>
                     <div class="mat-cell">{{user.fecha_emision}}</div>
                     <div class="mat-cell">{{user.status_licencia}}</div>
                     <div class="mat-cell" style="width: 250px;">
@@ -349,5 +372,5 @@
             </div>
         </div>
     </div>
-    <div *ngIf="listHistorico2.length === 0"> &nbsp;&nbsp;  &nbsp;No existen antecedentes de esta licencia</div>
+    <div *ngIf="listHistorico2.length === 0"> &nbsp;&nbsp; &nbsp;No existen antecedentes de esta licencia</div>
 </ng-template>

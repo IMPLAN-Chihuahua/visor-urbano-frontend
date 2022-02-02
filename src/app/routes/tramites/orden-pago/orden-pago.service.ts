@@ -11,8 +11,8 @@ export class OrdenPagoService {
   constructor(private http: HttpClient, private _token: TokenService) { }
 
 
-  subirRecibo(folio,formData){
-    return this.http.post<any>(environment.SERVER_ORIGIN + `tramites/ordenPago/${btoa(folio)}`, formData ,{
+  subirRecibo(id,formData){
+    return this.http.post<any>(environment.SERVER_ORIGIN + `tramites/ordenPago/${btoa(id)}`, formData ,{
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       })

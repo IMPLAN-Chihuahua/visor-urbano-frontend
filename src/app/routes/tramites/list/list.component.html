@@ -113,6 +113,7 @@
                 *ngIf="row.enviado_revisores==null && row.tengo_firma==null">
                 <mat-icon>assignment_return</mat-icon>
             </button>
+            <!--
             <button mat-icon-button color="accent" (click)="ordenDialog(row)"
                 *ngIf="row.aprobado_director==1 && row.orden_pago==null" matTooltip="Subir recibo de pago">
                 <mat-icon>monetization_on</mat-icon>
@@ -120,7 +121,7 @@
             <button mat-icon-button color="primary" (click)="verOrden(row)"
                 *ngIf="row.aprobado_director==1 && row.orden_pago!=null" matTooltip="Ver orden pago">
                 <mat-icon>monetization_on</mat-icon>
-            </button>
+            </button>-->
         </div>
         <div class="ventanilla" *ngIf="role==2">
             <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle"
@@ -187,6 +188,7 @@
                     <mat-icon *ngIf="row.solventacion_ciudadano==0"><img src="assets/icons/visor/ico-resolution.svg" />
                     </mat-icon>
                 </button>
+                <!--
                 <button mat-icon-button color="accent" (click)="ordenDialog(row)"
                     *ngIf="row.aprobado_director==1 && row.orden_pago==null" matTooltip="Subir recibo de pago">
                     <mat-icon>monetization_on</mat-icon>
@@ -194,7 +196,7 @@
                 <button mat-icon-button color="primary" (click)="verOrden(row)"
                     *ngIf="row.aprobado_director==1 && row.orden_pago!=null" matTooltip="Ver orden pago">
                     <mat-icon>monetization_on</mat-icon>
-                </button>
+                </button>-->
                 <button mat-icon-button color="primary" (click)="emitirDialog(row)"
                     *ngIf="row.aprobado_director==1 && row.pdf_licencia==''" matTooltip="Emitir licencia">
                     <mat-icon>contact_mail</mat-icon>
