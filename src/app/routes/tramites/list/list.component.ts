@@ -139,6 +139,18 @@ export class ListComponent implements OnInit {
                 case 4:
                     return '<li class="text-success">Aprobado por director</li>';
                     break;
+                case 7:
+                    return '<li class="text-success">Licencia emitida en resumen por Ventanilla</li>';
+                    break;
+                case 8:
+                    return '<li class="text-success">Licencia emitida en resumen por Ventanilla</li>';
+                    break;
+                case 9:
+                    return '<li class="text-success">Licencia emitida en resumen por Ventanilla</li>';
+                    break;
+                case 9:
+                    return '<li class="text-success">Licencia emitida en resumen</li>';
+                    break;
                 default:
                     return '<li class="text-default">Nuevo</li>';
                     break;
