@@ -12,6 +12,7 @@ import { HistoricoLicenciaDialogComponent } from "app/routes/historico/historico
 import { LicenciaStatusDialogComponent } from "app/routes/licencias-emitidas-giro/licencia-status-dialog/licencia-status-dialog.component";
 import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";
 import { HistoricoStatusDialogComponent } from "app/routes/historico/historico-status-dialog/historico-status-dialog.component";
+import { OrdenPagoComponent } from "app/routes/tramites/orden-pago/orden-pago.component";
 
 @Component({
   templateUrl: "./licencias-emitidas-list.component.html",
@@ -254,16 +255,31 @@ export class LicenciasEmitidasListComponent implements OnInit {
           $event.returnValue = true;
           //row.status_pago=1;
           this.pagada(row);
+          this.ordenDialog(row) 
+          this.getData();
+          //Cambio
           return true;
         } else {
           return false;
         }
       });
-    
-
-
-    
+  
   }
+
+  ordenDialog(row) {
+    this.dialogRef = this._matDialog.open(OrdenPagoComponent, {
+        panelClass: 'orden-form-dialog',
+        data: {
+            action: 'new',
+            data: row
+        }
+    });
+    this.dialogRef.afterClosed()
+        .subscribe((response: FormGroup) => {
+            this.getData();
+    });
+}
+
   async seguroHis($event, row) {
 
     if (row.status_pago == 1) return;
@@ -534,6 +550,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
   editarLicenciaHist(folio, id, row) {
     this.router.navigate(['/refrendo/historico-refrendo/' + btoa(row.id) + '/' + btoa('edicion')]);
   }
+  verOrden(row) {
+    window.open(`${environment.SERVER_ORIGIN}${row.archivo_compobante_pago}`, '_blank')
+  }
   getData() {
     this.isLoading = true;
     this._historicoLicencia
@@ -543,6 +562,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
           const repeditos3 = res.data["data"];
           this.total = res.data.total;
           this.list = res.data["data"];
+     
 
           var indice = 0;
           const repeditos2 = [];
@@ -592,6 +612,14 @@ export class LicenciasEmitidasListComponent implements OnInit {
       this.getData();
     })
   }
+
+ /* exportExcel(){
+    let filename = "/Path/to/your/report.xlsx";
+    this._historicoLicencia.downloadReport(filename)
+    .subscribe(data => window.open(window.URL.createObjectURL(data)),
+    error => console.log("Error downloading the file."),
+    () => console.log('Completed file download.'));
+  }*/
   getDataHistorico() {
     this.isLoadingHistorico = true;
     this._historicoLicencia.getHistorico(this.queryHis.page, this.filter.value).subscribe(
