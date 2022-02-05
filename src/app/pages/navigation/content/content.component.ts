@@ -9,6 +9,7 @@ import { FuseTranslationLoaderService } from '@fuse/services/translation-loader.
 import {locale as  english} from '../../i18n/en'
 import {locale as esp } from '../../i18n/esp'
 import {locale as pg } from '../../i18n/pg'
+import {locale as fr } from '../../i18n/fr'
 
 @Component({
     selector: "app-content",
@@ -20,7 +21,7 @@ import {locale as pg } from '../../i18n/pg'
 export class ContentComponent {
     constructor(public dialog: MatDialog, public _content: ContentService,
         private _fuseTranslationLoaderService: FuseTranslationLoaderService) {
-            this._fuseTranslationLoaderService.loadTranslations(esp, english,pg);
+            this._fuseTranslationLoaderService.loadTranslations(esp, english,pg,fr);
         }
     noti: { data };
     isLoading = true;
