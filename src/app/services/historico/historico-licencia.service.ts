@@ -1,10 +1,11 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TokenService } from '@core/authentication/token.service';
 import { environment } from '@env/environment';
 import { Historico } from 'app/models/historico';
-import { tap } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { catchError, tap } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
@@ -37,6 +38,76 @@ export class HistoricoLicenciaService {
         })
       );
     }
+    getFileName(response: HttpResponse<Blob>) {
+      let filename: string;
+      try {
+        const contentDisposition: string = response.headers.get('content-disposition');
+        const r = /(?:filename=")(.+)(?:;")/
+        filename = r.exec(contentDisposition)[1];
+      }
+      catch (e) {
+        filename = 'myfile.txt'
+      }
+      return filename
+    }
+
+
+    public downloadReport(file): Observable<any> {
+      // Create url
+      let url = environment.SERVER_ORIGIN + `export-historico-licencia`;
+      var body = { filename: file };
+      let headers: HttpHeaders = new HttpHeaders();
+      headers = headers.append('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      headers = headers.append('Authorization', this._token.get().token);
+      return this.http.post(url, body, {
+        responseType: "blob",
+        headers
+      });
+    }
+    
+    public downloadReportVisor(file): Observable<any> {
+      // Create url
+      let url = environment.SERVER_ORIGIN + `export-licencia`;
+      var body = { filename: file };
+      let headers: HttpHeaders = new HttpHeaders();
+      headers = headers.append('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      headers = headers.append('Authorization', this._token.get().token);
+      return this.http.post(url, body, {
+        responseType: "blob",
+        headers
+      });
+    }
+  
+  
+    
+    exportExcel(): any {
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        
+        }),
+      };
+
+   
+      const requestOptions: Object = {
+        headers: httpOptions,
+        responseType: 'blob'
+      }
+      return this.http.get(environment.SERVER_ORIGIN + `export-historico-licencia`,requestOptions);
+    }
+    
+
+    exportExcel2(): any {
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Authorization': this._token.get().token,
+        
+        }),
+      };
+      return this.http.get(environment.SERVER_ORIGIN + `export-historico-licencia`, {  responseType: 'blob'});
+    }
+
+   
      getLicenciasEmitidas(page: number,filter:string) {
       const httpOptions = {
         headers: new HttpHeaders({

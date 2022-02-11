@@ -1,22 +1,22 @@
-import {ChangeDetectorRef, Component, OnInit, ViewChild} from '@angular/core';
-import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
-import {MatDialog} from '@angular/material/dialog';
-import {ActivatedRoute, Router} from '@angular/router';
-import {TokenService} from '@core/authentication/token.service';
-import {FuseSplashScreenService} from '@fuse/services/splash-screen.service';
-import {RevisionService} from 'app/routes/tramites/revision/services/revision.service';
-import {CamposTramiteServiceService} from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
-import {ResumenService} from 'app/services/tramite/resumen.service';
-import {LicenciaStatusService} from "app/services/licencia/licencia-status.service";
+import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TokenService } from '@core/authentication/token.service';
+import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
+import { RevisionService } from 'app/routes/tramites/revision/services/revision.service';
+import { CamposTramiteServiceService } from 'app/services/tramite/iniciar-tramite/campos-tramite-service.service';
+import { ResumenService } from 'app/services/tramite/resumen.service';
+import { LicenciaStatusService } from "app/services/licencia/licencia-status.service";
 import Swal from 'sweetalert2';
-import {EmitirRefrendoHistoricoComponent} from '../emitir-refrendo-historico/emitir-refrendo-historico.component';
-import {Observable} from 'rxjs';
-import {map, startWith} from 'rxjs/operators';
-import {MapaService} from '../../../services/mapa/mapa.service';
-import {FuseUtils} from '@fuse/utils';
-import {MatChipInputEvent} from '@angular/material/chips';
-import {COMMA, ENTER} from '@angular/cdk/keycodes';
-import {environment} from '@env/environment';
+import { EmitirRefrendoHistoricoComponent } from '../emitir-refrendo-historico/emitir-refrendo-historico.component';
+import { Observable } from 'rxjs';
+import { map, startWith } from 'rxjs/operators';
+import { MapaService } from '../../../services/mapa/mapa.service';
+import { FuseUtils } from '@fuse/utils';
+import { MatChipInputEvent } from '@angular/material/chips';
+import { COMMA, ENTER } from '@angular/cdk/keycodes';
+import { environment } from '@env/environment';
 import * as turf from "@turf/turf";
 import proj4 from 'proj4';
 import * as ol from "openlayers";
@@ -88,7 +88,7 @@ export class RefrendoHistoricoComponent implements OnInit {
     superficie;
     hora_c;
     hora_a;
-    
+
     idMapaRef;
     @ViewChild('img') imagen;
     @ViewChild('attachments') attachment: any;
@@ -97,20 +97,20 @@ export class RefrendoHistoricoComponent implements OnInit {
     @ViewChild('aolmap') aolmap: any;
 
     constructor(private fb: FormBuilder,
-                private fb4: FormBuilder,
-                private _campoDinamico: CamposTramiteServiceService,
-                private activatedRoute: ActivatedRoute,
-                private splash: FuseSplashScreenService,
-                private _token: TokenService,
-                private _matDialog: MatDialog,
-                public dialog: MatDialog,
-                private _revision: RevisionService,
-                private fbDinamic: FormBuilder,
-                private _LicenciaSevice: LicenciaStatusService,
-                private router: Router,
-                private mapaService: MapaService,
-                private _mapaService: MapaService,
-                private _resumenService: ResumenService) {
+        private fb4: FormBuilder,
+        private _campoDinamico: CamposTramiteServiceService,
+        private activatedRoute: ActivatedRoute,
+        private splash: FuseSplashScreenService,
+        private _token: TokenService,
+        private _matDialog: MatDialog,
+        public dialog: MatDialog,
+        private _revision: RevisionService,
+        private fbDinamic: FormBuilder,
+        private _LicenciaSevice: LicenciaStatusService,
+        private router: Router,
+        private mapaService: MapaService,
+        private _mapaService: MapaService,
+        private _resumenService: ResumenService) {
         this.filesForm = this.fbDinamic.group({
             name: '',
             quantities: this.fb.array([]),
@@ -180,18 +180,23 @@ export class RefrendoHistoricoComponent implements OnInit {
 
     uploadFiles() {
         const formData = new FormData();
+        console.log(this.fileList);
         for (var i = 0; i < this.fileList.length; i++) {
             formData.append("file[]", this.fileList[i]);
             formData.append("description[]", this.descriptiones[i]);
         }
+        this.splash.show();
         this._revision.uploadFileHist(formData, this.id).subscribe(r => {
             Swal.fire({
                 title: 'Archivos Guardados Correctamente',
                 icon: 'success',
                 confirmButtonText: 'Continuar'
             }).then(e => {
-
+                this.fileList = [];
+                this.descriptiones = [];
+                this.splash.hide();
             })
+            this.splash.hide();
         }, e => {
             Swal.fire({
                 title: '¡Algo a ocurrido!',
@@ -199,6 +204,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                 icon: 'error',
                 confirmButtonText: 'Continuar'
             })
+            this.splash.hide();
         });
         return false;
     }
@@ -474,10 +480,20 @@ export class RefrendoHistoricoComponent implements OnInit {
         if (this.description != '') {
             this.desValida = true;
             for (var i = 0; i <= event.target.files.length - 1; i++) {
-                var selectedFile = event.target.files[i];
-                this.fileList.push(selectedFile);
-                this.descriptiones.push(this.description);
-                this.listOfFiles.push({'name': selectedFile.name, 'description': this.description})
+                var size = event.target.files[i].size;
+                if (size <= 15368312) {
+                    var selectedFile = event.target.files[i];
+                    this.fileList.push(selectedFile);
+                    this.descriptiones.push(this.description);
+                    this.listOfFiles.push({ 'name': selectedFile.name, 'description': this.description })
+                }else{
+                    Swal.fire({
+                        title: 'Error!',
+                        text: 'No se puedo subir un archivo mayor a 15 mb',
+                        icon: 'error',
+                        confirmButtonText: 'Ok'
+                    });  
+                }
             }
         } else {
             this.desValida = false;
@@ -579,7 +595,7 @@ export class RefrendoHistoricoComponent implements OnInit {
 
         }
         if (step == 2) {
-            this.filterForm_step2.patchValue({id: this.id});
+            this.filterForm_step2.patchValue({ id: this.id });
             filter_form = this.filterForm_step2.value;
             this.getErrosForm(this.filterForm_step2.controls, this.camposLabel2);
             valido = this.validador(this.filterForm_step2);
@@ -606,9 +622,9 @@ export class RefrendoHistoricoComponent implements OnInit {
 
             // validar datos de este objeto:
 
-            const Bbox = turf.bbox(turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 50, {units: 'meters'}));
+            const Bbox = turf.bbox(turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 50, { units: 'meters' }));
             const bbox = `${Bbox[1]},${Bbox[0]},${Bbox[3]},${Bbox[2]}`;
-            const geom = turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 8, {units: 'meters'});
+            const geom = turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 8, { units: 'meters' });
             let datos = {
                 id_historico: this.id,
                 folio: this.datos_form.folio_licencia,
@@ -635,7 +651,7 @@ export class RefrendoHistoricoComponent implements OnInit {
         }
 
         if (step == 4) {
-            this.filterForm_step4.patchValue({id: this.id});
+            this.filterForm_step4.patchValue({ id: this.id });
             filter_form = this.filterForm_step4.value;
             this.getErrosForm(this.filterForm_step4.controls, this.camposLabel4);
             valido = this.validador(this.filterForm_step4);
@@ -675,17 +691,17 @@ export class RefrendoHistoricoComponent implements OnInit {
                             });
                         }
                     );
-                if(step == 4){
-                let datos = {
-                    id: this.idMapaRef,
-                    id_historico: this.id,
-                    folio: this.datos_form.folio_licencia,
-                    giro: this.filterForm_step4.value.giro
+                if (step == 4) {
+                    let datos = {
+                        id: this.idMapaRef,
+                        id_historico: this.id,
+                        folio: this.datos_form.folio_licencia,
+                        giro: this.filterForm_step4.value.giro
+                    }
+                    this._mapaService.guardarGiroTramiteHistorico(datos).subscribe(res => {
+                        console.log("giro", res)
+                    })
                 }
-                this._mapaService.guardarGiroTramiteHistorico(datos).subscribe(res => {
-                    console.log("giro", res)
-                })
-              }
 
 
             });
