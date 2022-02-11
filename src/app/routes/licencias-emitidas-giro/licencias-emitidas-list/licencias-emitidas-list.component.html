@@ -87,7 +87,7 @@
                         <mat-icon>monetization_on</mat-icon>
                     </button>
                     <button mat-icon-button color="primary" (click)="verOrden(user)" *ngIf="user && user.archivo_compobante_pago!=null"
-                        matTooltip="Ver orden pago">
+                        matTooltip="Ver recibo de pago">
                         <mat-icon>monetization_on</mat-icon>
                     </button>
             
@@ -226,7 +226,18 @@
             <mat-form-field>
                 <input matInput placeholder="Buscar licencia" (keyup)="getData()" type="email" [formControl]="filter">
             </mat-form-field>
+            <div class="" style="flex-direction: revert;
+            display: flex;
+            width: 100%;
+            position: absolute;
+            left: 80%;
+            margin-top: -43px;">
+            <button style="background-color:#70CE68 " (click)="exportExcelVisor($event)" mat-mini-fab color="warn"
+            aria-label="Example icon button with a filter list icon"  matTooltip="Exportar historico a excel">
+            <mat-icon>arrow_downward</mat-icon>
 
+        </button>
+</div>
         </div>
     </form>
 </ng-template>
@@ -239,20 +250,20 @@
         width: 100%;
         position: absolute;
         left: 80%;">
-      <!-- <button style="background-color:#70CE68" (click)="exportExcel($event)" mat-mini-fab color="warn"
-            aria-label="Example icon button with a filter list icon">
-            <mat-icon>settings_backup_restore</mat-icon>
-        </button>-->
+       <button style="background-color:#70CE68" (click)="exportExcel($event)" mat-mini-fab color="warn"
+            aria-label="Example icon button with a filter list icon" matTooltip="Exportar historico a excel">
+            <mat-icon>arrow_downward</mat-icon>
+        </button>
         <button style="background-color:#70CE68" (click)="downloadExcel($event)" mat-mini-fab color="warn"
-            aria-label="Example icon button with a filter list icon">
+            aria-label="Example icon button with a filter list icon" matTooltip="Subir historico">
             <mat-icon>cloud_upload</mat-icon>
         </button>
         <button style="background-color:red" (click)="deleteAll($event)" mat-mini-fab color="warn"
-            aria-label="Example icon button with a filter list icon">
+            aria-label="Example icon button with a filter list icon" matTooltip="Eliminar historico permanente">
             <mat-icon>delete_forever</mat-icon>
         </button>
         <button style="background-color:#70CE68" (click)="descargarDemo($event)" mat-mini-fab color="warn"
-            aria-label="Example icon button with a filter list icon">
+            aria-label="Example icon button with a filter list icon"  matTooltip="Descargar plantilla">
             <mat-icon>cloud_download</mat-icon>
         </button>
     </div>
