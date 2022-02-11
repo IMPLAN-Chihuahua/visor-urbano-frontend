@@ -644,6 +644,12 @@ export class MapaViewComponent implements OnInit {
         })
     }
 
+    limpiarButton(){
+
+        this.limpiarMapa('limpiar_mapa')
+        this.aolInteraction = 'seleccionar_predio';
+    }
+
     setMapaInteraccion(event) {
         this.aolmap.instance.removeInteraction(this.drawMedicion)
         if (event === 'limpiar_mapa') {

@@ -63,6 +63,12 @@
     </div>
 </div>
 
+<div class="search-wrapper3" *ngIf="aolInteraction !='seleccionar_predio'" @animate [@slideInLeft]="aolInteraction !='seleccionar_predio'">
+    <button mat-icon-button (click)="limpiarButton()" >
+       Limpiar mapa
+    </button>
+</div>
+
 <ng-template #dialogActividades>
     <mat-toolbar matDialogTitle class="fuse-visor-50 m-0">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
