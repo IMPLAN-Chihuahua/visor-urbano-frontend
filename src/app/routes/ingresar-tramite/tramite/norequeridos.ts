@@ -33,4 +33,9 @@ export const noRequeridos = [
 'numero_cajones',
 'cp_predio',
 'numero_interior_predio',
+'apellido_2_propietario',
+'apellido_2_arrendatario',
+'apellido_2_apoderado',
+'apellido_2_dueno_negocio',
+'apellido_2_apoderado_moral',
 ];
