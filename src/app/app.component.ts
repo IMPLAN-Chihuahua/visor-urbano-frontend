@@ -119,7 +119,7 @@ export class AppComponent implements OnInit, OnDestroy
         // this._fuseNavigationService.setCurrentNavigation('main');
 
         // Add languages
-        this._translateService.addLangs(['en', 'pg','esp']);
+        this._translateService.addLangs(['en', 'pg','esp','fr']);
 
         // Set the default language
         this._translateService.setDefaultLang('esp');
@@ -135,6 +135,8 @@ export class AppComponent implements OnInit, OnDestroy
             this._translateService.use('en');
         }else if(nLeg.includes('pt')){
             this._translateService.use('pg');
+        }else if(nLeg.includes('fr')){
+            this._translateService.use('fr');
         }else{
             this._translateService.use('esp');
         }
