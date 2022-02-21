@@ -155,10 +155,8 @@ export class RefrendoHistoricoComponent implements OnInit {
             giro_desc: [null, Validators.required],
             giro_codigo: [null],
             superficie: [null],
-
         });
         this.filterForm = this.fb.group({
-
             nombre: [null],
             apellido_m: [null],
             apellido_p: [null],
@@ -177,7 +175,6 @@ export class RefrendoHistoricoComponent implements OnInit {
             id: [null],
         });
     }
-
     uploadFiles() {
         const formData = new FormData();
         console.log(this.fileList);
@@ -208,34 +205,27 @@ export class RefrendoHistoricoComponent implements OnInit {
         });
         return false;
     }
-
     giroSeleccionado(e) {
     }
-
     agregarGiro(event: MatChipInputEvent): void {
         return
     }
-
     displayFn(user: User): string {
         return user && user.SCIAN ? user.SCIAN : '';
     }
-
     private _filter(name: string): User[] {
         const filterValue = name.toLowerCase();
         return this.d.filter(option => option.SCIAN.toLowerCase().includes(filterValue));
     }
-
     ngOnInit(): void {
         var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
         var tipo = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.tipo;
-
         this.mapaService.getGirosMunicipios().subscribe(r => {
             this.d = r;
         });
         if (!this.d) {
             this.d = []  /// quitar pq solo es para que no salga el error en la consola
         }
-
         this.filteredOptions = this.filterForm_step4.controls.giro.valueChanges.pipe(
             startWith(''),
             // map(value => (typeof value === 'string' ? value : value.SCIAN)),
@@ -486,13 +476,13 @@ export class RefrendoHistoricoComponent implements OnInit {
                     this.fileList.push(selectedFile);
                     this.descriptiones.push(this.description);
                     this.listOfFiles.push({ 'name': selectedFile.name, 'description': this.description })
-                }else{
+                } else {
                     Swal.fire({
                         title: 'Error!',
                         text: 'No se puedo subir un archivo mayor a 15 mb',
                         icon: 'error',
                         confirmButtonText: 'Ok'
-                    });  
+                    });
                 }
             }
         } else {

@@ -45,6 +45,7 @@ export class TramiteEditComponent implements OnInit {
   folio = '';
   filterFields: any[];
   camposDinamicos: [];
+  camposDinamicos2: [];
   camposFijos: [];
   camposData = [];
   calle = '';
@@ -78,7 +79,8 @@ export class TramiteEditComponent implements OnInit {
       test: [null]
     });
     this.filterForm_step4 = this.fb4.group({
-      test: [null]
+      test: [null],
+
     });
     this.filterForm = this.fb.group({
       test: [null]
@@ -123,7 +125,7 @@ export class TramiteEditComponent implements OnInit {
   public GetCurrentUserInformation(): Promise<any> {
     return this._campoDinamico.getCamposDinamicos().toPromise()
   }
-  
+
   fileChangeEvent(event, keyName): void {
     var numero_files = event.target.files.length;
     this.submitted = false;
@@ -251,7 +253,7 @@ export class TramiteEditComponent implements OnInit {
 
     for (let property1 in form) {
       if (form[property1].status != 'DISABLED') {
-       
+
         if (!form[property1].valid) {
           if (form[property1].errors.required != undefined) {
             this.mensaje = this.mensaje + '<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo ' + '' + camposLabel[property1] + ' es requerido</li>';
@@ -395,6 +397,9 @@ export class TramiteEditComponent implements OnInit {
     var baseForm;
     if (step == 4) {
       baseForm = this.fb4.group({});
+      baseForm.addControl('hora_a', new FormControl());
+      baseForm.addControl('hora_c', new FormControl());
+      baseForm.addControl('superficie', new FormControl());
     } else {
       baseForm = this.fb.group({});
     }
@@ -413,7 +418,7 @@ export class TramiteEditComponent implements OnInit {
       if (step == 1) {
         this.camposLabel[field.name] = field.description;
       }
-      if (step == field.step) {      
+      if (step == field.step) {
         if (field.tipo_tramite == "consulta" || field.tipo_tramite == "consulta_requisitos") {
           disabled = true;
         } else {
@@ -422,15 +427,15 @@ export class TramiteEditComponent implements OnInit {
         if (field.type == "file" || field.type == "multifile") {
           if (field.value == null) {
             if (field.name != 'anexo_1' || field.name != 'anexo_2' || field.name != 'anexo_3' || field.name != 'anexo_4') {
-             
+
               if (this._token.get().role > 1) {
-              
-                if(field.requerido_funcionario == 1){
+
+                if (field.requerido_funcionario == 1) {
                   baseForm.addControl(field.name, new FormControl('', [Validators.required]));
-                }else{
+                } else {
                   baseForm.addControl(field.name, new FormControl(''));
                 }
-               
+
               } else {
                 baseForm.addControl(field.name, new FormControl('', [Validators.required]));
               }
@@ -441,7 +446,7 @@ export class TramiteEditComponent implements OnInit {
             baseForm.addControl(field.name, new FormControl('', null));
           }
         } else {
-         
+
           var required = null;
           if (this.role == 4) {
             required = null;
@@ -465,28 +470,28 @@ export class TramiteEditComponent implements OnInit {
             }
             if (field.name.indexOf('correo') > -1) {
               if (this._token.get().role > 1) {
-                if(field.requerido_funcionario == 1){
+                if (field.requerido_funcionario == 1) {
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [, Validators.required, Validators.email]));
-                }else{
+                } else {
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }));
                 }
-        
+
               } else {
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [, Validators.required, Validators.email]));
               }
             } else {
               if (this._token.get().role > 1) {
-                if(field.requerido_funcionario == 1){
-                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
-                }else{
-                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
-                }   
+                if (field.requerido_funcionario == 1) {
+                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
+                } else {
+                  baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
+                }
               } else {
-                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
+                baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
               }
             }
-          }else{
-            console.log(field.type,field.name);
+          } else {
+            console.log(field.type, field.name);
             baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')));
           }
         }
@@ -499,7 +504,7 @@ export class TramiteEditComponent implements OnInit {
   getInfoConsultaRequisitos() {
     this._resumenService.getInfoTramite(atob(this.folio)).subscribe(
       (r: any) => {
-        this.calle   = r.data['info'].calle;
+        this.calle = r.data['info'].calle;
         this.colonia = r.data['info'].colonia;
         if (r.data['info'].tipo_persona == 'Física' && r.data['info'].caracter_solicitante == 'Propietario') {
           this.step1_propietarios = true;
@@ -529,6 +534,11 @@ export class TramiteEditComponent implements OnInit {
       (res: any) => {
         this.camposFijos = res[1][0].data;
         this.camposDinamicos = res[0].data.concat(this.camposFijos);
+        this.camposDinamicos2 = res[2][0].data[0];
+        this.filterForm_step4.controls['hora_a'].setValue(this.camposDinamicos2['hora_a']);
+        this.filterForm_step4.controls['hora_c'].setValue(this.camposDinamicos2['hora_c']);
+        this.filterForm_step4.controls['superficie'].setValue(this.camposDinamicos2['superficie_autorizada']);
+        console.log(this.camposDinamicos2);
       },
       error => {
       }
