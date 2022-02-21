@@ -1,25 +1,24 @@
-<div id="giros" class="page-layout simple fullwidth docs">
-  
-    <div class="header accent p-24 h-160" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
-        
+<div id="municipios" class="page-layout simple fullwidth">
+
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
+        fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
-           
             <div fxLayout="row" fxLayoutAlign="start center">
-                <mat-icon class="secondary-text s-18">home</mat-icon>
-                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
-                <span class="secondary-text">Administrador</span>
-                <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
-                <span class="secondary-text">Municipios</span>
+              <mat-icon class="secondary-text s-18">home</mat-icon>
+              <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+              <span class="secondary-text">Administrador</span>
+              <mat-icon class="secondary-text s-16">chevron_right</mat-icon>
+              <span class="secondary-text">Municipios</span>
             </div>
             <div class="h2 mt-16">
-                <mat-icon class="secondary-text s-18">person</mat-icon> Municipios</div>
+              <mat-icon class="secondary-text s-18">person</mat-icon> Municipios
+            </div>
         </div>
+
+
     </div>
     
     <div class="content p-24">
-        <div fxLayout fxLayoutAlign="center center">
-            
-        </div>
         <div class="example-header">
             <mat-form-field>
               <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filtro">

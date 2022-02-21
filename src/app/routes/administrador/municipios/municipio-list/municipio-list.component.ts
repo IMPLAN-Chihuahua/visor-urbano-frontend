@@ -5,6 +5,7 @@ import { PageEvent } from '@angular/material/paginator';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogMunicipioComponent } from '../dialog-municipio/dialog-municipio.component';
 import { FormGroup } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   templateUrl: './municipio-list.component.html',
@@ -33,7 +34,7 @@ export class MunicipioListComponent implements OnInit {
   settings: any;
 
   public items: MunicipioService[] = [];
-  constructor(private municipioService: MunicipioService,  private _matDialog: MatDialog) {
+  constructor(private municipioService: MunicipioService,  private _matDialog: MatDialog,private router: Router,) {
     this.date = new Date();  
   }
   ngOnInit(): void {
@@ -63,6 +64,8 @@ export class MunicipioListComponent implements OnInit {
   }
 
   applyFilter(e: any){
+    this.page = 0;
+    this.query.page = 0;
       this.query.filter = e;
       this.getAll();
   }
@@ -77,6 +80,9 @@ export class MunicipioListComponent implements OnInit {
   }
   
   edtiMunicipio(municipio){
+
+    this.router.navigateByUrl('/administrador/municipio/'+municipio.id)
+    return;
     this.dialogRef = this._matDialog.open(DialogMunicipioComponent, {
       panelClass: 'contact-form-dialog',
       data      : {

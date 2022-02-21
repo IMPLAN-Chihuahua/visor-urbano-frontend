@@ -61,6 +61,10 @@ const routes = [
         component: MunicipioFormComponent
     },
     {
+        path     : 'municipio/:id',
+        component: MunicipioFormComponent
+    },
+    {
         path     : 'requisitos',
         component: RequisitosComponent
     },

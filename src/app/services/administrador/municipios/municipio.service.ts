@@ -21,13 +21,13 @@ export class MunicipioService {
     return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios?page=${page}&oder=${JSON.stringify(query.order)}&filter=${query.filter}`,httpOptions);
   }
 
-  getMunicipio(): Observable<MunicipioModel[]> {
+  getMunicipio(id): Observable<MunicipioModel[]> {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/auth`,httpOptions);
+    return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/auth${id!=0 ? `?id=`+id:''}`,httpOptions);
   }
   getMunicipios(): Observable<MunicipioModel[]> {
     const httpOptions = {
@@ -37,13 +37,13 @@ export class MunicipioService {
     };
     return this.http.get<MunicipioModel[]>(environment.SERVER_ORIGIN +`municipios/all`,httpOptions);
   }
-  getFirmas() {
+  getFirmas(id) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get(environment.SERVER_ORIGIN +`municipios/firmate`,httpOptions);
+    return this.http.get(environment.SERVER_ORIGIN +`municipios/firmate${id!=0 ? `?id=`+id:''}`,httpOptions);
   }
   updateFirma(order, data) {
     const formData = new FormData();

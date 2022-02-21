@@ -6,6 +6,7 @@ import { FileUploadService } from 'app/services/administrador/municipios/file-up
 import { MunicipioModel } from '../../../../models/administrador/municipio.models';
 import { LocalStorageService } from '@shared/services/storage.service';
 import Swal from 'sweetalert2';
+import { ActivatedRoute } from '@angular/router';
 @Component({
   selector: 'app-municipio-form',
   templateUrl: './municipio-form.component.html',
@@ -17,10 +18,12 @@ export class MunicipioFormComponent implements OnInit {
     private _formBuilder: FormBuilder,
     private municipioService:MunicipioService,
     private uploadFileService: FileUploadService,
+    private route: ActivatedRoute,
     private _store:LocalStorageService) { 
       this.dialogTitle     = 'Editar Municipio';
-      
+      this.idMunicipio = this.route.snapshot.params.id;
     }
+    idMunicipio = 0;
       user:any;
       municipio :MunicipioModel;
       action: string;
@@ -32,9 +35,8 @@ export class MunicipioFormComponent implements OnInit {
       list = [];
 
   ngOnInit(): void {
-
+    
     this.user = this._store.get('usr');
-    this.user 
     this.getMunicipio(); 
     this.getFirmas();
     this.municipioForm = this._formBuilder.group({
@@ -44,9 +46,9 @@ export class MunicipioFormComponent implements OnInit {
       direccion      :['',Validators.required],
       telefono       :['',Validators.required],
       dias_solventar :[''],
-      folio_init :[''],
+      folio_init     :[''],
       ficha_tramite  :['',Validators.required],
-      precio_lic  :['',Validators.required],
+      precio_lic     :['',Validators.required],
       licencias_enlinea  :['',Validators.required],
       generar_licencia_ventanilla  :['',Validators.required],
       restricciones_licencia  :['',[Validators.required,Validators.maxLength(700)]],
@@ -112,7 +114,7 @@ export class MunicipioFormComponent implements OnInit {
      .then();
   }
   getMunicipio(): void {
-    let request = this.municipioService.getMunicipio();
+    let request = this.municipioService.getMunicipio(this.idMunicipio);
     request.subscribe((res: any) => {
       this.list          = res.data;
       this.municipioForm = this._formBuilder.group({
@@ -177,7 +179,7 @@ export class MunicipioFormComponent implements OnInit {
   }
 
   getFirmas(){
-    let request = this.municipioService.getFirmas();
+    let request = this.municipioService.getFirmas(this.idMunicipio);
     request.subscribe((res: any) => {
       // console.log(res);
       let d = res.data;
