@@ -28,23 +28,23 @@
         <visor-resumen-tramite *ngIf="folio!=''" [folio]="folio" [necesitaCadena]="false"></visor-resumen-tramite>
 
         <!-- Resoluciones atras  -->
+        <!--
         <div class="cuerpo" *ngIf="role==4">
             <div id="resoluciones_dependencias" class="" *ngIf="resolucionRevisores.length>0"
                 style="margin: auto; display: block;">
-
                 <div class="informacion" fxLayout="row">
-                    <!-- <img class="icon" src="assets/icons/visor/ico_help.svg" /> -->
+                     <img class="icon" src="assets/icons/visor/ico_help.svg" />
                     <div class="font-size-40 m-12">
                         <mat-icon [inline]="true" color="green">history</mat-icon>
                     </div>
-                    <h3> Historial de resoluciones</h3>
+                    <h3> Historial de resoluciones s</h3>
                 </div>
 
                 <div class="p-24">
                     <table mat-table #tableRev id="tableRev" [dataSource]="resolucionRevisores">
                         <ng-container matColumnDef="columnR">
                             <th mat-header-cell *matHeaderCellDef> Usuario </th>
-                            <td mat-cell *matCellDef="let row"> {{row.rolename |uppercase}}</td>
+                            <td mat-cell *matCellDef="let row"> row.rolename |uppercase</td>
                         </ng-container>
                         <ng-container matColumnDef="columnR2">
                             <th mat-header-cell *matHeaderCellDef> <p>Resolución</p>  </th>
@@ -68,7 +68,7 @@
                             <th mat-header-cell *matHeaderCellDef> Archivo </th>
                             <td mat-cell *matCellDef="let row">
                                 <div *ngIf="row.archivo_actual!=null; else elseTemplateArchivo">
-                                    <a href="{{row.archivo_actual}}" target="_blank" rel="noopener noreferrer">Ver archivo</a>
+                                    <a href="row.archivo_actual" target="_blank" rel="noopener noreferrer">Ver archivo</a>
                                 </div>
                                 <ng-template #elseTemplateArchivo>
                                     Sin resolución adjunta
@@ -79,21 +79,21 @@
                         <tr mat-header-row *matHeaderRowDef="['columnR','columnR2','columnR3']"></tr>
                         <tr mat-row *matRowDef="let row; columns: ['columnR','columnR2','columnR3'];" ></tr>
                     </table>
-                    <!-- <mat-list>
+                     <mat-list>
                         <mat-list-item *ngFor="let resolucionR of resolucionRevisores">
                             <mat-icon matListIcon>person</mat-icon>
-                            <h3 matLine> {{resolucionR.rolename | uppercase}} </h3>
+                            <h3 matLine> resolucionR.rolename | uppercase </h3>
                             <p matLine>
                                 <span > Resolución estatus:
-                                    {{resolucionR.resolucion_status}} </span>
-                                <span> Resolución: {{resolucionR.status_actual}} </span>
+                                    resolucionR.resolucion_status </span>
+                                <span> Resolución: resolucionR.status_actual</span>
                             </p>
                         </mat-list-item>
-                    </mat-list> -->
+                    </mat-list> 
                 </div>
 
             </div>
-        </div>
+        </div> -->
         <!-- Solventaciones  -->
         <div class="cuerpo">
         

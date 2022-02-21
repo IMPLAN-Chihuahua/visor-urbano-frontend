@@ -45,8 +45,15 @@ export class DetalleDialogComponent implements OnInit {
     console.log(this._data);
     this.columns = [
       {
-        header :'Folio',
-        field  :'folio',
+        header: "Folio licencia",
+        field: "numero_lic",
+        showExpand: true,
+
+
+        formatter: (data) => {
+          let d = data.numero_lic.toString();
+          return d.padStart(5, "0");
+        }
       },
       { header :'Actividad comercial',
         field  : 'nombre_scian'
