@@ -145,12 +145,12 @@
                         una imagen en horizontal para no afectar los estilos.
                         Formato ".png" y sin fondo) <br /><br />
                     </mat-label>
-                    <input type="file" #UploadFileInput id="fileUpload" (change)="uploadFile($event.target.files[0])"
+                    <input type="file" #UploadFileInput id="fileUpload" [disabled]="user.rol!=4" (change)="uploadFile($event.target.files[0])"
                         name="fileUpload" accept="image/png" />
                 </div>
 
-                <div fxLayout="row" fxLayoutAlign="center center" class="mt-20">
-                    <button mat-raised-button class="button-visor-confirm" color="primary" type="submit">
+                <div fxLayout="row" fxLayoutAlign="center center" class="mt-20"> 
+                    <button mat-raised-button class="button-visor-confirm" [disabled]="user.rol!=4" color="primary" type="submit">
                         Guardar
                     </button>
                 </div>
@@ -191,12 +191,12 @@
                                 vea mejor )<br />
                                 <br />
                             </mat-label>
-                            <input type="file" (change)="
+                            <input type="file" [disabled]="user.rol!=4" (change)="
                                     uploadFileFirma($event.target.files[0], 1)
                                 " accept="image/*" />
                             <img [src]="firma[1].value.firma_img" style="width: 100%; max-width: 178px" alt="" />
                         </div>
-                        <div fxLayout="row" fxLayoutAlign="center center" class="mt-20">
+                        <div fxLayout="row" fxLayoutAlign="center center" class="mt-20" *ngIf="user.rol==4">
                             <button mat-raised-button class="button-visor-confirm" [disabled]="firma[1].invalid"
                                 color="primary" type="submit">
                                 Guardar
@@ -237,13 +237,13 @@
                                 vea mejor )<br />
                                 <br />
                             </mat-label>
-                            <input type="file" (change)="
+                            <input type="file" [disabled]="user.rol!=4" (change)="
                                     uploadFileFirma($event.target.files[0], 2)
                                 " accept="image/*" />
                             <img [src]="firma[2].value.firma_img" style="width: 100%; max-width: 178px" alt="" />
                         </div>
 
-                        <div fxLayout="row" fxLayoutAlign="center center" class="mt-20">
+                        <div fxLayout="row" fxLayoutAlign="center center" class="mt-20" *ngIf="user.rol==4">
                             <button mat-raised-button class="button-visor-confirm" [disabled]="firma[2].invalid"
                                 color="primary" type="submit">
                                 Guardar
@@ -286,12 +286,12 @@
                                 vea mejor )<br />
                                 <br />
                             </mat-label>
-                            <input type="file" (change)="
+                            <input type="file" [disabled]="user.rol!=4" (change)="
                                     uploadFileFirma($event.target.files[0], 3)
                                 " accept="image/*" />
                             <img [src]="firma[3].value.firma_img" style="width: 100%; max-width: 178px" alt="" />
                         </div>
-                        <div fxLayout="row" fxLayoutAlign="center center" class="mt-20">
+                        <div fxLayout="row" fxLayoutAlign="center center" class="mt-20" *ngIf="user.rol==4">
                             <button mat-raised-button class="button-visor-confirm" [disabled]="firma[3].invalid"
                                 color="primary" type="submit">
                                 Guardar
@@ -332,12 +332,12 @@
                                 vea mejor )<br />
                                 <br />
                             </mat-label>
-                            <input type="file" (change)="
+                            <input type="file" [disabled]="user.rol!=4" (change)="
                                     uploadFileFirma($event.target.files[0], 4)
                                 " accept="image/*" />
                             <img [src]="firma[4].value.firma_img" style="width: 100%; max-width: 178px" alt="" />
                         </div>
-                        <div fxLayout="row" fxLayoutAlign="center center" class="mt-20">
+                        <div fxLayout="row" fxLayoutAlign="center center" class="mt-20" *ngIf="user.rol==4"> 
                             <button mat-raised-button class="button-visor-confirm" [disabled]="firma[4].invalid"
                                 color="primary" type="submit">
                                 Guardar

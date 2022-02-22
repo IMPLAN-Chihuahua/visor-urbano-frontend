@@ -16,6 +16,7 @@ import { locale as navigationEs } from 'app/navigation/i18n/esp';
 import { locale as navigationEnglish } from 'app/navigation/i18n/en';
 import { locale as navigationTurkish } from 'app/navigation/i18n/tr';
 import { navigationRevisor } from 'app/navigation/navigationRevisor';
+import { navigationAdmin } from 'app/navigation/navigationAdmin';
 import { navigationVentanilla } from 'app/navigation/navigationVentanilla';
 import { navigationUser } from 'app/navigation/navigationUser';
 import { navigationTec } from 'app/navigation/navigationTec';
@@ -95,8 +96,8 @@ export class AppComponent implements OnInit, OnDestroy
                 this._fuseNavigationService.setCurrentNavigation('director-nav');
                 break;
             case 5:
-                this._fuseNavigationService.register('director-nav',navigation);
-                this._fuseNavigationService.setCurrentNavigation('director-nav');
+                this._fuseNavigationService.register('admin-nav',navigationAdmin);
+                this._fuseNavigationService.setCurrentNavigation('admin-nav');
                 
                 break;
             case 6:

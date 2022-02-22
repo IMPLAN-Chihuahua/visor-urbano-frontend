@@ -142,6 +142,9 @@ export class LoginComponent implements OnInit {
 
     goto(role){
         let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
+            if(role==5){
+               url =  '/reportes';
+            }
             if(role==6){
                url =  '/administrador/capas-municipio';
             }

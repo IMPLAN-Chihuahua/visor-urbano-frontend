@@ -44,7 +44,7 @@ export class DialogUserRoleComponent implements OnInit {
   
   ngOnInit(): void {
     this.getData(); 
-    this.getSubroles();   
+    // this.getSubroles();   
   }
 
   selectedItem(evento,id,idr,i) {
