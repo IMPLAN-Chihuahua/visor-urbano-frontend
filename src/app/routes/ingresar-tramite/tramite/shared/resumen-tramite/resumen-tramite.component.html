@@ -164,6 +164,11 @@
                     <p>Archivos adjuntos</p>
                 </div>
                 <div>
+                    <mat-selection-list >
+                        <mat-list-item  *ngIf="campos_dinamicos_anexo1">
+                            <a (click)="downloadAnexo(campos_dinamicos_anexo1)">Otros Archivos</a>
+                        </mat-list-item>
+                    </mat-selection-list>
                     <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px">
                         <ng-container *ngFor="let item of campos_dinamicos">
                             <div *ngIf="
@@ -236,6 +241,11 @@
                     <p>Archivos adjuntos</p>
                 </div>
                 <div>
+                    <mat-selection-list >
+                        <mat-list-item  *ngIf="campos_dinamicos_anexo2">
+                            <a (click)="downloadAnexo(campos_dinamicos_anexo2)">Otros Archivos</a>
+                        </mat-list-item>
+                    </mat-selection-list>
                     <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px">
                         <ng-container *ngFor="let item of campos_dinamicos">
                             <div *ngIf="
@@ -304,6 +314,11 @@
                     <p>Archivos adjuntos</p>
                 </div>
                 <div>
+                    <mat-selection-list >
+                        <mat-list-item  *ngIf="campos_dinamicos_anexo3">
+                            <a (click)="downloadAnexo(campos_dinamicos_anexo3)">Otros Archivos</a>
+                        </mat-list-item>
+                    </mat-selection-list>
                     <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px">
                         <ng-container *ngFor="let item of campos_dinamicos">
                             <div *ngIf="
@@ -334,7 +349,7 @@
         <div id="informacion-establecimiento" class="mb-48" *ngIf="!loadingCampos">
             <div class="informacion" fxLayout="row">
                 <img class="ico" src="assets/images/icons/ico-establecimiento.svg" />
-                <h3>Información del establecimiento</h3>
+                <h3>Información del establecimientoss</h3>
             </div>
             <div class="m-28" fxLayout="row" fxLayoutAlign="center center" *ngIf="loadingCampos">
                 <mat-progress-spinner mode="indeterminate" color="green"></mat-progress-spinner>
@@ -385,10 +400,17 @@
                     <p>Archivos adjuntos</p>
                 </div>
                 <div>
+                    <mat-selection-list >
+                        <mat-list-item  *ngIf="campos_dinamicos_anexo4">
+                            <a (click)="downloadAnexo(campos_dinamicos_anexo4)">Otros Archivos</a>
+                        </mat-list-item>
+                        
+                    </mat-selection-list>
                     <mat-selection-list #shoes>
                         <mat-list-item *ngFor="let shoe of archivos ">
                             <a (click)="download(shoe)">{{shoe.description}}</a>
                         </mat-list-item>
+                        
                     </mat-selection-list>
                     <div class="row file parte1" fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="35px">
                         <ng-container *ngFor="let item of campos_dinamicos">

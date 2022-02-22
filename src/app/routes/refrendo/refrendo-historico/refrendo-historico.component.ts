@@ -47,6 +47,8 @@ export class RefrendoHistoricoComponent implements OnInit {
     step4_completed = false;
     coordenadas_x;
     coordenadas_y;
+    coordenadas_x_old;
+    coordenadas_y_old;
     loading = true;
     mensaje = '';
     archivos: any;
@@ -239,7 +241,11 @@ export class RefrendoHistoricoComponent implements OnInit {
         this._LicenciaSevice.copyTramiteHis(folio).subscribe(
             (res: any) => {
 
+                this.coordenadas_x_old = res.data[0].coordonadas_x;
+                this.coordenadas_y_old = res.data[0].coordonadas_y;
                 this.datos_form = res.data[0];
+                console.log(this.coordenadas_x_old);
+
                 this.id2 = this.datos_form.id;
                 if (atob(tipo) == 'edicion') {
                     this.step1_completed = true;
@@ -324,6 +330,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                     if (municipio_wfs.features && municipio_wfs.features.length > 0) {
                         this.municipio = municipio_wfs.features[0].properties
                         let geom4326 = []
+
                         municipio_wfs.features[0].geometry.coordinates[0].forEach(val => {
                             geom4326.push(proj4('EPSG:32613', 'EPSG:4326', val));
                         });
@@ -608,35 +615,39 @@ export class RefrendoHistoricoComponent implements OnInit {
             // actualizar geometria, pedir geom tramite por id; si existe actualizar los datos
             // y si no existe crearlo, con los datos
             //
-            console.log("step 3")
+
 
             // validar datos de este objeto:
 
-            const Bbox = turf.bbox(turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 50, { units: 'meters' }));
-            const bbox = `${Bbox[1]},${Bbox[0]},${Bbox[3]},${Bbox[2]}`;
-            const geom = turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 8, { units: 'meters' });
-            let datos = {
-                id_historico: this.id,
-                folio: this.datos_form.folio_licencia,
-                area: 0,
-                tipo_tramite: 'refrendo',
-                origen_tramite: 'importado',
-                municipio: this.municipio.id,
-                geom: geom.geometry.coordinates,
-                bbox: bbox
-            }
+            if (this.coordenadas_x_old === this.coordenadas_x && this.coordenadas_y_old === this.coordenadas_y) {
 
-            const url = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:licencias&outputFormat=application/json&cql_filter=id_historico=${this.id}`
-            this._mapaService.getWFSFeature(url).subscribe(response => {
-                console.log("response", response)
-                if (response.numberReturned > 0) {
-                    datos['id'] = response.features[0].properties.id
-                    this.idMapaRef = response.features[0].properties.id
+            } else {
+                const Bbox = turf.bbox(turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 50, { units: 'meters' }));
+                const bbox = `${Bbox[1]},${Bbox[0]},${Bbox[3]},${Bbox[2]}`;
+                const geom = turf.buffer(turf.point([this.coordenadas_x, this.coordenadas_y]), 8, { units: 'meters' });
+                let datos = {
+                    id_historico: this.id,
+                    folio: this.datos_form.folio_licencia,
+                    area: 0,
+                    tipo_tramite: 'refrendo',
+                    origen_tramite: 'importado',
+                    municipio: this.municipio.id,
+                    geom: geom.geometry.coordinates,
+                    bbox: bbox
                 }
-                this._mapaService.guardarRegistroTramiteHistorico(datos).subscribe(hist => {
-                    console.log("hist", hist)
+
+                const url = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:licencias&outputFormat=application/json&cql_filter=id=${this.id}`
+                this._mapaService.getWFSFeature(url).subscribe(response => {
+                    console.log("response", response)
+                    if (response.numberReturned > 0) {
+                        datos['id'] = response.features[0].properties.id
+                        this.idMapaRef = response.features[0].properties.id
+                    }
+                    this._mapaService.guardarRegistroTramiteHistorico(datos).subscribe(hist => {
+                        console.log("hist", hist)
+                    })
                 })
-            })
+            }
 
         }
 
