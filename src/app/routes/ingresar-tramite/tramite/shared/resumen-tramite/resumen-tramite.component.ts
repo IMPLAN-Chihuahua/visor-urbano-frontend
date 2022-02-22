@@ -16,6 +16,10 @@ import { DialogHistorialComponent } from '../dialog-historial/dialog-historial.c
 })
 export class ResumenTramiteComponent implements OnInit {
   campos_dinamicos: [];
+  campos_dinamicos_anexo1;
+  campos_dinamicos_anexo2;
+  campos_dinamicos_anexo3;
+  campos_dinamicos_anexo4;
   @Input() folio :string ;
   @Input() tipo :string ;
   @Input() necesitaCadena :boolean =false ;
@@ -79,7 +83,12 @@ export class ResumenTramiteComponent implements OnInit {
       (res: any) => {
         //console.log(res);
         this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
-        ////console.log(this.campos_dinamicos)
+        this.campos_dinamicos_anexo1 = (res[1][0].data[0].value);
+        this.campos_dinamicos_anexo2 = (res[1][0].data[1].value);
+        this.campos_dinamicos_anexo3 = (res[1][0].data[2].value);
+        this.campos_dinamicos_anexo4 = (res[1][0].data[3].value);
+      
+        console.log(res[1][0].data[3].value)
         this.loadingCampos=false;
       },
       error => {
@@ -87,6 +96,12 @@ export class ResumenTramiteComponent implements OnInit {
       }
     );
    
+  }
+  downloadAnexo(row) {
+    window.open(
+      `${environment.SERVER_ORIGIN}${row}`,
+      "_blank"
+    );
   }
   download(row) {
     window.open(
@@ -136,7 +151,7 @@ export class ResumenTramiteComponent implements OnInit {
       (res: any) => {
         //console.log(res);
         this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
-        ////console.log(this.campos_dinamicos)
+    
         this.loadingCampos=false;
       },
       error => {
