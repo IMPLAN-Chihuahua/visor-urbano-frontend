@@ -71,6 +71,18 @@ export class UseradminService {
       })
     );
   }
+  getMunicipios2() {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.get(`https://api-visorurbano.jalisco.gob.mx/mapa/rest/v1/municipios/`, httpOptions).pipe(
+      tap((respuesta: any) => {
+        return respuesta;
+      })
+    );
+  }
 
 
   setMunicipio(id_municipio,id){         

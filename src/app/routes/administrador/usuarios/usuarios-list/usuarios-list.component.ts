@@ -69,11 +69,13 @@ export class UsuariosListComponent implements OnInit {
       }
     ];
     this.getData();
-    this.getMunicipio();
+    
   
     if(this.token.get().role == 5){
       this.tipoRole=false;
+      this.getMunicipio2();
     }else{
+      this.getMunicipio();
       this.tipoRole=true;
     }
   
@@ -138,6 +140,17 @@ export class UsuariosListComponent implements OnInit {
     this._user.getMunicipios().subscribe(
       (res: any) => {
         this.municipio = res.data;
+      },
+      error => {
+        this.isLoading = false;
+        console.log(error);
+      }
+    );
+  }
+  getMunicipio2(){
+    this._user.getMunicipios2().subscribe(
+      (res: any) => {
+        this.municipio = res;
       },
       error => {
         this.isLoading = false;

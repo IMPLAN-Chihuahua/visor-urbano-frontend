@@ -3,6 +3,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
 import Swal from 'sweetalert2';
 import { DOCUMENT } from '@angular/common';
+import { LocalStorageService } from '@shared/services/storage.service';
 
 
 @Component({
@@ -18,6 +19,7 @@ export class DialogUserRoleComponent implements OnInit {
 
   constructor( private _role:UserroleService,
     public matDialogRef: MatDialogRef<DialogUserRoleComponent>,
+    private _store: LocalStorageService,
     @Inject(DOCUMENT) private _document: Document,
     @Inject(MAT_DIALOG_DATA) private _data: any) {    
   }
@@ -120,7 +122,57 @@ export class DialogUserRoleComponent implements OnInit {
         this.total =res.total;
         this.list = res.data;
         console.log(this.list);
-        this.list =  this.list.filter(role => role.name != 'admin');
+        let user = this._store.get("usr");
+        if (user.rol == 5) {
+          this.isLoading = true;
+          this.total = 5;
+          this.isLoading = this.isLoading = false;
+          this.list = [
+              {
+                  id: 1,
+                  name: "ciudadano",
+                  descripcion: null,
+                  id_municipio: 0,
+                  deleted_at: null,
+              },
+              {
+                  id: 2,
+                  name: "ventanilla",
+                  descripcion: null,
+                  id_municipio: 0,
+                  deleted_at: null,
+              },
+              {
+                  id: 3,
+                  name: "revisor",
+                  descripcion: null,
+                  id_municipio: 0,
+                  deleted_at: null,
+              },
+              {
+                  id: 4,
+                  name: "director",
+                  descripcion: null,
+                  id_municipio: 0,
+                  deleted_at: null,
+              },
+              {
+                  id: 5,
+                  name: "admin",
+                  descripcion: null,
+                  id_municipio: 0,
+                  deleted_at: null,
+              },
+              {
+                  id: 6,
+                  name: "tecnico",
+                  descripcion: null,
+                  id_municipio: 0,
+                  deleted_at: null,
+              },
+          ];
+      }
+        
         this.roles_id= this._data.user.roles;
         this.selected = this._data.user.role_id;
         this.selected = this.selected-1;
