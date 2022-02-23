@@ -80,6 +80,8 @@ export class UsuariosListComponent implements OnInit {
   }
   buscar(){  
     //if(this.filter.value != ''){
+      this.page = 0;
+      this.query.page = 0;
       this.getData();
       // this.columns = [
       //   {
