@@ -392,7 +392,7 @@ export class RefrendoHistoricoComponent implements OnInit {
 
         const domicilio = `${val.calle_predio} ${val.num_ext_predio}, ${val.colonia_predio}`
         this._mapaService.getGoogleMapsGeo(
-            `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyAPJOFYKRav1z3IxoK-URalWtPY4KKTAb0`
+            `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyA5c0AyDx2-O5CzrBgytYh4xueqdESE-_I`
         ).subscribe(gres => {
             if (gres.results && gres.results.length > 0) {
                 const loc = gres.results[0].geometry.location
