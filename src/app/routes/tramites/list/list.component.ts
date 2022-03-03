@@ -126,7 +126,6 @@ export class ListComponent implements OnInit {
             }
         } else {
             switch (item.status_actual) {
-
                 case 1:
                     return '<li class="text-success">Aprobado</li>';
                     break;
@@ -169,6 +168,7 @@ export class ListComponent implements OnInit {
         this.dialogRef = this._matDialog.open(EmitirLicenciaComponent, {
             panelClass: 'emitir-form-dialog',
             width:'50%',
+            height:'60%',
             disableClose:true,
             data: {
                 action: 'new',
