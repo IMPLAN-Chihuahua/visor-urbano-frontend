@@ -50,6 +50,7 @@ export class EmitirLicenciaComponent implements OnInit {
       superficie: ['', ],
       hora_a: ['', ],
       hora_c: ['', ],
+      observaciones: ['', ]
     });
   }
   subirLicencia(event) {
@@ -79,8 +80,7 @@ export class EmitirLicenciaComponent implements OnInit {
       }
       
     }
-    console.log(this.generarForm.valid);
-    console.log(this.generarForm.value);
+
   }
 
   generate(){

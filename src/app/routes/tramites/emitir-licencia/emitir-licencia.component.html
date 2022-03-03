@@ -16,19 +16,19 @@
         <mat-tab-group mat-align-tabs="center" dynamicHeight>
             <mat-tab label="Generar por Visor Urbano">
                 <form action="" [formGroup]="generarForm">
-                <div fxLayout="column" fxLayoutAlign="center center" class="p-16">
-                   
+                    <div fxLayout="column" fxLayoutAlign="center center" class="p-16">
+
                         <div>
                             <mat-form-field appearance="outline">
                                 <mat-label>Superficie a autorizar</mat-label>
-                                <input matInput formControlName="superficie" placeholder="Superficie" type="number" value=""  />
+                                <input matInput formControlName="superficie" placeholder="Superficie" type="number" value="" />
                                 <span matSuffix>mts<sup>2</sup></span>
                             </mat-form-field>
                         </div>
                         <div>
                             <mat-form-field appearance="outline">
                                 <mat-label>Hora de apertura</mat-label>
-                                <input matInput formControlName="hora_a" type="time" placeholder="Hora de apertura" autocomplete="off" min="1" value=""  />
+                                <input matInput formControlName="hora_a" type="time" placeholder="Hora de apertura" autocomplete="off" min="1" value="" />
                             </mat-form-field>
                         </div>
                         <div>
@@ -36,22 +36,25 @@
                                 <mat-label>Hora de cierre</mat-label>
                                 <input matInput formControlName="hora_c" type="time" placeholder="Hora de cierre" value="" />
                             </mat-form-field>
-                        </div> 
-                </div>
-                <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
-                    
-                    <div fxLayout="row" fxLayoutAlign="end center">
-                        <button mat-button class="save-button" (click)="generarLicencia()" aria-label="SAVE"
-                            [ngStyle]="btnCss">
+                        </div>
+                        <div>
+                            <mat-form-field class="example-full-width" style="width: 400px;" appearance="outline">
+                                <mat-label>Anotaciones particulares (Aparecerán en el reverso de esta licencia )</mat-label>
+                                <textarea matInput formControlName="observaciones" placeholder="Anotaciones particulares (Aparecerán en el reverso de esta licencia)"></textarea>
+                            </mat-form-field>
+                        </div>
+                    </div>
+                    <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
+                        <div fxLayout="row" fxLayoutAlign="end center">
+                            <button mat-button class="save-button" (click)="generarLicencia()" aria-label="SAVE" [ngStyle]="btnCss">
                             Emitir licencia
                         </button>
-                        <button mat-button class="save-button" (click)="matDialogRef.close()" aria-label="cancelar"
-                            [ngStyle]="btnCssCancel">
+                            <button mat-button class="save-button" (click)="matDialogRef.close()" aria-label="cancelar" [ngStyle]="btnCssCancel">
                             Cancelar
                         </button>
+                        </div>
                     </div>
-                </div>
-            </form>                       
+                </form>
             </mat-tab>
             <mat-tab label="Subir escaneada" *ngIf="type==1">
                 <form class="formulario" style="padding: 15px">
@@ -66,15 +69,12 @@
                             </label>
                         </div>
                     </div>
-                    <!--  -->
                 </form>
                 <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
-                    <button mat-button class="save-button" (click)="emitirLicencia()" aria-label="SAVE"
-                        [ngStyle]="btnCss">
+                    <button mat-button class="save-button" (click)="emitirLicencia()" aria-label="SAVE" [ngStyle]="btnCss">
                         Emitir licencia
                     </button>
-                    <button mat-button class="save-button" (click)="matDialogRef.close()" aria-label="cancelar"
-                        [ngStyle]="btnCssCancel">
+                    <button mat-button class="save-button" (click)="matDialogRef.close()" aria-label="cancelar" [ngStyle]="btnCssCancel">
                         Cancelar
                     </button>
                 </div>
