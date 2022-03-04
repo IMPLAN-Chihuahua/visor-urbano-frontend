@@ -137,7 +137,7 @@ export class InfoComponent implements OnInit {
             colonia: [this.datosPredio.colonia.nombre || '', Validators.required],
             localidad: [this.datosPredio.localidad.nombre || '', Validators.required],
             actividad: ['', Validators.required],
-            superficie: ['', [Validators.required, Validators.min(1), Validators.max(1000)]],
+            superficie: ['', [Validators.required, Validators.min(1)]],
             alcohol: ['0', [Validators.required]],
         });
         //console.log(this.predioForm);

@@ -68,7 +68,7 @@
                     {{ datosPredio.area_construccion | number: "1.2-2" }} m<sup>2</sup></b>
             </h3>
         </div>
-        
+
         <div class="botones-acciones">
             <button mat-raised-button *ngIf="municipio.tiene_zonificacion" color="green" (click)="ficha_tecnica()" style="margin-bottom: 10px">
                 <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
@@ -79,7 +79,7 @@
                 <mat-icon class="mat-icon2" style="margin: 10px">add_circle_outline</mat-icon>
                 Consultar requisitos
             </button>
-            
+
         </div>
     </div>
 
@@ -95,10 +95,10 @@
                 </button>
             </div>
             <div fxFlex="0 1 auto" fxLayout="row" fxLayoutAlign="end center">
-                
+
             </div>
         </div>
-        
+
         <h2><b>Solicitar licencia</b></h2>
         <h3 class="titulo"><b>Información general</b></h3>
         <form [formGroup]="predioForm">
@@ -149,20 +149,18 @@
             </div>
             <div class="input-b">
                 <label for="superficie">Superficie m2 a solicitar</label>
-                <input type="number" formControlName="superficie" name="superficie"  />
-                <div class="errors"  *ngIf="predioForm.get('superficie').errors">
+                <input type="number" formControlName="superficie" name="superficie" />
+                <div class="errors" *ngIf="predioForm.get('superficie').errors">
                     <mat-error @animate *ngIf="(predioForm.get('superficie').invalid && predioForm.get('superficie').touched) || (predioForm.get('superficie').invalid && errorFormulario)">
                         La superficie es obligatoria
                     </mat-error>
                     <mat-error @animate *ngIf="(predioForm.get('superficie').errors.min && predioForm.get('superficie').touched) || (predioForm.get('superficie').errors.min && errorFormulario)">
                         La superficie debe ser mayor a 0
                     </mat-error>
-                    <mat-error @animate *ngIf="(predioForm.get('superficie').errors.max && predioForm.get('superficie').touched) || (predioForm.get('superficie').errors.max && errorFormulario)">
-                        La superficie debe ser menor a 1000
-                    </mat-error>
+
                 </div>
             </div>
-            <div class="input-b mt-8" >
+            <div class="input-b mt-8">
                 <mat-form-field appearance="outline" style="width: 100%; font-size: 12px;">
                     <mat-label>Venta de alcohol</mat-label>
                     <mat-select required formControlName="alcohol" [value]="'0'">
@@ -172,9 +170,9 @@
                         <mat-option value="3">Bebidas de alta graduación cerrada</mat-option>
                         <mat-option value="4">Bebidas de alta graduación abierta</mat-option>
                     </mat-select>
-                  </mat-form-field>
+                </mat-form-field>
             </div>
-            
+
         </form>
         <mat-divider style="color: green; margin: 20px"></mat-divider>
 
@@ -278,7 +276,7 @@
                 </li>
             </mat-error>
             <div class="botones-acciones" style="margin-bottom: 70px;">
-                
+
                 <button mat-raised-button color="green" (click)="consultarRequisitos()">
                     <mat-icon class="mat-icon2" style="margin: 10px">assignment</mat-icon>
                     Consultar requisitos
