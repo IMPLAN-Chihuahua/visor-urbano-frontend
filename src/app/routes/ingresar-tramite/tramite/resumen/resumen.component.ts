@@ -224,6 +224,7 @@ export class ResumenComponent implements OnInit {
         this.dialogRef = this._matDialog.open(EmitirLicenciaComponent, {
             panelClass: "emitir-form-dialog",
             width: "50%",
+            height: "60%",
             disableClose: true,
             data: {
                 action: "new",
