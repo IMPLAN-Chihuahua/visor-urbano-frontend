@@ -14,9 +14,7 @@
                     [pageIndex]="query.page" [pageSizeOptions]="[10]" pageSize="10">
                 </mtx-grid> -->
 
-                    <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="list" nextPageLabel="Siguiente"
-                        noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading"
-                        [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page"
+                    <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="list" nextPageLabel="Siguiente" noResultText="Sin datos" [columns]="columns" [length]="total" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page"
                         [pageSizeOptions]="[10]" pageSize="10">
                     </mtx-grid>
                 </ng-container>
@@ -35,10 +33,8 @@
                     [columns]="columns" [length]="totalRev" [loading]="isLoading" (page)="getNextPage($event)"
                     [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
                 </mtx-grid> -->
-                    <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listRev"
-                        nextPageLabel="Siguiente" noResultText="Sin datos" [columns]="columns" [length]="totalRev"
-                        [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)"
-                        [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
+                    <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listRev" nextPageLabel="Siguiente" noResultText="Sin datos" [columns]="columns" [length]="totalRev" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page"
+                        [pageSizeOptions]="[20]" pageSize="20">
                     </mtx-grid>
                 </ng-container>
             </div>
@@ -55,10 +51,8 @@
                     [columns]="columnsPrev" [length]="totalPrev" [loading]="isLoadingPrev" (page)="getNextPage($event)"
                     [pageIndex]="queryPrev.page" [pageSizeOptions]="[20]" pageSize="20">
                 </mtx-grid> -->
-                <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listPrev" nextPageLabel="Siguiente"
-                    noResultText="Sin datos" [columns]="columnsPrev" [length]="totalPrev" [loading]="isLoading"
-                    [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]"
-                    pageSize="20">
+                <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listPrev" nextPageLabel="Siguiente" noResultText="Sin datos" [columns]="columnsPrev" [length]="totalPrev" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page"
+                    [pageSizeOptions]="[20]" pageSize="20">
                 </mtx-grid>
             </div>
 
@@ -74,10 +68,8 @@
                     [columns]="columnsVentanilla" [length]="totalV" [loading]="isLoading" (page)="getNextPage($event)"
                     [pageIndex]="query.page" [pageSizeOptions]="[20]" pageSize="20">
                 </mtx-grid> -->
-                <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listV" nextPageLabel="Siguiente"
-                    noResultText="Sin datos" [columns]="columnsVentanilla" [length]="totalV" [loading]="isLoading"
-                    [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page" [pageSizeOptions]="[20]"
-                    pageSize="20"></mtx-grid>
+                <mtx-grid [showColumnMenuButton]="false" [rowStriped]="true" [data]="listV" nextPageLabel="Siguiente" noResultText="Sin datos" [columns]="columnsVentanilla" [length]="totalV" [loading]="isLoading" [pageOnFront]="false" (page)="getNextPage($event)" [pageIndex]="query.page"
+                    [pageSizeOptions]="[20]" pageSize="20"></mtx-grid>
             </div>
 
         </mat-tab>
@@ -89,9 +81,7 @@
         <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
             <mat-icon>visibility</mat-icon>
         </button>
-        <button mat-icon-button color="accent"
-            routerLink="/notificaciones/detalle/{{btoaf(row.folio)}}/{{btoaf(2)}}/{{btoaf(row.noti_id)}}"
-            matTooltip="Agregar archivos">
+        <button mat-icon-button color="accent" routerLink="/notificaciones/detalle/{{btoaf(row.folio)}}/{{btoaf(2)}}/{{btoaf(row.noti_id)}}" matTooltip="Agregar archivos">
             <mat-icon>assignment_return</mat-icon>
         </button>
     </ng-template>
@@ -104,13 +94,10 @@
             <p *ngIf="row.enviado_revisores==null && row.tengo_firma==0"> Pendiente - favor de ir a ventanilla municipal
             </p>
 
-            <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle"
-                *ngIf="row.enviado_revisores || row.tengo_firma==0">
+            <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle" *ngIf="row.enviado_revisores || row.tengo_firma==0">
                 <mat-icon>visibility</mat-icon>
             </button>
-            <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}"
-                matTooltip="Continuar llenado de información"
-                *ngIf="row.enviado_revisores==null && row.tengo_firma==null">
+            <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}" matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null && row.tengo_firma==null">
                 <mat-icon>assignment_return</mat-icon>
             </button>
             <!--
@@ -124,12 +111,10 @@
             </button>-->
         </div>
         <div class="ventanilla" *ngIf="role==2">
-            <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle"
-                *ngIf="row.enviado_revisores">
+            <button mat-icon-button color="primary" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle" *ngIf="row.enviado_revisores">
                 <mat-icon>visibility</mat-icon>
             </button>
-            <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}"
-                matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null">
+            <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}" matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null">
                 <mat-icon>assignment_return</mat-icon>
             </button>
         </div>
@@ -138,10 +123,7 @@
             <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
             </button>
-            <button
-                *ngIf="(row.status_actual==0 || row.status_actual==null || row.status_actual==3) && (row.aprobado_director==0 || row.aprobado_director==null)"
-                mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
-                matTooltip="Elaborar resolución">
+            <button *ngIf="(row.status_actual==0 || row.status_actual==null || row.status_actual==3) && (row.aprobado_director==0 || row.aprobado_director==null)" mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}" matTooltip="Elaborar resolución">
                 <mat-icon *ngIf="row.solventacion_ciudadano>0" color="primary" [matBadge]="row.solventacion_ciudadano"
                     matBadgePosition="above after" matBadgeColor="accent">
                     <img src="assets/icons/visor/ico-resolution.svg" />
@@ -153,14 +135,10 @@
         <div class="director" *ngIf="role==4">
 
             <ng-container *ngIf="tabs==2; else elseTemplate">
-                <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}"
-                    matTooltip="Ver detalle" *ngIf="row.enviado_revisores">
+                <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle" *ngIf="row.enviado_revisores">
                     <mat-icon>visibility</mat-icon>
                 </button>
-                <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
-                    [queryParams]="{dir: 1}"
-                    *ngIf="row.enviado_revisores && (row.aprobado_director==0 || row.aprobado_director==null)"
-                    matTooltip="Elaborar resolución">
+                <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}" [queryParams]="{dir: 1}" *ngIf="row.enviado_revisores && (row.aprobado_director==0 || row.aprobado_director==null)" matTooltip="Elaborar resolución">
                     <mat-icon *ngIf="row.solventacion_ciudadano>0" color="primary"
                         [matBadge]="row.solventacion_ciudadano" matBadgePosition="above after" matBadgeColor="accent">
                         <img src="assets/icons/visor/ico-resolution.svg" />
@@ -170,17 +148,13 @@
                 </button>
             </ng-container>
             <ng-template #elseTemplate>
-                <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}"
-                    matTooltip="Ver detalle" *ngIf="row.enviado_revisores">
+                <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle" *ngIf="row.enviado_revisores">
                     <mat-icon>visibility</mat-icon>
                 </button>
-                <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}"
-                    matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null">
+                <button mat-icon-button color="accent" routerLink="/tramite/nuevo-tramite/{{btoaf(row.folio)}}" matTooltip="Continuar llenado de información" *ngIf="row.enviado_revisores==null">
                     <mat-icon>assignment_return</mat-icon>
                 </button>
-                <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
-                    *ngIf="row.enviado_revisores && (row.aprobado_director==0 || row.aprobado_director==null)"
-                    matTooltip="Elaborar resolución">
+                <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}" *ngIf="row.enviado_revisores && (row.aprobado_director==0 || row.aprobado_director==null)" matTooltip="Elaborar resolución">
                     <mat-icon *ngIf="row.solventacion_ciudadano>0" color="primary"
                         [matBadge]="row.solventacion_ciudadano" matBadgePosition="above after" matBadgeColor="accent">
                         <img src="assets/icons/visor/ico-resolution.svg" />
@@ -197,12 +171,10 @@
                     *ngIf="row.aprobado_director==1 && row.orden_pago!=null" matTooltip="Ver orden pago">
                     <mat-icon>monetization_on</mat-icon>
                 </button>-->
-                <button mat-icon-button color="primary" (click)="emitirDialog(row)"
-                    *ngIf="row.aprobado_director==1 && row.pdf_licencia==''" matTooltip="Emitir licencia">
+                <button mat-icon-button color="primary" (click)="emitirDialog(row)" *ngIf="row.aprobado_director==1 && row.pdf_licencia==''" matTooltip="Emitir licencia">
                     <mat-icon>contact_mail</mat-icon>
                 </button>
-                <button mat-icon-button color="accent" (click)="verLicencia(row)"
-                    *ngIf="row.aprobado_director==1 && row.pdf_licencia!=''" matTooltip="Ver licencia">
+                <button mat-icon-button color="accent" (click)="verLicencia(row)" *ngIf="row.aprobado_director==1 && row.pdf_licencia!=''" matTooltip="Ver licencia">
                     <mat-icon>assignment_turned_in</mat-icon>
                 </button>
             </ng-template>
@@ -215,8 +187,7 @@
             <button mat-icon-button color="accent" routerLink="detalle/{{btoaf(row.folio)}}" matTooltip="Ver detalle">
                 <mat-icon>visibility</mat-icon>
             </button>
-            <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}"
-                matTooltip="Elaborar resolución">
+            <button mat-icon-button color="accent" routerLink="revision/{{btoaf(row.folio)}}" matTooltip="Elaborar resolución">
                 <mat-icon *ngIf="row.solventacion_ciudadano>0" color="primary" [matBadge]="row.solventacion_ciudadano"
                     matBadgePosition="above after" matBadgeColor="accent">
                     <img src="assets/icons/visor/ico-resolution.svg" />
