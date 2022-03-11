@@ -42,18 +42,19 @@
                                 <mat-label>Anotaciones particulares (Aparecerán en el reverso de esta licencia )</mat-label>
                                 <textarea matInput formControlName="observaciones" placeholder="Anotaciones particulares (Aparecerán en el reverso de esta licencia)"></textarea>
                             </mat-form-field>
+                            <div fxLayout="row" fxLayoutAlign="end center">
+                                <div style="padding-right: 50%;">
+                                    <button mat-button class="save-button" (click)="generarLicencia()" aria-label="SAVE" [ngStyle]="btnCss">
+                                    Emitir licencia
+                                </button>
+                                </div>
+                                <button mat-button class="save-button" (click)="matDialogRef.close()" aria-label="cancelar" [ngStyle]="btnCssCancel">
+                                    Cancelar
+                                </button>
+                            </div>
                         </div>
                     </div>
-                    <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
-                        <div fxLayout="row" fxLayoutAlign="end center">
-                            <button mat-button class="save-button" (click)="generarLicencia()" aria-label="SAVE" [ngStyle]="btnCss">
-                            Emitir licencia
-                        </button>
-                            <button mat-button class="save-button" (click)="matDialogRef.close()" aria-label="cancelar" [ngStyle]="btnCssCancel">
-                            Cancelar
-                        </button>
-                        </div>
-                    </div>
+
                 </form>
             </mat-tab>
             <mat-tab label="Subir escaneada" *ngIf="type==1">
