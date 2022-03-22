@@ -1,5 +1,5 @@
 @import "src/@fuse/scss/fuse";
-.mat-dialog-container{
+.mat-dialog-container {
     padding: 0px !important;
 }
 
@@ -45,11 +45,12 @@ mat-dialog-container {
     white-space: pre-wrap;
     //color: transparent !important;
 }
-.doc{
-    img{
-        padding:5px
+
+.doc {
+    img {
+        padding: 5px
     }
-    span{
+    span {
         padding: 5px;
         vertical-align: -webkit-baseline-middle;
         margin: auto;
