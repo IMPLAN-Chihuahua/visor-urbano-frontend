@@ -178,6 +178,11 @@
                 <mat-icon>delete</mat-icon>
                 <span>Editar licencia</span>
             </button>
+            <button mat-menu-item color="primary" (click)="verAperturaProvicional(btoaf(row.folio),row.id_municipio,row)" matTooltip="Ver cedula de apertura provicional">
+                <mat-icon>document_scanner</mat-icon>
+                Ver cedula de apertura provicional
+            </button>
+
         </mat-menu>
     </div>
 </ng-template>
