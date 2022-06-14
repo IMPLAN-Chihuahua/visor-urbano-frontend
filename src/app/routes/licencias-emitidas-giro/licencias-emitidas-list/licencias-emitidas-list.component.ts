@@ -552,6 +552,9 @@ export class LicenciasEmitidasListComponent implements OnInit {
   editarLicenciaHist(folio, id, row) {
     this.router.navigate(['/refrendo/historico-refrendo/' + btoa(row.id) + '/' + btoa('edicion')]);
   }
+  verAperturaProvicional(folio, id, row) {
+    window.open(`${environment.SERVER_ORIGIN}`+'/aperturaProvisional/'+folio);
+  }
   verOrden(row) {
     window.open(`${environment.SERVER_ORIGIN}${row.archivo_compobante_pago}`, '_blank')
   }

@@ -6,7 +6,10 @@ import { MediaChange, MediaObserver } from '@angular/flex-layout';
 import { TranslateService } from '@ngx-translate/core';
 import { MatBottomSheet, MatBottomSheetRef } from '@angular/material/bottom-sheet';
 import { LocalStorageService } from '@shared/services/storage.service';
-
+import { FuseTranslationLoaderService } from '@fuse/services/translation-loader.service';
+import {locale as  english} from '../../i18n/en'
+import {locale as esp } from '../../i18n/esp'
+import {locale as pg } from '../../i18n/pg'
 
 @Component({
   selector: 'app-header',
@@ -25,8 +28,10 @@ export class HeaderComponent implements OnInit {
     public mediaObserver: MediaObserver,
     private _translateService: TranslateService,
     private _bottomSheet: MatBottomSheet,
-    private store: LocalStorageService
+    private store: LocalStorageService,
+    private _fuseTranslationLoaderService: FuseTranslationLoaderService
 ) {
+  this._fuseTranslationLoaderService.loadTranslations(esp, english,pg);
     // Configure the layout
     this._fuseConfigService.config = {
         layout: {

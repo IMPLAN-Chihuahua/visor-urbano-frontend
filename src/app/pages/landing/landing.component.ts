@@ -61,7 +61,7 @@ export class LandingComponent implements OnInit, OnDestroy
   }
 
   openDialog() {
-    this.dialog.open(NoticiaPopComponent);
+  //  this.dialog.open(NoticiaPopComponent);
   }
 
 }
