@@ -174,7 +174,7 @@ export class RefrendoComponent implements OnInit {
       if (event.target.files[i].size > 5242880) {
         Swal.fire({
           title: 'Error!',
-          text: 'El Archivo no puede ser mayor a 5 MB!',
+          text: 'El Archivo no puede ser mayor a 15 MB!',
           icon: 'error',
           confirmButtonText: 'Ok'
         });

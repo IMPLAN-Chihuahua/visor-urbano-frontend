@@ -144,10 +144,10 @@ export class TramiteComponent implements OnInit {
     var numero_files = event.target.files.length;
     this.submitted = false;
     for (var i = 0; i < numero_files; i++) {
-      if (event.target.files[i].size > 5242880) {
+      if (event.target.files[i].size > 15242880) {
         Swal.fire({
           title: 'Error!',
-          text: 'El Archivo no puede ser mayor a 5 MB!',
+          text: 'El Archivo no puede ser mayor a 15 MB!',
           icon: 'error',
           confirmButtonText: 'Ok'
         });

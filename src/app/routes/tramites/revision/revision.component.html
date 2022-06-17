@@ -1,7 +1,6 @@
 <div id="tramite" class="page-layout simple fullwidth">
     <!-- HEADER -->
-    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
-        fxLayoutAlign.gt-xs="space-between center">
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
                 <!--span class="secondary-text">Trámites</span>
@@ -96,9 +95,9 @@
         </div> -->
         <!-- Solventaciones  -->
         <div class="cuerpo">
-        
+
             <div id="solventacion" class="mt-24" *ngIf="dataSolventacion.length>0" style="margin: auto; display: block;">
-        
+
                 <div class="informacion" fxLayout="row">
                     <img class="icon" src="assets/icons/visor/ico_help.svg" />
                     <h3>Requerimientos </h3>
@@ -115,7 +114,7 @@
                         </ng-container>
                         <ng-container matColumnDef="column3">
                             <th mat-header-cell *matHeaderCellDef> Archivos </th>
-                            <td mat-cell *matCellDef="let row"> 
+                            <td mat-cell *matCellDef="let row">
                                 <div *ngIf="row.archivos; else elseTemp">
                                     <div *ngIf="row.archivos.includes('|')">
                                         <br>
@@ -131,13 +130,13 @@
                                     </div>
                                 </div>
                                 <ng-template #elseTemp>
-                                    Sin solventar 
+                                    Sin solventar
                                 </ng-template>
-                                
+
                             </td>
                         </ng-container>
                         <tr mat-header-row *matHeaderRowDef="['column','column2','column3']"></tr>
-                        <tr mat-row *matRowDef="let row; columns: ['column','column2','column3'];" ></tr>
+                        <tr mat-row *matRowDef="let row; columns: ['column','column2','column3'];"></tr>
                     </table>
                     <!-- <table matSort class="mat-elevation-z8">
                         <tr>
@@ -159,9 +158,9 @@
                     </td>
                         </tr>
                       </table> -->
-                    
+
                 </div>
-        
+
             </div>
         </div>
         <div class="cuerpo">
@@ -175,46 +174,38 @@
                 </div>
                 <form [formGroup]="formRevision">
                     <div class="radiobutton">
-                        <mat-radio-group aria-label="Seleccionar opción" formControlName="status_resolucion"
-                            fxLayout="row wrap" fxLayoutAlign="space-around center">
+                        <mat-radio-group aria-label="Seleccionar opción" formControlName="status_resolucion" fxLayout="row wrap" fxLayoutAlign="space-around center">
                             <mat-radio-button value="1" class="success" matTooltip="Información correcta">Aprobar
                             </mat-radio-button>
                             <mat-radio-button value="3" class="warning" matTooltip="Solicitar más Información">Prevenir
                             </mat-radio-button>
-                            <mat-radio-button *ngIf="role==3 || role==4" value="2" class="danger"
-                                matTooltip="Desechar tramite">Desechar </mat-radio-button>
+                            <mat-radio-button *ngIf="role==3 || role==4" value="2" class="danger" matTooltip="Desechar tramite">Desechar </mat-radio-button>
                             <mat-radio-button *ngIf="role>5" value="2" class="danger" matTooltip="Rechazar tramite">
                                 Rechazar </mat-radio-button>
                         </mat-radio-group>
                     </div>
                     <mat-divider class="mt-24 w-60-p" style="display: block; margin: auto;"></mat-divider>
                     <div fxLayout="column" fxLayoutAlign="center center">
-                        <textarea formControlName="resolucion" placeholder="Detalla el sentido de tu resolución"
-                            class="mat-elevation-z4 text-resolucio" name="" id="" rows="10"></textarea>
-                        <mat-error class="mt-24 "
-                            *ngIf="formRevision.controls['resolucion'].invalid && formRevision.controls['resolucion'].touched">
+                        <textarea formControlName="resolucion" placeholder="Detalla el sentido de tu resolución" class="mat-elevation-z4 text-resolucio" name="" id="" rows="10"></textarea>
+                        <mat-error class="mt-24 " *ngIf="formRevision.controls['resolucion'].invalid && formRevision.controls['resolucion'].touched">
                             Campo requerido
                         </mat-error>
                     </div>
                     <div fxLayout="column" fxLayoutAlign="center center">
                         <div class="file w-300 mt-24">
-                            <span class="ellipsis"
-                                *ngIf="formRevision.controls['status_resolucion'].value=='1' && role==4">Adjuntar Orden
+                            <span class="ellipsis" *ngIf="formRevision.controls['status_resolucion'].value=='1' && role==4">Adjuntar Orden
                                 de pago</span>
-                            <span class="ellipsis"
-                                *ngIf="(formRevision.controls['status_resolucion'].value!='1' && role== 4) || role!=4">Adjuntar
+                            <span class="ellipsis" *ngIf="(formRevision.controls['status_resolucion'].value!='1' && role== 4) || role!=4">Adjuntar
                                 resolución</span>
                             <div fxLayout="row">
                                 <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
                                 <label fxFlex="90%">
                                     <input type="file" class="vu-file-upload" (change)="uploadFile($event)"
-                                        data-max-size="2048" accept=".pdf">
+                                        data-max-size="15360" accept=".pdf">
                                 </label>
                             </div>
                         </div>
-                        <button mat-raised-button class="button-visor-confirm" 
-                            *ngIf="validarButton()"
-                            (click)="enviar()" fxFlex="30">
+                        <button mat-raised-button class="button-visor-confirm" *ngIf="validarButton()" (click)="enviar()" fxFlex="30">
                             Guardar
                         </button>
                     </div>

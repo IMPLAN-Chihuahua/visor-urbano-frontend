@@ -1,7 +1,6 @@
 <div id="tramite" class="page-layout simple fullwidth">
     <!-- HEADER -->
-    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
-        fxLayoutAlign.gt-xs="space-between center">
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
                 <!--span class="secondary-text">Trámites</span>
@@ -118,8 +117,7 @@
                         <div class="m-28">
                             <div fxLayout="row wrap" fxLayoutAlign="space-between">
                                 <ng-container *ngFor="let item of campos_dinamicos">
-                                    <div [ngSwitch]="item.type" *ngIf="item.step == 3 && item.type != 'file'"
-                                        fxFlex="33">
+                                    <div [ngSwitch]="item.type" *ngIf="item.step == 3 && item.type != 'file'" fxFlex="33">
                                         <div class="arch" *ngSwitchCase="'input'" style="display: inline-block">
                                             <p class="ellipsis" [matTooltip]="item.value">
                                                 <b>{{ item.description }}: </b>
@@ -145,8 +143,7 @@
                 <div id="firmaElectronica">
                     <div class="firmaDiv">
                         <div id="paper">
-                            <embed [src]="consultaPDF | safe" class="w-80-p"
-                                style=" height: 750px; margin: auto;display: block;" type="application/pdf">
+                            <embed [src]="consultaPDF | safe" class="w-80-p" style=" height: 750px; margin: auto;display: block;" type="application/pdf">
                         </div>
                     </div>
                 </div>
@@ -158,15 +155,12 @@
                         <h3> Comentarios</h3>
                     </div>
                     <div class="firmaDiv" *ngIf="role==1">
-                        <div class="firma" fxLayout="column" fxLayoutAlign="space-around star"
-                            *ngIf="cadena_firmada!=''"
-                            [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
+                        <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada!=''" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
                             <div>
                                 <p class="" style="padding-top: 15px"><b>Cadena Firmada</b></p>
                             </div>
                             <div fxLayout="row">
-                                <img class="ico_aceptar" style="width: 40px"
-                                    src="assets/images/icons/ico_aceptar.svg" />
+                                <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
                                 <p class="accent-300-fg" style="overflow-wrap: anywhere;"><b> {{cadena_firmada}} </b>
                                 </p>
                             </div>
@@ -174,14 +168,13 @@
                     </div>
 
                     <div class="ventanilla mt-44" fxLayout="column" fxLayoutAlign="center center">
-                        <textarea class="textareaDV" matInput #fondovalor evcdkAutosizeMinRows="100"
-                            cdkAutosizeMaxRows="60"></textarea>
+                        <textarea class="textareaDV" matInput #fondovalor evcdkAutosizeMinRows="100" cdkAutosizeMaxRows="60"></textarea>
                         <div class="file w-300 mt-12" fxFlex="50">
                             <div fxLayout="row">
                                 <img fxFlex="10%" src="assets/images/icons/ico_upload.svg">
                                 <label fxFlex="90%">
                                     <input type="file" (change)="subirFiles($event.target.files)" name="images[]"
-                                        multiple="multiple" class="vu-file-upload" data-max-size="2048" accept=".pdf">
+                                        multiple="multiple" class="vu-file-upload" data-max-size="15360" accept=".pdf">
                                 </label>
                             </div>
                         </div>
@@ -198,8 +191,7 @@
                         </div>
                     </div>
                     <div class="botones" fxLayout="row">
-                        <div class="regresarbtn" style="cursor: pointer;" (click)="guardaComentarios()"
-                            fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex>
+                        <div class="regresarbtn" style="cursor: pointer;" (click)="guardaComentarios()" fxLayout="column" fxLayoutAlign.gt-xs="space-between center" fxFlex>
                             <a class="link">Finalizar</a>
                         </div>
                     </div>

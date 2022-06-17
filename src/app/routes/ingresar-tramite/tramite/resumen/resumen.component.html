@@ -1,7 +1,6 @@
 <div id="tramite" class="page-layout simple fullwidth">
     <!-- HEADER -->
-    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row"
-        fxLayoutAlign.gt-xs="space-between center">
+    <div class="header fuse-visor-50 p-24 h-100" fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="row" fxLayoutAlign.gt-xs="space-between center">
         <div fxLayout="column" fxLayoutAlign="center center" fxLayout.gt-xs="column" fxLayoutAlign.gt-xs="center start">
             <div fxLayout="row" fxLayoutAlign="start center">
                 <!--span class="secondary-text">Trámites</span>
@@ -19,8 +18,7 @@
 
     <!-- CONTENT -->
     <div class="content p-24" [@animate]="{ value: '*', params: { delay: '300ms', scale: '.2' } }">
-        <visor-resumen-tramite *ngIf="folio != ''" [folio]="folio" [necesitaCadena]="true"
-            (loadingOff)="loadingOff($event)" (cadenaAfirmar)="cadenaAfirmar($event)"></visor-resumen-tramite>
+        <visor-resumen-tramite *ngIf="folio != ''" [folio]="folio" [necesitaCadena]="true" (loadingOff)="loadingOff($event)" (cadenaAfirmar)="cadenaAfirmar($event)"></visor-resumen-tramite>
 
         <div class="cuerpo">
             <div id="firmaElectronica" *ngIf="!loading">
@@ -38,8 +36,7 @@
                         }}</span>
                     </div>
 
-                    <div class="firmabtn" fxLayout="column" fxLayoutAlign="space-evenly center"
-                        *ngIf="cadena_firmada == ''">
+                    <div class="firmabtn" fxLayout="column" fxLayoutAlign="space-evenly center" *ngIf="cadena_firmada == ''">
                         <button mat-raised-button (click)="swalFirma()" class="button-visor-cancel" fxFlex="100">
                             No tengo firma electrónica
                         </button>
@@ -49,8 +46,7 @@
                         </button>
                     </div>
 
-                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada != ''"
-                        [@animate]="{
+                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada != ''" [@animate]="{
                             value: '*',
                             params: { delay: '300ms', scale: '.2' }
                         }">
@@ -71,8 +67,7 @@
                     <div fxFlex="100">
                         <H2>1. Decargar la carta responsiva, llenarla y que el ciudadano la firme</H2>
                     </div>
-                    <button mat-raised-button class="button-visor-download" *ngIf="cartaResponsivaUp == ''"
-                        (click)="carta()" fxFlex="30">
+                    <button mat-raised-button class="button-visor-download" *ngIf="cartaResponsivaUp == ''" (click)="carta()" fxFlex="30">
                         <mat-icon><img src="assets/icons/visor/ico-descargar.svg" /></mat-icon>
                         Descargar
                     </button>
@@ -83,12 +78,11 @@
                             <img fxFlex="10%" src="assets/images/icons/ico_upload.svg" />
                             <label fxFlex="90%">
                                 <input type="file" (change)="subirCarta($event)" class="vu-file-upload"
-                                    data-max-size="2048" accept=".pdf" />
+                                    data-max-size="15360" accept=".pdf" />
                             </label>
                         </div>
                     </div>
-                    <button mat-raised-button class="button-visor-new" *ngIf="cartaResponsivaUp != ''"
-                        (click)="cartaUpload()" fxFlex="30">
+                    <button mat-raised-button class="button-visor-new" *ngIf="cartaResponsivaUp != ''" (click)="cartaUpload()" fxFlex="30">
                         <mat-icon><img src="assets/icons/visor/ico-descargar.svg" /></mat-icon>
                         Carta
                     </button>
@@ -96,8 +90,7 @@
             </div>
 
             <div class="botones" fxLayout="row" *ngIf="!loading">
-                <div class="regresarbtn" style="cursor: pointer" fxLayout="column" fxLayoutAlign="space-between center"
-                    fxFlex *ngIf="
+                <div class="regresarbtn" style="cursor: pointer" fxLayout="column" fxLayoutAlign="space-between center" fxFlex *ngIf="
                         (role == 1 && cadena_firmada == '') ||
                         (role > 1 && cartaResponsivaUp == '')
                     ">
@@ -117,8 +110,7 @@
                             Enviar solicitud
                         </button>
 
-                        <button *ngIf="role > 1 && lic_v==1" mat-raised-button class="button-visor-warning ml-8"
-                            (click)="continuarGenerar()" fxFlex="30">
+                        <button *ngIf="role > 1 && lic_v==1" mat-raised-button class="button-visor-warning ml-8" (click)="continuarGenerar()" fxFlex="30">
                             Finalizar y generar licencia
                         </button>
                     </div>

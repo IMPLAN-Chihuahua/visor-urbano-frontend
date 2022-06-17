@@ -12,7 +12,7 @@
         <div *ngIf="orden_pago==''">
             <span class="mat-subheading-2">Una vez pagada la licencia adjunta el recibo de pago</span>
             <br><br>
-            <form  class="formulario" > 
+            <form class="formulario">
                 <div class="file">
                     <span class=ellipsis>Subir recibo escaneado</span><br />
                     <div fxLayout="row">
@@ -20,13 +20,13 @@
                         <label fxFlex="90%">
                              <input type="file"  (change)="subirOrden($event)"
                                 class="vu-file-upload"
-                                data-max-size="2048"
+                                data-max-size="15360"
                                 accept=".pdf">
                         </label>
                     </div>
                 </div>
-                 <!--  -->
-    
+                <!--  -->
+
             </form>
         </div>
 
@@ -35,10 +35,10 @@
 
     <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
 
-        <button  mat-button class="save-button" (click)="subirOrdenPost()" *ngIf="orden_pago==''"  aria-label="SAVE" [ngStyle]="btnCss">
+        <button mat-button class="save-button" (click)="subirOrdenPost()" *ngIf="orden_pago==''" aria-label="SAVE" [ngStyle]="btnCss">
            Enviar
         </button>
-        <button  mat-button class="save-button" (click)="matDialogRef.close()"  aria-label="cancelar" [ngStyle]="btnCssCancel">
+        <button mat-button class="save-button" (click)="matDialogRef.close()" aria-label="cancelar" [ngStyle]="btnCssCancel">
             Cerrar
         </button>
     </div>
