@@ -440,7 +440,9 @@ export class TramiteComponent implements OnInit {
               if (this.role > 1) {
                   baseForm.addControl(field.name, new FormControl(''));   
               } else {
-                baseForm.addControl(field.name, new FormControl('', [Validators.required]));
+           
+                baseForm.addControl(field.name, new FormControl(''));   
+             //   baseForm.addControl(field.name, new FormControl('', [Validators.required]));
               }
             } else {
               
@@ -455,7 +457,7 @@ export class TramiteComponent implements OnInit {
             
           }
         } else {
-         console.log(field.name,field.type,noRequeridos.indexOf(field.name));
+         //console.log(field.name,field.type,noRequeridos.indexOf(field.name));
           let required = null;
           // console.log(noRequeridos.indexOf(field.name));
           // console.log(this.role,'role');
@@ -502,7 +504,7 @@ export class TramiteComponent implements OnInit {
             } else {
               if (this._token.get().role > 1) {
                 if(noRequeridos.indexOf(field.name)>-1){
-                  console.log(field.name, 'Existe en array',noRequeridos.indexOf(field.name));
+           //       console.log(field.name, 'Existe en array',noRequeridos.indexOf(field.name));
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
                 }else{
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.required,Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
@@ -514,7 +516,7 @@ export class TramiteComponent implements OnInit {
           }else{
             if (this._token.get().role > 1) {
               if(noRequeridos.indexOf(field.name)>-1){
-                console.log(field.name, 'Existe en array',noRequeridos.indexOf(field.name));
+             //   console.log(field.name, 'Existe en array',noRequeridos.indexOf(field.name));
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
               }else{
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.required,Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
@@ -528,7 +530,7 @@ export class TramiteComponent implements OnInit {
     });
     this.loading = false;
 
-    console.log(baseForm);
+    //console.log(baseForm);
     return baseForm;
   }
 
