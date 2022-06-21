@@ -202,6 +202,7 @@ export class DetalleComponent implements OnInit {
         this.campos_notificacione = JSON.parse(JSON.stringify(datos));
         this.tipo = datos[0].tipo;
         this.consultaPDF = res.data.data[0].pdf;
+        console.log(this.consultaPDF);
         this.loader_pdf = false;
         this.loadingCampos = false;
         if(this.tipo == 2){

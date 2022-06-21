@@ -461,6 +461,9 @@
                                             <mat-form-field appearance="fill">
                                                 <mat-label>{{item.description}}</mat-label>
                                                 <select matNativeControl required formControlName="{{item.name}}">
+                                                    <option *ngIf="detectBrowserName() == 'safari'">
+                                                        Selecciona una opción
+                                                    </option>
                                                     <option [value]="item.opciones_desc.split('|')[i]"
                                                         *ngFor="let controlText of item.opciones.split('|'); let i = index">
                                                         {{controlText}}
