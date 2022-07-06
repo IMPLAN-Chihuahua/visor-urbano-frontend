@@ -323,6 +323,7 @@ export class TramiteEditComponent implements OnInit {
       this.step_actual = 3;
     }
     if (step == 4) {
+      this.updateHorasSuperficie();
       filter_form = this.filterForm_step4.value;
       this.getErrosForm(this.filterForm_step4.controls, this.camposLabel4);
       valido = this.validador(this.filterForm_step4);
@@ -577,5 +578,12 @@ export class TramiteEditComponent implements OnInit {
       error => {
       }
     );
+  }
+
+  updateHorasSuperficie(){
+    this._campoDinamico.updateHorasSuperficie(this.filterForm_step4.controls['hora_a'].value, this.filterForm_step4.controls['hora_c'].value, this.filterForm_step4.controls['superficie'].value, this.folio).subscribe((res: any) => {
+      
+    },error => {
+    });
   }
 }
