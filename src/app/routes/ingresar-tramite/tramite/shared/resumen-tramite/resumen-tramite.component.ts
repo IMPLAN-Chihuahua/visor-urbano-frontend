@@ -50,7 +50,7 @@ export class ResumenTramiteComponent implements OnInit {
   ngOnInit(): void {
    //
    
-    console.log(this.tipo);
+  this.tipo='1';
   if(this.tipo == '1'){
     this.getDataTipo();
   }else{
