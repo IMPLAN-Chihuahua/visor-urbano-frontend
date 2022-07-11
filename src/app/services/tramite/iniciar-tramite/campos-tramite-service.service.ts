@@ -136,4 +136,15 @@ export class CamposTramiteServiceService {
       };
       return  this.http.get<any[]>(environment.SERVER_ORIGIN +`campos/getCamposRefrendo/${folio}`,httpOptions);
     }
+
+  updateHorasSuperficie(hora_a, hora_c, superficie, folio){
+
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': this._token.get().token,
+      }),
+    };
+    return this.http.put<any>(environment.SERVER_ORIGIN + `licencias_giro/updateHorasSuperficie/${folio}`, {hora_apertura: hora_a, hora_cierre: hora_c, superficie_mts:superficie}, httpOptions);
+
+  }
 }
