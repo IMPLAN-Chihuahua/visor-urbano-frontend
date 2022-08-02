@@ -16,6 +16,8 @@ export interface DatosPredio  {
     centros_salud: [],
     edificios_gobierno: [],
     url_minimapa: string,
+    url_minimapa2?: string,
+    url_zip?: string,
     url_uso?: string,
     datosPredio: {},
     cuerpos_agua?,

@@ -1,18 +1,20 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormGroup, Validators, FormBuilder, FormControl} from '@angular/forms';
-import {MatDialog} from '@angular/material/dialog';
-import {environment} from '@env/environment';
-import {fuseAnimations} from '@fuse/animations';
-import {MapaService} from 'app/services/mapa/mapa.service';
-import {Observable} from 'rxjs';
-import {map, startWith} from 'rxjs/operators';
-import {DatosPredio} from '../../../../models/mapa/DatosPredio';
-import {DialogSuccessComponent} from '../../dialog-success/dialog-success.component';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { FormGroup, Validators, FormBuilder, FormControl } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
+import { environment } from '@env/environment';
+import { fuseAnimations } from '@fuse/animations';
+import { MapaService } from 'app/services/mapa/mapa.service';
+import { Observable } from 'rxjs';
+import { map, startWith } from 'rxjs/operators';
+import * as ol from "openlayers";
+import { DatosPredio } from '../../../../models/mapa/DatosPredio';
+import { DialogSuccessComponent } from '../../dialog-success/dialog-success.component';
 import * as turf from '@turf/turf';
-import {Router} from '@angular/router';
+import { Router } from '@angular/router';
 import proj4 from 'proj4';
 import { M } from '@angular/cdk/keycodes';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
+import { ConsultaRequisitos } from 'app/models/administrador/consulta_requisito.models';
 
 @Component({
     selector: 'app-map-info',
@@ -42,6 +44,8 @@ export class InfoComponent implements OnInit {
     actividadSelected;
     controlActividades = new FormControl();
 
+
+    infoTramite = 'https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:mapa_ficha_informativa&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&BBOX=20.77867088903078,-102.90900628593921,20.779570209394507,-102.9080443997053';
     errorFormulario = false;
     errorFormularioMessage = [];
     errorActividadSelected = false;
@@ -53,20 +57,33 @@ export class InfoComponent implements OnInit {
 
     // Constructor
     constructor(private apivujService: MapaService,
-                private _formBuilder: FormBuilder,
-                private dialog: MatDialog,
-                private route: Router,
-                private _splash: FuseSplashScreenService,) {
+        private _formBuilder: FormBuilder,
+        private dialog: MatDialog,
+        private route: Router,
+        private _splash: FuseSplashScreenService,) {
     }
 
     ngOnInit(): void {
+     
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
-        console.log(this.municipio);
-            // console.log(this.datosPredio);
-            // console.log(this.datosPredio.cuerpos_agua==="");
-            // console.log(this.datosPredio.cuerpos_agua ? "con info":"sin info");
+
+        var wms_layers = [];
+        var wmsSource = new ol.source.TileWMS({
+            url: this.datosPredio.url_minimapa,
+            params: { 'LAYERS': '', 'TILED': true },
+            serverType: 'geoserver',
+            crossOrigin: 'anonymous'
+        });
+
+        var wmsLayer = new ol.layer.Tile({
+            source: wmsSource
+            
+        });
+        console.log();
+
+
     }
 
     cancelarTramite() {
@@ -94,17 +111,17 @@ export class InfoComponent implements OnInit {
 
     }
 
-    openSuccessDialog(folio,emite=0,consulta=''): void {
+    openSuccessDialog(folio, emite = 0, consulta = ''): void {
         let dialogSuccess = this.dialog.open(DialogSuccessComponent, {
             width: '505px',
             height: '479px',
             id: 'successDialog',
             disableClose: true,
             panelClass: 'myDialogStyle',
-            data: { emite,consulta },
+            data: { emite, consulta },
         });
         dialogSuccess.afterClosed().subscribe(r => {
-            if(r == 1){
+            if (r == 1) {
                 this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
             }
             // this.route.navigate(['tramite', 'iniciar-tramite', btoa(folio)])
@@ -117,12 +134,12 @@ export class InfoComponent implements OnInit {
         this.predioForm.get('nombre').errors
     }
 
-    guardarPoligono(folio = '',giro=null,id=null): Observable<any> {
+    guardarPoligono(folio = '', giro = null, id = null): Observable<any> {
         const data = {
             id,
             giro,
             folio: folio,
-            geom: {"type": "Polygon", "coordinates": [this.predioCoords]},
+            geom: { "type": "Polygon", "coordinates": [this.predioCoords] },
             area: turf.area(turf.polygon([this.predioCoords])),
             municipio: this.municipio.id
         }
@@ -168,8 +185,14 @@ export class InfoComponent implements OnInit {
 
         }
     }
-    ficha_tecnica(){
-        console.log(this.datosPredio);
+
+    downloadShapes(){
+       
+        window.open(this.datosPredio.url_zip, '_blank')
+
+    }
+    ficha_tecnica() {
+     
         this.guardarPoligono().subscribe(response => {
             console.log("guardarPoligono response", response)
             console.log("guardarPoligono response id", response.id)
@@ -182,37 +205,37 @@ export class InfoComponent implements OnInit {
             proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
             proj4('EPSG:32613');
 
-            let co = turf.simplify(this.datosPredio.vectorial,{tolerance: 2, highQuality: false});
-            
+            let co = turf.simplify(this.datosPredio.vectorial, { tolerance: 2, highQuality: false });
+
             co.geometry.coordinates[0].forEach(val => {
                 c.push(proj4('EPSG:4326', 'EPSG:32613', val));
             });
             console.log(c);
             let domicilio = this.datosPredio.domicilio.formatted_address || ''
-            let metros = (JSON.stringify({ area:this.datosPredio.area_predio,construccion:this.datosPredio.area_construccion }));
+            let metros = (JSON.stringify({ area: this.datosPredio.area_predio, construccion: this.datosPredio.area_construccion }));
             let img = (this.datosPredio.url_uso);
             let coords = btoa(JSON.stringify(c))
             let data = {
-                direccion:domicilio,
+                direccion: domicilio,
                 metros,
                 img,
-                coordenadas:coords,
-                municipio_id:this.municipio.id
+                coordenadas: coords,
+                municipio_id: this.municipio.id
             }
             this._splash.show();
             console.log(data)
-            this.apivujService.registrarFicha(data).subscribe((r:any)=>{
+            this.apivujService.registrarFicha(data).subscribe((r: any) => {
                 this._splash.hide();
                 console.log(r)
-                if(r.data.uuid){
-                    window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${r.data.uuid}`,'_blank')
+                if (r.data.uuid) {
+                    window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${r.data.uuid}`, '_blank')
                 }
-            },err=>{
+            }, err => {
                 this._splash.hide();
             })
             // 
         })
-        
+
     }
     consultarRequisitos() {
         //console.log(this.predioForm,typeof this.actividadSelected);
@@ -240,6 +263,7 @@ export class InfoComponent implements OnInit {
         this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
         this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
         this.dataEnvioPredio['url_minimapa'] = this.datosPredio.url_minimapa;
+        this.dataEnvioPredio['url_minimapa2'] = this.datosPredio.url_minimapa2;
         this.dataEnvioPredio['restricciones'] = new Object();
         switch (this.datosDinamicosActual['quien_tramita'].value) {
             case 'carta_poder':
@@ -280,10 +304,10 @@ export class InfoComponent implements OnInit {
         } else {
             this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = false;
         }
-        this.dataEnvioPredio['restricciones']['escuelas'] =  Object.entries(this.datosPredio.escuelas).length > 0 ? true: false;
-        this.dataEnvioPredio['restricciones']['edificios_gobierno'] =Object.entries(this.datosPredio.edificios_gobierno).length > 0 ? true: false; 
-        this.dataEnvioPredio['restricciones']['centros_salud'] =Object.entries(this.datosPredio.centros_salud).length > 0 ? true: false;
-        this.dataEnvioPredio['restricciones']['cuerpos_agua'] =Object.entries(this.datosPredio.cuerpos_agua).length > 0 ? true: false; 
+        this.dataEnvioPredio['restricciones']['escuelas'] = Object.entries(this.datosPredio.escuelas).length > 0 ? true : false;
+        this.dataEnvioPredio['restricciones']['edificios_gobierno'] = Object.entries(this.datosPredio.edificios_gobierno).length > 0 ? true : false;
+        this.dataEnvioPredio['restricciones']['centros_salud'] = Object.entries(this.datosPredio.centros_salud).length > 0 ? true : false;
+        this.dataEnvioPredio['restricciones']['cuerpos_agua'] = Object.entries(this.datosPredio.cuerpos_agua).length > 0 ? true : false;
         //console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
@@ -314,12 +338,12 @@ export class InfoComponent implements OnInit {
         this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
             console.log(x);
             this.cancelarTramite();
-            this.openSuccessDialog(x.data.folio,x.data.emitir_licencia,x.data.url);
+            this.openSuccessDialog(x.data.folio, x.data.emitir_licencia, x.data.url);
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
-            this.guardarPoligono(x.data.folio,this.actividaddSeleccionada,this.new_pol).subscribe(r=>{
+            this.guardarPoligono(x.data.folio, this.actividaddSeleccionada, this.new_pol).subscribe(r => {
                 console.log(r)
             });
-            
+
 
         });
         //  console.log(JSON.stringify(this.dataEnvioPredio));
@@ -329,23 +353,23 @@ export class InfoComponent implements OnInit {
     private _filterActividades(value) {
         const filterValue = this.clearF(value);
         return this.actividadesEconomicas.filter(option => (this.clearF(option.SCIAN).includes(filterValue) || this.clearF(option.palabras_relacion).includes(filterValue)));
-        
+
     }
 
-    clearF(cadena){
+    clearF(cadena) {
         var specialChars = "!@#$^&%*()+=-[]\/{}|:<>¿?,.´";
-     
+
         for (var i = 0; i < specialChars.length; i++) {
-            cadena= cadena.replace(new RegExp("\\" + specialChars[i], 'gi'), '');
-        }   
+            cadena = cadena.replace(new RegExp("\\" + specialChars[i], 'gi'), '');
+        }
         cadena = cadena.toLowerCase();
-        cadena = cadena.replace(/á/gi,"a");
-        cadena = cadena.replace(/é/gi,"e");
-        cadena = cadena.replace(/í/gi,"i");
-        cadena = cadena.replace(/ó/gi,"o");
-        cadena = cadena.replace(/ú/gi,"u");
-        cadena = cadena.replace(/ñ/gi,"n");
-        cadena = cadena.replace(/ /gi,"");
+        cadena = cadena.replace(/á/gi, "a");
+        cadena = cadena.replace(/é/gi, "e");
+        cadena = cadena.replace(/í/gi, "i");
+        cadena = cadena.replace(/ó/gi, "o");
+        cadena = cadena.replace(/ú/gi, "u");
+        cadena = cadena.replace(/ñ/gi, "n");
+        cadena = cadena.replace(/ /gi, "");
         return cadena;
     }
 

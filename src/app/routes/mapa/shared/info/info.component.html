@@ -70,6 +70,8 @@
         </div>
 
         <div class="botones-acciones">
+
+
             <button mat-raised-button *ngIf="municipio.tiene_zonificacion" color="green" (click)="ficha_tecnica()" style="margin-bottom: 10px">
                 <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
                 Descargar Ficha Informativa
@@ -79,6 +81,17 @@
                 <mat-icon class="mat-icon2" style="margin: 10px">add_circle_outline</mat-icon>
                 Consultar requisitos
             </button>
+
+            <img [src]="datosPredio.url_minimapa2" style="width: 250px; height: 250px" alt="" />
+
+
+            <button mat-raised-button color="green" (click)="downloadShapes()" style="margin-top: 10px">
+                <mat-icon class="mat-icon2" style="margin: 10px">cloud_download</mat-icon>
+                Descargue el plano de su predio
+            </button>
+            <p>
+                La información sobre las medidas aquí presentada puede tener variaciones de acuerdo a la información presentada en sus escrituras
+            </p>
 
         </div>
     </div>
@@ -269,6 +282,8 @@
                     </div>
                 </div>
             </form>
+
+
             <mat-error @animate *ngIf="errorFormulario && errorFormularioMessage.length>0">
                 Llenar los campos siguientes
                 <li *ngFor="let item of errorFormularioMessage">
@@ -282,6 +297,7 @@
                     Consultar requisitos
                 </button>
             </div>
+
         </div>
     </div>
 </div>
