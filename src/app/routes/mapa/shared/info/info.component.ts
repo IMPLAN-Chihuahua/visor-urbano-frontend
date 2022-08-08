@@ -146,6 +146,7 @@ export class InfoComponent implements OnInit {
         // area: turf.area(turf.polygon([this.predioCoords]))
         return this.apivujService.guardarRegistroTramite(data)
     }
+    
 
     createFromPredio() {
         this.predioForm = this._formBuilder.group({
@@ -187,7 +188,7 @@ export class InfoComponent implements OnInit {
     }
 
     downloadShapes(){
-       
+       console.log(this.datosPredio.url_zip)
         window.open(this.datosPredio.url_zip, '_blank')
 
     }

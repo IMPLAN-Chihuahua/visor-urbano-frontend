@@ -1,4 +1,4 @@
-import {Component, ElementRef, Input, OnInit, ViewChild, ViewChildren, QueryList} from '@angular/core';
+import {Component,EventEmitter, ElementRef, Input, OnInit, ViewChild, ViewChildren, QueryList, Output} from '@angular/core';
 import {FormControl} from '@angular/forms';
 import {MapaService} from '../../../services/mapa/mapa.service';
 import {Municipio} from '../../../models/mapa/Muinicipio';
@@ -152,7 +152,7 @@ export class MapaViewComponent implements OnInit {
     sourceMediciones: ol.source.Vector;
     medicionesDistancia: any[] = [];
     medicionesArea: any[] = [];
-
+    new_pol;
     @ViewChild('giroInput') giroInput: ElementRef<HTMLInputElement>;
     @ViewChild('aolview') aolview: any;
     @ViewChild('aolmap') aolmap: any;
@@ -398,8 +398,35 @@ export class MapaViewComponent implements OnInit {
         }
     }
 
+    iniciarTramite(): void {
+        this.pasoT = 2;
+        this.guardarPoligono().subscribe(response => {
+           
+            let id = btoa(response.id)
+            this.new_pol = response.id;    
+            this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', response.id)
+            this.datosPredio.url_minimapa2 = this.datosPredio.url_uso;
+       
+        })
+       
+
+    }
+
+    guardarPoligono(folio = '', giro = null, id = null): Observable<any> {
+        const data = {
+            id,
+            giro,
+            folio: folio,
+            geom: { "type": "Polygon", "coordinates": [this.predioCoords] },
+            area: turf.area(turf.polygon([this.predioCoords])),
+            municipio: this.municipio.id
+        }
+        // area: turf.area(turf.polygon([this.predioCoords]))
+        return this.apivujService.guardarRegistroTramite(data)
+    }
     setNuevoPoligonoID(id): void {
-        this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', id)
+       
+        this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', id);
         this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', id)
     }
 
@@ -1162,7 +1189,7 @@ export class MapaViewComponent implements OnInit {
                                     this.getNivelImpacto(wktstr)
                                     // this.getDatosZoniciacion(wktstr)
 
-                                    https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,VUJ:predios,VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,-103.3646759,20.6977430,-103.3624111,20.6955604,%27EPSG:4326%27)
+                            
                                     this.datosPredio.url_zip =    `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,VUJ:predios,VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`
                                     this.datosPredio.url_minimapa2 = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:mapa_ficha_informativa,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,VUJ:Predio&cql_filter=INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
                                     this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:predios&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
@@ -1530,8 +1557,12 @@ export class MapaViewComponent implements OnInit {
             });
             this.datosPredio.url_minimapa = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+            this.datosPredio.url_zip =    `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,VUJ:predios,VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]},%27EPSG:4326%27)`
+                                   
+            console.log(this.datosPredio.url_zip );
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
+            this.iniciarTramite();
         }, 500);
     }
 
