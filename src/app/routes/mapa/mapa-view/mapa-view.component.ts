@@ -1018,14 +1018,14 @@ export class MapaViewComponent implements OnInit {
         this.busquedaDomicilioCoords = [];
         this.pasoT = 1;
         this.router.navigate([`/mapa/${this.municipio.nombre.replace(/ /g, "-")}`]);
-        this.apivujService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
+        this.mapaService.getGirosMunicipio(this.municipio.id).subscribe((response: any) => {
             this.cargandoMunicipio = true;
             this.actividadesEconomicas = response;
             this.filteredActividades = response;
         }, error => {
         });
 
-        this.apivujService.getGeomMunicipio(this.municipio.id).subscribe(
+        this.mapaService.getGirosMunicipioAll(this.municipio.id).subscribe(
             response => {
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {

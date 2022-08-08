@@ -254,6 +254,18 @@ export class MapaService {
             );
     }
 
+    getGirosMunicipioAll(municipio) {
+        return this.httpClient
+            .get<any>(
+                `${environment.SERVER_ORIGIN}giros_public/getAll?municipio_id=${municipio}`
+            )
+            .pipe(
+                map((data) => {
+                    return data.data;
+                })
+            );
+    }
+
     getGirosMunicipios() {
         return this.httpClient
             .get<any>(

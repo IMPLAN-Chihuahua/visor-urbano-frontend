@@ -127,12 +127,21 @@ export class RequisitosDialogComponent implements OnInit {
             ) {
                 this.girosSeleccionados.push(this.modelRequsito.condicion_giro);
             }
+
+            if(this.modelRequsito.condicion_visible.includes("check_alcohol")){
+                var number:any = this.modelRequsito.condicion_visible.match(/\d/g);
+                number = number.join("");
+            }
         }
 
-        this._requisitos.getGirosAdmin().subscribe((r) => {
+        var user = JSON.parse(localStorage.getItem('usr'));
+
+        this._requisitos.getGirosAdmin2(user.id_municipio).subscribe((r) => {
             //  console.log(r);
             this.girosDisponibles = r.data;
         });
+
+
 
         this.requisitoForm = this.fb.group({
             id: [this.modelRequsito.id, Validators.required],
@@ -161,7 +170,7 @@ export class RequisitosDialogComponent implements OnInit {
             check_dependencia: [
                 this.modelRequsito.condicion_dependencia == null ? false : true,
             ],
-            check_alcohol: ["0"],
+            check_alcohol: [number || 0],
             propiedad_condicion: [this.propiedad_condicion || "0"],
             propiedad_metros: [this.propiedad_metros],
             actividad_condicion: [this.actividad_condicion || "0"],
@@ -533,6 +542,20 @@ export class RequisitosDialogComponent implements OnInit {
                             condicionText += tipoPersonaText;
                         }
                     }
+                    if(form.check_alcohol != "0"){
+                        let checkAlcoholText = "( ",
+                            leng = form.check_alcohol.length;
+                        if (leng == 1) {
+                            if(form.check_alcohol == 5){
+                                condicionText += `(/check_alcohol <= '${form.check_alcohol}' ) `;
+                            }else{
+                                condicionText += `(/check_alcohol == '${form.check_alcohol}' ) `;
+                            }
+                            
+                            contadorCondicion++;
+                        }
+                    }
+
                     if (contadorCondicion == 1) {
                         condicionText = condicionText.replace(
                             condicionPersonalizados,

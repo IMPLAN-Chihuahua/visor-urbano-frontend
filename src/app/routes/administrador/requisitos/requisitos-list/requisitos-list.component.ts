@@ -251,24 +251,15 @@ export class RequisitosListComponent implements OnInit {
                         let valorCondicion = condicion[1]
                             .replace(")", "")
                             .replace(" ", "");
-                        textCondicion += `<li>
-                                    ${
-                                        condicionNombre.includes(
-                                            "superficie_propiedad"
-                                        )
-                                            ? "Superficie de la propiedad"
-                                            : "Superficie de la actividad"
-                                    }
-                                    ${
-                                        element.includes(">=")
-                                            ? "Mayor a "
-                                            : " Menor a "
-                                    } ${valorCondicion}
-                              </li> `;
+                        if(element.includes("check_alcohol")){
+                            textCondicion += `<li>Venta de alcohol sea: Cualquiera</li> `;
+                        }else{
+                            textCondicion += `<li>${condicionNombre.includes("superficie_propiedad")? "Superficie de la propiedad": "Superficie de la actividad" }${element.includes(">=")? "Mayor a ": " Menor a "} ${valorCondicion}</li> `;
+                        }
                     } else if (element.includes("==")) {
                         if (
                             element.includes("caracter") ||
-                            element.includes("tipo_persona")
+                            element.includes("tipo_persona") || element.includes("check_alcohol")
                         ) {
                             if (element.includes("||")) {
                                 let arrayCaracter = element.split("||");
@@ -305,13 +296,30 @@ export class RequisitosListComponent implements OnInit {
                                     .replace(")", "")
                                     .replace(" ", "")
                                     .replace(/'/gi, "");
-                                textCondicion += `<li>
-                Cuando el ${
-                    element.includes("tipo_persona")
-                        ? "Tipo de persona"
-                        : "caracter del solicitante "
-                } sea  ${valorCondicion}
-          </li>`;
+                                if(element.includes("check_alcohol")){
+                                    switch(valorCondicion.trim()){
+                                        case "1":{
+                                            valorCondicion = 'Bebidas de baja graduación cerrada';
+                                            break;
+                                        }
+                                        case "2":{
+                                            valorCondicion = 'Bebidas de baja graduación abierta';
+                                            break;
+                                        }
+                                        case "3":{
+                                            valorCondicion = 'Bebidas de alta graduación cerrada';
+                                            break;
+                                        }
+                                        case "4":{
+                                            valorCondicion = 'Bebidas de alta graduación abierta';
+                                            break;
+                                        }
+                                    }
+                                    textCondicion += `<li>Venta de alcohol sea: ${valorCondicion}</li>`;
+                                }else{
+                                    textCondicion += `<li>Cuando el ${element.includes("tipo_persona")? "Tipo de persona": "caracter del solicitante "} sea  ${valorCondicion}</li>`;
+                                }
+
                                 return textCondicion;
                             }
                         } /*else if(element.includes('tipo_persona')){
