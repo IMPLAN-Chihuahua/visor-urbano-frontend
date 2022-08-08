@@ -980,7 +980,7 @@ export class MapaViewComponent implements OnInit {
             this.limpiarMapa(null)
         }
         if (this.municipioId > 0) {
-            this.mapaService.getGirosMunicipio(this.municipioId).subscribe(r => {
+            this.mapaService.getGirosMunicipioAll(this.municipioId).subscribe(r => {
                 this.girosDisponibles = r;
             });
         }
@@ -998,7 +998,7 @@ export class MapaViewComponent implements OnInit {
         }, error => {
         });
 
-        this.mapaService.getGirosMunicipioAll(this.municipio.id).subscribe(
+        this.mapaService.getGeomMunicipio(this.municipio.id).subscribe(
             response => {
                 this.municipioCoords = [];
                 response.geometry.coordinates[0].forEach(val => {
