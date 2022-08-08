@@ -170,10 +170,9 @@ export class ResumenTramiteComponent implements OnInit {
         this.dataSolventacion = r.data.solventacion;
         this.resolucionRevisores = r.data.resolucion_revisores;
         
-        this.modelRequsito.resolucion =
-          r.data.resolucion.length > 0 ? r.data.resolucion[0].resolucion_text : '';
-        this.modelRequsito.status_resolucion =
-          r.data.resolucion.length ? r.data.resolucion[0].resolucion_status.toString() : "";
+        if(this.resolucionRevisores!=undefined){
+          this.dataResolucion = this.dataResolucion.concat(this.resolucionRevisores);
+        }
 
       }).catch(e => {
         console.log(e);
