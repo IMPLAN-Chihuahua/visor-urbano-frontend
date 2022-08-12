@@ -81,7 +81,7 @@ export class ResumenTramiteComponent implements OnInit {
     );
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        //console.log(res);
+      
         this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
         this.campos_dinamicos_anexo1 = (res[1][0].data[0].value);
         this.campos_dinamicos_anexo2 = (res[1][0].data[1].value);
@@ -150,8 +150,13 @@ export class ResumenTramiteComponent implements OnInit {
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
         //console.log(res);
+        
         this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
-    
+     
+        this.campos_dinamicos_anexo1 = (res[1][0].data[0].value);
+        this.campos_dinamicos_anexo2 = (res[1][0].data[1].value);
+        this.campos_dinamicos_anexo3 = (res[1][0].data[2].value);
+        this.campos_dinamicos_anexo4 = (res[1][0].data[3].value);
         this.loadingCampos=false;
       },
       error => {
