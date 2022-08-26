@@ -256,6 +256,9 @@ export class RequisitosListComponent implements OnInit {
                         }else{
                             textCondicion += `<li>${condicionNombre.includes("superficie_propiedad")? "Superficie de la propiedad": "Superficie de la actividad" }${element.includes(">=")? "Mayor a ": " Menor a "} ${valorCondicion}</li> `;
                         }
+                        if(condicion_giro!=null){
+                            textCondicion += `<li>Condicionado a un giro: ` + condicion_giro+`</li> `;
+                        }
                     } else if (element.includes("==")) {
                         if (
                             element.includes("caracter") ||
@@ -318,6 +321,10 @@ export class RequisitosListComponent implements OnInit {
                                     textCondicion += `<li>Venta de alcohol sea: ${valorCondicion}</li>`;
                                 }else{
                                     textCondicion += `<li>Cuando el ${element.includes("tipo_persona")? "Tipo de persona": "caracter del solicitante "} sea  ${valorCondicion}</li>`;
+                                }
+
+                                if(condicion_giro!=null){
+                                    console.log("Condicionado a un giro: "+ condicion_giro);
                                 }
 
                                 return textCondicion;
@@ -392,7 +399,8 @@ export class RequisitosListComponent implements OnInit {
                 }
                 return textCondicion;
             }
-        } else if (requerido == 2 && condicion_giro != "") {
+        } else if (requerido == 2 && condicion_giro != null) {
+            console.log("aqui");
             return "Condicionado a un giro";
         } else {
             return "-";

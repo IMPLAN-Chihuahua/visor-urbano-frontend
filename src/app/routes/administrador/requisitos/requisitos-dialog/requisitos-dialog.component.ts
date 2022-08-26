@@ -141,6 +141,7 @@ export class RequisitosDialogComponent implements OnInit {
             this.girosDisponibles = r.data;
         });
 
+        console.log(this.actividad_condicion);
 
 
         this.requisitoForm = this.fb.group({
@@ -198,7 +199,7 @@ export class RequisitosDialogComponent implements OnInit {
                 this.opcionesDisp.push(this.fb.control(element));
             }
         }
-        if (condicion_visible && id_municipio != 0) {
+        if (condicion_visible && id_municipio != 0) {3
             const arrayCondicion = condicion_visible.match(/\(([^)]+)\)/g);
             const condicionOY = condicion_visible.includes(") || (");
             this.todasCondiciones = condicionOY ? "false" : "true";
@@ -229,7 +230,7 @@ export class RequisitosDialogComponent implements OnInit {
                                 ? ">="
                                 : "<=";
                             this.propiedad_metros = valorCondicion;
-                        } else {
+                        } else if(condicionNombre.includes("superficie_actividad")){
                             this.actividad_condicion = element.includes(">=")
                                 ? ">="
                                 : "<=";
