@@ -1068,7 +1068,7 @@ export class MapaViewComponent implements OnInit {
     ubicar_domicilio(domicilio) {
         if (domicilio.length > 6) {
             this.apivujService.getGoogleMapsGeo(
-                `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyB5FROZ-fNOBvYlXYdWvRITiGFENqcTRsI`
+                `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyBGndbzkpUR1_x43dxon86ZvOGeYHEs4fc`
             ).subscribe(res_domicilio => {
                 if (res_domicilio.results.length > 0) {
                     const viewport = res_domicilio.results[0].geometry.viewport;
@@ -1397,7 +1397,7 @@ export class MapaViewComponent implements OnInit {
 
     getDomicilioGoogleMaps(centroide): void {
         this.apivujService.getGoogleMapsGeo(
-            `https://maps.googleapis.com/maps/api/geocode/json?latlng=${centroide[1]},${centroide[0]}&key=AIzaSyB5FROZ-fNOBvYlXYdWvRITiGFENqcTRsI`
+            `https://maps.googleapis.com/maps/api/geocode/json?latlng=${centroide[1]},${centroide[0]}&key=AIzaSyBGndbzkpUR1_x43dxon86ZvOGeYHEs4fc`
         ).subscribe(domicilio => {
             this.datosPredio.domicilio = {}
             this.datosPredio.calle = ""
