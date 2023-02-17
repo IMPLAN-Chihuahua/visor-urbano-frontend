@@ -83,9 +83,9 @@ export class RolesListComponent implements OnInit {
 
   
   getNextPage(e: PageEvent) {
-    this.page = e.pageIndex + 1;
-    this.query.page = e.pageIndex;
-    this.getData();
+    this.pageRole = e.pageIndex + 1;
+    this.queryRole.page = e.pageIndex;
+    this.getRole();
   }
 
   getRole() {
