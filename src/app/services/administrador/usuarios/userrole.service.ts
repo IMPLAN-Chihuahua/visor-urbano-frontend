@@ -20,7 +20,7 @@ export class UserroleService {
         'Authorization': this._token.get().token,
       }),
     };
-    return this.http.get(environment.SERVER_ORIGIN + `roles/role_user?page=${page}`, httpOptions).pipe(
+    return this.http.get(environment.SERVER_ORIGIN + `roles/role_user2?page=${page}`, httpOptions).pipe(
       tap((respuesta: any) => {
         return respuesta;
       })
