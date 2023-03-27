@@ -16,7 +16,7 @@ export class PieAdminService {
       }),
     };
    
-    return this.http.get(environment.SERVER_ORIGIN + `graficas/pie2?f_inicio=${data.f_inicio}&f_final=${data.f_fin}`, httpOptions);
+    return this.http.get(environment.SERVER_ORIGIN + `graficas/pie2?f_inicio=${data.f_inicio}&f_final=${data.f_fin}&tipo_licencia=${data.tipo_licencia}`, httpOptions);
   }
   getDataMunicipio(id,data?) {
     const httpOptions = {

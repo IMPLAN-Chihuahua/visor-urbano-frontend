@@ -41,7 +41,8 @@ export class PieAdminComponent implements OnInit {
       let d = new Date();
       this.filtro = this.fb.group({
         f_inicio: [`${d.getFullYear()}-01-01`, Validators.required],
-        f_fin: [`${d.getFullYear()}-12-31`, Validators.required]});
+        f_fin: [`${d.getFullYear()}-12-31`, Validators.required],
+        tipo_licencia: ['Todas', Validators.required]});
         this.getData();
         this.getAdvancedpie();
     }
@@ -60,6 +61,7 @@ export class PieAdminComponent implements OnInit {
     }
     getData(){
       this.barD = null;
+      console.log(this.filtro.value);
       this._pie_admin.getData(this.filtro.value).subscribe(
         (resp: any) => {
             if (resp.data) {

@@ -80,8 +80,8 @@ export class BarComponent implements OnInit {
                         data: res,
                         action: "list",
                     },
-                    width: "100%",
-                    height: "auto",
+                    width: '100%',
+                    maxHeight: '500px',
                 });
                 this.dialogRef.afterClosed().subscribe((response: any) => {});
             })

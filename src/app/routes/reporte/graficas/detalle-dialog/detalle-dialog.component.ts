@@ -55,8 +55,14 @@ export class DetalleDialogComponent implements OnInit {
           return d.padStart(5, "0");
         }
       },
+      { header :'Fehca de emisión',
+        field  : 'created_at'
+      },
       { header :'Actividad comercial',
         field  : 'nombre_scian'
+      },
+      { header :'Tipo de licencia',
+        field  : 'tipo_licencia'
       },
       { header :'Dueño',
         field  : 'dueno'

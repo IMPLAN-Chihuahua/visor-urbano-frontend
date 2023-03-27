@@ -40,6 +40,15 @@
                     required
                 />
             </mat-form-field>
+            <mat-form-field appearance="outline">
+                <mat-label>Tipo de licencia</mat-label>
+                <select matNativeControl required formControlName="tipo_licencia">
+                    <option value="Todas">Todas</option>
+                    <option value="Nueva">Nueva</option>
+                    <option value="Refrendo">Refrendo</option>
+                </select>
+                
+            </mat-form-field>
             <button
                 mat-button
                 color="visor"
