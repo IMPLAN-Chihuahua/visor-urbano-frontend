@@ -15,6 +15,7 @@ import proj4 from 'proj4';
 import { M } from '@angular/cdk/keycodes';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 import { ConsultaRequisitos } from 'app/models/administrador/consulta_requisito.models';
+import { FormFichasComponent } from '../form-fichas/form-fichas.component';
 
 @Component({
     selector: 'app-map-info',
@@ -192,8 +193,17 @@ export class InfoComponent implements OnInit {
         window.open(this.datosPredio.url_zip, '_blank')
 
     }
+    
+    openDownloadForm(): void {
+        const dialogRef = this.dialog.open(FormFichasComponent, {
+            width: '800px'
+        });
+    }
     ficha_tecnica() {
-     
+        //this.openDownloadForm();
+       // return;
+
+        
         this.guardarPoligono().subscribe(response => {
             console.log("guardarPoligono response", response)
             console.log("guardarPoligono response id", response.id)

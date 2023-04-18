@@ -23,6 +23,7 @@ import { DialogComercialComponent } from './shared/dialog-comercial/dialog-comer
 import { CapasComponent } from './shared/capas/capas.component';
 import { AnalisisComercialComponent } from './shared/analisis-comercial/analisis-comercial.component';
 import {MtxUtilsModule} from "@ng-matero/extensions/utils";
+import { FormFichasComponent } from './shared/form-fichas/form-fichas.component';
 
 const routes = [
     {
@@ -49,6 +50,7 @@ const routes = [
         DialogComercialComponent,
         CapasComponent,
         AnalisisComercialComponent,
+        FormFichasComponent,
     ],
     imports: [
         RouterModule.forChild(routes),
