@@ -1,7 +1,7 @@
 <div class="dialog-content-wrapper">
     <mat-toolbar matDialogTitle class="fuse-visor-50 m-0">
         <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
-            <span class="title dialog-title">Descargar Ficha tecnica</span>
+            <span class="title dialog-title">Descargar ficha técnica</span>
             <button mat-icon-button aria-label="Close dialog">
                 <mat-icon>close</mat-icon>
             </button>
@@ -13,12 +13,12 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="fill" class="full-width">
                     <mat-label>Sector al que perteneces</mat-label>
-                    <mat-select [(ngModel)]="selectedSector" name="sector" required>
+                    <mat-select [(ngModel)]="selectedSector" name="sector" [required]="true">
                         <mat-option *ngFor="let sector of sectores" [value]="sector">{{ sector }}</mat-option>
                     </mat-select>
                 </mat-form-field>
             </div>
-            <mat-label>¿Qué uso le darás a la información?</mat-label>
+            <mat-label>¿Qué uso le darás a la información?*</mat-label>
             <div fxLayout="row" fxLayoutAlign="start start">
 
                 <div style=" display: flex;
@@ -32,15 +32,19 @@
             <div fxLayout="row" fxLayoutAlign="start start">
                 <mat-form-field appearance="fill" class="midt-width">
                     <mat-label>Edad</mat-label>
-                    <mat-select [(ngModel)]="selectedEdad" name="edad" required>
+                    <mat-select [(ngModel)]="selectedEdad" name="edad" [required]="true">
                         <mat-option *ngFor="let edad of edades" [value]="edad">{{ edad }}</mat-option>
                     </mat-select>
                 </mat-form-field>
                 <mat-form-field appearance="fill" class="midt-width">
                     <mat-label>Ciudad</mat-label>
-                    <mat-select [(ngModel)]="selectedCiudad" name="ciudad" required>
-                        <mat-option *ngFor="let ciudad of ciudades" [value]="ciudad">{{ ciudad }}</mat-option>
-                    </mat-select>
+                    <input type="text" matInput [matAutocomplete]="auto" [(ngModel)]="selectedCiudad" name="selectedCiudad" [formControl]="searchControl" [required]="true">
+                    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn">
+                        <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+                            {{ option }}
+                        </mat-option>
+                    </mat-autocomplete>
+
                 </mat-form-field>
             </div>
 

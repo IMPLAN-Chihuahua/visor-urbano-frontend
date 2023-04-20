@@ -198,12 +198,16 @@ export class InfoComponent implements OnInit {
         const dialogRef = this.dialog.open(FormFichasComponent, {
             width: '800px'
         });
+        dialogRef.afterClosed().subscribe(result => {
+            if (result) {
+                this.guardarFichaPoligono(result);
+            } else {
+              console.log('Download failed!');
+            }
+          });
     }
-    ficha_tecnica() {
-        //this.openDownloadForm();
-       // return;
-
-        
+    guardarFichaPoligono(result){
+       
         this.guardarPoligono().subscribe(response => {
             console.log("guardarPoligono response", response)
             console.log("guardarPoligono response id", response.id)
@@ -215,13 +219,10 @@ export class InfoComponent implements OnInit {
             let c = [];
             proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
             proj4('EPSG:32613');
-
             let co = turf.simplify(this.datosPredio.vectorial, { tolerance: 2, highQuality: false });
-
             co.geometry.coordinates[0].forEach(val => {
                 c.push(proj4('EPSG:4326', 'EPSG:32613', val));
             });
-            console.log(c);
             let domicilio = this.datosPredio.domicilio.formatted_address || ''
             let metros = (JSON.stringify({ area: this.datosPredio.area_predio, construccion: this.datosPredio.area_construccion }));
             let img = (this.datosPredio.url_uso);
@@ -231,13 +232,12 @@ export class InfoComponent implements OnInit {
                 metros,
                 img,
                 coordenadas: coords,
+                id_ficha_tecnica_descarga:result,
                 municipio_id: this.municipio.id
             }
             this._splash.show();
-            console.log(data)
             this.apivujService.registrarFicha(data).subscribe((r: any) => {
                 this._splash.hide();
-                console.log(r)
                 if (r.data.uuid) {
                     window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${r.data.uuid}`, '_blank')
                 }
@@ -246,10 +246,11 @@ export class InfoComponent implements OnInit {
             })
             // 
         })
-
+    }
+    ficha_tecnica() {
+        this.openDownloadForm();
     }
     consultarRequisitos() {
-        //console.log(this.predioForm,typeof this.actividadSelected);
         if (this.predioForm.valid) {
             this.errorFormulario = false;
             this.dataEnvioPredio = this.predioForm.value;
@@ -301,9 +302,7 @@ export class InfoComponent implements OnInit {
                     this.dataEnvioPredio['tipo_persona'] = 'Moral';
                 }
                 break;
-
         }
-
         if (this.datosPredio.area_predio < this.dataEnvioPredio.superficie) {
             if ((this.datosPredio.area_predio * .7) > this.datosPredio.area_construccion) {
                 //  console.log('Error es mayor la superficie y menor del 70 %');
@@ -344,7 +343,6 @@ export class InfoComponent implements OnInit {
             return;
         }
         this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
-
         //console.log(this.dataEnvioPredio);
         this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
             console.log(x);
@@ -366,10 +364,8 @@ export class InfoComponent implements OnInit {
         return this.actividadesEconomicas.filter(option => (this.clearF(option.SCIAN).includes(filterValue) || this.clearF(option.palabras_relacion).includes(filterValue)));
 
     }
-
     clearF(cadena) {
         var specialChars = "!@#$^&%*()+=-[]\/{}|:<>¿?,.´";
-
         for (var i = 0; i < specialChars.length; i++) {
             cadena = cadena.replace(new RegExp("\\" + specialChars[i], 'gi'), '');
         }
