@@ -117,10 +117,10 @@ constructor(private httpClient: HttpClient, public matDialogRef: MatDialogRef<Fo
     }
   }
 
-
+  closeDialog(): void {
+    this.matDialogRef.close();
+  }
   
   
-    // Send the form data to the API
-   
   
 }

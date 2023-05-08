@@ -232,7 +232,7 @@ export class InfoComponent implements OnInit {
                 metros,
                 img,
                 coordenadas: coords,
-                id_ficha_tecnica_descarga:result,
+                id_ficha_tecnica_descarga:null,
                 municipio_id: this.municipio.id
             }
             this._splash.show();
@@ -248,6 +248,7 @@ export class InfoComponent implements OnInit {
         })
     }
     ficha_tecnica() {
+        this.guardarFichaPoligono(0);
         this.openDownloadForm();
     }
     consultarRequisitos() {
