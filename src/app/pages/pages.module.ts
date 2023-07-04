@@ -61,6 +61,10 @@ const routes = [
         path: "manager",
         component: ManagerComponent,
     },
+    {
+        path: "aviso",
+        component: DialogAvisosPrivacidadComponent,
+    },
 ];
 
 @NgModule({
