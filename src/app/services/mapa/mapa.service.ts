@@ -5,6 +5,7 @@ import {MapaBase} from "app/models/mapa/MapaBase";
 import {Municipio} from "app/models/mapa/Muinicipio";
 import {environment} from "@env/environment";
 import {map} from "rxjs/operators";
+import { Observable } from 'rxjs';
 
 @Injectable({
     providedIn: "root",
@@ -286,4 +287,21 @@ export class MapaService {
         );
 
     }
+    getGeocode(domicilio: string, municipio: string): Observable<any> {
+        return this.httpClient.get(`${environment.SERVER_ORIGIN}/geocode`, {
+          params: {
+            domicilio: domicilio,
+            municipio: municipio
+          }
+        });
+      }
+
+      getReverseGeocode(lat: number, lng: number): Observable<any> {
+        return this.httpClient.get(`${environment.SERVER_ORIGIN}/reverse-geocode`, {
+          params: {
+            lat: lat.toString(),
+            lng: lng.toString()
+          }
+        });
+      }
 }

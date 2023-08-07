@@ -386,7 +386,42 @@ export class RefrendoHistoricoComponent implements OnInit {
         );
     }
 
+
     buscarDir() {
+        let val = this.filterForm_step3.value;
+        const centroide = turf.centroid(turf.polygon([this.municipio_geom])).geometry.coordinates
+      
+        const domicilio = `${val.calle_predio} ${val.num_ext_predio}, ${val.colonia_predio}`
+        this._mapaService.getGeocode(domicilio, this.municipio.nombre).subscribe(gres => {
+          if (gres) {
+            const loc = gres.geometry.location
+            const turf_loc = turf.point([loc.lng, loc.lat]);
+            const turf_municipio = turf.polygon([this.municipio_geom]);
+            if (turf.booleanPointInPolygon(turf_loc, turf_municipio)) {
+              this.aolview.instance.setCenter([loc.lng, loc.lat])
+              this.datos_form.coordonadas_x = loc.lng
+              this.datos_form.coordonadas_y = loc.lat
+              this.coordenadas_x = loc.lng;
+              this.coordenadas_y = loc.lat;
+            } else {
+              this.aolview.instance.setCenter(centroide);
+              this.datos_form.coordonadas_x = centroide[0]
+              this.datos_form.coordonadas_y = centroide[1]
+              this.coordenadas_x = centroide[0];
+              this.coordenadas_y = centroide[1];
+            }
+          } else {
+            this.aolview.instance.setCenter(centroide);
+            this.datos_form.coordonadas_x = centroide[0]
+            this.datos_form.coordonadas_y = centroide[1]
+            this.coordenadas_x = centroide[0];
+            this.coordenadas_y = centroide[1];
+          }
+        })
+      }
+
+      
+    buscarDir2() {
         let val = this.filterForm_step3.value;
         const centroide = turf.centroid(turf.polygon([this.municipio_geom])).geometry.coordinates
 

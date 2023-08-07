@@ -14,6 +14,7 @@ import {FuseUtils} from '@fuse/utils/index';
 import {MediaObserver, MediaChange} from '@angular/flex-layout';
 import {fuseAnimations} from '@fuse/animations';
 import * as turf from '@turf/turf';
+
 import {environment} from '@env/environment';
 import {InfoComponent} from '../shared/info/info.component';
 import {MatBottomSheet} from '@angular/material/bottom-sheet';
@@ -1067,8 +1068,28 @@ export class MapaViewComponent implements OnInit {
 
     ubicar_domicilio(domicilio) {
         if (domicilio.length > 6) {
+          this.apivujService.getGeocode(domicilio, this.municipio.nombre).subscribe(res_domicilio => {
+            if (res_domicilio) {
+              const viewport = res_domicilio.geometry.viewport;
+              this.busquedaDomicilioCoords = [res_domicilio.geometry.location.lng, res_domicilio.geometry.location.lat]
+              const punto = turf.point(this.busquedaDomicilioCoords)
+              const municipio = turf.polygon([this.municipioCoords])
+              if (turf.booleanWithin(punto, municipio)) {
+                const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
+                this.aolview.instance.fit(extent, {duration: 1000})
+              } else {
+                this.busquedaDomicilioCoords = [];
+              }
+            }
+          });
+        }
+      }
+      
+
+    ubicar_domicilio2(domicilio) {
+        if (domicilio.length > 6) {
             this.apivujService.getGoogleMapsGeo(
-                `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=AIzaSyDiCLJe6JDKiJEKDhIUKtlrsm3KA_jZRdk`
+                `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=.i.`
             ).subscribe(res_domicilio => {
                 if (res_domicilio.results.length > 0) {
                     const viewport = res_domicilio.results[0].geometry.viewport;
@@ -1396,8 +1417,21 @@ export class MapaViewComponent implements OnInit {
     }
 
     getDomicilioGoogleMaps(centroide): void {
+        this.apivujService.getReverseGeocode(centroide[1], centroide[0]).subscribe(domicilio => {
+          this.datosPredio.domicilio = {}
+          this.datosPredio.calle = ""
+          if (domicilio) {
+            const addr = domicilio;
+            const formaddr = addr.formatted_address.split(",")[0];
+            this.datosPredio.domicilio = domicilio;
+            this.datosPredio.calle = formaddr;
+          }
+        });
+      }
+
+    getDomicilioGoogleMaps2(centroide): void {
         this.apivujService.getGoogleMapsGeo(
-            `https://maps.googleapis.com/maps/api/geocode/json?latlng=${centroide[1]},${centroide[0]}&key=AIzaSyDiCLJe6JDKiJEKDhIUKtlrsm3KA_jZRdk`
+            `https://maps.googleapis.com/maps/api/geocode/json?latlng=${centroide[1]},${centroide[0]}&key=00101001010`
         ).subscribe(domicilio => {
             this.datosPredio.domicilio = {}
             this.datosPredio.calle = ""
