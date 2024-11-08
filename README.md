@@ -23,3 +23,5 @@ de licencias de comercio bajo impacto
 Este repositorio contiene el frontend en Angular del visor urbano.
 
 ![Diagrama de la infraestructura](/docs/infra.png)
+
+## Desarrollo
