@@ -21,7 +21,7 @@ export class HistoricoDialogComponent implements OnInit {
   public modelRole  :Role = new Role(); 
   loading = false;
   btnCss = {
-    'background-color': '#70CE68',
+    'background-color': '#c7cc4d',
      'color': 'white' 
   };
   btnCssCancel = {

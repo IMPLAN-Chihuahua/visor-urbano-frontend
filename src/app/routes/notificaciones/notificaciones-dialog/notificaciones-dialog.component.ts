@@ -12,7 +12,7 @@ import { NotificacionesService} from "../notificaciones.service";
 })
 export class NotificacionesDialogComponent implements OnInit {
   btnCss1 = {
-    'background-color': '#70CE68',
+    'background-color': '#c7cc4d',
      'color': 'white',
     
   };

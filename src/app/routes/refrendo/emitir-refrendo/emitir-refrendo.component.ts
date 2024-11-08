@@ -27,7 +27,7 @@ export class EmitirRefrendoComponent implements OnInit {
   dialogRef;
   error;
   btnCss = {
-    'background-color': '#70CE68',
+    'background-color': '#c7cc4d',
     'color': 'white'
   };
   btnCssCancel = {

@@ -13,7 +13,7 @@ import { LocalStorageService } from '@shared/services/storage.service';
 })
 export class DialogUserRoleComponent implements OnInit {
  titulo = {
-    'background-color': '#70CE68',
+    'background-color': '#c7cc4d',
      'color': 'white' 
   };
 

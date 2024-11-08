@@ -83,20 +83,20 @@ login {
                     }
                     .mat-form-field.mat-focused {
                         .mat-form-field-label {
-                            color: #70CE68;
+                            color: #c7cc4d;
                             border-radius: 20px;
                         }
                         .mat-form-field-ripple {
-                            background-color: #70CE68;
+                            background-color: #c7cc4d;
                         }
                         .mat-form-field-required-marker {
-                            color: #70CE68;
+                            color: #c7cc4d;
                         }
                         .mat-input-element {
-                            color: #70CE68;
+                            color: #c7cc4d;
                         }
                         .mat-icon {
-                            color: #70CE68;
+                            color: #c7cc4d;
                         }
                     }
                     mat-form-field {
@@ -130,7 +130,7 @@ login {
                        
                         width: 280px;
                         height: 40px;
-                        background: #70CE68 0% 0% no-repeat padding-box;
+                        background: #c7cc4d 0% 0% no-repeat padding-box;
                         box-shadow: 0px 10px 20px #90969514;
                         border-radius: 20px;
                         opacity: 1;
@@ -229,4 +229,3 @@ login {
     }
 
 }
-

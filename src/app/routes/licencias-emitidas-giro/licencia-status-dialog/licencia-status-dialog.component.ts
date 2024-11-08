@@ -20,7 +20,7 @@ export class LicenciaStatusDialogComponent implements OnInit {
     status_licencia2;
     archivoNombre = null;
     btnCss = {
-        "background-color": "#70CE68",
+        "background-color": "#c7cc4d",
         color: "white",
         "margin-right": "39px"
     };

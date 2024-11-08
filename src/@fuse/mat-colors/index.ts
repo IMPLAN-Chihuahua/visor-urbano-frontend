@@ -318,7 +318,7 @@ const matColors = {
         A200    : '#69f0ae',
         A400    : '#00e676',
         A700    : '#00c853',
-        VISOR    : '#70CE68',
+        VISOR    : '#c7cc4d',
         contrast: {
             50  : black87,
             100 : black87,

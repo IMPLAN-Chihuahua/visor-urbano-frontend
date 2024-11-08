@@ -16,7 +16,7 @@ export class RolesDialogComponent implements OnInit {
   public action     :string;
   public dialogTitle:string;
    btnCss = {
-    'background-color': '#70CE68',
+    'background-color': '#c7cc4d',
      'color': 'white' 
   };
   btnCssCancel = {

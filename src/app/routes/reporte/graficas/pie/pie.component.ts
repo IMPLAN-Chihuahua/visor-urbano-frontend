@@ -37,7 +37,7 @@ export class PieComponent implements OnInit {
   legendPosition: string = 'right';
 
   colorScheme = {
-    domain: ['#70CE68', '#ABE2F5', '#FFBA38', '#FF4A3B']
+    domain: ['#c7cc4d', '#ABE2F5', '#FFBA38', '#FF4A3B']
   };
   constructor(public _pie:PieService) {
     this._pie.getData().subscribe((res:any)=>{

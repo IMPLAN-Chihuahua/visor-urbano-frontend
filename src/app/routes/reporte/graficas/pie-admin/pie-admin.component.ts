@@ -34,7 +34,7 @@ export class PieAdminComponent implements OnInit {
     filtro: FormGroup;
 
     colorScheme = {
-        domain: ["#70CE68", "#ABE2F5", "#FFBA38", "#FF4A3B"],
+        domain: ["#c7cc4d", "#ABE2F5", "#FFBA38", "#FF4A3B"],
     };
     ngOnInit(): void {
       

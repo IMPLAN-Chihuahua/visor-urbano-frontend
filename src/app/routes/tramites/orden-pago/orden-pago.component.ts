@@ -18,7 +18,7 @@ export class OrdenPagoComponent implements OnInit {
   public dialogTitle: string;
   error;
   btnCss = {
-    'background-color': '#70CE68',
+    'background-color': '#c7cc4d',
     'color': 'white'
   };
   btnCssCancel = {

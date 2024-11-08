@@ -29,7 +29,7 @@ export class ListaComponent implements OnInit {
 
   getColor(estatus) {
     if (estatus == "Aprobado")
-        return '#70CE68';
+        return '#c7cc4d';
     else if (estatus == "Solventado")
         return '#FFB11F';
     else if (estatus == "Negado")
@@ -56,4 +56,3 @@ const ELEMENT_DATA: listaElement[] = [
   
 
 ];
-

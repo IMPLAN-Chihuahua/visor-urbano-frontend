@@ -37,7 +37,7 @@ export class AdvancedPieComponent implements OnInit {
     @Input() fil = null;
 
     colorScheme = {
-        domain: ["#878E90", "#ABE2F5", "#FFD138", "#70CE68"],
+        domain: ["#878E90", "#ABE2F5", "#FFD138", "#c7cc4d"],
     };
 
     constructor(public _advancedService: AdvancedPieService) {}
