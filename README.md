@@ -25,3 +25,17 @@ Este repositorio contiene el frontend en Angular del visor urbano.
 ![Diagrama de la infraestructura](/docs/infra.png)
 
 ## Desarrollo
+
+### Dependencias
+
+* Nodejs 14
+
+### Development
+
+#### 1. Install dependencies
+
+`npm ci`
+
+#### 2. Run the project
+
+`npm run start`
