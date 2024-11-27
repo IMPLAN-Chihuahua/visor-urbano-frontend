@@ -5,7 +5,7 @@
             <div class="row parte1" fxLayout fxLayout="row" fxLayoutAlign="center" fxLayoutGap.xs="0"
                 fxLayout.xs="column">
                 <div class="" fxFlex="45">
-                    <h1 class="jalisco">Visor Urbano Jalisco</h1>
+                  <h1 class="jalisco">{{ title }}</h1>
                     <p class="description">
                         {{'landing.t1' | translate}}
                     </p>
@@ -93,8 +93,12 @@
             <div fxLayout="row" class="videos" fxLayoutAlign="center center">
                 <div fxLayout="column" fxLayoutAlign="center center">
                     <h1>{{'landing.t10' | translate}}</h1>
-                    <iframe width="900" height="450" style="border-radius: 20px"
-                        src="https://www.youtube.com/embed/gi36o_sZORE">
+                    <iframe
+                      width="900"
+                      height="450"
+                      style="border-radius: 20px"
+                      [src]="video_embed"
+                    >
                     </iframe>
                     <button mat-raised-button color="accent" class="submit-button" *ngIf="false"
                         style="margin-top: 25px">
@@ -135,16 +139,16 @@
             </div>
             
             <div class="redes" fxLayout="row wrap" fxLayoutAlign="center center">
-                <a href="https://www.facebook.com/Visor-Urbano-Jalisco-263801398813410" target="_blank" mat-icon-button>
+              <a href="{{ facebook_url }}" target="_blank" mat-icon-button>
                     <mat-icon ><img src="assets/icons/facebook.svg"></mat-icon>
                 </a>
-                <a href="https://twitter.com/VisorUrbanoJal" target="_blank" mat-icon-button>
+                <a href="{{ twitter_url }}" target="_blank" mat-icon-button>
                     <mat-icon ><img src="assets/icons/twitter.svg"></mat-icon>
                 </a>
-                <a href="https://www.instagram.com/visorurbano.mx/" target="_blank" mat-icon-button>
+                <a href="{{ instagram_url }}" target="_blank" mat-icon-button>
                     <mat-icon ><img src="assets/icons/instagram.svg"></mat-icon>
                 </a>
-                <a href="https://www.youtube.com/channel/UC5Up17-rhu-oXyUyJFjx7bA" target="_blank" mat-icon-button>
+                <a href="{{ youtube_url }}" target="_blank" mat-icon-button>
                     <mat-icon ><img src="assets/icons/youtube.svg"></mat-icon>
                 </a>
             </div>
