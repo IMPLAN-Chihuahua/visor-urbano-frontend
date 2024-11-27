@@ -48,12 +48,9 @@ export class ContentComponent {
             this.topVal = scrollXs;
         }
     }
+
     sideBarScroll() {
         let e = this.deviceXs ? 160 : 130;
         return e - this.topVal;
-    }
-
-    prueba() {
-        console.log(this.dataModel);
     }
 }

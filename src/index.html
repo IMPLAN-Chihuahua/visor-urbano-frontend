@@ -1,14 +1,12 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-
-    <title>Visor Urbano Jalisco</title>
+  <head>
+    <title>Visor Urbano</title>
     <base href="/">
 
     <meta charset="utf-8">
-    <meta name="description" content="En Visor Urbano jalisco podrás conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia totalmente en línea.">
-    <meta name="keywords" content="Visor,Urbano,Visor Urbano,Jalisco">
+    <meta name="description" content="En Visor Urbano podrás conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia totalmente en línea.">
+    <meta name="keywords" content="Visor,Urbano,Visor Urbano">
     <meta name="author" content="sergio@visorurbano.com">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="og:image" content="assets/images/planes.png" />
@@ -24,7 +22,7 @@
         body {
             font-family: 'Red Hat Display' !important;
         }
-        
+
         #fuse-splash-screen {
             display: block;
             position: absolute;
@@ -36,7 +34,7 @@
             z-index: 99999;
             pointer-events: none;
         }
-        
+
         #fuse-splash-screen .center {
             display: block;
             width: 100%;
@@ -44,16 +42,16 @@
             top: 50%;
             transform: translateY(-50%);
         }
-        
+
         #fuse-splash-screen .logo {
             width: 128px;
             margin: 0 auto;
         }
-        
+
         #fuse-splash-screen .logo img {
             filter: drop-shadow(0px 10px 6px rgba(0, 0, 0, 0.2))
         }
-        
+
         #fuse-splash-screen .spinner-wrapper {
             display: block;
             position: relative;
@@ -61,7 +59,7 @@
             min-height: 100px;
             height: 100px;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner {
             position: absolute;
             overflow: hidden;
@@ -69,14 +67,14 @@
             margin-left: -50px;
             animation: outer-rotate 2.91667s linear infinite;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner .inner {
             width: 100px;
             height: 100px;
             position: relative;
             animation: sporadic-rotate 5.25s cubic-bezier(0.35, 0, 0.25, 1) infinite;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner .inner .gap {
             position: absolute;
             left: 49px;
@@ -86,7 +84,7 @@
             border-top: 10px solid;
             box-sizing: border-box;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner .inner .left,
         #fuse-splash-screen .spinner-wrapper .spinner .inner .right {
             position: absolute;
@@ -95,7 +93,7 @@
             width: 50px;
             overflow: hidden;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner .inner .left .half-circle,
         #fuse-splash-screen .spinner-wrapper .spinner .inner .right .half-circle {
             position: absolute;
@@ -107,29 +105,29 @@
             border-bottom-color: transparent;
             border-radius: 50%;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner .inner .left {
             left: 0;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner .inner .left .half-circle {
             left: 0;
             border-right-color: transparent;
             animation: left-wobble 1.3125s cubic-bezier(0.35, 0, 0.25, 1) infinite;
             -webkit-animation: left-wobble 1.3125s cubic-bezier(0.35, 0, 0.25, 1) infinite;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner .inner .right {
             right: 0;
         }
-        
+
         #fuse-splash-screen .spinner-wrapper .spinner .inner .right .half-circle {
             right: 0;
             border-left-color: transparent;
             animation: right-wobble 1.3125s cubic-bezier(0.35, 0, 0.25, 1) infinite;
             -webkit-animation: right-wobble 1.3125s cubic-bezier(0.35, 0, 0.25, 1) infinite;
         }
-        
+
         @keyframes outer-rotate {
             0% {
                 transform: rotate(0deg) scale(0.5);
@@ -138,7 +136,7 @@
                 transform: rotate(360deg) scale(0.5);
             }
         }
-        
+
         @keyframes left-wobble {
             0%,
             100% {
@@ -148,7 +146,7 @@
                 transform: rotate(-5deg);
             }
         }
-        
+
         @keyframes right-wobble {
             0%,
             100% {
@@ -158,7 +156,7 @@
                 transform: rotate(5deg);
             }
         }
-        
+
         @keyframes sporadic-rotate {
             12.5% {
                 transform: rotate(135deg);
@@ -186,51 +184,11 @@
             }
         }
     </style>
-    <!-- / FUSE Splash Screen CSS -->
-    <!-- <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500&display=swap" rel="stylesheet"> -->
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-2T0F980F5E"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
+  </head>
 
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-
-        gtag('config', 'G-2T0F980F5E');
-    </script> -->
-
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3QPQJHWGZP"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-        gtag('js', new Date());
-
-        gtag('config', 'G-3QPQJHWGZP');
-    </script>
-
-    <!-- <script>
-    (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-    })(window.document,'script','https://www.google-analytics.com/analytics.js','ga');
-    gtag('config', 'G-2T0F980F5E');
-</script> -->
-</head>
-
-<body class="mat-typography">
-
-    <!-- FUSE Splash Screen -->
+  <body class="mat-typography">
     <fuse-splash-screen id="fuse-splash-screen">
-
         <div class="center">
-
             <div class="logo">
                 <img width="128" src="assets/images/logo.svg">
             </div>
@@ -252,12 +210,8 @@
             <!-- / Material Design Spinner -->
 
         </div>
-
     </fuse-splash-screen>
-    <!-- / FUSE Splash Screen -->
 
     <app></app>
-
-</body>
-
+  </body>
 </html>

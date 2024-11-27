@@ -12,7 +12,7 @@ export const locale = {
             't1':"Ici, vous pouvez en savoir plus sur les conditions requises pour l'ouverture de votre entreprise et obtenir votre licence entièrement en ligne.",
             'b1':'Connaître les conditions',
             'que':"Que pouvez-vous consulter sur la plateforme Visor Urbano",
-            't2':'Licences commerciales à Jalisco',
+            't2':'Licences commerciales',
             't3':'Conditions requises pour obtenir votre licence',
             't4':'Diagnostique commercial',
             'b2':'Aller sur la carte',
