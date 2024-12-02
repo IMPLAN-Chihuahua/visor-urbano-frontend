@@ -6,3 +6,6 @@ indent_style=space
 
 [*.js,*.html]
 indent_size=2
+
+[*.scss]
+indent_size=4
