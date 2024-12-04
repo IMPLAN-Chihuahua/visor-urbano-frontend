@@ -1,4 +1,4 @@
-@import "src/@fuse/scss/fuse";
+@import "app/app.theme";
 
 ::ng-deep .mat-expansion-panel-body {
     padding: 0 24px 16px;
@@ -39,7 +39,7 @@ table {
 
 
 h3{
-  color: #70CE68;
+  color: $color-accent;
   padding-top: 15px;
   font-weight: bold;
   padding-left: 10px;
