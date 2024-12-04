@@ -35,7 +35,9 @@ import { CommonModule } from "@angular/common";
 const routerOptions: ExtraOptions = {
     anchorScrolling: "enabled",
     scrollPositionRestoration: "enabled",
+    useHash: true,
 };
+
 const appRoutes: Routes = [
     {
         path: "administrador",
