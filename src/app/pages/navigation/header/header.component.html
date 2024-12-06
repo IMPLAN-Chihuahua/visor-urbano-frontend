@@ -17,7 +17,7 @@
         </div>
         <div>
 
-            <a *ngIf="deviceXs" mat-button href="/ingresar" matTooltip="Ingresar a tu cuenta">
+            <a *ngIf="deviceXs" mat-button routerLink="/ingresar" matTooltip="Ingresar a tu cuenta">
                 <mat-icon><img src="assets/icons/visor/ico_login.svg" alt=""> </mat-icon>
             </a>
             <div *ngIf="!deviceXs" fxLayout="row">
@@ -26,20 +26,17 @@
                         <button mat-icon-button [matMenuTriggerFor]="menuIdioma" >
                             <mat-icon>translate</mat-icon>
                           </button>
-                        <li><a matRipple class="button-b" href="/inicio#home" routerLinkActive="active">{{'header.inicio' | translate}}</a></li>
+                        <li><a matRipple class="button-b" routerLink="/inicio#home" routerLinkActive="active">{{'header.inicio' | translate}}</a></li>
                         <!-- <li><a matRipple  (click)="openDialogVU()" class="button-b">¿Qué es VU?</a></li> -->
                         <li><a matRipple routerLink="/vu" routerLinkActive="active" class="button-b">{{'header.quees' | translate}}</a>
                         </li>
                         <li><a matRipple routerLink="/boletin" routerLinkActive="active" class="button-b">{{'header.boletin' | translate}}</a>
                         </li>
-                        <li><a matRipple class="button-b" href="/mapa/" routerLinkActive="active">{{'header.mapa' | translate}}</a></li>
+                        <li><a matRipple class="button-b" routerLink="/mapa" routerLinkActive="active">{{'header.mapa' | translate}}</a></li>
                         <!-- <li><a matRipple class="button-b" routerLink="/tutoriales">Tutoriales</a></li> -->
-                        <li><a matRipple class="button-b" href="/inicio#noticias">{{'header.noticias' | translate}}</a></li>
-                        <!-- <li><a matRipple class="button-b" href="/blog/1">blog</a></li> -->
-                        <!-- <li><a matRipple class="button-b" href="#tutoriales" >Noticias</a></li> -->
-                        <!-- <li><a matRipple (click)="openDialog()" class="button-b">Contacto</a></li> -->
+                        <li><a matRipple class="button-b" routerLink="/inicio#noticias">{{'header.noticias' | translate}}</a></li>
                         <li>
-                            <a matRipple href="/ingresar" matTooltip="Ingresar a tu cuenta">
+                            <a matRipple routerLink="/ingresar" matTooltip="Ingresar a tu cuenta">
                                 <mat-icon><img src="assets/icons/visor/ico_login.svg" alt=""> </mat-icon>
                             </a>
                         </li>
@@ -54,10 +51,10 @@
 <mat-menu #menu="matMenu" fxLayoutAlign="end">
 
     <button mat-button class="button-b" routerLink="/inicio#home" routerLinkActive="active">{{'header.inicio' | translate}}</button>
-    <a mat-button class="button-b" href="/vu" routerLinkActive="active">{{'header.quees' | translate}}</a>
-    <a mat-button class="button-b" href="/boletin" routerLinkActive="active">{{'header.boletin' | translate}}</a>
+    <a mat-button class="button-b" routerLink="/vu" routerLinkActive="active">{{'header.quees' | translate}}</a>
+    <a mat-button class="button-b" routerLink="/boletin" routerLinkActive="active">{{'header.boletin' | translate}}</a>
     <!--button mat-button (click)="openDialogVU()" class="button-b">¿Qué es VU?</button-->
-    <a mat-button class="button-b" href="/mapa/" routerLinkActive="active">{{'header.mapa' | translate}}</a>
+    <a mat-button class="button-b" routerLink="/mapa" routerLinkActive="active">{{'header.mapa' | translate}}</a>
     <!-- <button mat-button class="button-b" (click)="sectionView('tutoriales')">Tutoriales</button> -->
     <button mat-button class="button-b" (click)="sectionView('noticias')">{{'header.noticias' | translate}}</button>
     <!-- <button mat-button (click)="openDialog()" class="button-b">Contacto</button> -->
