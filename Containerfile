@@ -1,4 +1,6 @@
-FROM docker.io/node:14.21.3 AS buildimage
+FROM docker.io/node:14.21.3-alpine AS buildimage
+
+RUN apk add gettext
 
 RUN mkdir /app
 WORKDIR /app
@@ -16,11 +18,17 @@ COPY tsconfig.base.json ./
 COPY tsconfig.json ./
 COPY tslint.json ./
 
+COPY scripts/container/environment.prod.ts ./
+
+ARG VU_SERVER_ORIGIN
+
+RUN envsubst < environment.prod.ts > src/environments/environment.prod.ts
+
 RUN npx ng build --prod
 
 FROM docker.io/nginx:1.23.1-alpine
 
-COPY --from=buildimage /app/dist/visorurbano /var/www/html/
+COPY --from=buildimage /app/dist/visorurbano /var/lib/vu/public
 
 COPY scripts/container/nginx.conf /etc/nginx/templates/nginx.conf.template
 
