@@ -1,10 +1,21 @@
+//
+//
+//
+
 export const environment = {
     production: true,
-    hmr       : false,
-    //SERVER_ORIGIN: 'https://api.iux.com.mx/',
-    SERVER_ORIGIN: 'https://api-visorurbano.jalisco.gob.mx/',
-    SERVER_ORIGIN_GEO_SERVER: 'https://api-visorurbano.jalisco.gob.mx/geoserver',
-    SERVER_ORIGIN_MAPA_JALISCO: 'https://mapa.jalisco.gob.mx/',
-    SERVER_ORIGIN_DJANGO: 'https://api-visorurbano.jalisco.gob.mx/mapa',
-    DJANGO_AUTH_TOKEN: '928494f701d9f36e8ff16ce15fd05c27967e8736',
+    hmr: false,
+    SERVER_ORIGIN: '$VU_SERVER_ORIGIN',
+    SERVER_ORIGIN_GEO_SERVER: '$VU_SERVER_ORIGIN_GEO_SERVER',
+    SERVER_ORIGIN_MAPA_JALISCO: '$VU_SERVER_ORIGIN_MAPA_JALISCO',
+    SERVER_ORIGIN_DJANGO: '$VU_SERVER_ORIGIN_DJANGO',
+    DJANGO_AUTH_TOKEN: '$VU_DJANGO_AUTH_TOKEN',
+
+    SITE_TITLE: '$VU_SITE_TITLE',
+    SITE_FACEBOOK_URL: '$VU_SITE_FACEBOOK_URL',
+    SITE_TWITTER_URL: '$VU_SITE_TWITTER_URL',
+    SITE_INSTAGRAM_URL: '$VU_SITE_INSTAGRAM_URL',
+    SITE_YOUTUBE_URL: '$VU_SITE_YOUTUBE_URL',
+    SITE_FEDIVERSE_URL: '$VU_SITE_FEDIVERSE_URL',
+    SITE_VIDEO_EMBED: '$VU_SITE_VIDEO_EMBED',
 };

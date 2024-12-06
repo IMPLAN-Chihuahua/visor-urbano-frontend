@@ -13,7 +13,7 @@ export const locale = {
             't1':'Aquí podrás conocer los requisitos aplicables para abrir tu negocio y tramitar tu licencia totalmente en línea.',
             'b1':'Conoce los requisitos',
             'que':'¿Qué puedes consultar en la plataforma de Visor Urbano?',
-            't2':'Licencias de negocios en Jalisco',
+            't2':'Licencias de negocios',
             't3':'Requisitos para tramitar tu licencia',
             't4':'Diagnóstico comercial',
             'b2':'Ir al mapa',

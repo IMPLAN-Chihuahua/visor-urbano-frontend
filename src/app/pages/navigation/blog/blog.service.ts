@@ -6,12 +6,9 @@ import { environment } from '@env/environment';
   providedIn: 'root'
 })
 export class BlogService {
-
   constructor(private httpClient: HttpClient) {}
 
   get(id) {
     return this.httpClient.get(`${environment.SERVER_ORIGIN}blog/${id}`);
-}
-
-
+  }
 }

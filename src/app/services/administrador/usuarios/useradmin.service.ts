@@ -71,6 +71,7 @@ export class UseradminService {
       })
     );
   }
+
   getMunicipios2() {
     const httpOptions = {
       headers: new HttpHeaders({

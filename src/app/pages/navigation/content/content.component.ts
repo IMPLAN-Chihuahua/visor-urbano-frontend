@@ -1,11 +1,12 @@
 import { Component, OnInit, Input } from "@angular/core";
 import { MatDialog } from "@angular/material/dialog";
+import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { fuseAnimations } from "@fuse/animations";
 import { ContentService } from "./content.service";
 
-
 import { FuseTranslationLoaderService } from '@fuse/services/translation-loader.service';
 
+import { environment } from '@env/environment';
 import {locale as  english} from '../../i18n/en'
 import {locale as esp } from '../../i18n/esp'
 import {locale as pg } from '../../i18n/pg'
@@ -17,14 +18,31 @@ import {locale as fr } from '../../i18n/fr'
     styleUrls: ["./content.component.scss"],
     animations: fuseAnimations,
 })
-
 export class ContentComponent {
-    constructor(public dialog: MatDialog, public _content: ContentService,
-        private _fuseTranslationLoaderService: FuseTranslationLoaderService) {
-            this._fuseTranslationLoaderService.loadTranslations(esp, english,pg,fr);
-        }
     noti: { data };
+    dataModel: any;
+    @Input() deviceXs: boolean;
+
     isLoading = true;
+    topVal = 0;
+    title = environment.SITE_TITLE;
+    facebook_url = environment.SITE_FACEBOOK_URL;
+    twitter_url = environment.SITE_TWITTER_URL;
+    instagram_url = environment.SITE_INSTAGRAM_URL;
+    youtube_url = environment.SITE_YOUTUBE_URL;
+    fediverse_url = environment.SITE_FEDIVERSE_URL;
+    video_embed: SafeResourceUrl;
+
+    constructor(
+      public dialog: MatDialog,
+      public _content: ContentService,
+      private _fuseTranslationLoaderService: FuseTranslationLoaderService,
+      private sanitizer: DomSanitizer,
+    ) {
+      this._fuseTranslationLoaderService.loadTranslations(esp, english,pg,fr);
+      this.video_embed = sanitizer.bypassSecurityTrustResourceUrl(environment.SITE_VIDEO_EMBED);
+    }
+
     ngOnInit(): void {
         this._content.get().subscribe(
             (r: any) => {
@@ -37,9 +55,6 @@ export class ContentComponent {
         );
     }
 
-    @Input() deviceXs: boolean;
-    topVal = 0;
-    dataModel: any;
     onScroll(e) {
         let scrollXs = this.deviceXs ? 55 : 73;
         if (e.srcElement.scrollTop < scrollXs) {
@@ -48,12 +63,9 @@ export class ContentComponent {
             this.topVal = scrollXs;
         }
     }
+
     sideBarScroll() {
         let e = this.deviceXs ? 160 : 130;
         return e - this.topVal;
-    }
-
-    prueba() {
-        console.log(this.dataModel);
     }
 }

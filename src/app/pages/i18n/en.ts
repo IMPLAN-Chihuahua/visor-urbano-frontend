@@ -12,7 +12,7 @@ export const locale = {
             't1':'Here you can learn about the requirements to open your business and issue your license completely online.',
             'b1':'Know the requirements',
             'que':'What can you check on the Visor Urbano platform?',
-            't2':'Business licenses in Jalisco',
+            't2':'Business licenses',
             't3':'Requirements to issue your license',
             't4':'Commercial analysis',
             'b2':'Go to the map',

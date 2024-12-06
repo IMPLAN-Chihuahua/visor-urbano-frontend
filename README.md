@@ -1,34 +1,41 @@
-# Fuse - Angular
+# Visor Urbano: Frontend
 
-Material Design Admin Template with Angular 8 and Angular Material
+![Logo visor urbano](/docs/logo.svg)
 
-## The Community
+## Acerca de
 
-Share your ideas, discuss Fuse and help each other.
+Visor Urbano es una plataforma digital de gestión urbana abierta, que permite
+consultar los planes de desarrollo urbano de la ciudad, y realizar trámites
+acordes a las normas vigentes. Guadalajara la desarrolló en 2016 con
+financiamiento obtenido por el premio del Mayors Challenge de Bloomberg
+Philanthropies.
 
-[Click here](http://fusetheme.com/community) to see our Community page.
+Busca el acceso igualitario a información de desarrollo urbano a través de la
+transparencia, la mejora regulatoria a través de gestión de trámites eficientes
+con la digitalización de licencias, y el combate a la corrupción por medio del
+empoderamiento ciudadano. A la fecha, Visor Urbano está en 57 ciudades, contando
+con Planes Parciales de Desarrollo Urbano  vigentes georeferenciados por predio,
+ortofotos, generación de ficha informativa de zonificación, así como la gestión
+de licencias de comercio bajo impacto
 
-## Development server
+### Infraestructura
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Este repositorio contiene el frontend en Angular del visor urbano.
 
-## Code scaffolding
+![Diagrama de la infraestructura](/docs/infra.png)
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Desarrollo
 
-## Build
+### Dependencias
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+* Nodejs 14
 
-## Running unit tests
+### Development
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+#### 1. Install dependencies
 
-## Running end-to-end tests
+`npm ci`
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+#### 2. Run the project
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
-
+`npm run start`
