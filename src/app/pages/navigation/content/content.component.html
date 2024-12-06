@@ -136,20 +136,20 @@
                     </div>
                 </ng-container>
             </div>
-            
+
             <div class="redes" fxLayout="row wrap" fxLayoutAlign="center center">
-                <a href="" target="_blank" mat-icon-button>
-                    <mat-icon ><img src="assets/icons/facebook.svg"></mat-icon>
-                </a>
-                <a href="https://twitter.com/VisorUrbanoJal" target="_blank" mat-icon-button>
-                    <mat-icon ><img src="assets/icons/twitter.svg"></mat-icon>
-                </a>
-                <a href="https://www.instagram.com/visorurbano.mx/" target="_blank" mat-icon-button>
-                    <mat-icon ><img src="assets/icons/instagram.svg"></mat-icon>
-                </a>
-                <a href="https://www.youtube.com/channel/UC5Up17-rhu-oXyUyJFjx7bA" target="_blank" mat-icon-button>
-                    <mat-icon ><img src="assets/icons/youtube.svg"></mat-icon>
-                </a>
+              <a href="{{ facebook_url }}" target="_blank" mat-icon-butto *ngIf="facebook_url"n>
+                <mat-icon ><img src="assets/icons/facebook.svg"></mat-icon>
+              </a>
+              <a href="{{ twitter_url }}" target="_blank" mat-icon-button *ngIf="twitter_url">
+                <mat-icon ><img src="assets/icons/twitter.svg"></mat-icon>
+              </a>
+              <a href="{{ instagram_url }}" target="_blank" mat-icon-button *ngIf="instagram_url">
+                <mat-icon ><img src="assets/icons/instagram.svg"></mat-icon>
+              </a>
+              <a href="{{ youtube_url }}" target="_blank" mat-icon-button *ngIf="youtube_url">
+                <mat-icon ><img src="assets/icons/youtube.svg"></mat-icon>
+              </a>
             </div>
             <landing-footer></landing-footer>
         </mat-drawer-content>

@@ -18,6 +18,8 @@ export const environment = {
     SITE_YOUTUBE_URL: '',
     SITE_FEDIVERSE_URL: '',
     SITE_VIDEO_EMBED: 'https://www.youtube.com/embed/gi36o_sZORE',
+    SITE_DATOS_URL: '',
+    SITE_NORMATIVIDAD_URL: '',
 };
 
 /*
