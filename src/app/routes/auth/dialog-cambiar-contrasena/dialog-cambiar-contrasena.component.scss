@@ -1,4 +1,4 @@
-@import "app/app.theme";
+@import "src/@fuse/scss/fuse";
 
 h2{
     text-align: center;
@@ -38,20 +38,20 @@ form {
     }
     .mat-form-field.mat-focused {
         .mat-form-field-label {
-            color: $color-accent;
+            color: #70CE68;
             border-radius: 20px;
         }
         .mat-form-field-ripple {
-            background-color: $color-accent;
+            background-color: #70CE68;
         }
         .mat-form-field-required-marker {
-            color: $color-accent;
+            color: #70CE68;
         }
         .mat-input-element {
-            color: $color-accent;
+            color: #70CE68;
         }
         .mat-icon {
-            color: $color-accent;
+            color: #70CE68;
         }
     }
     mat-form-field {
@@ -63,17 +63,17 @@ form {
     }
 
     .submit-button {
-
-
+      
+       
         width: 280px;
         height: 40px;
-        background: $color-accent 0% 0% no-repeat padding-box;
+        background: #70CE68 0% 0% no-repeat padding-box;
         box-shadow: 0px 10px 20px #90969514;
         border-radius: 20px;
         opacity: 1;
         text-align: center;
 
-
+        
         font: normal normal bold 16px/21px Red Hat Display;
         letter-spacing: 0.4px;
         color: #FFFFFF;
@@ -82,5 +82,5 @@ form {
             width: 90%;
         }
     }
-
+   
 }

@@ -1,23 +1,22 @@
-@import "app/app.theme";
-
+@import "src/@fuse/scss/fuse";
 login {
     #login {
         width: 100%;
-        background-size: cover !important;
+        background-size: cover !important; 
         background-image: url('/assets/images/backgrounds/imgBack.svg')
-        ;
-        background-repeat: no-repeat,
-        no-repeat,
-        no-repeat;
-        background-position: bottom right,
-        right,left;
-        .over-img{
-            position: absolute;
-            top: 2%;
-            left: 2.5%;
-            width: 97px;
-            height: 97px;
-        }
+                                 ;
+            background-repeat: no-repeat,
+                no-repeat,
+                no-repeat;
+            background-position: bottom right,
+            right,left;
+              .over-img{
+                position: absolute;
+                top: 2%;
+                left: 2.5%;
+                width: 97px;
+                height: 97px;
+              }
         #login-form-wrapper {
             flex: 1 0 auto;
             padding: 32px;
@@ -84,20 +83,20 @@ login {
                     }
                     .mat-form-field.mat-focused {
                         .mat-form-field-label {
-                            color: $color-accent;
+                            color: #70CE68;
                             border-radius: 20px;
                         }
                         .mat-form-field-ripple {
-                            background-color: $color-accent;
+                            background-color: #70CE68;
                         }
                         .mat-form-field-required-marker {
-                            color: $color-accent;
+                            color: #70CE68;
                         }
                         .mat-input-element {
-                            color: $color-accent;
+                            color: #70CE68;
                         }
                         .mat-icon {
-                            color: $color-accent;
+                            color: #70CE68;
                         }
                     }
                     mat-form-field {
@@ -110,7 +109,7 @@ login {
                     .remember-forgot-password {
                         font-size: 13px;
                         margin-top: 8px;
-
+                        
                         .remember-me {
                             margin-bottom: 16px
                         }
@@ -127,17 +126,17 @@ login {
                         }
                     }
                     .submit-button {
-
-
+                      
+                       
                         width: 280px;
                         height: 40px;
-                        background: $color-accent 0% 0% no-repeat padding-box;
+                        background: #70CE68 0% 0% no-repeat padding-box;
                         box-shadow: 0px 10px 20px #90969514;
                         border-radius: 20px;
                         opacity: 1;
                         text-align: center;
 
-
+                        
                         font: normal normal bold 16px/21px Red Hat Display;
                         letter-spacing: 0.4px;
                         color: #FFFFFF;
@@ -146,7 +145,7 @@ login {
                             width: 90%;
                         }
                     }
-
+                   
                 }
                 .register {
                     margin: 32px auto 24px auto;
@@ -159,11 +158,11 @@ login {
                         color: #9B9B9B;
                         opacity: 1;
 
-
-
+                        
+    
                     }
                     .link{
-
+                       
                         width: 280px;
                         height: 40px;
                         text-align: center;

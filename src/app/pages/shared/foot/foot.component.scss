@@ -1,5 +1,4 @@
-@import "app/app.theme";
-
+@import "src/@fuse/scss/fuse";
 .footer {
     font-size: 18px;
     font-weight: bold;
@@ -10,7 +9,7 @@
     font-weight: bold;
     padding-top: 100px;
     margin-top: 80px;
-    color: $color-accent;
+    color: #70CE68;
     width: 100%;
     bottom: 0;  
     @include media-breakpoint('xs') {
@@ -33,7 +32,7 @@
     text-align: left;
     cursor: pointer;
     a {
-        color: $color-accent !important;
+        color: #70CE68!important;
     }
   }
   

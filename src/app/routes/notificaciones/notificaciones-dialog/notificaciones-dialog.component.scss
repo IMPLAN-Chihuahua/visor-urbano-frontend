@@ -1,5 +1,4 @@
-@import "app/app.theme";
-
+@import "src/@fuse/scss/fuse";
 mat-dialog-container {
     padding: 0 !important;
     @include media-breakpoint('xs') {
@@ -55,7 +54,7 @@ mat-dialog-container {
 ::ng-deep.submit-button {                                     
     width: 150px;
     height: 28px;
-    background: $color-accent 0% 0% no-repeat padding-box;
+    background: #70CE68 0% 0% no-repeat padding-box;
     box-shadow: 0px 10px 20px #90969514;
     border-radius: 20px;
     opacity: 1;

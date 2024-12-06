@@ -1,22 +1,19 @@
-@import "app/app.theme";
-
 mat-dialog-container {
     max-width: 80%;
     max-height: 80% !important;
-    resize: both;
+    resize: both;  
 }
 
 .titulo{
-    margin: 20px 0px 10px 20px;
+ margin: 20px 0px 10px 20px;
 }
-
 mat-dialog-content{
     margin: 0px 10px 0px 10px;
 }
 
-.mat-button{
+.mat-button{ 
     color: #FFFFFF !important;
-    background: $color-accent 0% 0% no-repeat padding-box !important;
+    background: #70CE68 0% 0% no-repeat padding-box !important;
     box-shadow: 0px 10px 20px #90969514;
     border-radius: 20px;
     opacity: 1;
@@ -25,9 +22,9 @@ mat-dialog-content{
 }
 
 h1,h2,h3 {
-    color: $color-accent;
+    color: #70CE68;
 }
-
+  
 .scian ul {
 
     list-style: none;
@@ -40,7 +37,7 @@ p{
 
 .scian  ul li::before {
     content: "\2022";
-    color: $color-accent;
+    color: #70CE68;
     font-weight: bold;
     display: inline-block;
     width: 1em;

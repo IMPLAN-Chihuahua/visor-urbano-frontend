@@ -1,4 +1,4 @@
-@import "app/app.theme";
+@import "src/@fuse/scss/fuse";
 
 ::ng-deep .mat-expansion-panel-body {
     padding: 0 24px 16px;
@@ -28,19 +28,19 @@
 
 
 h3{
-  color: $color-accent;
+  color: #70CE68;
   padding-top: 15px;
   font-weight: bold;
   padding-left: 10px;
-
+  
 }
-
+ 
 .weakest {
   .mat-progress-bar-fill::after {
     background-color: yellow;
   }
 }
-
+ 
 body.theme-default .mat-progress-bar-buffer {
   background-color: green !important;
 }

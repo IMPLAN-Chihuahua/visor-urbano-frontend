@@ -1,4 +1,4 @@
-@import "app/app.theme";
+@import "src/@fuse/scss/fuse";
 
 .vu {
 
@@ -47,7 +47,7 @@
         font-size: 40px;
         line-height: 50px;
         font-weight: bolder;
-        color: $color-accent;
+        color: #70CE68;
 
     }
 
@@ -60,7 +60,7 @@
 
     ul li::before {
         content: "\2022";
-        color: $color-accent;
+        color: #70CE68;
         font-weight: bold;
         display: inline-block;
         width: 1em;
@@ -89,7 +89,7 @@
         border-right: 11px solid #bae6b6;
 
         span {
-            background-color: $color-accent;
+            background-color: #70CE68;
             width: 140px;
             height: 50px;
             border-radius: 40px;
@@ -121,7 +121,7 @@
         }
 
         span {
-            background-color: $color-accent;
+            background-color: #70CE68;
             width: 140px;
             height: 50px;
             border-radius: 40px;
@@ -203,7 +203,7 @@
         font-size: 40px;
         line-height: 50px;
         font-weight: bolder;
-        color: $color-accent;
+        color: #70CE68;
     }
 
     img {
@@ -222,7 +222,7 @@
 
     ul li::before {
         content: "\2022";
-        color: $color-accent;
+        color: #70CE68;
         font-weight: bold;
         display: inline-block;
         width: 1em;
@@ -296,7 +296,7 @@
     padding: 50px;
     margin: 25px;
     background-color: white;
-    border: solid 1px $color-accent;
+    border: solid 1px #70ce68;
     border-radius: 25px;
 }
 
@@ -304,4 +304,4 @@
     display: flex;
     flex-direction: column;
     margin: 20px;
-}
+  }

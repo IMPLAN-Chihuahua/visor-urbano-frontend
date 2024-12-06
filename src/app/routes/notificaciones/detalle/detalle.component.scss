@@ -1,5 +1,3 @@
-@import "app/app.theme";
-
 .cabeza {
     height: auto;
     background: #E4F0EC 0% 0% no-repeat padding-box;
@@ -45,7 +43,7 @@
     margin-left: 15px;
     margin-right: 15px;
     margin-top: 10px;
-    color: $color-accent;
+    color: #70CE68;
     padding: 8px!important;
     word-break: break-all;
 }
@@ -55,7 +53,7 @@
 }
 
 .codigo {
-    color: $color-accent;
+    color: #70CE68;
 }
 
 .informacion {
@@ -67,14 +65,14 @@
 }
 
 .informacion h3 {
-    color: $color-accent;
+    color: #70CE68;
     padding-top: 15px;
     font-weight: bold;
 }
 
 .archivos p {
     font-style: italic;
-    color: $color-accent;
+    color: #70CE68;
     font-size: 16px;
     font-weight: bold;
 }

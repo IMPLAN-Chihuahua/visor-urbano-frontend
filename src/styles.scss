@@ -1,5 +1,7 @@
+// Import Fuse core library
+@import "@fuse/scss/core";
+// Import app.theme.scss
 @import "app/app.theme";
-
 html,
 body {
     height: 100%;
@@ -7,8 +9,8 @@ body {
 .mat-tooltip {
     // backgrouç}nd: #b71c1c !important;
     font-size: 20px !important;
-}
-
+  }
+  
 
 body {
     margin: 0;
@@ -53,7 +55,7 @@ body {
     max-width: 100% !important;
     width: 250px !important;
     min-height: 50px !important;
-    background: $color-accent 0% 0% no-repeat padding-box !important;
+    background: #70CE68 0% 0% no-repeat padding-box !important;
     box-shadow: 0px 10px 20px #90969514 !important;
     border-radius: 25px !important;
     opacity: 1 !important;
@@ -281,42 +283,42 @@ mtx-grid {
 
 .mat-form-field :hover {
     .mat-input-element {
-        color: $color-accent !important;
+        color: #70CE68 !important;
     }
     .mat-form-field-label {
-        color: $color-accent !important;
+        color: #70CE68 !important;
     }
     .mat-form-field-underline {
-        background-color: $color-accent !important;
+        background-color: #70CE68 !important;
     }
     .mat-form-field-ripple {
-        background-color: $color-accent !important;
+        background-color: #70CE68 !important;
     }
     .mat-form-field-required-marker {
-        color: $color-accent !important;
+        color: #70CE68 !important;
     }
 }
 
 .mat-form-field.mat-focused {
     .mat-form-field-label {
-        color: $color-accent !important;
+        color: #70CE68 !important;
         border-radius: 20px;
     }
     .mat-form-field-ripple {
-        background-color: $color-accent !important;
+        background-color: #70CE68 !important;
     }
     .mat-form-field-required-marker {
-        color: $color-accent !important;
+        color: #70CE68 !important;
     }
     .mat-input-element {
-        color: $color-accent !important;
+        color: #70CE68 !important;
     }
     .mat-icon {
-        color: $color-accent !important;
+        color: #70CE68 !important;
     }
 }
 
-:root {
+ :root {
     --zoneColor: rgba(114, 113, 160, 0.5) !important
 }
 
