@@ -6,10 +6,16 @@ export const environment = {
     production: false,
     hmr: false,
     SERVER_ORIGIN: 'http://localhost:8000/',
-    SERVER_ORIGIN_GEO_SERVER: 'https://geoserver.iux.com.mx/geoserver',
-    SERVER_ORIGIN_MAPA_JALISCO: 'https://mapa.jalisco.gob.mx',
+    GEOSERVER_URL: 'https://datahub.mpiochih.gob.mx',
     SERVER_ORIGIN_DJANGO: 'http://localhost:9000',
     DJANGO_AUTH_TOKEN: '123456',
+
+    MAP_ZOOM: 7,
+    MAP_X: -104,
+    MAP_Y: 21.6,
+    MAP_SRS: 'EPSG:4326',
+    MAP_BASE_LAYER: 'visorurbano:mapaBase',
+    MAP_BASE_LAYER_ATTRIBUTION: 'Gobierno de Jalisco',
 
     SITE_TITLE: 'Visor Urbano',
     SITE_FACEBOOK_URL: '',

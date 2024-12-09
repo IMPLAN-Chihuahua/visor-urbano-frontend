@@ -71,7 +71,7 @@ export class ImpactoComponent implements OnInit {
     @ViewChild('impactoInfoPopUp') impactoInfoPopUp: ElementRef;
     @ViewChild('impactoGeoJSON') impactoGeoJSON: ElementRef;
     @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
-    geoserver_url = environment.SERVER_ORIGIN_GEO_SERVER
+    geoserver_url = environment.GEOSERVER_URL;
 
     constructor(
         private _store: LocalStorageService,
@@ -105,7 +105,6 @@ export class ImpactoComponent implements OnInit {
 
     ngOnInit(): void {
         let user = this._store.get('usr')
-        //this.impactoWFSURL = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=municipio_id=${user.id_municipio}`
         this.impactoWFSURL = `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto-geom/?municipio=${user.id_municipio}`
 
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');

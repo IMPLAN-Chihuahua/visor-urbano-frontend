@@ -30,7 +30,7 @@ export class MapaService {
         const headers = new HttpHeaders()
         headers.append("Access-Control-Allow-Origin", "*")
         return this.httpClient.get(
-            `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=municipio_id=${municipio_id}`
+            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=municipio_id=${municipio_id}`
         )
     }
 

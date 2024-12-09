@@ -115,8 +115,8 @@
 
     <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
              [loadTilesWhileInteracting]="true">
-        <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="'EPSG:4326'">
-            <aol-coordinate [x]="-104" [y]="21.60" [srid]="'EPSG:4326'"></aol-coordinate>
+        <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="mapSRS">
+          <aol-coordinate [x]="mapX" [y]="mapY" [srid]="mapSRS"></aol-coordinate>
         </aol-view>
 
         <aol-control-defaults></aol-control-defaults>
@@ -152,15 +152,12 @@
                               (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
 
         <aol-layer-tile>
-            <!--<aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'"
-                                [params]="{LAYERS: 'VUJ:MapaJaliscoMapaBase', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
-            </aol-source-tilewms> -->
             <aol-source-xyz [url]="'http://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png'"></aol-source-xyz>
         </aol-layer-tile>
 
         <aol-layer-tile>
-            <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="'Gobierno de Jalisco'"
-                                [params]="{LAYERS: 'VUJ:mapa_base_2022', SRS:'EPSG:4326', TILED:true, FORMAT:'image/png8', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
+            <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="mapBaseLayerAttribution"
+                                [params]="{LAYERS: mapBaseLayer, SRS: mapSRS, TILED:true, FORMAT:'image/png', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
             </aol-source-tilewms>
         </aol-layer-tile>
 
