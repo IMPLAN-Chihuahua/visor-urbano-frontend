@@ -49,7 +49,6 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
     this.superficie = _data.superficie;
     this.row = _data.data;
     this.lic_v = _data.num_licencia;
-    console.log(this.lic_v);
     this.type = _data.type_lic ?? 1;
     //Type == 1 Emitir en listado admin
     //Type == 2 Emitir en resumen
@@ -70,9 +69,7 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
     this.getInfoRefrendo();
   }
   subirLicencia(event) {
-    console.log(event);
     this.licencia = event.target.files[0];
-    console.log(this.licencia);
   }
   generarLicencia(){
     if(this.generarForm.valid){
@@ -108,7 +105,6 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
     Swal.showLoading();
    
       this._emitir.generarRefrendoHistorico(this.row, this.generarForm.value).subscribe((r: any) => {
-        console.log(r);
         this.error = '';
         Swal.close();
         Swal.fire({

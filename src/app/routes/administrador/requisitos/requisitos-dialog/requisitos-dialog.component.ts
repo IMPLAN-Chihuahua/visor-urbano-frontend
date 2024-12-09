@@ -70,7 +70,6 @@ export class RequisitosDialogComponent implements OnInit {
         private copilot: NgxCopilotService
     ) {
         this.action = _data.action;
-        // console.log(_data);
         // this.filteredFruits = this.fruitCtrl.valueChanges.pipe(
         //   startWith(null),
         //     map((fruit: string | null) => fruit ? this._filter(fruit) : this.allFruits.slice()));
@@ -137,11 +136,9 @@ export class RequisitosDialogComponent implements OnInit {
         var user = JSON.parse(localStorage.getItem('usr'));
 
         this._requisitos.getGirosAdmin2(user.id_municipio).subscribe((r) => {
-            //  console.log(r);
             this.girosDisponibles = r.data;
         });
 
-        console.log(this.actividad_condicion);
 
 
         this.requisitoForm = this.fb.group({
@@ -211,14 +208,11 @@ export class RequisitosDialogComponent implements OnInit {
             if (arrayCondicion.length == 0) {
                 return "Algo a ocurrido";
             } else {
-                // console.log(arrayCondicion);
 
                 for (let i = 0; i < arrayCondicion.length; i++) {
                     const element = arrayCondicion[i];
-                    //  console.log("Element: ", element);
                     if (element.includes(">=") || element.includes("<=")) {
                         let condicion = element.split("=");
-                        // console.log(condicion);
                         let condicionNombre = condicion[0]
                             .match(/\/(\w*)/g)[0]
                             .replace("/", "");
@@ -266,7 +260,6 @@ export class RequisitosDialogComponent implements OnInit {
                                         );
                                     }
                                 }
-                                // console.log(this.caracter_solicitante_condicion);
 
                                 // falta codigo aquí  es para cuando solo existe una opc
                             } else {
@@ -368,11 +361,8 @@ export class RequisitosDialogComponent implements OnInit {
     }
 
     guardar() {
-        // console.log('re_____')
-        // console.log(this.requisitoForm);
         let form = this.requisitoForm.value;
         this.errors = [];
-        // console.log(form);
         if (!form.description)
             this.errors.push(
                 "Se debe agregar el título del requisito o información a requerir"
@@ -477,7 +467,6 @@ export class RequisitosDialogComponent implements OnInit {
                 case "1":
                     // console.group("Switch case siempre");
                     data.condicion_visible = "";
-                    // console.log(data);
                     console.groupEnd();
                     // break;
                 case "2":
@@ -579,13 +568,11 @@ export class RequisitosDialogComponent implements OnInit {
                     if (this.girosSeleccionados.length) {
                         data.condicion_giro = this.girosSeleccionados.toString();
                     }
-                    // console.log(form.dependencias);
                     // if(form.check_dependencia){
                     data.condicion_dependencia = form.check_dependencia
                         ? form.dependencias.toString()
                         : "";
                     //  }
-                    // console.log(data);
                     // console.groupEnd();
 
                     break;
@@ -601,7 +588,6 @@ export class RequisitosDialogComponent implements OnInit {
                     50
                 );
             } else {
-                // console.log(data);
                 this.saveRequisito(data);
             }
         }
@@ -618,17 +604,14 @@ export class RequisitosDialogComponent implements OnInit {
         this.opciones.removeAt(i);
     }
     tipoRequisitoClear() {
-        //console.log("Change");
         this.opciones.clear();
     }
 
     add(event: MatChipInputEvent): void {
-        // console.log(event);
         return;
     }
 
     selected(event: MatAutocompleteSelectedEvent): void {
-        //  console.log(this.girosSeleccionados.indexOf(event.option.value.codigo));
         if (this.girosSeleccionados.indexOf(event.option.value.codigo) == -1) {
             this.girosSeleccionados.push(event.option.value.codigo);
             this.giroInput.nativeElement.value = "";
@@ -686,7 +669,6 @@ export class RequisitosDialogComponent implements OnInit {
     getRoleMunicipio() {
         this._role.getRoleMunicipaly().subscribe(
             (r: any) => {
-                // console.log(r);
                 if (r.data.length) {
                     this.dependenciaList = r.data;
                 }

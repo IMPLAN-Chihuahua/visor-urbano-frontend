@@ -29,9 +29,7 @@ export class FileUploadService {
           },
           body:formData
        });
-       console.log(resp)
     } catch (error) {
-      console.log(error);
       return false;
     }
 
@@ -53,9 +51,7 @@ export class FileUploadService {
           },
           body:formData
        });
-       console.log(resp)
     } catch (error) {
-      console.log(error);
       return false;
     }
 

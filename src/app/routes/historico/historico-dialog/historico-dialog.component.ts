@@ -18,15 +18,15 @@ import Swal from 'sweetalert2';
 export class HistoricoDialogComponent implements OnInit {
   public capaForm: FormGroup;
   public roleForm   :FormGroup;
-  public modelRole  :Role = new Role(); 
+  public modelRole  :Role = new Role();
   loading = false;
   btnCss = {
     'background-color': '#c7cc4d',
-     'color': 'white' 
+    'color': 'white',
   };
   btnCssCancel = {
     'background-color': 'red',
-     'color': 'white' 
+     'color': 'white'
   };
   constructor(public matDialogRef: MatDialogRef<HistoricoDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
@@ -35,7 +35,7 @@ export class HistoricoDialogComponent implements OnInit {
     private _splash: FuseSplashScreenService) { }
   ngOnInit(): void {
     this.roleForm = this.fb.group({
-      fileExcel         :['',Validators.required],     
+      fileExcel         :['',Validators.required],
     })
   }
   GuardarFiles(){
@@ -51,15 +51,15 @@ export class HistoricoDialogComponent implements OnInit {
     formData.append("file", file);
     var fileSize = file;;
     if(fileSize.size>=8913637){
-     
+
        Swal.fire({
         title: "Error al subir archivo",
         text: 'El archivo no puede pesar mas de 8MB"',
         icon: "error",
-      
-  
+
+
       }).then((result) => {
-       
+
       });
       this._splash.hide();
       return false;
@@ -71,12 +71,11 @@ export class HistoricoDialogComponent implements OnInit {
           case HttpEventType.Sent:
             break;
           case HttpEventType.ResponseHeader:
-            break;       
+            break;
           case HttpEventType.Response:
             this._splash.hide();
-            console.log(HttpEventType.Response)
-            this.matDialogRef.close();     
-        }    
+            this.matDialogRef.close();
+        }
       }),
       catchError((error: HttpErrorResponse) => {
         var Error = error.error.error;
@@ -89,8 +88,7 @@ export class HistoricoDialogComponent implements OnInit {
         file.inProgress = false;
         return of(`${argument} upload failed.`);
       })).subscribe((event: any) => {
-        
-        console.log(this.loading);
+
         if (typeof (event) === 'object') {
         }
       });

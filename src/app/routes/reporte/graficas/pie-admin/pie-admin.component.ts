@@ -49,7 +49,6 @@ export class PieAdminComponent implements OnInit {
     getAdvancedpie(){
         this._pie_admin.getAdvancedPie().subscribe(
             (resp: any) => {
-                console.log(resp);
                 if (resp.data) {
                     this.advancedData = resp;
                     this.loadingAdvanced = false;
@@ -61,7 +60,6 @@ export class PieAdminComponent implements OnInit {
     }
     getData(){
       this.barD = null;
-      console.log(this.filtro.value);
       this._pie_admin.getData(this.filtro.value).subscribe(
         (resp: any) => {
             if (resp.data) {
@@ -75,7 +73,6 @@ export class PieAdminComponent implements OnInit {
     
 
     async onSelect(data) {
-      console.log(data);
         if (!data.extra){
           data = this.data.find( obj => obj.name == data );
           if(!data) return;
@@ -90,7 +87,6 @@ export class PieAdminComponent implements OnInit {
                 this.muni = data;
                 this.fil = this.filtro.value;
             })
-            .catch((e) => console.log(e));
         setTimeout(() => {
             let el = document.getElementById("detail_municipio");
             if (el) {

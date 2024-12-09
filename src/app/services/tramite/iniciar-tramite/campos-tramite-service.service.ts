@@ -10,12 +10,12 @@ import { map } from 'rxjs/operators';
 })
 export class CamposTramiteServiceService {
 
-  constructor(private http: HttpClient, private _token: TokenService,private activatedRoute: ActivatedRoute) { 
-   /* this.activatedRoute.queryParams.subscribe(params => {
-    //  let date = params['startdate'];
-      console.log(params); // Print the parameter to the console. 
-  });*/
-  }
+  constructor(
+    private http: HttpClient,
+    private _token: TokenService,
+    private activatedRoute: ActivatedRoute,
+  ) { }
+
   public validarIngreso(formData){
     const httpOptions = {
       headers: new HttpHeaders({

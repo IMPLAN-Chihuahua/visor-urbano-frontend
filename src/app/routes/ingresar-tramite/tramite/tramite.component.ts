@@ -114,7 +114,6 @@ export class TramiteComponent implements OnInit {
         this.filterForm_step4 = this.generateFilterForm(4);
         this.filterForm_step3 = this.generateFilterForm(3);
         
-        console.log(this.role);
         this.getInfoConsultaRequisitos();
       },
       error => {
@@ -132,7 +131,6 @@ export class TramiteComponent implements OnInit {
         
        if(event.target.files.length > 0) 
         {
-          console.log(event.target.files[0].name);
           this.camposDinamicos[index].imgUrl = "assets/images/icons/ico_cel.svg";
             
         }else{
@@ -212,7 +210,7 @@ export class TramiteComponent implements OnInit {
   }
   ngOnInit() {
     this.getCamposDinamicos();
-    console.log(this.detectBrowserName());
+    this.detectBrowserName();
   }
   buildFormData(formData, data, parentKey) {
     if (data && typeof data === 'object' && !(data instanceof Date) && !(data instanceof File)) {
@@ -457,14 +455,9 @@ export class TramiteComponent implements OnInit {
             
           }
         } else {
-         //console.log(field.name,field.type,noRequeridos.indexOf(field.name));
           let required = null;
-          // console.log(noRequeridos.indexOf(field.name));
-          // console.log(this.role,'role');
-          // console.log(field.name);
           if (this.role > 1 && !noRequeridos.indexOf(field.name)) {
 
-            console.log(123);
             required = null;
           } else {
             required = Validators.required;
@@ -504,7 +497,6 @@ export class TramiteComponent implements OnInit {
             } else {
               if (this._token.get().role > 1) {
                 if(noRequeridos.indexOf(field.name)>-1){
-           //       console.log(field.name, 'Existe en array',noRequeridos.indexOf(field.name));
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
                 }else{
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.required,Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
@@ -516,7 +508,6 @@ export class TramiteComponent implements OnInit {
           }else{
             if (this._token.get().role > 1) {
               if(noRequeridos.indexOf(field.name)>-1){
-             //   console.log(field.name, 'Existe en array',noRequeridos.indexOf(field.name));
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
               }else{
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.required,Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
@@ -530,7 +521,6 @@ export class TramiteComponent implements OnInit {
     });
     this.loading = false;
 
-    //console.log(baseForm);
     return baseForm;
   }
 

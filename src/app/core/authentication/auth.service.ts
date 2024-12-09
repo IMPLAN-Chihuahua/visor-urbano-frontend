@@ -57,7 +57,6 @@ export class AuthService {
         'Authorization': this._token.get().token,
       }),
     };
-      console.log(currentPassword,passwordConfirm,httpOptions);
 
       return this.http.post<any>(environment.SERVER_ORIGIN + 'cambiarContrasena', {currentPassword: currentPassword, passwordConfirm: passwordConfirm},httpOptions)
           .pipe(
@@ -75,7 +74,6 @@ export class AuthService {
             
         })
       };
-      console.log(data);
 
       return this.http.post<any>(environment.SERVER_ORIGIN + 'password/change-password', data,httpOptions)
       .pipe(

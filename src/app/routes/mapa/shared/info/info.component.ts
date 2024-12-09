@@ -82,7 +82,6 @@ export class InfoComponent implements OnInit {
             source: wmsSource
             
         });
-        console.log();
 
 
     }
@@ -101,11 +100,8 @@ export class InfoComponent implements OnInit {
     iniciarTramite(): void {
         this.pasoT = 2;
         this.guardarPoligono().subscribe(response => {
-            console.log("guardarPoligono response", response)
-            console.log("guardarPoligono response id", response.id)
             let id = btoa(response.id)
             this.new_pol = response.id;
-            console.log("id", id)
             this.nuevoPoligonoID.emit(response.id)
         })
         this.createFromPredio();
@@ -159,7 +155,6 @@ export class InfoComponent implements OnInit {
             superficie: ['', [Validators.required, Validators.min(1)]],
             alcohol: ['0', [Validators.required]],
         });
-        //console.log(this.predioForm);
     }
     campoDinamicoFunction(e) {
         if (e.campo_afectado != '' && e.campo_afectado != null) {
@@ -189,7 +184,6 @@ export class InfoComponent implements OnInit {
     }
 
     downloadShapes(){
-       console.log(this.datosPredio.url_zip)
         window.open(this.datosPredio.url_zip, '_blank')
 
     }
@@ -202,17 +196,13 @@ export class InfoComponent implements OnInit {
             if (result) {
                 this.guardarFichaPoligono(result);
             } else {
-              console.log('Download failed!');
             }
           });
     }
     guardarFichaPoligono(result){
        
         this.guardarPoligono().subscribe(response => {
-            console.log("guardarPoligono response", response)
-            console.log("guardarPoligono response id", response.id)
             let id = btoa(response.id)
-            console.log("id", id)
             this.nuevoPoligonoID.emit(response.id)
             this.datosPredio.vectorial = response;
             this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', response.id)
@@ -306,7 +296,6 @@ export class InfoComponent implements OnInit {
         }
         if (this.datosPredio.area_predio < this.dataEnvioPredio.superficie) {
             if ((this.datosPredio.area_predio * .7) > this.datosPredio.area_construccion) {
-                //  console.log('Error es mayor la superficie y menor del 70 %');
                 this.dataEnvioPredio['restricciones']['bloque_construccion_actividad'] = true;
 
             } else {
@@ -319,7 +308,6 @@ export class InfoComponent implements OnInit {
         this.dataEnvioPredio['restricciones']['edificios_gobierno'] = Object.entries(this.datosPredio.edificios_gobierno).length > 0 ? true : false;
         this.dataEnvioPredio['restricciones']['centros_salud'] = Object.entries(this.datosPredio.centros_salud).length > 0 ? true : false;
         this.dataEnvioPredio['restricciones']['cuerpos_agua'] = Object.entries(this.datosPredio.cuerpos_agua).length > 0 ? true : false;
-        //console.log(this.datosPredio.cuerpos_agua);
         this.camposDiamicosMunicipio.forEach(element => {
             if (element.requerido == 1) {
                 if (element.value) {
@@ -339,24 +327,19 @@ export class InfoComponent implements OnInit {
             }
 
         });
-        // console.log(this.errorFormularioMessage);
         if (this.errorFormulario == true) {
             return;
         }
         this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
-        //console.log(this.dataEnvioPredio);
         this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
-            console.log(x);
             this.cancelarTramite();
             this.openSuccessDialog(x.data.folio, x.data.emitir_licencia, x.data.url);
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
             this.guardarPoligono(x.data.folio, this.actividaddSeleccionada, this.new_pol).subscribe(r => {
-                console.log(r)
             });
 
 
         });
-        //  console.log(JSON.stringify(this.dataEnvioPredio));
 
     }
 

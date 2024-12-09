@@ -40,7 +40,6 @@ export class LicenciaStatusDialogComponent implements OnInit {
   fileStatus:any = null;
   ngOnInit(): void {
     
-    console.log('g');
     this.checkoutForm = this.formBuilder.group({
       status:'',
       motivo:  [null,Validators.required],
@@ -54,12 +53,11 @@ export class LicenciaStatusDialogComponent implements OnInit {
   }
 
   onClick(e){
-    console.log(e);
     window.open(`${environment.SERVER_ORIGIN}${this.fileDescarga }`,'_blank')
   }
   InputChange(e){
     this.fileStatus = e.target.files[0];
-    console.log(this.archivoNombre = this.fileStatus.name)
+    this.archivoNombre = this.fileStatus.name;
     return;
   }
     get f() { return this.checkoutForm.controls; }

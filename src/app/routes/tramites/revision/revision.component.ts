@@ -73,7 +73,6 @@ export class RevisionComponent implements OnInit {
         .getDataRevision(this.folio)
         .toPromise()
         .then((r: any) => {
-          console.log(r);
           this.dataRevision = r.data.revision;
           this.dataResolucion = r.data.resolucion;
           this.dataSolventacion = r.data.solventacion;
@@ -88,13 +87,11 @@ export class RevisionComponent implements OnInit {
           resolve("Resolved");
         }).catch(e => {
           resolve("false")
-           console.log(e);
         });
     });
   }
 
   async createForm() {
-    console.log("llamando");
     await this.getData();
     this.formRevision = this.fb.group({
       resolucion: [this.modelRequsito.resolucion, Validators.required],
@@ -154,7 +151,6 @@ export class RevisionComponent implements OnInit {
             icon: 'success',
             confirmButtonText: 'Continuar'
           }).then(e=>{
-            console.log(e)
             this._route.navigate(['/tramites']);
           })
         },e=>{
@@ -175,7 +171,6 @@ export class RevisionComponent implements OnInit {
             icon: 'success',
             confirmButtonText: 'Continuar'
           }).then(e=>{
-            console.log(e)
             this._route.navigate(['/tramites']);
           })
         },e=>{
@@ -196,7 +191,6 @@ export class RevisionComponent implements OnInit {
     formData.append("file", event.target.files[0]);
     formData.append("carta", "true");
     this._revision.uploadFileRevision(this.folio, formData).subscribe((r: any) => {
-      console.log(r);
       this.urlArchivo = `${environment.SERVER_ORIGIN}${r.data}`;
     }, e => {
       console.error(e);

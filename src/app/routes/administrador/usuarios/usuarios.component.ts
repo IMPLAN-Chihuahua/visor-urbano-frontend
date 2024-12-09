@@ -44,7 +44,6 @@ export class UsuariosComponent implements OnInit {
   }
 
   setPage(pageInfo) {
-    console.log(pageInfo);
 
   }
 }

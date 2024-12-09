@@ -45,7 +45,6 @@ export class BarComponent implements OnInit {
                         this.loading = false;
                     }
                 },
-                (e) => console.log(e)
             );
         } else {
             this.data = this.extra;
@@ -54,7 +53,6 @@ export class BarComponent implements OnInit {
     }
 
     onSelect(data) {
-        console.log(data);
         if (!data.extra) {
             data = this.data.find((obj) => obj.name == data);
             if (!data) return;
@@ -86,6 +84,5 @@ export class BarComponent implements OnInit {
                 this.dialogRef.afterClosed().subscribe((response: any) => {});
             })
             .catch((e) => console.error(e));
-        // console.log(d);
     }
 }

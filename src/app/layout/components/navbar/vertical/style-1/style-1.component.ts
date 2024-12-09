@@ -110,7 +110,6 @@ export class NavbarVerticalStyle1Component implements OnInit, OnDestroy
             );
 
         this.user = this._store.get('usr');
-        //console.log(this.user);
         this.img_muni = this.user.image_municipio;
         // Subscribe to the config changes
         this._fuseConfigService.config

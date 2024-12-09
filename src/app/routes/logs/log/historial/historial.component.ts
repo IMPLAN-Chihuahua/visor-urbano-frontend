@@ -96,7 +96,6 @@ export class HistorialComponent implements OnInit {
 
 
  fieldsChange(values:any,r):void {
-  console.log(values.currentTarget.checked);
   if(!values.currentTarget.checked){
     document.getElementById('tx'+r).style.display = "none";
   }else{
@@ -107,7 +106,6 @@ filtrar(){
   this.getData();
 }
 toggleShow(values:any,r):void {
-  console.log(values.currentTarget.checked);
   if(!values.currentTarget.checked){
     document.getElementById('tx2'+r).style.display = "none";
   }else{
@@ -120,7 +118,6 @@ toggleShow(values:any,r):void {
         .getMunicipios()
         .subscribe(
             (res: any) => {
-              console.log(res);
             this.listMunicipios = res.data;
             },
             (error) => {
@@ -137,12 +134,10 @@ toggleShow(values:any,r):void {
                 this.total = res.total;
                 
                 this.list = res;
-                //console.log(this.list);
                 this.isLoading = false;
             },
             (error) => {
                 this.isLoading = false;
-                //console.log(error);
             }
         );
 }

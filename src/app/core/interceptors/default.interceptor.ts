@@ -25,11 +25,7 @@ export class DefaultInterceptor implements HttpInterceptor {
     private token: TokenService,
     private settings: SettingsService,
     private _splash: FuseSplashScreenService,
- //   private routeActive: ActivatedRouteSnapshot,
-  ) {
-//console.log(123);
-
-  }
+  ) { }
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // Add server host
@@ -50,7 +46,6 @@ export class DefaultInterceptor implements HttpInterceptor {
     //this._splash.show();
 
     const newReq = req.clone({ url});
-    //console.log(newReq);
     return next.handle(newReq).pipe(
       mergeMap((event: HttpEvent<any>) => this.handleOkReq(event)),
       catchError((error: HttpErrorResponse) => this.handleErrorReq(error))
@@ -78,8 +73,6 @@ export class DefaultInterceptor implements HttpInterceptor {
   }
 
   private handleErrorReq(error: HttpErrorResponse): Observable<never> {
-    //this._splash.hide();
-    //console.log(error);
     switch (error.status) {
       case 401:
        //this.goto(`/login`);
@@ -92,9 +85,6 @@ export class DefaultInterceptor implements HttpInterceptor {
           });
         }
         this.token.clear();
-        // console.log(this.router);
-        //let rou: any = this.routeActive;
-        //this.router.navigate([url],{queryParams:{p:btoa(route._routerState.url)}});
         setTimeout(() => window.location.href = `/ingresar?p=${btoa(this.router.routerState.snapshot.url)}`);
         break;
       case 403:

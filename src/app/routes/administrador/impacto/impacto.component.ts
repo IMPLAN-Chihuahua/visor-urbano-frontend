@@ -71,7 +71,7 @@ export class ImpactoComponent implements OnInit {
     @ViewChild('impactoInfoPopUp') impactoInfoPopUp: ElementRef;
     @ViewChild('impactoGeoJSON') impactoGeoJSON: ElementRef;
     @ViewChildren('SourceWMS') SourceWMS: QueryList<any>;
-    geoserver_url = environment.SERVER_ORIGIN_GEO_SERVER
+    geoserver_url = environment.GEOSERVER_URL;
 
     constructor(
         private _store: LocalStorageService,
@@ -105,7 +105,6 @@ export class ImpactoComponent implements OnInit {
 
     ngOnInit(): void {
         let user = this._store.get('usr')
-        //this.impactoWFSURL = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:nivel_impacto&outputFormat=application/json&cql_filter=municipio_id=${user.id_municipio}`
         this.impactoWFSURL = `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/nivel-impacto-geom/?municipio=${user.id_municipio}`
 
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
@@ -227,7 +226,6 @@ export class ImpactoComponent implements OnInit {
         })
 
         this.editarPoligono.on('modifyend', (evt) => {
-            // console.log('editarPoligono modifyend', evt)
         })
 
         this.modifySelect.on('select', (select) => {
@@ -239,7 +237,6 @@ export class ImpactoComponent implements OnInit {
 
             if (select.deselected.length > 0) {
                 select.deselected.forEach(feat => {
-                    //console.log("deselected feat", feat)
                     const coord = feat.getGeometry().getCoordinates()
                     const id = feat.c
                     const objFeature = {
@@ -267,7 +264,6 @@ export class ImpactoComponent implements OnInit {
                             objFeature.nivel_impacto = valorImpacto
                             return this._mapaService.actualizarNivelImpacto(objFeature).subscribe(
                                 response => {
-                                    // console.log("response actualizarNivelImpacto", response)
                                 }, error => {
                                     Swal.showValidationMessage(
                                         `No se guardó el poligono`
@@ -285,9 +281,6 @@ export class ImpactoComponent implements OnInit {
                                     if (params.LAYERS === 'VUJ:nivel_impacto') {
                                         this.refreshkey += 1;
                                         params.updated = this.refreshkey
-                                        console.log("VUJ:nivel_impacto")
-                                        console.log("layer params", params)
-                                        console.log(layer.getSource())
                                         layer.getSource().updateParams(params);
                                         layer.getSource().refresh();
                                     }
@@ -321,7 +314,6 @@ export class ImpactoComponent implements OnInit {
         const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
         const resolution = this.impactoView.instance.getResolution()
 
-        console.log("onClickOverMap", this.aolInteraction)
 
         if (this.aolInteraction === 'info') {
             this.WMSInfo = {mostrar: false, contenido: []};
@@ -362,7 +354,6 @@ export class ImpactoComponent implements OnInit {
 
     setHerramientaActiva(event) {
         this.herramientaActiva = event
-        console.log("setHerramientaActiva", event)
     }
 
     setInteraction(event) {
@@ -443,7 +434,6 @@ export class ImpactoComponent implements OnInit {
                                         let errores = []
                                         let c = 0
                                         fileJSON.features.forEach(feat => {
-                                            console.log("feat", feat)
                                             c++
                                             if (feat.geometry.type === 'Polygon') {
                                                 const nuevoPoligono = {
@@ -583,7 +573,6 @@ export class ImpactoComponent implements OnInit {
                 capas.push(this.setImpactoLayer())
                 this.capasMunicipio = capas
             }, error => {
-                // console.log(error)
             }
         );
     }

@@ -42,7 +42,6 @@ export class EmitirLicenciaComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.row);
     this.dialogTitle = this._data.dialogTitle || '';
     if (this._data.action == 'new') {
     }
@@ -54,9 +53,7 @@ export class EmitirLicenciaComponent implements OnInit {
     });
   }
   subirLicencia(event) {
-    console.log(event);
     this.licencia = event.target.files[0];
-    console.log(this.licencia);
   }
 
   generarLicencia(){
@@ -98,7 +95,6 @@ export class EmitirLicenciaComponent implements OnInit {
         window.open(`${r.data}`, '_blank');
         this.matDialogRef.close({ status: true });
   
-        console.log(r);
       }, e => {
         Swal.close();
         Swal.fire({
@@ -130,10 +126,8 @@ export class EmitirLicenciaComponent implements OnInit {
         icon: 'success',
         confirmButtonText: 'Ok'
       });
-      console.log(r);
       this.matDialogRef.close({ status: true });
 
-      console.log(r);
     }, e => {
       Swal.close();
       Swal.fire({

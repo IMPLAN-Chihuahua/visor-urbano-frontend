@@ -46,7 +46,6 @@ export class EmitirRefrendoComponent implements OnInit {
     this.action = _data.action;
     this.row = _data.data;
     this.lic_v = _data.num_licencia;
-    console.log(this.lic_v);
     this.type = _data.type_lic ?? 1;
     //Type == 1 Emitir en listado admin
     //Type == 2 Emitir en resumen
@@ -67,9 +66,7 @@ export class EmitirRefrendoComponent implements OnInit {
     this.getInfoRefrendo();
   }
   subirLicencia(event) {
-    console.log(event);
     this.licencia = event.target.files[0];
-    console.log(this.licencia);
   }
   generarLicencia(){
     if(this.generarForm.valid){
@@ -105,7 +102,6 @@ export class EmitirRefrendoComponent implements OnInit {
     Swal.showLoading();
 
       this._emitir.generarRefrendo(this.row, this.generarForm.value).subscribe((r: any) => {
-        console.log(r);
         this.error = '';
         
         let url = r.data+'/'+btoa('2');
@@ -135,7 +131,6 @@ export class EmitirRefrendoComponent implements OnInit {
       this.error = 'Adjuntar licencia';
     }
     const formData = new FormData();
-    console.log(this.row);
   
     formData.append("licencia", this.licencia);
     formData.append("folio", this.row.folio);

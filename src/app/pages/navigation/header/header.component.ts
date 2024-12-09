@@ -73,7 +73,6 @@ idioma(lang){
     try {
         document.querySelector(`#${section}`).scrollIntoView();
       } catch (e) {
-       // console.log(e);
       }
   }
 

@@ -64,7 +64,6 @@ export class FirmarComponent implements OnInit {
   }
 
   firmar(){
-    console.log(this.firmaForm);
     if(this.firmaForm.valid){
       const formData = new FormData();
         formData.append("file_cer", this.cer);
@@ -80,7 +79,6 @@ export class FirmarComponent implements OnInit {
           Swal.close();
           this.matDialogRef.close({cadena:r.data.hash,status:true});
 
-          console.log(r);
         },e =>{
           Swal.close();
           this.error = e.error.error;

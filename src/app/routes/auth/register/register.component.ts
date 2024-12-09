@@ -107,7 +107,6 @@ export class RegisterComponent implements OnInit, OnDestroy {
 
             this.routerA.queryParams.subscribe(e=>{
                 this.routeAnterior= e.p ? e.p:'';
-                 console.log(this.routeAnterior);
                 })
     }
 
@@ -122,8 +121,6 @@ export class RegisterComponent implements OnInit, OnDestroy {
     
     registro() {
         this.user = this.registerForm.value;
-        console.log(this.user);
-        console.log(this.registerForm);
         this._splash.show();
         this._auth.registro(this.user).subscribe((e: any) => {
             this._splash.hide();

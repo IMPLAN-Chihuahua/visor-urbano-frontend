@@ -93,7 +93,6 @@ export class RolesListComponent implements OnInit {
     
     this._userRole.getRoles(this.pageRole).subscribe(
       (res: any) => {
-        console.log(res.data);
 
         this.totalRole     = res.total;
         this.listRole      = res.data;
@@ -101,7 +100,6 @@ export class RolesListComponent implements OnInit {
       },
       error => {
         this.isLoadingRole = false;
-        console.log(error);
       }
     );
   }
@@ -117,7 +115,6 @@ export class RolesListComponent implements OnInit {
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }
@@ -137,7 +134,6 @@ export class RolesListComponent implements OnInit {
 
   deleteRole(role):void{
 
-    console.log(role);
     this._roles.deleteRoles(role).subscribe(
       (res: any) => {
         Swal.fire({
@@ -150,7 +146,6 @@ export class RolesListComponent implements OnInit {
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }

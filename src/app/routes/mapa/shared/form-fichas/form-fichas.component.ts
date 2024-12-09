@@ -30,7 +30,7 @@ constructor(private httpClient: HttpClient, public matDialogRef: MatDialogRef<Fo
         map(value => this._filter(value))
       );
     }
-  
+
     private _filter(value: string): string[] {
         const filterValue = value.toLowerCase();
         if (this.code) {
@@ -44,11 +44,11 @@ constructor(private httpClient: HttpClient, public matDialogRef: MatDialogRef<Fo
           this.code = data.map(obj => obj.nombre);
         });
     }
-  
+
     displayFn(option: string): string {
       return option ? option : '';
     }
-  
+
   sectores = [
     'Ciudadanía',
     'Academia',
@@ -59,7 +59,7 @@ constructor(private httpClient: HttpClient, public matDialogRef: MatDialogRef<Fo
     'Medio de comunicación',
     'Organización de la Sociedad Civil'
   ];
- 
+
   usos = [
     { label: 'Proyecto inmobiliario', checked: false },
     { label: 'Investigación o análisis', checked: false },
@@ -94,16 +94,15 @@ constructor(private httpClient: HttpClient, public matDialogRef: MatDialogRef<Fo
         ciudad: this.selectedCiudad,
         nombre: this.nombre,
         correo: this.correo,
-    
+
       };
 
       this.httpClient.post(`${environment.SERVER_ORIGIN}ficha_tecnica_consulta`, formData).subscribe((response) => {
-        console.log(response['data'].id);
 
         this.matDialogRef.close(response['data'].id);
-     
+
       });
-      
+
 
     }else{
 
@@ -120,7 +119,7 @@ constructor(private httpClient: HttpClient, public matDialogRef: MatDialogRef<Fo
   closeDialog(): void {
     this.matDialogRef.close();
   }
-  
-  
-  
+
+
+
 }

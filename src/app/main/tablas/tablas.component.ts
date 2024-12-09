@@ -17,7 +17,6 @@ export class TablasComponent implements OnInit {
     this.route.paramMap.pipe(
       map(
         (params: ParamMap) => {
-          console.log(params);
           let id: string = params.get('id');
           if (id == "") {
             return '';
@@ -30,7 +29,6 @@ export class TablasComponent implements OnInit {
   }
 
   change(id){
-    console.log('cxhange');
     this.id=id;
   }
 

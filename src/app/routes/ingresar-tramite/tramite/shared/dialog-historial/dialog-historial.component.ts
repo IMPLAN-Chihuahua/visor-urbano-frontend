@@ -11,7 +11,7 @@ export interface DialogData {
 export class DialogHistorialComponent implements OnInit {
   detalle:string = ''
   constructor(@Inject(MAT_DIALOG_DATA) public data: DialogData) {
-    console.log(this.detalle=data['detalle']);
+    this.detalle = data['detalle'];
   }
 
   ngOnInit(): void {

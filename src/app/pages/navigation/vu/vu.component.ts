@@ -62,7 +62,6 @@ export class VuComponent implements OnInit, OnDestroy {
   }
   ngOnInit(): void {
     this.mediaSub = this.mediaObserver.media$.subscribe((res: MediaChange) => {
-      //console.log(res.mqAlias);
       this.deviceXs = res.mqAlias === "xs" ? true : false;
     })
   }

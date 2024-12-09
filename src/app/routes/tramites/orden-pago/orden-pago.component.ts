@@ -34,11 +34,9 @@ export class OrdenPagoComponent implements OnInit {
   ) {
     this.action = _data.action;
     this.row = _data.data;
-    console.log(this.row);
   }
 
   ngOnInit(): void {
-    console.log(this.row);
     this.dialogTitle = this._data.dialogTitle || '';
     if (this.row.orden_pago) {
       this.orden_pago = this.row.orden_pago;
@@ -47,9 +45,7 @@ export class OrdenPagoComponent implements OnInit {
     }
   }
   subirOrden(event) {
-    console.log(event);
     this.orden = event.target.files[0];
-    console.log(this.orden);
   }
 
   subirOrdenPost() {
@@ -70,10 +66,8 @@ export class OrdenPagoComponent implements OnInit {
         icon: 'success',
         confirmButtonText: 'Ok'
       });
-      console.log(r);
       this.matDialogRef.close({ status: true });
 
-      console.log(r);
     }, e => {
       Swal.close();
       Swal.fire({

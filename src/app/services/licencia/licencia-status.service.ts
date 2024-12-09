@@ -11,7 +11,6 @@ export class LicenciaStatusService {
   constructor(private http: HttpClient, private _token: TokenService) { }
   
   updateStatus( data,id) {
-    console.log(data);
     const formData = new FormData();
     formData.append('id',data.id ?? 0);
     formData.append('id_municipio',id['id_municipio'] ?? 0);
@@ -55,7 +54,6 @@ export class LicenciaStatusService {
     return this.http.post(environment.SERVER_ORIGIN +`licencias_giro/copy-tramite-historico`,formData,httpOptions);
   }
   copyTramite(folio,municipio_id,num_lic){
-    console.log(num_lic)
     const formData = new FormData(); 
     formData.append('folio',folio ?? 0);
     formData.append('numero_lic',num_lic ?? 0);

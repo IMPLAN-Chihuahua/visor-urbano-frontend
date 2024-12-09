@@ -91,7 +91,6 @@ export class AppComponent implements OnInit, OnDestroy
                 
                 break;
             case 4:
-            //console.log(navigation);
                 this._fuseNavigationService.register('director-nav',navigation);
                 this._fuseNavigationService.setCurrentNavigation('director-nav');
                 break;

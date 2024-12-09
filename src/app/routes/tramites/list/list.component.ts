@@ -66,7 +66,6 @@ export class ListComponent implements OnInit {
     }
 
     onClick(tab) {
-        ////console.log(this.role, tab.index + 1)
         // this.tabs = tab.index + 1;
         this.tabs = tab.index + 1;
         this.page = 1;
@@ -75,11 +74,9 @@ export class ListComponent implements OnInit {
             page: 0,
         };
         if (this.role == 4 && tab.index + 1 == 2) {
-            //console.log('if 1 ')
             this.getDataRev();
             return
         } else if ((this.role == 2 && tab.index + 1 == 2) || (this.role == 4 && tab.index + 1 == 3)) {
-            //console.log('if 2')
             this.getDataSolv();
             return
         } else if((this.role == 4 && tab.index + 1 == 4) || (this.role == 3 && tab.index + 1 == 2)){
@@ -87,7 +84,6 @@ export class ListComponent implements OnInit {
             return
         }
          else {
-            //console.log('if 3 ')
             this.getData();
             return
         }
@@ -115,7 +111,6 @@ export class ListComponent implements OnInit {
     }
 
     getStatus(item) {
-        ////console.log(item)
         if ((this.role == 2) || (this.role == 4 && this.tabs == 4)) {
             if (item.aprobado_directo == 1) {
                 return '<li class="text-success">Aprobado</li>'
@@ -202,16 +197,12 @@ export class ListComponent implements OnInit {
             this.total = 0;
             this._listado.getData(this.page, this.filtro).subscribe(
                 (res: any) => {
-                  console.log(res);
-                  console.log(res.data.total);
                     this.total = res.data.total;
-                    console.log(this.total);
                     this.list = res.data.data;
                     this.isLoading = false;
                 },
                 (error) => {
                     this.isLoading = false;
-                    //console.log(error);
                 }
             );
         }
@@ -223,14 +214,12 @@ export class ListComponent implements OnInit {
             this.total = 0;
             this._listado.getDataVentanilla(this.page, this.filtro).subscribe(
                 (res: any) => {
-                  console.log(res);
                     this.totalV = res.data.total;
                     this.listV = res.data.data;
                     this.isLoading = false;
                 },
                 (error) => {
                     this.isLoading = false;
-                    //console.log(error);
                 }
             );
         }
@@ -242,14 +231,12 @@ export class ListComponent implements OnInit {
 
             this._listado.getDataDir(this.page, this.filtro).subscribe(
                 (res: any) => {
-                    console.log(res);
                     this.totalRev = res.data.total;
                     this.listRev = res.data.data;
                     this.isLoading = false;
                 },
                 (error) => {
                     this.isLoading = false;
-                    //console.log(error);
                 }
             );
         }
@@ -261,14 +248,12 @@ export class ListComponent implements OnInit {
             this.totalPrev = 0;
             this._listado.getDataSolv(this.page, this.filtro).subscribe(
                 (res: any) => {
-                    console.log(res);
                     this.totalPrev = res.data.total;
                     this.listPrev = res.data.data;
                     this.isLoadingPrev = false;
                 },
                 (error) => {
                     this.isLoadingPrev = false;
-                    //console.log(error);
                 }
             );
         }
