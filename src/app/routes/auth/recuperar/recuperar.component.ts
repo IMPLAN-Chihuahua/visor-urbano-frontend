@@ -69,7 +69,6 @@ export class RecuperarComponent implements OnInit {
 
   recuperar() {
     const user = this.recuperarForm.value;
-    console.log(user);
 
    
     this.authService.sendResetPasswordLink(user.email).subscribe(

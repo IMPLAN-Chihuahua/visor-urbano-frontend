@@ -103,7 +103,6 @@ export class HistoricoLicenciaComponent implements OnInit {
     this.getData();
   }
   buscar() {
-    console.log(this.filter.value);
     if (this.filter.value != '') {
       this.columns = [
         {
@@ -181,7 +180,6 @@ export class HistoricoLicenciaComponent implements OnInit {
           },
           error => {
             this.isLoading = false;
-            console.log(error);
           }
         );
       }
@@ -241,7 +239,6 @@ export class HistoricoLicenciaComponent implements OnInit {
           },
           error => {
             this.isLoading = false;
-            console.log(error);
           }
         );
       }
@@ -273,12 +270,10 @@ export class HistoricoLicenciaComponent implements OnInit {
 
         this.total = res.total;
         this.list = res.data['data'];
-        console.log(this.list);
         this.isLoading = false;
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }

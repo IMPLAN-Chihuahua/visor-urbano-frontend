@@ -58,7 +58,6 @@ export class ResumenTramiteRevisionComponent implements OnInit {
     this._resumenService.getFilesResume(this.folio).subscribe(
       (r: any) => {
         this.archivos = r.data;
-        console.log(this.archivos);
       }, e => {
         console.error(e);
       }
@@ -66,9 +65,7 @@ export class ResumenTramiteRevisionComponent implements OnInit {
 
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        //////console.log(res);
         this.campos_dinamicos = JSON.parse(JSON.stringify(res.data));
-        ////console.log(this.campos_dinamicos)
         this.loadingCampos=false;
       },
       error => {
@@ -80,7 +77,6 @@ export class ResumenTramiteRevisionComponent implements OnInit {
 
   generateCadena(){
     const inter =setInterval(()=>{
-    //  ////console.log('Prueba');
       if(this.loading == false && this.loadingCampos==false){
         let nombre_persona,
             curp_persona;
@@ -122,20 +118,17 @@ export class ResumenTramiteRevisionComponent implements OnInit {
 
 findName(val): any{
   const res = this.campos_dinamicos.find((campo:any) => campo.name ==val)
-  ////console.log(res);
   return res;
 }
 
 radioOption(item){
   if(item.type=="radio" || item.type=="select"){
-    //console.log(item);
     let opc, resp ;
     opc = item.opciones.split('|');
     resp = item.opciones_desc.split('|');
     let r = resp.indexOf(item.value);
     return opc[r];
   }
- //return  item.opciones.split('|').find(element=> element == item.value)
 }
 
 }

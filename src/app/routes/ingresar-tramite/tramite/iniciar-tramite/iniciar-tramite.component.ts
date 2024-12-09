@@ -55,7 +55,6 @@ export class IniciarTramiteComponent implements OnInit {
       })
     
     },e=>{
-      console.log(e);
       Swal.fire({
         title: 'No Existe!',
         text: 'No Existe el Folio',
@@ -81,15 +80,12 @@ export class IniciarTramiteComponent implements OnInit {
           //     icon: 'success',
           //     confirmButtonText: 'Ok'
           //   }).then(e=>{
-          //     console.log(this.folio);
-          //     console.log(btoa(this.folio));
           //   });
           this.id = res.data[0].id;
           this.folioValidado(this.id);
 
           
           
-        console.log(res.data[0].id);
         }else{
          
           Swal.fire({
@@ -101,7 +97,6 @@ export class IniciarTramiteComponent implements OnInit {
         }
     },
     error => {
-      console.log();
       Swal.fire({
         title: 'Upps!',
         text: error.error.error,

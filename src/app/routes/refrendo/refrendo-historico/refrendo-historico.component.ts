@@ -179,7 +179,6 @@ export class RefrendoHistoricoComponent implements OnInit {
     }
     uploadFiles() {
         const formData = new FormData();
-        console.log(this.fileList);
         for (var i = 0; i < this.fileList.length; i++) {
             formData.append("file[]", this.fileList[i]);
             formData.append("description[]", this.descriptiones[i]);
@@ -244,7 +243,6 @@ export class RefrendoHistoricoComponent implements OnInit {
                 this.coordenadas_x_old = res.data[0].coordonadas_x;
                 this.coordenadas_y_old = res.data[0].coordonadas_y;
                 this.datos_form = res.data[0];
-                console.log(this.coordenadas_x_old);
 
                 this.id2 = this.datos_form.id;
                 if (atob(tipo) == 'edicion') {
@@ -379,7 +377,6 @@ export class RefrendoHistoricoComponent implements OnInit {
         this._resumenService.getFiles(atob(folio)).subscribe(
             (r: any) => {
                 this.archivos = r.data;
-                console.log(this.archivos);
             }, e => {
                 console.error(e);
             }
@@ -457,14 +454,12 @@ export class RefrendoHistoricoComponent implements OnInit {
     }
 
     onClick(event) {
-        console.log(event)
         this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
         this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
     }
 
 
     setCode(code) {
-        console.log(code)
         this.filterForm_step4.patchValue({
             giro_codigo: code
         });
@@ -472,7 +467,6 @@ export class RefrendoHistoricoComponent implements OnInit {
     }
 
     onModifyEnd(event) {
-        console.log(event)
         this.datos_form.coordonadas_x = event.mapBrowserEvent.coordinate[0]
         this.datos_form.coordonadas_y = event.mapBrowserEvent.coordinate[1]
         this.coordenadas_x = this.datos_form.coordonadas_x;
@@ -607,7 +601,6 @@ export class RefrendoHistoricoComponent implements OnInit {
     }
 
     guardarPoligonoTramiteHistorico(data): Observable<any> {
-        console.log("guardarPoligonoTramiteHistorico", data)
         return this._mapaService.guardarRegistroTramiteHistorico(data)
     }
 
@@ -621,7 +614,6 @@ export class RefrendoHistoricoComponent implements OnInit {
             valido = this.filterForm.valid;
             this.getErrosForm(this.filterForm.controls, this.camposLabel);
             valido = this.validador(this.filterForm);
-            console.log(this.filterForm);
             this.step_actual = 1;
             this.step1_completed = true;
 
@@ -673,13 +665,11 @@ export class RefrendoHistoricoComponent implements OnInit {
 
                 const url = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:licencias&outputFormat=application/json&cql_filter=id=${this.id}`
                 this._mapaService.getWFSFeature(url).subscribe(response => {
-                    console.log("response", response)
                     if (response.numberReturned > 0) {
                         datos['id'] = response.features[0].properties.id
                         this.idMapaRef = response.features[0].properties.id
                     }
                     this._mapaService.guardarRegistroTramiteHistorico(datos).subscribe(hist => {
-                        console.log("hist", hist)
                     })
                 })
             }
@@ -703,7 +693,6 @@ export class RefrendoHistoricoComponent implements OnInit {
                     .subscribe(
                         result => {
                             this.id = result;
-                            console.log(this.id);
                             this.splash.hide();
                             // this.isExpanded2 = true;
                             this.extandex(this.step_actual);
@@ -735,7 +724,6 @@ export class RefrendoHistoricoComponent implements OnInit {
                         giro: this.filterForm_step4.value.giro
                     }
                     this._mapaService.guardarGiroTramiteHistorico(datos).subscribe(res => {
-                        console.log("giro", res)
                     })
                 }
 

@@ -42,7 +42,6 @@ export class DetalleDialogComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    console.log(this._data);
     this.columns = [
       {
         header: "Folio licencia",
@@ -85,7 +84,6 @@ export class DetalleDialogComponent implements OnInit {
     this.list = this._data.data.data;
     this.total = this._data.data.data.length;
     this.isLoading = false;
-    console.log(this.list);
   }
 
   verPdf(data){

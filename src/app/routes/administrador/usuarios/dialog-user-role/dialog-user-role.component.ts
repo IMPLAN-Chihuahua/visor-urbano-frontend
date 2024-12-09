@@ -118,10 +118,8 @@ export class DialogUserRoleComponent implements OnInit {
     this.isLoading = true;
     this._role.getRoles(this.page).subscribe(
       (res: any) => {
-        console.log(this._data);
         this.total =res.total;
         this.list = res.data;
-        console.log(this.list);
         let user = this._store.get("usr");
         if (user.rol == 5) {
           this.isLoading = true;
@@ -192,12 +190,10 @@ export class DialogUserRoleComponent implements OnInit {
             this.selected = element.id;
         });*
         }*/
-        console.log( this.selected)
         this.isLoading = false;
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }
@@ -208,9 +204,7 @@ export class DialogUserRoleComponent implements OnInit {
         
         this.list_subrole = res.data['data'];
         this.list_subrole.forEach(element => {
-          console.log(element.id);
           if(element.id){
-            console.log(element.id);
               this.subSelected = element.id;
           }
     });
@@ -221,7 +215,6 @@ export class DialogUserRoleComponent implements OnInit {
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }

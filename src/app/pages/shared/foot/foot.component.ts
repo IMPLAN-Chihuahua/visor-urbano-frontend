@@ -25,7 +25,6 @@ export class FootComponent implements OnInit {
 
   ngOnInit(): void {
     this.mediaSub = this.mediaObserver.media$.subscribe((res: MediaChange) => {
-      console.log(res.mqAlias);
       this.deviceXs = res.mqAlias === "xs" ? true : false;
     })
   }

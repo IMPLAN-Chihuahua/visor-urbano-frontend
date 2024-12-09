@@ -14,7 +14,6 @@ export class ManagerService {
 }
 
   send(item,type=1){
-    console.log(item);
     if(item.id){
       return this.httpClient.post(`${environment.SERVER_ORIGIN}blog/${item.id}`,item);
     }else{
@@ -23,7 +22,6 @@ export class ManagerService {
     // if(type==1){
     //   delete item.id;
     // }
-    // console.log(type);
   }
 
   delete(item){

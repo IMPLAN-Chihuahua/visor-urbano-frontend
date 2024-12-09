@@ -143,7 +143,6 @@ export class UsuariosListComponent implements OnInit {
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }
@@ -154,7 +153,6 @@ export class UsuariosListComponent implements OnInit {
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }
@@ -181,12 +179,10 @@ export class UsuariosListComponent implements OnInit {
  
       this.total =res.total;
       this.list = res.data;
-      console.log(this.list);
       this.isLoading = false;
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }

@@ -28,7 +28,6 @@ export class SidebarComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        //  this.activeMedia.pipe(r=> r).subscribe(respuesta => console.log(respuesta));
         if (this.activeMedia == 'xs') {
             // this.removeActive();
         } else {

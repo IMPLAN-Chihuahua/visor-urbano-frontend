@@ -16,7 +16,6 @@ export class NotificacionesService {
 
 
   actualizarSolventacion(comentario:string,id){
-    console.log(id);
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
@@ -85,9 +84,7 @@ export class NotificacionesService {
           },
           body:formData
        });
-       console.log(resp)
     } catch (error) {
-      console.log(error);
       return false;
     }
 

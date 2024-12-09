@@ -136,7 +136,6 @@ export class CapasMunicipioListComponent implements OnInit {
             },
             (error) => {
                 this.isLoading = false;
-                // console.log(error);
             }
         )
     }

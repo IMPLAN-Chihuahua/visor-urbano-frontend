@@ -156,7 +156,6 @@ export class DialogUserComponent implements OnInit {
                         icon: "warning",
                         confirmButtonText: "Ok",
                     });
-                    console.log();
                 }
             );
         }
@@ -164,7 +163,6 @@ export class DialogUserComponent implements OnInit {
 
     getData() {
         let user = this._store.get("usr");
-        console.log(user)
         if (user.rol == 5) {
             this.isLoading = true;
             this.total = 5;
@@ -222,12 +220,10 @@ export class DialogUserComponent implements OnInit {
                 this.list = res.data;
                 this.list = this.list.filter((role) => role.name != "admin");
 
-                console.log(this.list);
                 this.isLoading = false;
             },
             (error) => {
                 this.isLoading = false;
-                console.log(error);
             }
         );
     }

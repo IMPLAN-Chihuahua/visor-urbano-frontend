@@ -66,7 +66,6 @@ export class MapaService {
     }
 
     guardarGiroTramiteHistorico(data) {
-        console.log("guardarGiroTramiteHistorico", data)
         if (data.id) {
             let datos = {
                 giro: data.giro
@@ -84,7 +83,6 @@ export class MapaService {
     }
 
     guardarRegistroTramiteHistorico(data) {
-        console.log("guardarRegistroTramiteHistorico", data)
         if (data.id) {
             let datos = {
                 id_historico: data.id_historico,
@@ -116,8 +114,8 @@ export class MapaService {
             bbox: data.bbox,
             municipio: data.municipio,
             geom: {"type": "Polygon", "coordinates": data.geom}
-        }
-        console.log("datosnuevos", datosnuevos)
+        };
+
         return this.httpClient.post<any>(
             `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite/`,
             datosnuevos,

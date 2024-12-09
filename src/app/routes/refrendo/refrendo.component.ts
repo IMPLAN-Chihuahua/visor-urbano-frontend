@@ -153,7 +153,6 @@ export class RefrendoComponent implements OnInit {
         this.filterForm_step4 = this.generateFilterForm(4);
         this.filterForm_step3 = this.generateFilterForm(3);
         this.role = _token.get().role;
-        console.log(this.role);
         this.getInfoConsultaRequisitos();
       },
       error => {
@@ -491,7 +490,6 @@ export class RefrendoComponent implements OnInit {
               }
             }
           }else{
-            console.log(field.type,field.name);
             baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')));
           }
         }
@@ -501,7 +499,6 @@ export class RefrendoComponent implements OnInit {
     return baseForm;
   }
   emitirDialog(row) {
-    console.log(atob(this.folio));
     this.dialogRef = this._matDialog.open(EmitirRefrendoComponent, {
         panelClass: 'emitir-form-dialog',
         width:'50%',
@@ -601,7 +598,6 @@ export class RefrendoComponent implements OnInit {
           resolve("Resolved");
         }).catch(e => {
           resolve("false")
-           console.log(e);
         });
     });
   }
@@ -639,12 +635,10 @@ openDialogMap(){
 }
 uploadFiles(){
   const formData = new FormData();
-  console.log(this.fileList);
   for (var i = 0; i < this.fileList.length; i++) { 
     formData.append("file[]", this.fileList[i]);
     formData.append("description[]", this.descriptiones[i]);
   }
-  console.log(atob(this.folio));
   this._revision.uploadFile(formData, 1).subscribe(r => { 
     Swal.fire({
       title: 'Archivos guardados Correctamente',
@@ -661,7 +655,6 @@ uploadFiles(){
       confirmButtonText: 'Continuar'
     })
   });
-  console.log(formData);
 
 }
 }

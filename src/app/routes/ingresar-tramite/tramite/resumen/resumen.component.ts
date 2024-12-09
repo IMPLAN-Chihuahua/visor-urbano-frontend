@@ -56,7 +56,6 @@ export class ResumenComponent implements OnInit {
         );
     }
     cartaUpload() {
-        console.log(this.cartaResponsivaUp);
         window.open(
             `${environment.SERVER_ORIGIN}/${this.cartaResponsivaUp}`,
             "_blank"
@@ -69,7 +68,6 @@ export class ResumenComponent implements OnInit {
         formData.append("carta", "true");
         this._resumenService.uploadCarta(formData, this.folio).subscribe(
             (r: any) => {
-                console.log(r);
                 this.cartaResponsivaUp = r.data;
             },
             (e) => {
@@ -105,7 +103,6 @@ export class ResumenComponent implements OnInit {
     noTengoFirma() {
         this._resumenService.noFirmaElectronica(this.folio).subscribe(
             (r: any) => {
-                console.log(r);
                 let acuse = "Continuar";
                 if (r.data.acuse_no_firma != false) {
                     window.open(
@@ -153,7 +150,6 @@ export class ResumenComponent implements OnInit {
     continuar() {
         this._resumenService.tramiteContinuar(this.folio).subscribe(
             (r: any) => {
-                console.log(r);
                 let text,
                     apertura = "",
                     acuse = "";
@@ -233,7 +229,6 @@ export class ResumenComponent implements OnInit {
             },
         });
         this.dialogRef.afterClosed().subscribe((response) => {
-            //console.log(response);
             if (response.status) {
                 this._route.navigate(["/tramites"]);
             }
@@ -242,7 +237,6 @@ export class ResumenComponent implements OnInit {
     }
 
     loadingOff(event) {
-        console.log(event);
         this.id_tramite = event.id_tramite;
         this.loading = event.loading;
         this.lic_v = event.lic_v;

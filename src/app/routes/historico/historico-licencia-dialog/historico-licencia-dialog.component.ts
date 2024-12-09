@@ -49,7 +49,6 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
             this.action = _data.action;
             this.dialogTitle = 'Editar Historico';
             this.historico = this._data.user;
-            console.log(this.userForm);
             this.userForm = this.editeuserForm();    
    }
   
@@ -128,7 +127,6 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
   saveUser(){
     if(this.action=='edit'){
 
-      console.log(this.userForm.value);
 
        this.userForm.removeControl('role');
        this._historicoLicencia.storeHistorial(this.userForm.value,this.historico.id).subscribe(
@@ -169,7 +167,6 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
       },
       error => {
         this.isLoading = false;
-        console.log(error);
       }
     );
   }

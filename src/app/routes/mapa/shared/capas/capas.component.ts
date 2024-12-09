@@ -35,13 +35,10 @@ export class CapasComponent implements OnChanges {
     }
 
     updateMapaInteraccion(value): void {
-        console.log("update")
         this.mapaInteraccionSeleccionada.emit(value)
     }
 
     setLimpiarMapa() {
-        console.log("WMSInfo",  this.WMSInfo)
-        console.log("sourcePredio",  this.sourcePredio)
         this.mapaInteraccionSeleccionada.emit('limpiarMapa')
         this.limpiarMapa.emit(this.mapaInteraccion)
     }

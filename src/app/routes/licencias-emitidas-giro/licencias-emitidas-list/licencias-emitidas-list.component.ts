@@ -357,7 +357,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
     })
   }
   log(e: any) {
-    console.log(e);
   }
   edtiHistorial(user) {
     this.dialogRef = this._matDialog.open(HistoricoLicenciaDialogComponent, {
@@ -413,7 +412,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
           },
           error => {
             this.isLoading = false;
-            console.log(error);
           }
         );
       }
@@ -436,7 +434,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
     })
     if (file) {
       Swal.showLoading();
-      // console.log(file.target.files);
       const formData = new FormData();
       formData.append("licencia", file);
       this._historicoLicencia.licenciaEscaneadaHist(row.id, formData).subscribe(
@@ -590,7 +587,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
         },
         (error) => {
           this.isLoading = false;
-          //console.log(error);
         }
       );
   }
@@ -634,7 +630,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
         },
         error => {
 
-          console.log(error);
         }
       );
   }
@@ -652,7 +647,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
           this._splash.hide();
         },
         error => {
-          console.log(error);
         }
       );
 
@@ -719,7 +713,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
           },
           error => {
             this.isLoading = false;
-            console.log(error);
           }
         );
       }

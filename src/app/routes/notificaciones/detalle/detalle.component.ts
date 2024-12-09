@@ -76,13 +76,11 @@ export class DetalleComponent implements OnInit {
     this.id_notificacion = atob(this.route.snapshot.params.id);
     let typ =atob(this.route.snapshot.params.type);
     this.type = typ;
-    console.log(this.type,this.id_notificacion,this.folio)
  
   }
   guardaComentarios() {
 
     const valueInput = this.fondovalor.nativeElement.value
-    console.log(valueInput);
     this.uploadFileService.actualizarSolventacion(valueInput, this.id_solventacion)
       .subscribe(resp => {
         Swal.fire({
@@ -124,7 +122,6 @@ export class DetalleComponent implements OnInit {
     });
   
    this.UpdateFiles(rutaArchivos,this.id_solventacion);
-  //  console.log(archivos[position]);
   }
   getFiles(id_tramite){
 
@@ -161,11 +158,9 @@ export class DetalleComponent implements OnInit {
   }
   pageRendered(e: CustomEvent) {
     this.loader_pdf = false;
-    console.log('(page-rendered)', e);
   }
   submit() {
     if (this.form.valid) {
-      console.log(this.form.value)
     }
     else {
       alert("FILL ALL FIELDS")
@@ -186,7 +181,6 @@ export class DetalleComponent implements OnInit {
     );
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        console.log(res);
         this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
         // this.loadingCampos = false;
       },
@@ -196,13 +190,11 @@ export class DetalleComponent implements OnInit {
     );
     this.uploadFileService.getNotificaciones(this.id_notificacion).subscribe(
       (res: any) => {
-        console.log(res,'getnoti');
         var datos        = res.data.data;
         datos[0]["type"] = "input";
         this.campos_notificacione = JSON.parse(JSON.stringify(datos));
         this.tipo = datos[0].tipo;
         this.consultaPDF = res.data.data[0].pdf;
-        console.log(this.consultaPDF);
         this.loader_pdf = false;
         this.loadingCampos = false;
         if(this.tipo == 2){

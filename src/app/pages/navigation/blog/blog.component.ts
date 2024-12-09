@@ -57,7 +57,6 @@ export class BlogComponent implements OnInit, OnDestroy {
         this.activatedRoute.params
         .subscribe(params => {
           this.id = params['id'];
-          console.log(this.id); // Print the parameter to the console. 
       });
     }
     topVal = 0;

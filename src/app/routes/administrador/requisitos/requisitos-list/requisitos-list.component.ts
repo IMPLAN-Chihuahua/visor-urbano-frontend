@@ -43,7 +43,6 @@ export class RequisitosListComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        // console.log(this.statusRow);
         this.columns = [
             {
                 header: "Título del requisito",
@@ -105,7 +104,6 @@ export class RequisitosListComponent implements OnInit {
     }
 
     buscar() {
-        // console.log(this.filter.value)
         this.getData();
     }
     onStatus(row, $event) {
@@ -118,7 +116,6 @@ export class RequisitosListComponent implements OnInit {
         this._requisitos
             .postRequisitoChange(id_campo, id_requisito || 0)
             .subscribe((rest) => {
-                //console.log(rest);
                 this.disabledCheck = false;
                 this.getData();
             });
@@ -219,7 +216,6 @@ export class RequisitosListComponent implements OnInit {
         }
     }
     getCondicion(data) {
-        // console.log(data);
         const {
             condicion_visible,
             id_municipio,
@@ -237,14 +233,11 @@ export class RequisitosListComponent implements OnInit {
             if (arrayCondicion.length == 0) {
                 return "Algo a ocurrido";
             } else {
-                // console.log(arrayCondicion);
 
                 for (let i = 0; i < arrayCondicion.length; i++) {
                     const element = arrayCondicion[i];
-                    //  console.log("Element: ", element);
                     if (element.includes(">=") || element.includes("<=")) {
                         let condicion = element.split("=");
-                        // console.log(condicion);
                         let condicionNombre = condicion[0]
                             .match(/\/(\w*)/g)[0]
                             .replace("/", "");
@@ -266,7 +259,6 @@ export class RequisitosListComponent implements OnInit {
                         ) {
                             if (element.includes("||")) {
                                 let arrayCaracter = element.split("||");
-                                //console.log(arrayCaracter);
                                 let condicionTextCaracter = "(";
                                 for (let i = 0; i < arrayCaracter.length; i++) {
                                     const elementCaracter = arrayCaracter[
@@ -324,7 +316,6 @@ export class RequisitosListComponent implements OnInit {
                                 }
 
                                 if(condicion_giro!=null){
-                                    console.log("Condicionado a un giro: "+ condicion_giro);
                                 }
 
                                 return textCondicion;
@@ -400,7 +391,6 @@ export class RequisitosListComponent implements OnInit {
                 return textCondicion;
             }
         } else if (requerido == 2 && condicion_giro != null) {
-            console.log("aqui");
             return "Condicionado a un giro";
         } else {
             return "-";
@@ -421,7 +411,6 @@ export class RequisitosListComponent implements OnInit {
     }
 
     getNextPage(e: PageEvent) {
-        //console.log(e);
         this.page = e.pageIndex + 1;
         this.query.page = e.pageIndex;
         this.getData();
@@ -439,7 +428,6 @@ export class RequisitosListComponent implements OnInit {
             },
             (error) => {
                 this.isLoading = false;
-                //  console.log(error);
             }
         );
     }

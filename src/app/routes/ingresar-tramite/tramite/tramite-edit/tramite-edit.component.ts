@@ -113,7 +113,6 @@ export class TramiteEditComponent implements OnInit {
         this.filterForm_step4 = this.generateFilterForm(4);
         this.filterForm_step3 = this.generateFilterForm(3);
         this.role = _token.get().role;
-        console.log(this.role);
         this.getInfoConsultaRequisitos();
       },
       error => {
@@ -492,7 +491,6 @@ export class TramiteEditComponent implements OnInit {
               }
             }
           } else {
-            console.log(field.type, field.name);
             baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')));
           }
         }
@@ -539,7 +537,6 @@ export class TramiteEditComponent implements OnInit {
         this.filterForm_step4.controls['hora_a'].setValue(this.camposDinamicos2['hora_a']);
         this.filterForm_step4.controls['hora_c'].setValue(this.camposDinamicos2['hora_c']);
         this.filterForm_step4.controls['superficie'].setValue(this.camposDinamicos2['superficie_autorizada']);
-        console.log(this.camposDinamicos2);
       },
       error => {
       }

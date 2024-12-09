@@ -83,14 +83,11 @@ export class ListComponent implements OnInit {
     };
 
        /* verNotificacion(row:any) {
-            console.log(row) 
             this.folio = row[0].rowData.folio;
             this.municipio = row[0].rowData.municipio;
             this.id =  row[0].rowData.id;
             this.estado = row[0].rowData.estado;
-            console.log( "ooooooooo");
 
-            console.log( this.estado);
 
       
        if(this.estado == 1){
@@ -107,14 +104,11 @@ export class ListComponent implements OnInit {
        }*/
 
        verNotificacion(row:any) {
-        console.log(row) 
         this.folio = row[0].rowData.folio;
         this.municipio = row[0].rowData.municipio;
         this.estado = row[0].rowData.estado;
         this.id =  row[0].rowData.id;
         var n = this.id.toString();
-        //console.log("aqui");
-        //console.log(this.estado == 1);
 
         if(this.estado == 1){
             this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(row[0].rowData.tipo)}/${btoa(n)}`]);
@@ -157,14 +151,12 @@ export class ListComponent implements OnInit {
         this.isLoading = true;
         this._listado.getData(this.page).subscribe(
             (res: any) => {
-                console.log(res);
                 this.total = res.total;
                 this.list = res.data.data;
                 this.isLoading = false;
             },
             (error) => {
                 this.isLoading = false;
-                console.log(error);
             }
         );
     }

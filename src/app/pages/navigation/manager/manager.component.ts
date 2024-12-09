@@ -86,7 +86,6 @@ export class ManagerComponent implements OnInit, OnDestroy {
                 this.deviceXs = res.mqAlias === "xs" ? true : false;
             }
         );
-        console.log();
     }
     ngOnDestroy() {
         this.mediaSub.unsubscribe();
@@ -112,7 +111,6 @@ export class ManagerComponent implements OnInit, OnDestroy {
     }
 
     add() {
-        console.log(this.form);
         this.form.password = this.key;
         this._managerService.send(this.form).subscribe(
             (r: any) => {
@@ -192,7 +190,6 @@ export class ManagerComponent implements OnInit, OnDestroy {
                 body: "",
             };
         }
-        console.log(this.form);
         this.agregar = true;
     }
 }

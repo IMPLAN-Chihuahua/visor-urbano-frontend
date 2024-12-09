@@ -66,11 +66,8 @@ export class ResumenTramiteComponent implements OnInit {
           
     this._resumenService.getInfoTramite(this.folio).subscribe(
       (r:any)=>{
-        ////console.log(this.folio);
-        //console.log(r);
         this.infoTramite = r.data.info;
         this.id_tramite = r.data.info.id;
-        ////console.log(this.infoTramite)
         this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
         this.loading = false;
         this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.info.carta_responsiva || 0,lic_v:r.data.lic_v});
@@ -88,7 +85,6 @@ export class ResumenTramiteComponent implements OnInit {
         this.campos_dinamicos_anexo3 = (res[1][0].data[2].value);
         this.campos_dinamicos_anexo4 = (res[1][0].data[3].value);
       
-        console.log(res[1][0].data[3].value)
         this.loadingCampos=false;
       },
       error => {
@@ -121,11 +117,8 @@ export class ResumenTramiteComponent implements OnInit {
           
     this._resumenService.getInfoTramiteTipo(this.folio).subscribe(
       (r:any)=>{
-        ////console.log(this.folio);
-        //console.log(r);
         this.infoTramite = r.data.info;
         this.id_tramite = r.data.info.id;
-        ////console.log(this.infoTramite)
         this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
         this.loading = false;
         this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.info.carta_responsiva || 0,lic_v:r.data.lic_v});
@@ -149,7 +142,6 @@ export class ResumenTramiteComponent implements OnInit {
     );
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        //console.log(res);
         
         this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
      
@@ -169,7 +161,6 @@ export class ResumenTramiteComponent implements OnInit {
       .getDataRevision(this.folio)
       .toPromise()
       .then((r: any) => {
-        console.log(r);
         this.dataRevision = r.data.revision;
         this.dataResolucion = r.data.resolucion;
         this.dataSolventacion = r.data.solventacion;
@@ -180,7 +171,6 @@ export class ResumenTramiteComponent implements OnInit {
         }
 
       }).catch(e => {
-        console.log(e);
       });
 
 
@@ -191,7 +181,6 @@ export class ResumenTramiteComponent implements OnInit {
 
   generateCadena(){
     const inter =setInterval(()=>{
-    //  ////console.log('Prueba');
       if(this.loading == false && this.loadingCampos==false){
         let nombre_persona,
             curp_persona;
@@ -234,13 +223,11 @@ export class ResumenTramiteComponent implements OnInit {
 
 findName(val): any{
   const res = this.campos_dinamicos.find((campo:any) => campo.name ==val)
-  ////console.log(res);
   return res;
 }
 
 radioOption(item){
   if(item.type=="radio" || item.type=="select"){
-    //console.log(item);
     let opc, resp ;
     opc = item.opciones.split('|');
     resp = item.opciones_desc.split('|');

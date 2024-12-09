@@ -76,7 +76,6 @@ export class MunicipioService {
         'Authorization': this._token.get().token,
       }),
     };
-    console.log(data);
     let d = data;
     d.licencias_enlinea = Number(d.licencias_enlinea);
     

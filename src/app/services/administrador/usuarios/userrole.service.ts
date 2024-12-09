@@ -50,7 +50,6 @@ export class UserroleService {
  }
 
  setRole(role_id,data){  
-   console.log(data);       
       this.data = {
          role_id:role_id,
          email:data.email,
@@ -65,14 +64,12 @@ export class UserroleService {
       return this.http.post<UserRole[]>(environment.SERVER_ORIGIN +`control_roles/asignar/${data.user_id}`,this.data,httpOptions);
   }
   setRole2(role_id,data){  
-    console.log(data);       
        this.data = {
           role_id:role_id,
           email:data.email,
           id_user: data.id,
           token:this._token.get().token,
        };
-       console.log(this.data);       
        const httpOptions = {
            headers: new HttpHeaders({
              'Authorization': this._token.get().token,

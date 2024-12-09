@@ -54,7 +54,6 @@ export class ResumenComponent implements OnInit {
     this._resumenService.getInfoTramiteRefrendo(atob(folio)).subscribe(
       (r:any)=>{
         this.infoTramite = r.data;
-        console.log(this.infoTramite);
         this.loading = false;
         this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.carta_responsiva || 0});
       },e=>{
@@ -65,7 +64,6 @@ export class ResumenComponent implements OnInit {
     this._resumenService.getFiles(atob(folio)).subscribe(
       (r:any)=>{
         this.archivos = r.data;
-        console.log(this.archivos);
       },e=>{
         console.error(e);
       }
@@ -74,12 +72,9 @@ export class ResumenComponent implements OnInit {
   }
 findName(val): any{
   const res = this.campos_dinamicos.find((campo:any) => campo.name ==val)
-  ////console.log(res);
   return res;
 }
 download(row){
-  console.log(row.archivo);
-  console.log(environment.SERVER_ORIGIN);
   window.open(
     `${environment.SERVER_ORIGIN}${row.archivo}`,
     "_blank"
@@ -87,7 +82,6 @@ download(row){
 }
 radioOption(item){
   if(item.type=="radio" || item.type=="select"){
-    //console.log(item);
     let opc, resp ;
     opc = item.opciones.split('|');
     resp = item.opciones_desc.split('|');

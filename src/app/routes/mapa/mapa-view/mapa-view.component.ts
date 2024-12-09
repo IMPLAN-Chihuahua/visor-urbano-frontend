@@ -180,7 +180,6 @@ export class MapaViewComponent implements OnInit {
             this.createHelpTooltip();
 
             this.aolmap.instance.on('moveend', (e) => {
-                console.log("moveend", e)
                 this.mapZoom = e.map.getView().getZoom()
                 const center = e.map.getView().getCenter()
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
@@ -356,7 +355,6 @@ export class MapaViewComponent implements OnInit {
             }
             return obj;
         } catch (e) {
-            console.log(e.message);
         }
     }
 
@@ -749,12 +747,10 @@ export class MapaViewComponent implements OnInit {
 
                                     ///////
                                     reader.onloadend = (e) => {
-                                        // console.log("e.target.result", e.target.result)
                                         try {
                                             const extension = file.name.split(".")[file.name.split(".").length - 1]
 
                                             if (vector_extensions.includes(extension)) {
-                                                //console.log("extension valida", extension)
 
                                                 if (vector_text_extensions.includes(extension)) {
                                                     const result = e.target.result
@@ -762,12 +758,10 @@ export class MapaViewComponent implements OnInit {
                                                     if (extension === 'geojson' || extension === 'json') {
                                                         let geojson = JSON.parse(JSON.parse(JSON.stringify(result)))
                                                         if (geojson.type && geojson.type.toLowerCase() === 'featurecollection') {
-                                                            console.log("si", geojson.type)
                                                             if (geojson.features && geojson.features.length > 0 && geojson.features[0]
                                                                 && geojson.features[0].geometry
                                                                 && geojson.features[0].geometry.type === 'Polygon') {
                                                                 const poligono = geojson.features[0].geometry.coordinates
-                                                                console.log("si hay un poligono", poligono)
                                                                 this.seleccionarPoligonoArchivo(poligono)
                                                             } else {
                                                                 this.alertaArchivoInvalido()
@@ -778,22 +772,18 @@ export class MapaViewComponent implements OnInit {
                                                     }
 
                                                     if (extension === 'kml' || extension === 'kmz') {
-                                                        console.log("es K")
                                                         let kml
                                                         if (extension === 'kmz') {
                                                             JSZip.loadAsync(result).then(zip => {
                                                                 if (zip.files) {
                                                                     Object.keys(zip.files).forEach((filename, index) => {
-                                                                        console.log("filename", filename)
                                                                         if (filename.split(".")[filename.split(".").length - 1] === 'kml') {
                                                                             zip.files[filename].async('string').then(function (fileData) {
                                                                                 kml = fileData
-                                                                                //console.log("juju XML kml", fileData) // These are your file contents
                                                                             })
                                                                         }
                                                                     })
                                                                 } else {
-                                                                    console.log("no hay archivos")
                                                                     this.alertaArchivoInvalido()
                                                                 }
                                                             })
@@ -807,7 +797,6 @@ export class MapaViewComponent implements OnInit {
                                                                 const xmlDoc = parser.parseFromString(kml, "text/xml");
                                                                 // @ts-ignore
                                                                 let kmljson = this.xml2json(xmlDoc)
-                                                                console.log("kmljson", kmljson)
                                                                 // @ts-ignore
                                                                 if (kmljson.kml
                                                                     // @ts-ignore
@@ -853,7 +842,6 @@ export class MapaViewComponent implements OnInit {
                                                                             geom.push(b)
                                                                         }
                                                                     })
-                                                                    console.log("geom", geom)
                                                                     geom = [geom]
                                                                     this.seleccionarPoligonoArchivo(geom)
                                                                 } else {
@@ -867,7 +855,6 @@ export class MapaViewComponent implements OnInit {
                                                 } else {
 
                                                     ////// -> aqui debe continuar la subida del archivo para convertir en geojson
-                                                    console.log("subir archivo")
 
                                                 }
 
@@ -999,7 +986,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     changeee(evt) {
-        console.log("changeee", evt)
     }
 
     municipioSelected(pan): void {
@@ -1164,13 +1150,11 @@ export class MapaViewComponent implements OnInit {
                 this.datosDinamicosActual = {};
                 this.barraIOpen = false;
                 this.pasoT = 1;
-                console.log(`${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`);
                 this.apivujService.getWFSFeature(
                     `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:predios&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
                 ).subscribe(
                     response => {
                         if (response.numberMatched > 0) {
-                            console.log(response);
                             this.limpiarMapa('seleccionar_predio')
                             if (response.features[0].properties.municipio_id === this.municipio.id) {
                                 this.datosPredio.area_construccion = 0;
@@ -1180,7 +1164,6 @@ export class MapaViewComponent implements OnInit {
                                     predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
                                 });
                                 this.datosPredio.area_predio = turf.area(turf.polygon([predio]));
-                                console.log( turf.area(turf.polygon([predio])));
                                 this.predioCoords = predio;
                                 const wktstr = 'POLYGON (' +
                                     response.features[0].geometry.coordinates.map((ring) => {
@@ -1189,7 +1172,6 @@ export class MapaViewComponent implements OnInit {
                                         }).join(', ') + ')';
                                     }).join(', ') + ')';
                                 const bboxMinimap = turf.bbox(turf.buffer(turf.polygon([predio]), 50, {units: 'meters'}));
-                                console.log(bboxMinimap);
                                 setTimeout(() => {
                                     this.aolview.instance.fit(
                                         turf.bbox(turf.buffer(turf.polygon([predio]), 10, {units: 'meters'})), {
@@ -1593,7 +1575,6 @@ export class MapaViewComponent implements OnInit {
             this.datosPredio.url_uso = `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.datosPredio.url_zip =    `${environment.SERVER_ORIGIN_GEO_SERVER}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,VUJ:predios,VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]},%27EPSG:4326%27)`
                                    
-            console.log(this.datosPredio.url_zip );
             this.dibujoPredio.instance.clear()
             this.barraIOpen = true
             this.iniciarTramite();

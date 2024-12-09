@@ -44,7 +44,6 @@ export class HistoricoStatusDialogComponent implements OnInit {
   id_municipio;
   id_municipio2;
   ngOnInit(): void {
-    console.log(this._data);
   
     this.checkoutForm = this.formBuilder.group({
       status:'',
@@ -63,10 +62,8 @@ export class HistoricoStatusDialogComponent implements OnInit {
   InputChange(e){
   
     this.fileStatus = e.target.files[0];
-    console.log(this.archivoNombre = this.fileStatus.name)
   }
   onClick(e){
-    console.log(e);
     window.open(`${environment.SERVER_ORIGIN}${this.fileDescarga }`,'_blank')
   }
 
@@ -74,7 +71,6 @@ export class HistoricoStatusDialogComponent implements OnInit {
     get f() { return this.checkoutForm.controls; }
     
     onSubmit() {
-      console.log(this.fileStatus);
 
       this.checkoutForm.patchValue({
         file:  this.fileStatus ,

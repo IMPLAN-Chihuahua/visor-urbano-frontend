@@ -45,12 +45,9 @@ export class NotificacionesDialogComponent implements OnInit {
   }
 
   updateNotificacion(){
-    console.log(this.id);
     var n = this.id.toString();
     this.notificacion.updateNotificacion(this.id).subscribe(
       result => {
-        console.log(result)
-        // this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(n)}`]);
         this.router.navigate([`notificaciones/detalle/${btoa(this.folio)}/${btoa(this.type)}/${btoa(n)}`]);
         this.dialogRef.close();
       },

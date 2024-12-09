@@ -41,7 +41,6 @@ export class BoletinComponent implements OnInit {
     ) {
         this.mediaSub = this.mediaObserver.media$.subscribe(
             (res: MediaChange) => {
-                // console.log(res.mqAlias);
                 this.deviceXs = res.mqAlias === "xs" ? true : false;
             }
         );
@@ -99,8 +98,6 @@ export class BoletinComponent implements OnInit {
             .getData(this.page)
             .toPromise()
             .then((res: any) => {
-              console.log(res);
-              console.log(res.data.total);
                 this.total = res.data.total;
                 this.list = res.data.data;
                 this.isLoading = false;
