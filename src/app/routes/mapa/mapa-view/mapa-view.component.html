@@ -165,7 +165,7 @@
                         [opacity]="capa.opacity">
             <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms' && capa.value !== 'ppdu-jal'"
                                 [url]="capa.url" [projection]="capa.projection"
-                                [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
+                                [attributions]="capa.attribution"
                                 [params]="{
                                     FORMAT: capa.format,
                                     LAYERS: capa.layers,
@@ -178,7 +178,7 @@
             </aol-source-tilewms>
             <aol-source-tilewms (change)="changeee($event)" *ngIf="capa.visible && capa.type === 'wms' && capa.value === 'ppdu-jal'"
                                 [url]="capa.url" [projection]="capa.projection"
-                                [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
+                                [attributions]="capa.attribution"
                                 [params]="{
                                     FORMAT: capa.format,
                                     LAYERS: capa.layers,
@@ -192,15 +192,15 @@
 
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 14"
                             [url]="capa.url"
-                            [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"></aol-source-xyz>
+                            [attributions]="capa.attribution"></aol-source-xyz>
 
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && this.mapZoom > 12 && capa.value === 'vuelo2020'" [url]="capa.url"
-                            [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
+                            [attributions]="capa.attribution"
                             [maxZoom]="21">
             </aol-source-xyz>
 
             <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url"
-                            [attributions]="capa.attribution === 'Gobierno de Jalisco' ? '' : ' | ' + capa.attribution"
+                            [attributions]="capa.attribution"
                             [maxZoom]="21"></aol-source-xyz>
 
         </aol-layer-tile>
