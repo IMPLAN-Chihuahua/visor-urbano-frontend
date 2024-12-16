@@ -31,6 +31,7 @@ export class ContentComponent {
     instagram_url = environment.SITE_INSTAGRAM_URL;
     youtube_url = environment.SITE_YOUTUBE_URL;
     fediverse_url = environment.SITE_FEDIVERSE_URL;
+    original_embed = environment.SITE_VIDEO_EMBED;
     video_embed: SafeResourceUrl;
 
     constructor(

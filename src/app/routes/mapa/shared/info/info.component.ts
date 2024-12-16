@@ -65,7 +65,7 @@ export class InfoComponent implements OnInit {
     }
 
     ngOnInit(): void {
-     
+
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
@@ -80,7 +80,7 @@ export class InfoComponent implements OnInit {
 
         var wmsLayer = new ol.layer.Tile({
             source: wmsSource
-            
+
         });
 
 
@@ -143,7 +143,7 @@ export class InfoComponent implements OnInit {
         // area: turf.area(turf.polygon([this.predioCoords]))
         return this.apivujService.guardarRegistroTramite(data)
     }
-    
+
 
     createFromPredio() {
         this.predioForm = this._formBuilder.group({
@@ -187,7 +187,7 @@ export class InfoComponent implements OnInit {
         window.open(this.datosPredio.url_zip, '_blank')
 
     }
-    
+
     openDownloadForm(): void {
         const dialogRef = this.dialog.open(FormFichasComponent, {
             width: '800px'
@@ -200,7 +200,7 @@ export class InfoComponent implements OnInit {
           });
     }
     guardarFichaPoligono(result){
-       
+
         this.guardarPoligono().subscribe(response => {
             let id = btoa(response.id)
             this.nuevoPoligonoID.emit(response.id)
@@ -234,7 +234,7 @@ export class InfoComponent implements OnInit {
             }, err => {
                 this._splash.hide();
             })
-            // 
+            //
         })
     }
     ficha_tecnica() {

@@ -408,14 +408,14 @@ export class MapaViewComponent implements OnInit {
     iniciarTramite(): void {
         this.pasoT = 2;
         this.guardarPoligono().subscribe(response => {
-           
+
             let id = btoa(response.id)
-            this.new_pol = response.id;    
+            this.new_pol = response.id;
             this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', response.id)
             this.datosPredio.url_minimapa2 = this.datosPredio.url_uso;
-       
+
         })
-       
+
 
     }
 
@@ -432,7 +432,7 @@ export class MapaViewComponent implements OnInit {
         return this.apivujService.guardarRegistroTramite(data)
     }
     setNuevoPoligonoID(id): void {
-       
+
         this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', id);
         this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', id)
     }
@@ -718,12 +718,12 @@ export class MapaViewComponent implements OnInit {
                     icon: 'info',
                     html: `<div class="info-impacto">
                     <p>La función de subir permite subir archivos con datos en formato vectorial.</p>
-                    <p>Los datos a subir deben estar en formato <a href="https://geojson.org" target="_blank">GeoJSON</a>, 
-                    <a href="https://www.geopackage.org" target="_blank">GeoPackage</a>, 
+                    <p>Los datos a subir deben estar en formato <a href="https://geojson.org" target="_blank">GeoJSON</a>,
+                    <a href="https://www.geopackage.org" target="_blank">GeoPackage</a>,
                     <a href="https://www.ogc.org/standards/kml" target="_blank">KML/KMZ</a> o
-                    <a href="https://enterprise.arcgis.com/es/portal/latest/use/shapefiles.htm" target="_blank">Shapefile</a> 
+                    <a href="https://enterprise.arcgis.com/es/portal/latest/use/shapefiles.htm" target="_blank">Shapefile</a>
                         (este último, al ser un formato multiarchivo, deberá estar empaquetado en un solo archivo .zip con todas las partes dentro, sin utilizar carpetas).</p>
-                    <p>El archivo de datos vectoriales debe contar con el sistema de coordenadas de referencia (CRS) <a href="https://epsg.io/4326" target="_blank">EPSG:4326</a>. 
+                    <p>El archivo de datos vectoriales debe contar con el sistema de coordenadas de referencia (CRS) <a href="https://epsg.io/4326" target="_blank">EPSG:4326</a>.
                         Y debe ser de geometría de tipo Polígono, ningún otro tipo de geometría está permitido.</p>
                     </div>`,
                     showCancelButton: true,
@@ -1078,7 +1078,7 @@ export class MapaViewComponent implements OnInit {
           });
         }
       }
-      
+
 
     ubicar_domicilio2(domicilio) {
         if (domicilio.length > 6) {
