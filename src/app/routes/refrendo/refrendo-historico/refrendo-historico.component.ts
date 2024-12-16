@@ -323,7 +323,7 @@ export class RefrendoHistoricoComponent implements OnInit {
                 proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
                 proj4('EPSG:32613');
                 this._mapaService.getWFSFeature(
-                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=id=${this.datos_form.id_municipio}`
+                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=id=${this.datos_form.id_municipio}`
                 ).subscribe(municipio_wfs => {
                     if (municipio_wfs.features && municipio_wfs.features.length > 0) {
                         this.municipio = municipio_wfs.features[0].properties
