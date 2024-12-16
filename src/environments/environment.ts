@@ -16,6 +16,7 @@ export const environment = {
     MAP_SRS: 'EPSG:4326',
     MAP_BASE_LAYER: 'visorurbano:mapaBase',
     MAP_BASE_LAYER_ATTRIBUTION: 'Gobierno de Jalisco',
+    MAP_MUNICIPIO_LAYER: 'visorurbano:chih_limite_municipal',
 
     SITE_TITLE: 'Visor Urbano',
     SITE_FACEBOOK_URL: '',

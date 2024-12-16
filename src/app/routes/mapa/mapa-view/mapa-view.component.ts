@@ -208,7 +208,7 @@ export class MapaViewComponent implements OnInit {
                 }
                 if (this.mapZoom >= 10) {
                     this.apivujService.getWFSFeature(
-                        `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
+                        `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
                     ).subscribe(response => {
                         if (response.totalFeatures === 1) {
                             const mun = response.features[0]
@@ -1236,7 +1236,7 @@ export class MapaViewComponent implements OnInit {
         } else {
             this.aolInteraction === ''
             this.apivujService.getWFSFeature(
-                `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
+                `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
             ).subscribe(response => {
                 if (response.numberMatched === 1) {
                     let idActualIngresado = response.features[0].properties.id.toString().replace(/-/g, " ")
@@ -1441,7 +1441,7 @@ export class MapaViewComponent implements OnInit {
         this.girosSeleccionados.length > 0 ? filtroActividades = `AND actividad_economica_id IN (${this.girosSeleccionados})` : filtroActividades = ""
         let cqlFilter = "";
         const denuebaseurl = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=`
-        const municipiosbaseurl = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:municipio&outputFormat=application/json&cql_filter=`
+        const municipiosbaseurl = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&outputFormat=application/json&cql_filter=`
 
         if (this.aolInteraction === 'dibujar_analisis_caja' || this.aolInteraction === 'dibujar_analisis_poligono') {
             const dibujoCoordenadas = event.feature.getGeometry().getCoordinates()
