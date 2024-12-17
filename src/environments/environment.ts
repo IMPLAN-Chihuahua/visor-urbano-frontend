@@ -18,6 +18,7 @@ export const environment = {
     MAP_BASE_LAYER_ATTRIBUTION: 'Gobierno de Jalisco',
     MAP_MUNICIPIO_LAYER: 'visorurbano:chih_limite_municipal',
     MAP_PREDIOS_LAYER: 'visorurbano:predio_urbano',
+    MAP_PREDIOS_LAYER_GEOM: 'the_geom',
 
     SITE_TITLE: 'Visor Urbano',
     SITE_FACEBOOK_URL: '',

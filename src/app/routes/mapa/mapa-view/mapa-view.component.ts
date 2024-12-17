@@ -1159,7 +1159,7 @@ export class MapaViewComponent implements OnInit {
                 this.barraIOpen = false;
                 this.pasoT = 1;
                 this.apivujService.getWFSFeature(
-                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
+                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(${environment.MAP_PREDIOS_LAYER_GEOM}, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
                 ).subscribe(
                     response => {
                         if (response.numberMatched > 0) {
