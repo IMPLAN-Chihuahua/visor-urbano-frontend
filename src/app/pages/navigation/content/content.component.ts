@@ -31,7 +31,8 @@ export class ContentComponent {
     instagram_url = environment.SITE_INSTAGRAM_URL;
     youtube_url = environment.SITE_YOUTUBE_URL;
     fediverse_url = environment.SITE_FEDIVERSE_URL;
-    original_embed = environment.SITE_VIDEO_EMBED;
+    // This needs to be a SafeResourceUrl because it is injected as src of an
+    // iframe
     video_embed: SafeResourceUrl;
 
     constructor(
@@ -41,7 +42,7 @@ export class ContentComponent {
       private sanitizer: DomSanitizer,
     ) {
       this._fuseTranslationLoaderService.loadTranslations(esp, english,pg,fr);
-      this.video_embed = sanitizer.bypassSecurityTrustResourceUrl(environment.SITE_VIDEO_EMBED);
+      this.video_embed = environment.SITE_VIDEO_EMBED ? sanitizer.bypassSecurityTrustResourceUrl(environment.SITE_VIDEO_EMBED) : null;
     }
 
     ngOnInit(): void {
