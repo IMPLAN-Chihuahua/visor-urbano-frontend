@@ -272,7 +272,7 @@ export class MapaViewComponent implements OnInit {
             });
 
         this.apivujService.getWFSFeature(
-            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
+            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_ESTADO_LAYER}&count=1&outputFormat=application/json&cql_filter=${environment.MAP_ESTADO_CQL_FILTER}`
         ).subscribe(estado => {
             this.estadoCoords = [];
             estado.features[0].geometry.coordinates[0].forEach(val => {
