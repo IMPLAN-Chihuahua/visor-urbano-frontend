@@ -208,22 +208,24 @@ export class MapaViewComponent implements OnInit {
                 }
 
                 if (this.mapZoom >= 10) {
-                    this.apivujService.getWFSFeature(
-                        `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
-                    ).subscribe(response => {
-                        if (response.totalFeatures === 1) {
-                            const mun = response.features[0]
+                  this.apivujService.getWFSFeature(
+                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
+                  ).subscribe(response => {
+                    if (response.totalFeatures === 1) {
+                      const mun = response.features[0]
 
-                            if (mun.properties.id !== this.municipio.id) {
-                                let idActualIngresado = mun.properties.id.toString().replace(/-/g, " ")
-                                let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
-                                this.municipio = i[0];
-                                this.municipio = mun.properties
-                                this.municipioId = mun.properties.id
-                                this.municipioSelected(false)
-                            }
-                        }
-                    });
+                      // Change the municipality in focus if the center of
+                      // the map moves to a different one
+                      if (mun.properties.id !== this.municipio.id) {
+                        let idActualIngresado = mun.properties.id.toString().replace(/-/g, " ")
+                        let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
+                        this.municipio = i[0];
+                        this.municipio = mun.properties;
+                        this.municipioId = mun.properties.id;
+                        this.municipioSelected(false);
+                      }
+                    }
+                  });
                 }
             }); // on moveend handler
 
