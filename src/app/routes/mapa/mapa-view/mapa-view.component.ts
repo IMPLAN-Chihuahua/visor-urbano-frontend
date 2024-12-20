@@ -1,35 +1,33 @@
+import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {Component,EventEmitter, ElementRef, Input, OnInit, ViewChild, ViewChildren, QueryList, Output} from '@angular/core';
 import {FormControl} from '@angular/forms';
-import {MapaService} from '../../../services/mapa/mapa.service';
-import {Municipio} from '../../../models/mapa/Muinicipio';
-import {MapaBase} from '../../../models/mapa/MapaBase';
-import {CapaMapa} from '../../../models/mapa/CapaMapa';
+import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
+import {MatBottomSheet} from '@angular/material/bottom-sheet';
+import {MatChipInputEvent} from "@angular/material/chips";
+import {MatDialog} from '@angular/material/dialog';
+import {MediaObserver, MediaChange} from '@angular/flex-layout';
+import {Router} from '@angular/router';
+
 import {Observable, Subscription} from 'rxjs';
 // @ts-ignore
-import proj4 from 'proj4';
 import {map, startWith} from 'rxjs/operators';
-import {Router} from '@angular/router';
 import {FuseUtils} from '@fuse/utils/index';
-
-import {MediaObserver, MediaChange} from '@angular/flex-layout';
 import {fuseAnimations} from '@fuse/animations';
+
 import * as turf from '@turf/turf';
+import proj4 from 'proj4';
+import * as ol from "openlayers";
+import {values} from "lodash";
+import Swal from "sweetalert2";
+import * as JSZip from 'jszip'
 
 import {environment} from '@env/environment';
 import {InfoComponent} from '../shared/info/info.component';
-import {MatBottomSheet} from '@angular/material/bottom-sheet';
-import * as ol from "openlayers";
 import {SheetDibujarComponent} from '../shared/sheet-dibujar/sheet-dibujar.component';
-import {MatDialog} from '@angular/material/dialog';
-import {COMMA, ENTER} from "@angular/cdk/keycodes";
-import {MatChipInputEvent} from "@angular/material/chips";
-import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
-import {values} from "lodash";
-import Swal from "sweetalert2";
-
-import * as JSZip from 'jszip'
-
+import {MapaService} from '../../../services/mapa/mapa.service';
+import {Municipio} from '../../../models/mapa/Muinicipio';
+import {CapaMapa} from '../../../models/mapa/CapaMapa';
 
 @Component({
     selector: 'app-mapa-view',
