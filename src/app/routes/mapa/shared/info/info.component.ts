@@ -266,7 +266,7 @@ export class InfoComponent implements OnInit {
         this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
         this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
         this.dataEnvioPredio['url_minimapa'] = this.datosPredio.url_minimapa;
-        this.dataEnvioPredio['url_minimapa2'] = this.datosPredio.url_minimapa2;
+        this.dataEnvioPredio['url_croquis'] = this.datosPredio.url_croquis;
         this.dataEnvioPredio['restricciones'] = new Object();
         switch (this.datosDinamicosActual['quien_tramita'].value) {
             case 'carta_poder':

@@ -22,6 +22,10 @@ export const environment = {
     MAP_ESTADO_CQL_FILTER: '',
     MAP_PREDIOS_LAYER: 'visorurbano:predio_urbano',
     MAP_PREDIOS_LAYER_GEOM: 'the_geom',
+    MAP_PREDIOS_LAYER_ID: 'fid',
+    MAP_CROQUIS_BASE: 'visorurbano:predio_urbano',
+    MAP_CROQUIS_BASE_STYLE: '',
+    MAP_CROQUIS_PREDIO_STYLE: '',
 
     SITE_TITLE: 'Visor Urbano',
     SITE_FACEBOOK_URL: '',
