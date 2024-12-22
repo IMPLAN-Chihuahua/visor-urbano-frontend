@@ -85,7 +85,9 @@ export class DefaultInterceptor implements HttpInterceptor {
           });
         }
         this.token.clear();
-        setTimeout(() => window.location.href = `/ingresar?p=${btoa(this.router.routerState.snapshot.url)}`);
+        setTimeout(() => {
+          this.router.navigateByUrl(`/ingresar?p=${btoa(this.router.routerState.snapshot.url)}`);
+        });
         break;
       case 403:
         Swal.fire({

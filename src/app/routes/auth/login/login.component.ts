@@ -121,26 +121,27 @@ export class LoginComponent implements OnInit {
         }, e => {
             this.cargando = false;
             this._splash.hide();
-            // this._prelo.hide();
             this._snackBar.open('Usuario o contraseña incorrectos', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
-        }
-        );
+        });
     }
+
     verPss(e:Event){
         e.preventDefault()
         this.hide = !this.hide
     }
 
     goto(role){
-        let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
-            if(role==5){
-               url =  '/reportes';
-            }
-            if(role==6){
-               url =  '/administrador/capas-municipio';
-            }
-                window.location.href = url;
-                this.router.navigateByUrl(url);
-                this._splash.hide();
+      let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
+
+      if (role == 5){
+         url =  '/reportes';
+      }
+
+      if (role == 6){
+         url =  '/administrador/capas-municipio';
+      }
+
+      this.router.navigateByUrl(url);
+      this._splash.hide();
     }
 }
