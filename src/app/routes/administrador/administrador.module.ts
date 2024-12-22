@@ -75,7 +75,6 @@ const routes = [
         path     : 'impacto',
         component: ImpactoComponent
     },
-
 ];
 
 @NgModule({

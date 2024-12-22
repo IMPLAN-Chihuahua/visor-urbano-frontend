@@ -177,10 +177,7 @@ export class MapaViewComponent implements OnInit {
 
     @Input('idMunicipio') idActualIngresado: string;
 
-
     ngOnInit(): void {
-
-
         setTimeout(() => {
             this.createMeasureTooltip();
             this.createHelpTooltip();
@@ -413,10 +410,7 @@ export class MapaViewComponent implements OnInit {
             this.new_pol = response.id;
             this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', response.id)
             this.datosPredio.url_minimapa2 = this.datosPredio.url_uso;
-
         })
-
-
     }
 
     guardarPoligono(folio = '', giro = null, id = null): Observable<any> {
@@ -431,8 +425,8 @@ export class MapaViewComponent implements OnInit {
         // area: turf.area(turf.polygon([this.predioCoords]))
         return this.apivujService.guardarRegistroTramite(data)
     }
-    setNuevoPoligonoID(id): void {
 
+    setNuevoPoligonoID(id): void {
         this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', id);
         this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', id)
     }
@@ -600,7 +594,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     seleccionarPoligonoArchivo(poligono) {
-
         this.guardarPoligonoArchivo(poligono).subscribe(response => {
             this.actividaddSeleccionada = '';
             this.datosDinamicosActual = {};
@@ -615,17 +608,13 @@ export class MapaViewComponent implements OnInit {
 
             const poligono_turf = turf.polygon(poligono)
             const centroide = turf.centroid(poligono_turf)
-
-
             const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
-
             const wktstr = 'POLYGON (' +
                 poligono.map((ring) => {
                     return '(' + ring.map((p) => {
                         return p[0] + ' ' + p[1];
                     }).join(', ') + ')';
                 }).join(', ') + ')';
-
 
             this.getDatosEscuelas(wktstr)
             this.getDatosCentrosSalud(wktstr)
@@ -663,7 +652,6 @@ export class MapaViewComponent implements OnInit {
                 this.cargandoMunicipio = false;
             });
 
-
             setTimeout(() => {
                 this.aolview.instance.fit(
                     turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'})), {
@@ -677,7 +665,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     limpiarButton(){
-
         this.limpiarMapa('limpiar_mapa')
         this.aolInteraction = 'seleccionar_predio';
     }
@@ -702,7 +689,6 @@ export class MapaViewComponent implements OnInit {
             if (this.aolInteraction === 'dibujar_predio') {
                 this.helpMsg = 'Click para empezar a dibujar'
             }
-
 
             if (this.aolInteraction === 'subir_archivo') {
                 this.helpMsg = 'subir archivo'
@@ -925,7 +911,6 @@ export class MapaViewComponent implements OnInit {
                 });
                 this.aolmap.instance.addInteraction(this.drawMedicion);
 
-
                 let listener;
                 this.drawMedicion.on('drawstart', (e) => {
                     this.sketch = e.feature;
@@ -971,7 +956,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     dibujoCaja = ol.interaction.Draw.createBox()
-
 
     municipioUnselected(): void {
         this.direccionInput = false;
@@ -1215,15 +1199,14 @@ export class MapaViewComponent implements OnInit {
                                     });
                                 }, 100);
                             } else {
-                                this.limpiarMapa('seleccionar_predio')
-                                //this.aolInteraction = 'seleccionar_predio'
+                              this.limpiarMapa('seleccionar_predio');
                             }
+
                             this.aolInteraction = 'seleccionar_predio'
                         } else {
                             this.openBottomSheet()
                         }
-                    }
-                );
+                });
             }
         } else {
             this.aolInteraction === ''
