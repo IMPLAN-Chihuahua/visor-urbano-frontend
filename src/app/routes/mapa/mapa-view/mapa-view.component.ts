@@ -206,10 +206,10 @@ export class MapaViewComponent implements OnInit {
 
                 if (this.mapZoom >= 10) {
                   this.apivujService.getWFSFeature(
-                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
+                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(${environment.MAP_MUNICIPIO_LAYER_GEOM}, POINT (${center32613[0]} ${center32613[1]}))`
                   ).subscribe(response => {
                     if (response.totalFeatures === 1) {
-                      const mun = response.features[0]
+                      const mun = response.features[0];
 
                       // Change the municipality in focus if the center of
                       // the map moves to a different one

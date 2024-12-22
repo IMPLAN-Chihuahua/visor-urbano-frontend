@@ -17,6 +17,7 @@ export const environment = {
     MAP_BASE_LAYER: 'visorurbano:mapaBase',
     MAP_BASE_LAYER_ATTRIBUTION: 'Gobierno de Jalisco',
     MAP_MUNICIPIO_LAYER: 'visorurbano:chih_limite_municipal',
+    MAP_MUNICIPIO_LAYER_GEOM: 'geom',
     MAP_ESTADO_LAYER: 'visorurbano:chih_lim_estatal',
     MAP_ESTADO_CQL_FILTER: '',
     MAP_PREDIOS_LAYER: 'visorurbano:predio_urbano',
