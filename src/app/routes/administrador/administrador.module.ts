@@ -27,7 +27,6 @@ import { MunicipioListComponent } from './municipios/municipio-list/municipio-li
 import { DialogMunicipioComponent } from './municipios/dialog-municipio/dialog-municipio.component';
 import { MunicipioFormComponent } from './municipios/municipio-form/municipio-form.component';
 import { DialogUserRoleComponent } from './usuarios/dialog-user-role/dialog-user-role.component';
-// import { ScrollToModule } from '@nicky-lenaers/ngx-scroll-to';
 import { MtxLoaderModule } from '@ng-matero/extensions';
 import { CapasMunicipioComponent } from './capas-municipio/capas-municipio.component';
 import { CapasMunicipioListComponent } from './capas-municipio/capas-municipio-list/capas-municipio-list.component';
@@ -117,7 +116,6 @@ const routes = [
         MatInputModule,
         CommonModule,
         NgxCopilotModule,
-        // ScrollToModule.forRoot(),
         NgSelectModule,
         AngularOpenlayersModule,
     ],

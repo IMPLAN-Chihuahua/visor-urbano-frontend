@@ -638,13 +638,8 @@ export class MapaViewComponent implements OnInit {
             this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
             this.getDatosConstruccion(wktstr)
             this.getNivelImpacto(wktstr)
-            // this.getDatosZoniciacion(wktstr)
-
-
-            //poner como dibujar
 
             const bbox = turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'}))
-
 
             this.datosPredio.url_zip =    `${environment.GEOSERVER_URL}?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]},%27EPSG:4326%27)`
             this.datosPredio.url_minimapa2 = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:mapa_ficha_informativa,${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,VUJ:Predio&cql_filter=INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
