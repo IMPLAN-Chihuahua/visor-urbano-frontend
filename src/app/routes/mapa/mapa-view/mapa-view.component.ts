@@ -1137,33 +1137,50 @@ export class MapaViewComponent implements OnInit {
                 this.barraIOpen = false;
                 this.pasoT = 1;
                 this.apivujService.getWFSFeature(
-                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(${environment.MAP_PREDIOS_LAYER_GEOM}, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
-                ).subscribe(
-                    response => {
+                  `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(${environment.MAP_PREDIOS_LAYER_GEOM}, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
+                ).subscribe((response) => {
                         if (response.numberMatched > 0) {
-                            this.limpiarMapa('seleccionar_predio')
+                            this.limpiarMapa('seleccionar_predio');
+
                             if (response.features[0].properties.municipio_id === this.municipio.id) {
                                 this.datosPredio.area_construccion = 0;
                                 this.datosPredio.nivel_impacto = 0;
+
+                                // predio will end up being the silouette of the
+                                // selected property. Multipolygons are not
+                                // actually supported due to a limitation in the
+                                // underlaying ngx-openlayers library that draws
+                                // it on the map. Thus for multipolygon predio
+                                // layers the first component will be taken.
                                 const predio = [];
-                                response.features[0].geometry.coordinates[0].forEach(vert => {
-                                    predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
+                                const predioGeom = response.features[0].geometry;
+                                const coords = predioGeom.type == "Polygon" ? predioGeom.coordinates[0] : predioGeom.coordinates[0][0];
+
+                                coords.forEach((vert) => {
+                                  predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
                                 });
-                                this.datosPredio.area_predio = turf.area(turf.polygon([predio]));
+
+                                const feature = turf.polygon([predio]);
+
+                                this.datosPredio.area_predio = turf.area(feature);
                                 this.predioCoords = predio;
+
                                 const wktstr = 'POLYGON (' +
-                                    response.features[0].geometry.coordinates.map((ring) => {
+                                    feature.geometry.coordinates.map((ring) => {
                                         return '(' + ring.map((p) => {
                                             return p[0] + ' ' + p[1];
                                         }).join(', ') + ')';
                                     }).join(', ') + ')';
-                                const bboxMinimap = turf.bbox(turf.buffer(turf.polygon([predio]), 50, {units: 'meters'}));
+                                const bboxMinimap = turf.bbox(turf.buffer(feature, 50, {units: 'meters'}));
+
                                 setTimeout(() => {
                                     this.aolview.instance.fit(
-                                        turf.bbox(turf.buffer(turf.polygon([predio]), 10, {units: 'meters'})), {
-                                            duration: 500,
-                                            padding: [0, 0, 0, 300]
-                                        });
+                                      turf.bbox(turf.buffer(feature, 10, {units: 'meters'})),
+                                      {
+                                        duration: 500,
+                                        padding: [0, 0, 0, 300]
+                                      }
+                                    );
 
                                     this.getDatosEscuelas(wktstr)
                                     this.getDatosCentrosSalud(wktstr)
