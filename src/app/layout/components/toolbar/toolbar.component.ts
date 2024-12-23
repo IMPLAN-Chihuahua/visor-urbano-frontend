@@ -3,6 +3,7 @@ import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { TranslateService } from '@ngx-translate/core';
 import * as _ from 'lodash';
+import { Router } from '@angular/router';
 
 import { FuseConfigService } from '@fuse/services/config.service';
 import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
@@ -52,9 +53,8 @@ export class ToolbarComponent implements OnInit, OnDestroy
         private token: TokenService,
         private settings: SettingsService,
         public dialog: MatDialog,
-
-    )
-    {
+        private router: Router,
+    ) {
         this.user = this._store.get('usr');
         // Set the defaults
         this.userStatusOptions = [
@@ -141,7 +141,9 @@ export class ToolbarComponent implements OnInit, OnDestroy
         
         this.token.clear();
         this.settings.removeUser();
-        setTimeout(() => window.location.href = `/ingresar`,1000);
+        setTimeout(() => {
+          this.router.navigateByUrl("/ingresar");
+        }, 1000);
     }
 
     /**

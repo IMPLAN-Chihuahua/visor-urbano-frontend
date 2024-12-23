@@ -1,35 +1,37 @@
+import {COMMA, ENTER} from "@angular/cdk/keycodes";
 import {Component,EventEmitter, ElementRef, Input, OnInit, ViewChild, ViewChildren, QueryList, Output} from '@angular/core';
 import {FormControl} from '@angular/forms';
-import {MapaService} from '../../../services/mapa/mapa.service';
-import {Municipio} from '../../../models/mapa/Muinicipio';
-import {MapaBase} from '../../../models/mapa/MapaBase';
-import {CapaMapa} from '../../../models/mapa/CapaMapa';
+import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
+import {MatBottomSheet} from '@angular/material/bottom-sheet';
+import {MatChipInputEvent} from "@angular/material/chips";
+import {MatDialog} from '@angular/material/dialog';
+import {MediaObserver, MediaChange} from '@angular/flex-layout';
+import {Router} from '@angular/router';
+
 import {Observable, Subscription} from 'rxjs';
 // @ts-ignore
-import proj4 from 'proj4';
 import {map, startWith} from 'rxjs/operators';
-import {Router} from '@angular/router';
 import {FuseUtils} from '@fuse/utils/index';
-
-import {MediaObserver, MediaChange} from '@angular/flex-layout';
 import {fuseAnimations} from '@fuse/animations';
+
 import * as turf from '@turf/turf';
+import proj4 from 'proj4';
+import * as ol from "openlayers";
+import {values} from "lodash";
+import Swal from "sweetalert2";
+import * as JSZip from 'jszip'
 
 import {environment} from '@env/environment';
 import {InfoComponent} from '../shared/info/info.component';
-import {MatBottomSheet} from '@angular/material/bottom-sheet';
-import * as ol from "openlayers";
 import {SheetDibujarComponent} from '../shared/sheet-dibujar/sheet-dibujar.component';
-import {MatDialog} from '@angular/material/dialog';
-import {COMMA, ENTER} from "@angular/cdk/keycodes";
-import {MatChipInputEvent} from "@angular/material/chips";
-import {MatAutocompleteSelectedEvent} from "@angular/material/autocomplete";
 import {RequisitosService} from "../../../services/administrador/requisitos/requisitos.service";
-import {values} from "lodash";
-import Swal from "sweetalert2";
+import {MapaService} from '../../../services/mapa/mapa.service';
+import {Municipio} from '../../../models/mapa/Muinicipio';
+import {CapaMapa} from '../../../models/mapa/CapaMapa';
 
-import * as JSZip from 'jszip'
-
+function urlCroquis(bbox, id) {
+  return `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=${environment.MAP_CROQUIS_BASE_STYLE},${environment.MAP_CROQUIS_PREDIO_STYLE}&cql_filter=INCLUDE;${environment.MAP_PREDIOS_LAYER_ID}=${id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`;
+}
 
 @Component({
     selector: 'app-mapa-view',
@@ -115,7 +117,7 @@ export class MapaViewComponent implements OnInit {
         edificios_gobierno: [],
         espacio_publico: [],
         url_minimapa: "",
-        url_minimapa2: "",
+        url_croquis: "",
         url_zip:"",
         url_uso: "",
         cuerpos_agua: {},
@@ -179,17 +181,14 @@ export class MapaViewComponent implements OnInit {
 
     @Input('idMunicipio') idActualIngresado: string;
 
-
     ngOnInit(): void {
-
-
         setTimeout(() => {
             this.createMeasureTooltip();
             this.createHelpTooltip();
 
             this.aolmap.instance.on('moveend', (e) => {
-                this.mapZoom = e.map.getView().getZoom()
-                const center = e.map.getView().getCenter()
+                this.mapZoom = e.map.getView().getZoom();
+                const center = e.map.getView().getCenter();
                 const center32613 = proj4('EPSG:4326', 'EPSG:32613', center);
 
                 if (this.mapZoom < 19) {
@@ -197,37 +196,39 @@ export class MapaViewComponent implements OnInit {
                         this.helpTooltipElement.classList.add('hidden');
                     }
                 }
+
                 if (this.mapZoom < 17) {
                     this.barraIOpen = false
                     if (this.predioCoords.length > 0) {
                         this.limpiarMapa(null)
                     }
                 }
+
                 if (this.mapZoom < 14) {
                     this.herramientaActiva = 'capas'
                 }
-                if (this.mapZoom >= 10) {
-                    this.apivujService.getWFSFeature(
-                        `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
-                    ).subscribe(response => {
-                        if (response.totalFeatures === 1) {
-                            const mun = response.features[0]
 
-                            if (mun.properties.id !== this.municipio.id) {
-                                let idActualIngresado = mun.properties.id.toString().replace(/-/g, " ")
-                                let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
-                                this.municipio = i[0];
-                                this.municipio = mun.properties
-                                this.municipioId = mun.properties.id
-                                this.municipioSelected(false)
-                            }
-                        }
-                    });
-                } else {
-                    this.barraIOpen = false;
-                    this.municipioUnselected();
+                if (this.mapZoom >= 10) {
+                  this.apivujService.getWFSFeature(
+                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(${environment.MAP_MUNICIPIO_LAYER_GEOM}, POINT (${center32613[0]} ${center32613[1]}))`
+                  ).subscribe(response => {
+                    if (response.totalFeatures === 1) {
+                      const mun = response.features[0];
+
+                      // Change the municipality in focus if the center of
+                      // the map moves to a different one
+                      if (mun.properties.id !== this.municipio.id) {
+                        let idActualIngresado = mun.properties.id.toString().replace(/-/g, " ")
+                        let i = FuseUtils.filterArrayByString(this.municipios, idActualIngresado);
+                        this.municipio = i[0];
+                        this.municipio = mun.properties;
+                        this.municipioId = mun.properties.id;
+                        this.municipioSelected(false);
+                      }
+                    }
+                  });
                 }
-            });
+            }); // on moveend handler
 
             this.aolmap.instance.on('pointermove', (evt) => {
                 this.pointerMoveHandler(evt);
@@ -254,7 +255,7 @@ export class MapaViewComponent implements OnInit {
                 }),
             });
             this.aolmap.instance.addLayer(this.capaMediciones)
-        }, 300)
+        }, 300);
 
         proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
         proj4('EPSG:32613');
@@ -272,7 +273,7 @@ export class MapaViewComponent implements OnInit {
             });
 
         this.apivujService.getWFSFeature(
-            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:estado&count=1&outputFormat=application/json&cql_filter=cve_ent=14`
+            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_ESTADO_LAYER}&count=1&outputFormat=application/json&cql_filter=${environment.MAP_ESTADO_CQL_FILTER}`
         ).subscribe(estado => {
             this.estadoCoords = [];
             estado.features[0].geometry.coordinates[0].forEach(val => {
@@ -412,11 +413,8 @@ export class MapaViewComponent implements OnInit {
             let id = btoa(response.id)
             this.new_pol = response.id;
             this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', response.id)
-            this.datosPredio.url_minimapa2 = this.datosPredio.url_uso;
-
+            this.datosPredio.url_croquis = this.datosPredio.url_uso;
         })
-
-
     }
 
     guardarPoligono(folio = '', giro = null, id = null): Observable<any> {
@@ -431,8 +429,8 @@ export class MapaViewComponent implements OnInit {
         // area: turf.area(turf.polygon([this.predioCoords]))
         return this.apivujService.guardarRegistroTramite(data)
     }
-    setNuevoPoligonoID(id): void {
 
+    setNuevoPoligonoID(id): void {
         this.datosPredio.url_minimapa = this.datosPredio.url_minimapa.replace('DIBUJOID', id);
         this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', id)
     }
@@ -489,7 +487,6 @@ export class MapaViewComponent implements OnInit {
             this.aolInteraction = interaction
         }
     }
-
 
     mostrarDialogActividadesEconomicas() {
         let dialog = this.dialog.open(this.dialogActividades, {
@@ -601,7 +598,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     seleccionarPoligonoArchivo(poligono) {
-
         this.guardarPoligonoArchivo(poligono).subscribe(response => {
             this.actividaddSeleccionada = '';
             this.datosDinamicosActual = {};
@@ -616,17 +612,13 @@ export class MapaViewComponent implements OnInit {
 
             const poligono_turf = turf.polygon(poligono)
             const centroide = turf.centroid(poligono_turf)
-
-
             const centroide32613 = proj4('EPSG:4326', 'EPSG:32613', centroide.geometry.coordinates);
-
             const wktstr = 'POLYGON (' +
                 poligono.map((ring) => {
                     return '(' + ring.map((p) => {
                         return p[0] + ' ' + p[1];
                     }).join(', ') + ')';
                 }).join(', ') + ')';
-
 
             this.getDatosEscuelas(wktstr)
             this.getDatosCentrosSalud(wktstr)
@@ -639,16 +631,11 @@ export class MapaViewComponent implements OnInit {
             this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
             this.getDatosConstruccion(wktstr)
             this.getNivelImpacto(wktstr)
-            // this.getDatosZoniciacion(wktstr)
-
-
-            //poner como dibujar
 
             const bbox = turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'}))
 
-
-            this.datosPredio.url_zip =    `${environment.GEOSERVER_URL}?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]},%27EPSG:4326%27)`                                                                         //
-            this.datosPredio.url_minimapa2 = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:mapa_ficha_informativa,${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,VUJ:Predio&cql_filter=INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+            this.datosPredio.url_zip = `${environment.GEOSERVER_URL}?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]},%27EPSG:4326%27)`
+            this.datosPredio.url_croquis = urlCroquis(bbox, response.id);
             this.datosPredio.url_minimapa = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
             this.datosPredio.url_uso = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
 
@@ -669,7 +656,6 @@ export class MapaViewComponent implements OnInit {
                 this.cargandoMunicipio = false;
             });
 
-
             setTimeout(() => {
                 this.aolview.instance.fit(
                     turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'})), {
@@ -683,7 +669,6 @@ export class MapaViewComponent implements OnInit {
     }
 
     limpiarButton(){
-
         this.limpiarMapa('limpiar_mapa')
         this.aolInteraction = 'seleccionar_predio';
     }
@@ -708,7 +693,6 @@ export class MapaViewComponent implements OnInit {
             if (this.aolInteraction === 'dibujar_predio') {
                 this.helpMsg = 'Click para empezar a dibujar'
             }
-
 
             if (this.aolInteraction === 'subir_archivo') {
                 this.helpMsg = 'subir archivo'
@@ -931,7 +915,6 @@ export class MapaViewComponent implements OnInit {
                 });
                 this.aolmap.instance.addInteraction(this.drawMedicion);
 
-
                 let listener;
                 this.drawMedicion.on('drawstart', (e) => {
                     this.sketch = e.feature;
@@ -978,7 +961,6 @@ export class MapaViewComponent implements OnInit {
 
     dibujoCaja = ol.interaction.Draw.createBox()
 
-
     municipioUnselected(): void {
         this.direccionInput = false;
         this.buscar_domicilio = "";
@@ -990,7 +972,7 @@ export class MapaViewComponent implements OnInit {
         this.municipioCoords = [];
         this.capasMunicipio = undefined;
         this.pasoT = 1;
-        this.limpiarMapa(null)
+        this.limpiarMapa(null);
     }
 
     changeee(evt) {
@@ -1159,33 +1141,50 @@ export class MapaViewComponent implements OnInit {
                 this.barraIOpen = false;
                 this.pasoT = 1;
                 this.apivujService.getWFSFeature(
-                    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
-                ).subscribe(
-                    response => {
+                  `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(${environment.MAP_PREDIOS_LAYER_GEOM}, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
+                ).subscribe((response) => {
                         if (response.numberMatched > 0) {
-                            this.limpiarMapa('seleccionar_predio')
+                            this.limpiarMapa('seleccionar_predio');
+
                             if (response.features[0].properties.municipio_id === this.municipio.id) {
                                 this.datosPredio.area_construccion = 0;
                                 this.datosPredio.nivel_impacto = 0;
+
+                                // predio will end up being the silouette of the
+                                // selected property. Multipolygons are not
+                                // actually supported due to a limitation in the
+                                // underlaying ngx-openlayers library that draws
+                                // it on the map. Thus for multipolygon predio
+                                // layers the first component will be taken.
                                 const predio = [];
-                                response.features[0].geometry.coordinates[0].forEach(vert => {
-                                    predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
+                                const predioGeom = response.features[0].geometry;
+                                const coords = predioGeom.type == "Polygon" ? predioGeom.coordinates[0] : predioGeom.coordinates[0][0];
+
+                                coords.forEach((vert) => {
+                                  predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
                                 });
-                                this.datosPredio.area_predio = turf.area(turf.polygon([predio]));
+
+                                const feature = turf.polygon([predio]);
+
+                                this.datosPredio.area_predio = turf.area(feature);
                                 this.predioCoords = predio;
+
                                 const wktstr = 'POLYGON (' +
-                                    response.features[0].geometry.coordinates.map((ring) => {
+                                    feature.geometry.coordinates.map((ring) => {
                                         return '(' + ring.map((p) => {
                                             return p[0] + ' ' + p[1];
                                         }).join(', ') + ')';
                                     }).join(', ') + ')';
-                                const bboxMinimap = turf.bbox(turf.buffer(turf.polygon([predio]), 50, {units: 'meters'}));
+                                const bboxMinimap = turf.bbox(turf.buffer(feature, 50, {units: 'meters'}));
+
                                 setTimeout(() => {
                                     this.aolview.instance.fit(
-                                        turf.bbox(turf.buffer(turf.polygon([predio]), 10, {units: 'meters'})), {
-                                            duration: 500,
-                                            padding: [0, 0, 0, 300]
-                                        });
+                                      turf.bbox(turf.buffer(feature, 10, {units: 'meters'})),
+                                      {
+                                        duration: 500,
+                                        padding: [0, 0, 0, 300]
+                                      }
+                                    );
 
                                     this.getDatosEscuelas(wktstr)
                                     this.getDatosCentrosSalud(wktstr)
@@ -1200,7 +1199,7 @@ export class MapaViewComponent implements OnInit {
                                     this.getNivelImpacto(wktstr)
 
                                     this.datosPredio.url_zip =    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`
-                                    this.datosPredio.url_minimapa2 = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:mapa_ficha_informativa,${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,VUJ:Predio&cql_filter=INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+                                    this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.datosPredio.url_minimapa = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
                                     this.datosPredio.url_uso = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro_ficha,${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
                                     this.cargandoMunicipio = true;
@@ -1221,15 +1220,14 @@ export class MapaViewComponent implements OnInit {
                                     });
                                 }, 100);
                             } else {
-                                this.limpiarMapa('seleccionar_predio')
-                                //this.aolInteraction = 'seleccionar_predio'
+                              this.limpiarMapa('seleccionar_predio');
                             }
+
                             this.aolInteraction = 'seleccionar_predio'
                         } else {
                             this.openBottomSheet()
                         }
-                    }
-                );
+                });
             }
         } else {
             this.aolInteraction === ''

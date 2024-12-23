@@ -6,7 +6,6 @@ import { RouterModule, Routes, ExtraOptions } from "@angular/router";
 import { MatMomentDateModule } from "@angular/material-moment-adapter";
 import { TranslateModule } from "@ngx-translate/core";
 import { MaterialExtensionsModule } from "@ng-matero/extensions";
-// import { ScrollToModule } from "@nicky-lenaers/ngx-scroll-to";
 
 import { PagesModule } from "app/pages/pages.module";
 import { FuseModule } from "@fuse/fuse.module";
@@ -25,7 +24,6 @@ import { MaterialModule } from "./material.module";
 import { AuthGuard } from "./core/authentication/auth.guard";
 import { RolesGuard } from "./core/authentication/roles.guard";
 import { DefaultInterceptor } from "./core/interceptors/default.interceptor";
-// import  {  PdfViewerModule  }  from  'ng2-pdf-viewer';
 import { AngularOpenlayersModule } from "ngx-openlayers";
 import { MapaModule } from "./routes/mapa/mapa.module";
 import { AuthModule } from "./routes/auth/auth.module";
@@ -102,18 +100,18 @@ const appRoutes: Routes = [
         canActivate: [AuthGuard, RolesGuard],
         canActivateChild: [AuthGuard, RolesGuard],
     },
-    { 
-        path: 'logs', 
+    {
+        path: 'logs',
         loadChildren: () => import('./routes/logs/log/log.module').then(m => m.LogModule),
         canActivate: [AuthGuard, RolesGuard],
-        canActivateChild: [AuthGuard, RolesGuard], 
+        canActivateChild: [AuthGuard, RolesGuard],
     },
 
     {
         path: "**",
         redirectTo: "inicio",
     },
-  
+
 ];
 
 @NgModule({
@@ -140,15 +138,12 @@ const appRoutes: Routes = [
         // App modules
         PagesModule,
         LayoutModule,
-        //SampleModule,
         MapaModule,
         AuthModule,
 
         //extensions
         MaterialExtensionsModule,
-        // ScrollToModule.forRoot(),
         NotificacionesModule,
-        // PdfViewerModule
         CommonModule
     ],
     bootstrap: [AppComponent],

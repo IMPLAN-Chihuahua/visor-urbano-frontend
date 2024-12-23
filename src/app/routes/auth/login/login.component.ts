@@ -25,6 +25,7 @@ export class LoginComponent implements OnInit {
     hover2:boolean = false;
     routeAnterior;
     hide = true;
+
     /**
      * Constructor
      *
@@ -70,50 +71,53 @@ export class LoginComponent implements OnInit {
      * On init
      */
     ngOnInit(): void {
-        this.loginForm = this._formBuilder.group({
-            email: ['', [Validators.required, Validators.email]],
-            password: ['', Validators.required]
-        });
-       
+      this.loginForm = this._formBuilder.group({
+        email: ['', [Validators.required, Validators.email]],
+        password: ['', Validators.required]
+      });
 
-        //  this.routerA.queryParams.filter(params=>{params.p}).subscribe(params=>{
-        //  })
-       this.routerA.queryParams.subscribe(e=>{
-        this.routeAnterior= e.p;
-        })
+      this.routerA.queryParams.subscribe(e=>{
+        this.routeAnterior = e.p;
+      })
     }
 
-     async login() {
-        if(!this.loginForm.valid)return;
+    async login() {
+        if (!this.loginForm.valid) {
+          return;
+        }
+
         const user = this.loginForm.value;
         this._splash.show();
-          await this._auth.login(user.email, user.password).subscribe( async (respuesta: any) => {
+
+        await this._auth.login(user.email, user.password).subscribe( async (respuesta: any) => {
             const e      = respuesta.data;
             const token  = e.access_token,
                 uid      = e.user.id,
                 username = e.user.email,
                 role     = e.user.role_id,
                 expiration     = e.expiration;
-                let data = {
-                    id: uid,
-                    name: e.user.name,
-                    email: username,
-                    avatar: '/assets/images/default.png',
-                    rol: e.user.role_id,
-                    rol_name: e.user.role_name,
-                    id_municipio: e.user.id_municipio,
-                    nombre_municipio: '',
-                    image_municipio: e.user.image_municipio ??  ''
-                };
+            let data = {
+                id: uid,
+                name: e.user.name,
+                email: username,
+                avatar: '/assets/images/default.png',
+                rol: e.user.role_id,
+                rol_name: e.user.role_name,
+                id_municipio: e.user.id_municipio,
+                nombre_municipio: '',
+                image_municipio: e.user.image_municipio ??  ''
+            };
+
                 this.token.set({ token, uid, username, role, expiration });
-                 if(e.user.id_municipio>0){
+
+                 if (e.user.id_municipio > 0) {
                     await this._mapaService.getGeomMunicipio(e.user.id_municipio)
                     .subscribe((r:any)=>{
                         data.nombre_municipio = r.properties.nombre.replace(/ /g,"-");
                         this._settings.setUser(data);
                         this.goto(e.user.role_id)
                    })
-                }else{
+                } else {
                         this._settings.setUser(data);
                         this.goto(e.user.role_id)
                 }
@@ -121,26 +125,27 @@ export class LoginComponent implements OnInit {
         }, e => {
             this.cargando = false;
             this._splash.hide();
-            // this._prelo.hide();
             this._snackBar.open('Usuario o contraseña incorrectos', 'Cerrar', { duration: 5000, horizontalPosition: 'center' });
-        }
-        );
+        });
     }
+
     verPss(e:Event){
         e.preventDefault()
         this.hide = !this.hide
     }
 
     goto(role){
-        let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
-            if(role==5){
-               url =  '/reportes';
-            }
-            if(role==6){
-               url =  '/administrador/capas-municipio';
-            }
-                window.location.href = url;
-                this.router.navigateByUrl(url);
-                this._splash.hide();
+      let url = (this.routeAnterior) ? atob(this.routeAnterior) : '/tramites';
+
+      if (role == 5){
+         url =  '/reportes';
+      }
+
+      if (role == 6){
+         url =  '/administrador/capas-municipio';
+      }
+
+      this.router.navigateByUrl(url);
+      this._splash.hide();
     }
 }

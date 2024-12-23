@@ -60,7 +60,7 @@ const routes = [
         LogModule,
     ],
     exports     : [
-        RegisterComponent,  
+        RegisterComponent,
         LoginComponent,
         RecuperarComponent,
         ChangePasswordComponent,
@@ -68,6 +68,4 @@ const routes = [
     ]
 })
 
-export class AuthModule
-{
-}
+export class AuthModule { }

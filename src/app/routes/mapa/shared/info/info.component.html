@@ -71,11 +71,11 @@
 
         <div class="botones-acciones">
 
-
             <button mat-raised-button *ngIf="municipio.tiene_zonificacion" color="green" (click)="ficha_tecnica()" style="margin-bottom: 10px">
-                <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
-                Descargar Ficha Informativa
+              <mat-icon class="mat-icon2" style="margin: 10px">get_app</mat-icon>
+              Descargar Ficha Informativa
             </button>
+
             <mat-divider style="margin-bottom: 5px;"></mat-divider>
             <button mat-raised-button color="green" (click)="iniciarTramite()" style="margin-top: 10px;margin-bottom: 20px;">
                 <mat-icon class="mat-icon2" style="margin: 10px">add_circle_outline</mat-icon>
@@ -83,7 +83,7 @@
             </button>
             <mat-divider></mat-divider>
 
-            <img [src]="datosPredio.url_minimapa2" style="width: 250px; height: 250px" alt="" />
+            <img [src]="datosPredio.url_croquis" style="width: 250px; height: 250px" alt="" />
 
             <button mat-raised-button color="green" (click)="downloadShapes()" style="margin-top: 10px">
                 <mat-icon class="mat-icon2" style="margin: 10px">cloud_download</mat-icon>

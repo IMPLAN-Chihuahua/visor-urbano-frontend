@@ -47,8 +47,8 @@ export class UseradminService {
           }),
       };
       return this.http.put<UserAdmin[]>(environment.SERVER_ORIGIN +`usuarios/${model.id}`,model,httpOptions);
-    }else{ 
-      delete model.id;  
+    }else{
+      delete model.id;
       const httpOptions = {
         headers: new HttpHeaders({
           'Authorization': this._token.get().token,
@@ -85,8 +85,7 @@ export class UseradminService {
     );
   }
 
-
-  setMunicipio(id_municipio,id){         
+  setMunicipio(id_municipio,id){
     this.data = {
        id_municipio:id_municipio
     };
@@ -96,5 +95,5 @@ export class UseradminService {
         }),
     };
     return this.http.put<UserMunicipio[]>(environment.SERVER_ORIGIN +`usuarios/${id}/municipio`,this.data,httpOptions);
-}
+  }
 }

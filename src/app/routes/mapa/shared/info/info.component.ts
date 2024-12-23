@@ -1,19 +1,22 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { FormGroup, Validators, FormBuilder, FormControl } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
-import { environment } from '@env/environment';
-import { fuseAnimations } from '@fuse/animations';
-import { MapaService } from 'app/services/mapa/mapa.service';
+import { M } from '@angular/cdk/keycodes';
+import { Router } from '@angular/router';
+
 import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
+import * as turf from '@turf/turf';
+import proj4 from 'proj4';
 import * as ol from "openlayers";
+
+import { fuseAnimations } from '@fuse/animations';
+import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
+
+import { environment } from '@env/environment';
+import { MapaService } from 'app/services/mapa/mapa.service';
 import { DatosPredio } from '../../../../models/mapa/DatosPredio';
 import { DialogSuccessComponent } from '../../dialog-success/dialog-success.component';
-import * as turf from '@turf/turf';
-import { Router } from '@angular/router';
-import proj4 from 'proj4';
-import { M } from '@angular/cdk/keycodes';
-import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 import { ConsultaRequisitos } from 'app/models/administrador/consulta_requisito.models';
 import { FormFichasComponent } from '../form-fichas/form-fichas.component';
 
@@ -36,8 +39,6 @@ export class InfoComponent implements OnInit {
     @Output() barra = new EventEmitter<boolean>();
     @Output() nuevoPoligonoID = new EventEmitter<number>();
 
-    //
-
     cargandoMunicipio = false;
     actividaddSeleccionada: any;
     filteredActividades: Observable<any[]>;
@@ -45,16 +46,11 @@ export class InfoComponent implements OnInit {
     actividadSelected;
     controlActividades = new FormControl();
 
-
-    infoTramite = 'https://api-visorurbano.jalisco.gob.mx/geoserver/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:mapa_ficha_informativa&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&BBOX=20.77867088903078,-102.90900628593921,20.779570209394507,-102.9080443997053';
     errorFormulario = false;
     errorFormularioMessage = [];
     errorActividadSelected = false;
 
-    //datosDinamicosActual = {};
-    //camposDiamicosMunicipio: any;
     dataEnvioPredio: any = {};
-
 
     // Constructor
     constructor(private apivujService: MapaService,
@@ -65,7 +61,6 @@ export class InfoComponent implements OnInit {
     }
 
     ngOnInit(): void {
-
         this.pasoT = 1;
         this.filteredActividades = this.controlActividades.valueChanges
             .pipe(startWith(''), map(value => this._filterActividades(value)));
@@ -80,10 +75,7 @@ export class InfoComponent implements OnInit {
 
         var wmsLayer = new ol.layer.Tile({
             source: wmsSource
-
         });
-
-
     }
 
     cancelarTramite() {
@@ -91,7 +83,6 @@ export class InfoComponent implements OnInit {
         //this.tramiteList.nativeElement.style.cssText = 'display:none';
         this.pasoT = 1;
     }
-
 
     predioForm: FormGroup;
     predioForm2: FormGroup;
@@ -105,7 +96,6 @@ export class InfoComponent implements OnInit {
             this.nuevoPoligonoID.emit(response.id)
         })
         this.createFromPredio();
-
     }
 
     openSuccessDialog(folio, emite = 0, consulta = ''): void {
@@ -132,18 +122,18 @@ export class InfoComponent implements OnInit {
     }
 
     guardarPoligono(folio = '', giro = null, id = null): Observable<any> {
-        const data = {
-            id,
-            giro,
-            folio: folio,
-            geom: { "type": "Polygon", "coordinates": [this.predioCoords] },
-            area: turf.area(turf.polygon([this.predioCoords])),
-            municipio: this.municipio.id
-        }
-        // area: turf.area(turf.polygon([this.predioCoords]))
-        return this.apivujService.guardarRegistroTramite(data)
-    }
+      const geom = {
+        "type": "Polygon",
+        "coordinates": [this.predioCoords],
+      };
+      const data = {
+        id, giro, folio, geom,
+        area: turf.area(geom),
+        municipio: this.municipio.id
+      }
 
+      return this.apivujService.guardarRegistroTramite(data)
+    }
 
     createFromPredio() {
         this.predioForm = this._formBuilder.group({
@@ -185,7 +175,6 @@ export class InfoComponent implements OnInit {
 
     downloadShapes(){
         window.open(this.datosPredio.url_zip, '_blank')
-
     }
 
     openDownloadForm(): void {
@@ -199,8 +188,8 @@ export class InfoComponent implements OnInit {
             }
           });
     }
-    guardarFichaPoligono(result){
 
+    guardarFichaPoligono(result) {
         this.guardarPoligono().subscribe(response => {
             let id = btoa(response.id)
             this.nuevoPoligonoID.emit(response.id)
@@ -235,12 +224,14 @@ export class InfoComponent implements OnInit {
                 this._splash.hide();
             })
             //
-        })
+        });
     }
+
     ficha_tecnica() {
-        this.guardarFichaPoligono(0);
-        this.openDownloadForm();
+      this.guardarFichaPoligono(0);
+      this.openDownloadForm();
     }
+
     consultarRequisitos() {
         if (this.predioForm.valid) {
             this.errorFormulario = false;
@@ -249,7 +240,6 @@ export class InfoComponent implements OnInit {
             this.errorFormulario = true;
         }
         if (typeof this.actividadSelected == 'undefined') {
-
             this.errorFormulario = true;
             this.errorActividadSelected = true;
             //  return;
@@ -266,7 +256,7 @@ export class InfoComponent implements OnInit {
         this.dataEnvioPredio['nombre_scian'] = this.actividaddSeleccionada;
         this.dataEnvioPredio['superficie_propiedad'] = this.datosPredio.area_predio;
         this.dataEnvioPredio['url_minimapa'] = this.datosPredio.url_minimapa;
-        this.dataEnvioPredio['url_minimapa2'] = this.datosPredio.url_minimapa2;
+        this.dataEnvioPredio['url_croquis'] = this.datosPredio.url_croquis;
         this.dataEnvioPredio['restricciones'] = new Object();
         switch (this.datosDinamicosActual['quien_tramita'].value) {
             case 'carta_poder':
@@ -325,11 +315,12 @@ export class InfoComponent implements OnInit {
                     this.errorFormulario = true;
                 }
             }
-
         });
+
         if (this.errorFormulario == true) {
             return;
         }
+
         this.dataEnvioPredio['camposDinamicos'] = camposDinamicos;
         this.apivujService.consultaRequisitos(this.dataEnvioPredio).subscribe((x: any) => {
             this.cancelarTramite();
@@ -337,17 +328,14 @@ export class InfoComponent implements OnInit {
             window.open(`${environment.SERVER_ORIGIN}${x.data.url}`, "_blank");
             this.guardarPoligono(x.data.folio, this.actividaddSeleccionada, this.new_pol).subscribe(r => {
             });
-
-
         });
-
     }
 
     private _filterActividades(value) {
         const filterValue = this.clearF(value);
         return this.actividadesEconomicas.filter(option => (this.clearF(option.SCIAN).includes(filterValue) || this.clearF(option.palabras_relacion).includes(filterValue)));
-
     }
+
     clearF(cadena) {
         var specialChars = "!@#$^&%*()+=-[]\/{}|:<>¿?,.´";
         for (var i = 0; i < specialChars.length; i++) {
@@ -363,6 +351,4 @@ export class InfoComponent implements OnInit {
         cadena = cadena.replace(/ /gi, "");
         return cadena;
     }
-
-
 }
