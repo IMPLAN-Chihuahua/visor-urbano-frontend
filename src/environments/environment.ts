@@ -24,8 +24,8 @@ export const environment = {
     MAP_PREDIOS_LAYER_GEOM: 'the_geom',
     MAP_PREDIOS_LAYER_ID: 'fid',
     MAP_CROQUIS_BASE: 'visorurbano:predio_urbano',
-    MAP_CROQUIS_BASE_STYLE: '',
-    MAP_CROQUIS_PREDIO_STYLE: '',
+    MAP_CROQUIS_BASE_STYLE: 'chih_manzana_detalle',
+    MAP_CROQUIS_PREDIO_STYLE: 'chih_predio_detalle',
 
     SITE_TITLE: 'Visor Urbano',
     SITE_FACEBOOK_URL: '',
