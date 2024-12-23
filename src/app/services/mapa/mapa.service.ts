@@ -280,13 +280,13 @@ export class MapaService {
     registrarFicha(data) {
 
         return this.httpClient.post(
-            `${environment.SERVER_ORIGIN}/ficha_tecnica`,
+            `${environment.SERVER_ORIGIN}ficha_tecnica`,
             data
         );
 
     }
     getGeocode(domicilio: string, municipio: string): Observable<any> {
-        return this.httpClient.get(`${environment.SERVER_ORIGIN}/geocode`, {
+        return this.httpClient.get(`${environment.SERVER_ORIGIN}geocode`, {
           params: {
             domicilio: domicilio,
             municipio: municipio
@@ -295,7 +295,7 @@ export class MapaService {
       }
 
       getReverseGeocode(lat: number, lng: number): Observable<any> {
-        return this.httpClient.get(`${environment.SERVER_ORIGIN}/reverse-geocode`, {
+        return this.httpClient.get(`${environment.SERVER_ORIGIN}reverse-geocode`, {
           params: {
             lat: lat.toString(),
             lng: lng.toString()
