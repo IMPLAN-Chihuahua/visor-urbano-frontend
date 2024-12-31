@@ -33,6 +33,17 @@ function urlCroquis(bbox, id) {
   return `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=${environment.MAP_CROQUIS_BASE_STYLE},${environment.MAP_CROQUIS_PREDIO_STYLE}&cql_filter=INCLUDE;${environment.MAP_PREDIOS_LAYER_ID}=${id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`;
 }
 
+function urlUso(bbox, id) {
+  const num_layers = environment.FICHA_LAYERS.split(',').length;
+  const filters = environment.FICHA_LAYERS.split(',').map((_) => 'INCLUDE');
+
+  filters[filters.length - 1] = `${environment.MAP_PREDIOS_LAYER_ID}=${id}`;
+
+  const cql_filter = filters.join(';');
+
+  return `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=${environment.FICHA_LAYERS}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=${environment.FICHA_STYLES}&cql_filter=${cql_filter}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`;
+}
+
 @Component({
     selector: 'app-mapa-view',
     templateUrl: './mapa-view.component.html',
@@ -316,7 +327,6 @@ export class MapaViewComponent implements OnInit {
             this.helpTooltip.setPosition(evt.coordinate);
             this.helpTooltipElement.classList.remove('hidden');
 
-
         } else {
             if (this.helpTooltipElement && this.helpTooltipElement.innerHTML) {
                 this.helpTooltipElement.innerHTML = ''
@@ -324,7 +334,6 @@ export class MapaViewComponent implements OnInit {
             this.sketch = null;
         }
     };
-
 
     quitarPopupInfo(): void {
         this.WMSInfo = {mostrar: false, contenido: []};
@@ -409,7 +418,6 @@ export class MapaViewComponent implements OnInit {
     iniciarTramite(): void {
         this.pasoT = 2;
         this.guardarPoligono().subscribe(response => {
-
             let id = btoa(response.id)
             this.new_pol = response.id;
             this.datosPredio.url_uso = this.datosPredio.url_uso.replace('DIBUJOID', response.id)
@@ -637,7 +645,7 @@ export class MapaViewComponent implements OnInit {
             this.datosPredio.url_zip = `${environment.GEOSERVER_URL}?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]},%27EPSG:4326%27)`
             this.datosPredio.url_croquis = urlCroquis(bbox, response.id);
             this.datosPredio.url_minimapa = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
-            this.datosPredio.url_uso = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+            this.datosPredio.url_uso = urlUso(bbox, response.id);
 
             this.cargandoMunicipio = true;
             this.datosPredio.vectorial = poligono;
@@ -1061,7 +1069,6 @@ export class MapaViewComponent implements OnInit {
         }
       }
 
-
     ubicar_domicilio2(domicilio) {
         if (domicilio.length > 6) {
             this.apivujService.getGoogleMapsGeo(
@@ -1201,7 +1208,7 @@ export class MapaViewComponent implements OnInit {
                                     this.datosPredio.url_zip =    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`
                                     this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.datosPredio.url_minimapa = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
-                                    this.datosPredio.url_uso = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro_ficha,${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+                                    this.datosPredio.url_uso = urlUso(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.cargandoMunicipio = true;
                                     this.datosPredio.vectorial = response.features[0];
                                     this.barraIOpen = true
@@ -1364,7 +1371,6 @@ export class MapaViewComponent implements OnInit {
         });
     }
 
-
     getDatosCuerposAgua(coord): void {
         this.apivujService.getWFSFeature(
             `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:cuerposagua&outputFormat=application/json&cql_filter=DWITHIN(geom, ${coord}, 25, meters)`
@@ -1429,7 +1435,6 @@ export class MapaViewComponent implements OnInit {
             }
         });
     }
-
 
     comercialPoligonoTerminado(event): void {
         let geojsonDenue = []
@@ -1576,7 +1581,7 @@ export class MapaViewComponent implements OnInit {
                 padding: [0, 0, 0, 300]
             });
             this.datosPredio.url_minimapa = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
-            this.datosPredio.url_uso = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:planparcialdesarrollourbano32613,VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=350&styles=,,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;INCLUDE;id=DIBUJOID&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+            this.datosPredio.url_uso = urlUso(bbox, 'DIBUJOID');
             this.datosPredio.url_zip =    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]},%27EPSG:4326%27)`
 
             this.dibujoPredio.instance.clear()
@@ -1607,5 +1612,3 @@ export class MapaViewComponent implements OnInit {
         return cadena;
     }
 }
-
-

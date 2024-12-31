@@ -214,16 +214,16 @@ export class InfoComponent implements OnInit {
                 id_ficha_tecnica_descarga:null,
                 municipio_id: this.municipio.id
             }
+
             this._splash.show();
-            this.apivujService.registrarFicha(data).subscribe((r: any) => {
+            this.apivujService.registrarFicha(data).subscribe((response: any) => {
                 this._splash.hide();
-                if (r.data.uuid) {
-                    window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${r.data.uuid}`, '_blank')
+                if (response.data.uuid) {
+                    window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${response.data.uuid}`, '_blank')
                 }
             }, err => {
                 this._splash.hide();
             })
-            //
         });
     }
 

@@ -36,7 +36,7 @@ export class DetalleDialogComponent implements OnInit {
     order: 'desc',
     page : 0,
   };
-  
+
   constructor(
     @Inject(MAT_DIALOG_DATA) private _data: any,
   ) { }
@@ -74,13 +74,12 @@ export class DetalleDialogComponent implements OnInit {
           { type: 'icon',tooltip:'Ver licencia', color: 'accent', text: 'Ver licencia', icon: 'picture_as_pdf' , click:(data)=>this.verPdf(data)},
         //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
         ],
-      } 
+      }
     ];
     this.setData();
   }
 
   setData(){
-    
     this.list = this._data.data.data;
     this.total = this._data.data.data.length;
     this.isLoading = false;
@@ -89,12 +88,4 @@ export class DetalleDialogComponent implements OnInit {
   verPdf(data){
     window.open(`${environment.SERVER_ORIGIN}licenciaGiro/${btoa(data.folio)}/${btoa(data.anio_licencia)}`,'_blank')
   }
-
 }
-
-
-// <a mat-icon-button color="accent" target="_blank"
-//         href="{{server}}licenciaGiro/{{btoaf(row.folio)}}/{{btoaf(row.anio_licencia)}}" matTooltip="Ver licencia">
-//         <mat-icon>picture_as_pdf</mat-icon>
-//     </a>
-// environment.SERVER_ORIGIN;

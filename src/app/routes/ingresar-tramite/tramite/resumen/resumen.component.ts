@@ -57,7 +57,7 @@ export class ResumenComponent implements OnInit {
     }
     cartaUpload() {
         window.open(
-            `${environment.SERVER_ORIGIN}/${this.cartaResponsivaUp}`,
+            `${environment.SERVER_ORIGIN}${this.cartaResponsivaUp}`,
             "_blank"
         );
     }

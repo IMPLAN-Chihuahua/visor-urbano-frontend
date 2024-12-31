@@ -144,7 +144,7 @@ export class HistoricoLicenciaComponent implements OnInit {
       this.getData();
     }
   }
-  
+
   downloadExcel(data) {
     this.dialogRef = this._matDialog.open(HistoricoDialogComponent, {
       data: {
@@ -260,8 +260,8 @@ export class HistoricoLicenciaComponent implements OnInit {
     const url = this.router.serializeUrl(
       this.router.createUrlTree([`/custompage`])
     );
-   
-    window.open(environment.SERVER_ORIGIN + '' + 'formato-visor-historico.csv', '_blank');
+
+    window.open(environment.SERVER_ORIGIN + 'formato-visor-historico.csv', '_blank');
   }
   getData() {
     this.isLoading = true;

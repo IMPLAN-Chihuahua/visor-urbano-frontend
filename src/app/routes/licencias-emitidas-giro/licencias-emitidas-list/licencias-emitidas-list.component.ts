@@ -66,7 +66,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
 
   server = environment.SERVER_ORIGIN;
 
-
   constructor(
     private _matDialog: MatDialog,
     private _historicoLicencia: HistoricoLicenciaService,
@@ -74,14 +73,11 @@ export class LicenciasEmitidasListComponent implements OnInit {
     private _LicenciaSevice: LicenciaStatusService,
     private _splash: FuseSplashScreenService) { }
   ngOnInit(): void {
-    // ${environment.SERVER_ORIGIN}
     this.columns = [
       {
         header: "Folio licencia",
         field: "numero_lic",
         showExpand: true,
-
-
         formatter: (data) => {
           let d = data.numero_lic.toString();
           return d.padStart(5, "0");
@@ -90,8 +86,6 @@ export class LicenciasEmitidasListComponent implements OnInit {
       {
         header: "Folio lista requisitos",
         field: "folio",
-
-
       },
       { header: "Actividad comercial", field: "actividad_comercial" },
       {
@@ -343,7 +337,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
       this.router.createUrlTree([`/custompage`])
     );
 
-    window.open(environment.SERVER_ORIGIN + '' + 'formato-visor-historico.csv', '_blank');
+    window.open(environment.SERVER_ORIGIN + 'formato-visor-historico.csv', '_blank');
   }
   downloadExcel(data) {
     this.dialogRef = this._matDialog.open(HistoricoDialogComponent, {
@@ -550,7 +544,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     this.router.navigate(['/refrendo/historico-refrendo/' + btoa(row.id) + '/' + btoa('edicion')]);
   }
   verAperturaProvicional(folio, id, row) {
-    window.open(`${environment.SERVER_ORIGIN}`+'/aperturaProvisional/'+folio);
+    window.open(`${environment.SERVER_ORIGIN}`+'aperturaProvisional/'+folio);
   }
   verOrden(row) {
     window.open(`${environment.SERVER_ORIGIN}${row.archivo_compobante_pago}`, '_blank')
