@@ -278,13 +278,12 @@ export class MapaService {
     }
 
     registrarFicha(data) {
-
         return this.httpClient.post(
             `${environment.SERVER_ORIGIN}ficha_tecnica`,
             data
         );
-
     }
+
     getGeocode(domicilio: string, municipio: string): Observable<any> {
         return this.httpClient.get(`${environment.SERVER_ORIGIN}geocode`, {
           params: {
