@@ -25,19 +25,6 @@ export class RolesService {
     );
   }
 
-  getSubRoles(page: number) {
-    const httpOptions = {
-      headers: new HttpHeaders({
-        'Authorization': this._token.get().token,
-      }),
-    };
-    return this.http.get(environment.SERVER_ORIGIN + `sub_roles?page=${page}`, httpOptions).pipe(
-      tap((respuesta: any) => {
-        return respuesta;
-      })
-    );
-  }
-
   getRoles(page: number) {
     const httpOptions = {
       headers: new HttpHeaders({
