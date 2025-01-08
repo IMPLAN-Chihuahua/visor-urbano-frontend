@@ -111,7 +111,6 @@ const appRoutes: Routes = [
         path: "**",
         redirectTo: "inicio",
     },
-
 ];
 
 @NgModule({

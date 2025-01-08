@@ -7,6 +7,7 @@ import { RolesService } from '../../../../services/administrador/roles/roles.ser
 import { RolesDialogComponent } from '../roles-dialog/roles-dialog.component';
 import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
 import Swal from 'sweetalert2';
+
 @Component({
   selector: 'app-roles-list',
   templateUrl: './roles-list.component.html',
@@ -40,7 +41,7 @@ export class RolesListComponent implements OnInit {
     page: 0,
   };
 
-  constructor(private _matDialog  : MatDialog, 
+  constructor(private _matDialog  : MatDialog,
               private _roles      : RolesService,
               private _formBuilder: FormBuilder,
               private _userRole   : UserroleService,
@@ -63,7 +64,7 @@ export class RolesListComponent implements OnInit {
           { type: 'icon',tooltip:'Editar', color: 'primary', text: 'Editar', icon: 'create' , click:(data)=>this.editRole(data)},
         //  { type: 'icon',tooltip:'Dar de baja', color: 'warn', text: 'Baja', icon: 'delete' }
         ],
-      } 
+      }
     ];
 
     this.columnsRole = [
@@ -75,13 +76,12 @@ export class RolesListComponent implements OnInit {
             field  : 'descripcion'
         },
         { header: 'Acciones', field: 'status', cellTemplate: this.statusTpl },
-   
+
     ];
-   // this.getData();
+
     this.getRole();
   }
 
-  
   getNextPage(e: PageEvent) {
     this.pageRole = e.pageIndex + 1;
     this.queryRole.page = e.pageIndex;
@@ -90,7 +90,7 @@ export class RolesListComponent implements OnInit {
 
   getRole() {
     this.isLoadingRole = true;
-    
+
     this._userRole.getRoles(this.pageRole).subscribe(
       (res: any) => {
 
@@ -104,21 +104,7 @@ export class RolesListComponent implements OnInit {
     );
   }
 
-  getData() {
-    this.isLoading = true;
-    this._roles.getSubRoles(this.page).subscribe(
-      (res: any) => {
-        
-        this.total =res.total;
-        this.list =res.data['data'];
-        this.isLoading = false;
-      },
-      error => {
-        this.isLoading = false;
-      }
-    );
-  }
-  editRole(role): void{  
+  editRole(role): void{
       this.dialogRef = this._matDialog.open(RolesDialogComponent, {
           panelClass: 'role-form-dialog',
           data      : {

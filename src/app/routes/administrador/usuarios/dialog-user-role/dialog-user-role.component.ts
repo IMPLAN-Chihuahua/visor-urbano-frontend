@@ -12,22 +12,21 @@ import { LocalStorageService } from '@shared/services/storage.service';
   styleUrls: ['./dialog-user-role.component.scss']
 })
 export class DialogUserRoleComponent implements OnInit {
- titulo = {
+  titulo = {
     'background-color': '#c7cc4d',
-     'color': 'white' 
+    'color': 'white',
   };
 
   constructor( private _role:UserroleService,
     public matDialogRef: MatDialogRef<DialogUserRoleComponent>,
     private _store: LocalStorageService,
     @Inject(DOCUMENT) private _document: Document,
-    @Inject(MAT_DIALOG_DATA) private _data: any) {    
+    @Inject(MAT_DIALOG_DATA) private _data: any) {
   }
   public dialogTitle:string;
   favoriteSeason: string;
   updateUser=false;
   list = [];
-  list_subrole = [];
   roles_id =[];
   total = 0;
   isLoading = true;
@@ -43,36 +42,35 @@ export class DialogUserRoleComponent implements OnInit {
   panelOpenState = false;
   public checkboxModel = [];
   dialogRef;
-  
+
   ngOnInit(): void {
-    this.getData(); 
-    // this.getSubroles();   
+    this.getData();
   }
 
   selectedItem(evento,id,idr,i) {
- 
+
     if(evento.checked){
       this._role.setRole2(id,this._data.user)
-      .subscribe(resp=>{   
+      .subscribe(resp=>{
         Swal.fire({
             title: '¡Éxito!',
             text: 'Guardado correctamente!',
             icon: 'success',
             confirmButtonText: 'Ok'
           }).then((result) => {
-            // Read more about isConfirmed, isDenied below 
+            // Read more about isConfirmed, isDenied below
             if (result.isConfirmed) {
             //  this._document.defaultView.location.reload();
-            
+
             this.matDialogRef.close('!');
             }
         });
-          
+
       })
-     
+
     }else{
         this._role.delRole(idr)
-        .subscribe(resp=>{   
+        .subscribe(resp=>{
           Swal.fire({
               title: '¡Éxito!',
               text: 'Eliminado Correctamente!',
@@ -85,35 +83,6 @@ export class DialogUserRoleComponent implements OnInit {
     return false;
   }
 
-  
-  
-  selectedSubrole(evento,id) {
-    if(evento.checked){
-      this._role.setSubRole(id)
-      .subscribe(resp=>{   
-        Swal.fire({
-            title: '¡Éxito!',
-            text: 'Guardado correctamente!',
-            icon: 'success',
-            confirmButtonText: 'Ok'
-        });
-      })
-
-    }else{
-        this._role.delSubRole()
-        .subscribe(resp=>{   
-          Swal.fire({
-              title: '¡Éxito!',
-              text: 'Eliminado Correctamente!',
-              icon: 'error',
-              confirmButtonText: 'Ok'
-          });
-        })
-
-    }
-    return false;
-  }
-  
   getData() {
     this.isLoading = true;
     this._role.getRoles(this.page).subscribe(
@@ -170,7 +139,7 @@ export class DialogUserRoleComponent implements OnInit {
               },
           ];
       }
-        
+
         this.roles_id= this._data.user.roles;
         this.selected = this._data.user.role_id;
         this.selected = this.selected-1;
@@ -191,27 +160,6 @@ export class DialogUserRoleComponent implements OnInit {
         });*
         }*/
         this.isLoading = false;
-      },
-      error => {
-        this.isLoading = false;
-      }
-    );
-  }
-  
-  getSubroles() {
-    this._role.getSubroles(this.page).subscribe(
-      (res: any) => {
-        
-        this.list_subrole = res.data['data'];
-        this.list_subrole.forEach(element => {
-          if(element.id){
-              this.subSelected = element.id;
-          }
-    });
-        /*
-        this.total =res.total;
-       
-        this.isLoading = false;*/
       },
       error => {
         this.isLoading = false;
