@@ -12,9 +12,9 @@ import { LocalStorageService } from '@shared/services/storage.service';
   styleUrls: ['./dialog-user-role.component.scss']
 })
 export class DialogUserRoleComponent implements OnInit {
- titulo = {
+  titulo = {
     'background-color': '#70CE68',
-     'color': 'white'
+    'color': 'white',
   };
 
   constructor( private _role:UserroleService,
