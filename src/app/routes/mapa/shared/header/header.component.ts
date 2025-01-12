@@ -8,14 +8,12 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 export class HeaderComponent implements OnInit {
   @Input('activeMedia') activeMedia: any;
   @Output() barra = new EventEmitter<boolean>();
+
   constructor() { }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void { }
 
   addActive(){
     this.barra.emit(true);
   }
-
-
 }
