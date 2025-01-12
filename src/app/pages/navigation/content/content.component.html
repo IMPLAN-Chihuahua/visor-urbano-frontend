@@ -71,13 +71,19 @@
     </mat-drawer-content>
 
     <mat-drawer-content style="width: 100%">
-      <div fxLayout="row wrap" fxLayoutAlign="center center" fxLayout.xs="column" fxLayout.sm="column"
-                               class="beneficio" style="
-                                      margin-top: 50px;
-                                      margin-left: 10%;
-                                      margin-right: 10%;
-                                      margin-bottom: 50px;
-                                      ">
+      <div
+        fxLayout="row wrap"
+        fxLayoutAlign="center center"
+        fxLayout.xs="column"
+        fxLayout.sm="column"
+        class="beneficio"
+        style="
+          margin-top: 50px;
+          margin-left: 10%;
+          margin-right: 10%;
+          margin-bottom: 50px;
+        "
+      >
         <div fxFlex="60" class="">
           <img src="assets/images/landing/iphone.png" class="over-image" />
         </div>
@@ -86,12 +92,8 @@
           <ul>
             <li>{{'landing.t6' | translate}}</li>
             <li>{{'landing.t7' | translate}}</li>
-            <li>
-              {{'landing.t8' | translate}}
-            </li>
-            <li>
-              {{'landing.t9' | translate}}
-            </li>
+            <li>{{'landing.t8' | translate}}</li>
+            <li>{{'landing.t9' | translate}}</li>
           </ul>
         </div>
       </div>
@@ -102,16 +104,21 @@
         <div fxLayout="column" fxLayoutAlign="center center">
           <h1>{{'landing.t10' | translate}}</h1>
           <iframe
-              width="900"
-              height="450"
-              style="border-radius: 20px"
-              [src]="video_embed"
-              >
-          </iframe>
-            <button mat-raised-button color="accent" class="submit-button" *ngIf="false"
-                                                     style="margin-top: 25px">
-              Ver mas tutoriales
-            </button>
+            width="900"
+            height="450"
+            style="border-radius: 20px"
+            [src]="video_embed"
+          ></iframe>
+
+          <button
+            mat-raised-button
+            color="accent"
+            class="submit-button"
+            *ngIf="false"
+            style="margin-top: 25px"
+          >
+            Ver mas tutoriales
+          </button>
         </div>
       </div>
     </mat-drawer-content>
