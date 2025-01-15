@@ -28,15 +28,6 @@ nav li {
   font-size: 14px;
 }
 
-.logo {
-  box-sizing: border-box;
-  padding: .5rem;
-  height: 100%;
-
-  .logo__img {
-    height: 100%;
-  }
-}
 
 .mat-toolbar {
     @include media-breakpoint('lt-md') {
@@ -84,6 +75,14 @@ nav li {
     }
 
     .logo {
+        box-sizing: border-box;
+        padding: .5rem;
+        height: 100%;
+
+        .logo__img {
+          height: 100%;
+        }
+
         @include media-breakpoint('lt-md') {
             margin-right: 7px;
             margin-left: 7%;
