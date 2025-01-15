@@ -10,24 +10,10 @@ import { UserAdmin} from '../../../models/administrador/useradmin';
   providedIn: 'root'
 })
 export class UseradminService {
-
   constructor(private http: HttpClient, private _token: TokenService) { }
   data ={};
+
   getUsers(page: number,filter:string) {
-    const httpOptions = {
-      headers: new HttpHeaders({
-        'Authorization': this._token.get().token,
-      }),
-    };
-    return this.http.get(environment.SERVER_ORIGIN + `usuarios?page=${page}&filter=${filter}`, httpOptions).pipe(
-      tap((respuesta: any) => {
-        return respuesta;
-      })
-    );
-  }
-
-
-  getUsers2(page: number,filter:string) {
     const httpOptions = {
       headers: new HttpHeaders({
         'Authorization': this._token.get().token,
@@ -39,6 +25,7 @@ export class UseradminService {
       })
     );
   }
+
   storeUsers(model:UserAdmin) {
     if (model.id) {
       const httpOptions = {
@@ -58,7 +45,6 @@ export class UseradminService {
     }
   }
 
-
   getMunicipios() {
     const httpOptions = {
       headers: new HttpHeaders({
@@ -72,28 +58,17 @@ export class UseradminService {
     );
   }
 
-  getMunicipios2() {
-    const httpOptions = {
-      headers: new HttpHeaders({
-        'Authorization': this._token.get().token,
-      }),
-    };
-    return this.http.get(`https://api-visorurbano.jalisco.gob.mx/mapa/rest/v1/municipios/`, httpOptions).pipe(
-      tap((respuesta: any) => {
-        return respuesta;
-      })
-    );
-  }
-
   setMunicipio(id_municipio,id){
     this.data = {
        id_municipio:id_municipio
     };
+
     const httpOptions = {
         headers: new HttpHeaders({
           'Authorization': this._token.get().token,
         }),
     };
+
     return this.http.put<UserMunicipio[]>(environment.SERVER_ORIGIN +`usuarios/${id}/municipio`,this.data,httpOptions);
   }
 }
