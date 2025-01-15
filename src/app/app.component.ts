@@ -1,6 +1,8 @@
 import { Component, Inject, OnDestroy, OnInit } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Platform } from '@angular/cdk/platform';
+import { Router, NavigationEnd } from '@angular/router';
+
 import { TranslateService } from '@ngx-translate/core';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
@@ -21,14 +23,11 @@ import { navigationVentanilla } from 'app/navigation/navigationVentanilla';
 import { navigationUser } from 'app/navigation/navigationUser';
 import { navigationTec } from 'app/navigation/navigationTec';
 import { TokenService } from './core/authentication/token.service';
-import { Router, NavigationEnd } from '@angular/router'; 
-
-// declare let ga: Function;
 
 @Component({
-    selector   : 'app',
-    templateUrl: './app.component.html',
-    styleUrls  : ['./app.component.scss']
+  selector   : 'app',
+  templateUrl: './app.component.html',
+  styleUrls  : ['./app.component.scss']
 })
 export class AppComponent implements OnInit, OnDestroy
 {
@@ -61,34 +60,20 @@ export class AppComponent implements OnInit, OnDestroy
         private _platform: Platform,
         private _token: TokenService,
         public router: Router
-    )
-    {
-        // this.router.events.subscribe(event => {
-        //     if (event instanceof NavigationEnd) {
-        //       ga('set', 'page_title', event.urlAfterRedirects);
-        //       ga('send', 'pageview');
-        //     }
-        //   });
-        // Get default navigation
-       // this.navigation = navigationUser;
+    ) {
         switch (this._token.get<any>().role) {
             case 0:
             case 1:
-                    this._fuseNavigationService.register('user-nav',navigationUser);
-                    this._fuseNavigationService.setCurrentNavigation('user-nav');
-                
+                this._fuseNavigationService.register('user-nav',navigationUser);
+                this._fuseNavigationService.setCurrentNavigation('user-nav');
                 break;
             case 2:
-
                 this._fuseNavigationService.register('ventanilla-nav',navigationVentanilla);
                 this._fuseNavigationService.setCurrentNavigation('ventanilla-nav');
-                
                 break;
             case 3:
-
                 this._fuseNavigationService.register('revisor-nav',navigationRevisor);
                 this._fuseNavigationService.setCurrentNavigation('revisor-nav');
-                
                 break;
             case 4:
                 this._fuseNavigationService.register('director-nav',navigation);
@@ -97,21 +82,17 @@ export class AppComponent implements OnInit, OnDestroy
             case 5:
                 this._fuseNavigationService.register('admin-nav',navigationAdmin);
                 this._fuseNavigationService.setCurrentNavigation('admin-nav');
-                
                 break;
             case 6:
                 this._fuseNavigationService.register('tec-nav',navigationTec);
                 this._fuseNavigationService.setCurrentNavigation('tec-nav');
-                
                 break;
             default:
-
                 this._fuseNavigationService.register('revisor-nav',navigationRevisor);
                 this._fuseNavigationService.setCurrentNavigation('revisor-nav');
-
                 break;
-        
         }
+
         // Register the navigation to the service
         //this._fuseNavigationService.register('main', this.navigation);
 
@@ -129,6 +110,7 @@ export class AppComponent implements OnInit, OnDestroy
 
         // Use a language
         let nLeg = window.navigator.language;
+
         if(nLeg.includes('es')){
             this._translateService.use('esp');
         }else if(nLeg.includes('en')){
@@ -140,8 +122,6 @@ export class AppComponent implements OnInit, OnDestroy
         }else{
             this._translateService.use('esp');
         }
-        
-
 
         /**
          * ----------------------------------------------------------------------------------------------------
@@ -177,8 +157,7 @@ export class AppComponent implements OnInit, OnDestroy
          */
 
         // Add is-mobile class to the body if the platform is mobile
-        if ( this._platform.ANDROID || this._platform.IOS )
-        {
+        if ( this._platform.ANDROID || this._platform.IOS ) {
             this.document.body.classList.add('is-mobile');
         }
 
@@ -193,8 +172,7 @@ export class AppComponent implements OnInit, OnDestroy
     /**
      * On init
      */
-    ngOnInit(): void
-    {
+    ngOnInit(): void {
         // Subscribe to config changes
         this._fuseConfigService.config
             .pipe(takeUntil(this._unsubscribeAll))
