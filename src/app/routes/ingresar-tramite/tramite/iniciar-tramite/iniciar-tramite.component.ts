@@ -6,6 +6,7 @@ import Swal from 'sweetalert2';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 import { fuseAnimations } from '@fuse/animations/index';
+
 @Component({
   selector: 'app-iniciar-tramite',
   templateUrl: './iniciar-tramite.component.html',
