@@ -229,7 +229,6 @@ export class InfoComponent implements OnInit {
 
     ficha_tecnica() {
       this.guardarFichaPoligono(0);
-      this.openDownloadForm();
     }
 
     consultarRequisitos() {
