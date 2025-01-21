@@ -21,8 +21,8 @@
           <h1 class="jalisco">{{ title }}</h1>
           <p class="description">{{'landing.t1' | translate}}</p>
 
-          <a mat-raised-button color="accent" class="submit-button" href="/mapa">
-            {{'landing.b1' | translate}}
+          <a mat-raised-button color="accent" class="submit-button" routerLink="/mapa">
+            {{ 'landing.b1' | translate }}
           </a>
 
           <div fxLayout="row" *ngIf="!deviceXs" class="logos_banner">
