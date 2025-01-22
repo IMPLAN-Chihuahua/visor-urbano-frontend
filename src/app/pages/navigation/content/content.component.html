@@ -21,19 +21,20 @@
           <h1 class="jalisco">{{ title }}</h1>
           <p class="description">{{'landing.t1' | translate}}</p>
 
-          <a mat-raised-button color="accent" class="submit-button" href="/mapa">
-            {{'landing.b1' | translate}}
+          <a mat-raised-button color="accent" class="submit-button" routerLink="/mapa">
+            {{ 'landing.b1' | translate }}
           </a>
 
-          <div fxLayout="row" *ngIf="!deviceXs" class="logos_banner">
-            <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image" />
-            <img src="assets/images/logos/fnf.png" class="over-image" />
-            <img src="assets/images/logos/logo_municipio.png" class="over-image" />
-          </div>
-
-          <div fxLayout="row" *ngIf="deviceXs" fxLayoutAlign="space-evenly center" class="logos_banner1">
-            <img src="assets/images/logos/logo_municipio.png" />
-            <img src="assets/images/backgrounds/bloomberg_logo.svg" />
+          <div fxLayout="row" class="logos_banner">
+            <a href="https://www.bloomberg.org/">
+              <img src="assets/images/backgrounds/bloomberg_logo.svg" class="over-image" />
+            </a>
+            <a href="https://www.freiheit.org/es/mexico">
+              <img src="assets/images/logos/fnf.png" class="over-image" />
+            </a>
+            <a href="https://www.municipiochihuahua.gob.mx/">
+              <img src="assets/images/logos/logo_municipio.png" class="over-image" />
+            </a>
           </div>
         </div>
 
