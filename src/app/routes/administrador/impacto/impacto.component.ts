@@ -61,7 +61,7 @@ export class ImpactoComponent implements OnInit {
     })
     nivelImpacto0 = new ol.style.Style({
         //fill: new ol.style.Fill({color: '#00000044'}),
-        stroke: new ol.style.Stroke({color: '#70ce68', width: 3, lineDash: [4, 8]}),
+        stroke: new ol.style.Stroke({color: '#C7CC4D', width: 3, lineDash: [4, 8]}),
     })
 
     @ViewChild('impactoFeaturesMunicipio') impactoFeaturesMunicipio: any;

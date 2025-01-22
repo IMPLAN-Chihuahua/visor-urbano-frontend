@@ -254,13 +254,13 @@ export class MapaViewComponent implements OnInit {
                         color: 'rgba(255, 255, 255, 0.2)',
                     }),
                     stroke: new ol.style.Stroke({
-                        color: '#70CE68',
+                        color: '#C7CC4D',
                         width: 2,
                     }),
                     image: new ol.style.Circle({
                         radius: 7,
                         fill: new ol.style.Fill({
-                            color: '#70CE68',
+                            color: '#C7CC4D',
                         }),
                     }),
                 }),
