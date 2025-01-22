@@ -16,7 +16,7 @@ button {
 
 ::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
     vertical-align: middle;
-    border-color: #65C65D !important;
+    border-color: #70CE68 !important;
     padding-top: 5px !important;
 }
 
@@ -59,7 +59,7 @@ mat-radio-button {
 
 
  ::ng-deep .mat-radio-checked .mat-radio-label-content.success {
-    color: #65C65D !important;
+    color: #70CE68 !important;
     width: 100%;
 }
  ::ng-deep .mat-radio-checked .mat-radio-label-content.warning {
@@ -77,7 +77,7 @@ mat-radio-button {
 
 mat-radio-button.success:checked {
     padding-top: 5px;
-    color: #65C65D;
+    color: #70CE68;
 }
 mat-radio-button.warning:checked {
     padding-top: 5px;
