@@ -30,37 +30,41 @@
                 </div>
                 <div class="firmaDiv" *ngIf="role == 1">
                     <div class="firma">
-                        <p><b> Cadena Original a Firmar</b></p>
-                        <span style="overflow-wrap: anywhere">{{
-                            cadena
-                        }}</span>
+                      <p><b> Cadena Original a Firmar</b></p>
+                      <span style="overflow-wrap: anywhere">{{ cadena }}</span>
                     </div>
 
                     <div class="firmabtn" fxLayout="column" fxLayoutAlign="space-evenly center" *ngIf="cadena_firmada == ''">
-                        <button mat-raised-button (click)="swalFirma()" class="button-visor-cancel" fxFlex="100">
-                            No tengo firma electrónica
-                        </button>
-                        <button (click)="openFirma()" mat-raised-button class="button-visor-confirm" fxFlex="100">
-                            <mat-icon>lock</mat-icon>
-                            Firmar solicitud
-                        </button>
+                      <button mat-raised-button (click)="swalFirma()" class="button-visor-cancel" fxFlex="100">
+                        No tengo firma electrónica
+                      </button>
+                      <button (click)="openFirma()" mat-raised-button class="button-visor-confirm" fxFlex="100">
+                        <mat-icon>lock</mat-icon>
+                        Firmar solicitud
+                      </button>
                     </div>
 
-                    <div class="firma" fxLayout="column" fxLayoutAlign="space-around star" *ngIf="cadena_firmada != ''" [@animate]="{
-                            value: '*',
-                            params: { delay: '300ms', scale: '.2' }
-                        }">
-                        <div>
-                            <p class="" style="padding-top: 15px">
-                                <b>Cadena Firmada</b>
-                            </p>
-                        </div>
-                        <div fxLayout="row">
-                            <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
-                            <p class="accent-300-fg" style="overflow-wrap: anywhere">
-                                <b> {{ cadena_firmada }} </b>
-                            </p>
-                        </div>
+                    <div
+                      class="firma"
+                      fxLayout="column"
+                      fxLayoutAlign="space-around star"
+                      *ngIf="cadena_firmada != ''"
+                      [@animate]="{
+                        value: '*',
+                        params: { delay: '300ms', scale: '.2' }
+                      }"
+                    >
+                      <div>
+                        <p class="" style="padding-top: 15px">
+                          <b>Cadena Firmada</b>
+                        </p>
+                      </div>
+                      <div fxLayout="row">
+                        <img class="ico_aceptar" style="width: 40px" src="assets/images/icons/ico_aceptar.svg" />
+                        <p class="accent-300-fg" style="overflow-wrap: anywhere">
+                          <b> {{ cadena_firmada }} </b>
+                        </p>
+                      </div>
                     </div>
                 </div>
                 <div class="ventanilla mt-44" *ngIf="role > 1" fxLayout="column" fxLayoutAlign="center center">
@@ -97,25 +101,29 @@
                     <a class="link" routerLink="/tramite/nuevo-tramite/{{ folio64 }}">Regresar a Editar</a>
                 </div>
 
-                <div class="mb-16" fxLayout="column" *ngIf="
-                        (role == 1 && cadena_firmada != '') ||
-                        (role > 1 && cartaResponsivaUp != '')
-                    " [@animate]="{
-                        value: '*',
-                        params: { delay: '300ms', scale: '.2' }
-                    }" fxLayoutAlign="space-between center" fxFlex>
-                    <!--a class="link" > <img class="iconA" src="assets/images/icons/ico_aceptar1.svg"><span>Guardar</span></a-->
-                    <div fxLayout="row" fxLayoutAlign="space-between center">
-                        <button mat-raised-button class="button-visor-confirm" (click)="continuar()" fxFlex="30">
-                            Enviar solicitud
-                        </button>
+                <div
+                  class="mb-16"
+                  fxLayout="column"
+                  *ngIf="
+                    (role == 1 && cadena_firmada != '') ||
+                    (role > 1 && cartaResponsivaUp != '')
+                  "
+                  [@animate]="{
+                    value: '*',
+                    params: { delay: '300ms', scale: '.2' }
+                  }"
+                  fxLayoutAlign="space-between center"
+                  fxFlex
+                >
+                  <div fxLayout="row" fxLayoutAlign="space-between center">
+                    <button mat-raised-button class="button-visor-confirm" (click)="continuar()" fxFlex="30">
+                      Enviar solicitud
+                    </button>
 
-                        <button *ngIf="role > 1 && lic_v==1" mat-raised-button class="button-visor-warning ml-8" (click)="continuarGenerar()" fxFlex="30">
-                            Finalizar y generar licencia
-                        </button>
-                    </div>
-
-                    <!-- <a class="link">Continuar</a> -->
+                    <button *ngIf="role > 1 && lic_v==1" mat-raised-button class="button-visor-warning ml-8" (click)="continuarGenerar()" fxFlex="30">
+                      Finalizar y generar licencia
+                    </button>
+                  </div>
                 </div>
             </div>
         </div>
