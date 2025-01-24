@@ -434,7 +434,7 @@ export class MapaViewComponent implements OnInit {
             area: turf.area(turf.polygon([this.predioCoords])),
             municipio: this.municipio.id
         }
-        // area: turf.area(turf.polygon([this.predioCoords]))
+
         return this.apivujService.guardarRegistroTramite(data)
     }
 
@@ -602,6 +602,7 @@ export class MapaViewComponent implements OnInit {
             geom: {"type": "Polygon", "coordinates": poligono},
             area: turf.area(turf.polygon(poligono))
         }
+
         return this.apivujService.guardarRegistroTramite(data)
     }
 

@@ -77,22 +77,23 @@ export class ResumenComponent implements OnInit {
     }
 
     openFirma() {
-        this.dialogRef = this._matDialog.open(FirmarComponent, {
-            width: "350px",
-            panelClass: "firmar-form-dialog",
-            data: {
-                action: "firmar",
-                cadena: this.cadena,
-                curp: this.curp,
-                id_tramite: this.id_tramite,
-                parte_tramite: "firmar_licencia_tramite",
-            },
-        });
-        this.dialogRef.afterClosed().subscribe((response: any) => {
-            if (response.status) {
-                this.cadena_firmada = response.cadena;
-            }
-        });
+      this.dialogRef = this._matDialog.open(FirmarComponent, {
+        width: "350px",
+        panelClass: "firmar-form-dialog",
+        data: {
+          action: "firmar",
+          cadena: this.cadena,
+          curp: this.curp,
+          id_tramite: this.id_tramite,
+          parte_tramite: "firmar_licencia_tramite",
+        },
+      });
+
+      this.dialogRef.afterClosed().subscribe((response: any) => {
+        if (response.status) {
+          this.cadena_firmada = response.cadena;
+        }
+      });
     }
 
     cadenaAfirmar(event) {
@@ -162,7 +163,7 @@ export class ResumenComponent implements OnInit {
                     apertura = `${environment.SERVER_ORIGIN}${r.data.apertura_provisional_url}`;
                 }
                 if (r.data.acuse_firma_electronica_url) {
-                    text = `<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones. 
+                    text = `<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones.
         ${
             apertura != ""
                 ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="' +
@@ -178,7 +179,7 @@ export class ResumenComponent implements OnInit {
                     );
                 }
                 if (this.role > 1 || r.data.acuse_Ventanilla) {
-                    text = `<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones. 
+                    text = `<div style="font-weight: 400; font-size: 14px;"><b>IMPORTANTE</b>: El trámite fue turnado para revisión. Cualquier avance será notificado por Visor Urbano y al correo electrónico señalado para recibir notificaciones.
         ${
             apertura != ""
                 ? 'Para descargar tu Cédula de Apertura Provisional da clic <a target="_blank" href="' +
@@ -240,9 +241,11 @@ export class ResumenComponent implements OnInit {
         this.id_tramite = event.id_tramite;
         this.loading = event.loading;
         this.lic_v = event.lic_v;
+
         if (event.cadenaFirmada != 0) {
             this.cadena_firmada = event.cadenaFirmada;
         }
+
         if (event.cartaResponsiva != 0) {
             this.cartaResponsivaUp = event.cartaResponsiva;
         }

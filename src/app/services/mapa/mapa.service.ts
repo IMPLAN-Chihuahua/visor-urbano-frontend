@@ -137,6 +137,7 @@ export class MapaService {
                     municipio: data.municipio_id
                 },
             };
+
             return this.httpClient.patch<any>(
                 `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/${data.id}/`,
                 d,
@@ -147,6 +148,7 @@ export class MapaService {
                 }
             );
         }
+
         return this.httpClient.post<any>(
             `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/registros-tramite-geom/`,
             data,
