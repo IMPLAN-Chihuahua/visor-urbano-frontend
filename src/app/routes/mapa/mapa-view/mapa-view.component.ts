@@ -1304,7 +1304,7 @@ export class MapaViewComponent implements OnInit {
 
     getDatosColonia(centroide): void {
         this.apivujService.getWFSFeature(
-            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:colonias&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${centroide[0]} ${centroide[1]}))`
+            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_COLONIAS_LAYER}&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${centroide[0]} ${centroide[1]}))`
         ).subscribe(response => {
             response.numberMatched > 0 ? this.datosPredio.colonia = response.features[0].properties : this.datosPredio.colonia = {}
         }, error => {
@@ -1348,29 +1348,6 @@ export class MapaViewComponent implements OnInit {
         });
     }
 
-    getDatosZoniciacion(coord): void {
-        this.apivujService.getWFSFeature(
-            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:planparcialdesarrollourbano32613&outputFormat=application/json&cql_filter=INTERSECTS(geom, ${coord})`
-        ).subscribe(response => {
-            let features
-            if (response.numberReturned > 0) {
-                features = response.features
-                features.forEach((feat, idx) => {
-                    this.apivujService.getWFSFeature(
-                        `${environment.SERVER_ORIGIN_DJANGO}/rest/v1/uso-suelo/?municipio=${feat.properties.municipio_id}&clave=${feat.properties.clave_de_zonificacion_primaria}&distrito=${feat.properties.distrito}`
-                    ).subscribe(usoSueloResponse => {
-                        if (usoSueloResponse.length > 0) {
-                            features[idx].properties.detalles_uso_suelo = usoSueloResponse[0].filter(([k, v]) => v != null)
-                        }
-                    })
-                })
-                this.datosPredio.zonificacion = features
-            }
-        }, error => {
-            this.datosPredio.zonificacion = []
-        });
-    }
-
     getDatosCuerposAgua(coord): void {
         this.apivujService.getWFSFeature(
             `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:cuerposagua&outputFormat=application/json&cql_filter=DWITHIN(geom, ${coord}, 25, meters)`
@@ -1382,30 +1359,36 @@ export class MapaViewComponent implements OnInit {
     }
 
     getDatosConstruccion(coord): void {
-        this.apivujService.getWFSFeature(
-            `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construccion2&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
-        ).subscribe(response => {
-            this.construccionCoords = [];
-            if (response.numberMatched > 0) {
-                let turffeatpolydissolve = turf.dissolve(turf.dissolve(response))
-                turffeatpolydissolve['numberMatched'] = turffeatpolydissolve.features.length
-                turffeatpolydissolve['numberReturned'] = turffeatpolydissolve.features.length
-                turffeatpolydissolve['totalFeatures'] = turffeatpolydissolve.features.length
-                const bloques = [];
-                turffeatpolydissolve.features.forEach(feat => {
-                    const featpoly = [];
-                    feat.geometry.coordinates[0].forEach(coord => {
-                        featpoly.push(proj4('EPSG:32613', 'EPSG:4326', coord));
-                    });
-                    this.datosPredio.area_construccion += turf.area(turf.polygon([featpoly]));
-                    bloques.push(featpoly);
-                });
-                this.construccionCoords = bloques;
-            }
-            //this.tramiteList.nativeElement.style.cssText = 'display:inline';
-        }, error => {
-            this.datosPredio.area_construccion = 0
-        });
+      this.apivujService.getWFSFeature(
+        `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CONSTRUCCIONES_LAYER}&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
+      ).subscribe(response => {
+        this.construccionCoords = [];
+        if (response.numberMatched > 0) {
+          let turffeatpolydissolve = turf.dissolve(turf.dissolve(response))
+
+          turffeatpolydissolve['numberMatched'] = turffeatpolydissolve.features.length;
+          turffeatpolydissolve['numberReturned'] = turffeatpolydissolve.features.length;
+          turffeatpolydissolve['totalFeatures'] = turffeatpolydissolve.features.length;
+
+          const bloques = [];
+
+          turffeatpolydissolve.features.forEach(feat => {
+              const featpoly = [];
+
+              feat.geometry.coordinates[0].forEach(coord => {
+                  featpoly.push(proj4('EPSG:32613', 'EPSG:4326', coord));
+              });
+
+              this.datosPredio.area_construccion += turf.area(turf.polygon([featpoly]));
+
+              bloques.push(featpoly);
+          });
+
+          this.construccionCoords = bloques;
+        }
+      }, error => {
+        this.datosPredio.area_construccion = 0
+      });
     }
 
     getDomicilioGoogleMaps(centroide): void {
@@ -1558,7 +1541,6 @@ export class MapaViewComponent implements OnInit {
         this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
         this.getDatosConstruccion(polyPredioWKT32613)
         this.getNivelImpacto(polyPredioWKT32613)
-        // this.getDatosZoniciacion(polyPredioWKT32613)
 
         this.cargandoMunicipio = true;
         this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {

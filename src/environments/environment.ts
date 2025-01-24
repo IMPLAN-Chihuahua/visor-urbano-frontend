@@ -27,6 +27,8 @@ export const environment = {
     MAP_CROQUIS_BASE_STYLE: 'chih_manzana_detalle',
     MAP_CROQUIS_PREDIO_STYLE: 'chih_predio_detalle',
     MAP_DEFAULT_ROUTE: 'mapa/',
+    MAP_COLONIAS_LAYER: 'chih_colonias_ine',
+    MAP_CONSTRUCCIONES_LAYER: 'chih_construcciones',
 
     FICHA_LAYERS: 'visorurbano:predio_urbano,chih_zonificacion_secundaria_2023,visorurbano:predio_urbano',
     FICHA_STYLES: 'chih_manzana_detalle,,chih_predio_detalle',
