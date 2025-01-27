@@ -645,7 +645,7 @@ export class MapaViewComponent implements OnInit {
 
             this.datosPredio.url_zip = `${environment.GEOSERVER_URL}?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bbox[0]},${bbox[1]},${bbox[2]},${bbox[3]},%27EPSG:4326%27)`
             this.datosPredio.url_croquis = urlCroquis(bbox, response.id);
-            this.datosPredio.url_minimapa = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,VUJ:registrotramite&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.id}&BBOX=${bbox[1]},${bbox[0]},${bbox[3]},${bbox[2]}`
+            this.datosPredio.url_minimapa = urlCroquis(bbox, response.id);
             this.datosPredio.url_uso = urlUso(bbox, response.id);
 
             this.cargandoMunicipio = true;
@@ -1208,7 +1208,7 @@ export class MapaViewComponent implements OnInit {
 
                                     this.datosPredio.url_zip =    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`
                                     this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
-                                    this.datosPredio.url_minimapa = `${environment.GEOSERVER_URL}/ows?service=WMS&version=1.3.0&request=GetMap&FORMAT=image/png8&layers=VUJ:MapaJaliscoMapaBase,VUJ:catastro,${environment.MAP_PREDIOS_LAYER}&exceptions=application/vnd.ogc.se_inimage&CRS=EPSG:4326&width=600&height=600&styles=,,VUJ:Predio&cql_filter=INCLUDE;INCLUDE;id=${response.features[0].properties.id}&BBOX=${bboxMinimap[1]},${bboxMinimap[0]},${bboxMinimap[3]},${bboxMinimap[2]}`
+                                    this.datosPredio.url_minimapa = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.datosPredio.url_uso = urlUso(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.cargandoMunicipio = true;
                                     this.datosPredio.vectorial = response.features[0];

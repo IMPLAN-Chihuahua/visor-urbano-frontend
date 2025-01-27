@@ -164,7 +164,7 @@ export class RefrendoComponent implements OnInit {
   public GetCurrentUserInformation(): Promise<any> {
     return this._campoDinamico.getCamposDinamicosRefrendo().toPromise()
   }
- 
+
   fileChangeEvent(event, keyName, idx=null): void {
     !!idx // esto lo puse (niji) solo para validar la llamada de esta función que tiene una i al final de los argumentos y me marca error en el ide
     var numero_files = event.target.files.length;
@@ -185,24 +185,28 @@ export class RefrendoComponent implements OnInit {
       }
     }
   }
+
   verResumen() {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     this.route2.navigate([`tramite/resumen/${folio}`])
   }
+
   uploadFile(file, argument) {
     var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
     const formData = new FormData();
     formData.append("file", file);
     formData.append("folio", folio);
+  }
 
-}
   imageCropped(image: any, keyName) {
     this.croppedImage[keyName] = image.base64;
   }
+
   ngOnInit() {
     this.getCamposDinamicos();
      this.getData();
   }
+
   buildFormData(formData, data, parentKey) {
     if (data && typeof data === 'object' && !(data instanceof Date) && !(data instanceof File)) {
       Object.keys(data).forEach(key => {
@@ -213,12 +217,13 @@ export class RefrendoComponent implements OnInit {
       formData.append(parentKey, value);
     }
   }
-  jsonToFormData(data) {
 
+  jsonToFormData(data) {
     const formData = new FormData();
     this.buildFormData(formData, data, null);
     return formData;
   }
+
   getFormData2 = object => Object.keys(object).reduce((formData, key) => {
     if (object[key] != null) {
       formData.append(key, object[key]);
@@ -233,6 +238,7 @@ export class RefrendoComponent implements OnInit {
       },
     });
   }
+
   getFormData(object) {
     const formData = new FormData();
     Object.keys(object).forEach(key =>
@@ -262,7 +268,7 @@ export class RefrendoComponent implements OnInit {
 
     for (let property1 in form) {
       if (form[property1].status != 'DISABLED') {
-       
+
         if (!form[property1].valid) {
           if (form[property1].errors.required != undefined) {
             this.mensaje = this.mensaje + '<li style ="padding-left: 0em;text-indent: -1.7em;">El Campo ' + '' + camposLabel[property1] + ' es requerido</li>';
@@ -420,7 +426,7 @@ export class RefrendoComponent implements OnInit {
       if (step == 1) {
         this.camposLabel[field.name] = field.description;
       }
-      if (step == field.step) {      
+      if (step == field.step) {
         if (field.tipo_tramite == "consulta" || field.tipo_tramite == "consulta_requisitos") {
           disabled = true;
         } else {
@@ -434,7 +440,7 @@ export class RefrendoComponent implements OnInit {
                   baseForm.addControl(field.name, new FormControl('', [Validators.required]));
                 }else{
                   baseForm.addControl(field.name, new FormControl(''));
-                }  
+                }
               } else {
                 baseForm.addControl(field.name, new FormControl('', [Validators.required]));
               }
@@ -445,7 +451,7 @@ export class RefrendoComponent implements OnInit {
             baseForm.addControl(field.name, new FormControl('', null));
           }
         } else {
-         
+
           var required = null;
           if (this.role == 4) {
             required = null;
@@ -474,7 +480,7 @@ export class RefrendoComponent implements OnInit {
                 }else{
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }));
                 }
-        
+
               } else {
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled }, [, Validators.required, Validators.email]));
               }
@@ -484,7 +490,7 @@ export class RefrendoComponent implements OnInit {
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
                 }else{
                   baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$')]));
-                }   
+                }
               } else {
                 baseForm.addControl(field.name, new FormControl({ value: field.value, disabled: disabled },[required, Validators.pattern('^[\.a-zA-Z0-9,!? ñÑáéíóúÁÉÍÓÚ@]*$'), Validators.maxLength(maximo_char), Validators.minLength(minimo_char)]));
               }
@@ -511,11 +517,11 @@ export class RefrendoComponent implements OnInit {
     });
     this.dialogRef.afterClosed()
         .subscribe((response: FormGroup) => {
-         
+
     });
   }
   getInfoConsultaRequisitos() {
-   
+
     this._resumenService.getInfoTramiteRe(atob(this.folio)).subscribe(
       (r: any) => {
         this.numero_licencia = r.data['lic_v'];
@@ -575,10 +581,10 @@ export class RefrendoComponent implements OnInit {
       }
     );
   }
-  // Generar licencia 
+  // Generar licencia
   getData() {
     return new Promise((resolve) => {
- 
+
       var folio = this.activatedRoute.snapshot['_routerState']._root.children[0].children[0].value.params.folio;
 
       this._revision
@@ -587,7 +593,7 @@ export class RefrendoComponent implements OnInit {
         .then((r: any) => {
           this.resolucionRevisores = r.data.resolucion_revisores;
           this.resolucion = r.data.resolucion;
-        
+
           if(this.role==4){
             this.aprobado_director = r.data.tramite.aprobado_director ?? 0;
           }
@@ -602,59 +608,59 @@ export class RefrendoComponent implements OnInit {
     });
   }
 
- 
-fileList: File[] = [];
-descriptiones: any[] = [];
-listOfFiles: any[] = [];
-desValida :boolean = true;
 
- onFileChanged(event: any) {
-  if(this.description != ''){
-    this.desValida = true;
-      for (var i = 0; i <= event.target.files.length - 1; i++) {
-          var selectedFile = event.target.files[i];
-          this.fileList.push(selectedFile);
-          this.descriptiones.push(this.description);
-          this.listOfFiles.push({'name':selectedFile.name,'description':this.description})
-      }
-  }else{
-    this.desValida = false;
+  fileList: File[] = [];
+  descriptiones: any[] = [];
+  listOfFiles: any[] = [];
+  desValida :boolean = true;
+
+  onFileChanged(event: any) {
+    if(this.description != ''){
+      this.desValida = true;
+        for (var i = 0; i <= event.target.files.length - 1; i++) {
+            var selectedFile = event.target.files[i];
+            this.fileList.push(selectedFile);
+            this.descriptiones.push(this.description);
+            this.listOfFiles.push({'name':selectedFile.name,'description':this.description})
+        }
+    }else{
+      this.desValida = false;
+    }
+
+    this.description = '';
+    this.attachment.nativeElement.value = '';
   }
- 
-  this.description = '';
-  this.attachment.nativeElement.value = '';
-}
-removeSelectedFile(index) {
- // Delete the item from fileNames list
- this.listOfFiles.splice(index, 1);
- // delete file from FileList
- this.fileList.splice(index, 1);
-}
-openDialogMap(){
 
-}
-uploadFiles(){
-  const formData = new FormData();
-  for (var i = 0; i < this.fileList.length; i++) { 
-    formData.append("file[]", this.fileList[i]);
-    formData.append("description[]", this.descriptiones[i]);
+  removeSelectedFile(index) {
+   // Delete the item from fileNames list
+   this.listOfFiles.splice(index, 1);
+   // delete file from FileList
+   this.fileList.splice(index, 1);
   }
-  this._revision.uploadFile(formData, 1).subscribe(r => { 
-    Swal.fire({
-      title: 'Archivos guardados Correctamente',
-      icon: 'success',
-      confirmButtonText: 'Continuar'
-    }).then(e=>{
-    
-    })
-  },e=>{
-    Swal.fire({
-      title: '¡Algo a ocurrido!',
-      text:'Intentar más tarde o contactar al soporte',
-      icon: 'error',
-      confirmButtonText: 'Continuar'
-    })
-  });
 
-}
+  openDialogMap(){ }
+
+  uploadFiles(){
+    const formData = new FormData();
+    for (var i = 0; i < this.fileList.length; i++) {
+      formData.append("file[]", this.fileList[i]);
+      formData.append("description[]", this.descriptiones[i]);
+    }
+    this._revision.uploadFile(formData, 1).subscribe(r => {
+      Swal.fire({
+        title: 'Archivos guardados Correctamente',
+        icon: 'success',
+        confirmButtonText: 'Continuar'
+      }).then(e=>{
+
+      })
+    },e=>{
+      Swal.fire({
+        title: '¡Algo a ocurrido!',
+        text:'Intentar más tarde o contactar al soporte',
+        icon: 'error',
+        confirmButtonText: 'Continuar'
+      })
+    });
+  }
 }
