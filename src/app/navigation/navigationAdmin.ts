@@ -9,20 +9,6 @@ export const navigationAdmin: FuseNavigation[] = [
         translate: 'NAV.APPLICATIONS',
         type     : 'group',
         children : [
-           /* {
-                id       : 'sample',
-                title    : 'Sample',
-                translate: 'NAV.SAMPLE.TITLE',
-                type     : 'item',
-                icon     : 'email',
-                url      : '/sample',
-                badge    : {
-                    title    : '25',
-                    translate: 'NAV.SAMPLE.BADGE',
-                    bg       : '#F44336',
-                    fg       : '#FFFFFF'
-                }
-            },*/
             {
                 id       : 'mapa',
                 title    : 'Mapa',
@@ -32,14 +18,6 @@ export const navigationAdmin: FuseNavigation[] = [
                 url      : `/mapa/`,
                 externalUrl:true
             },
-            /*{
-                id       : 'historico',
-                title    : 'Histórico de licencias',
-                type     : 'item',
-                url      : '/historico',
-                icon     : 'tramites',
-                typeIcon : 'custom',
-            },*/
             {
                 id       : 'reportes',
                 title    : 'Reportes',
@@ -67,48 +45,6 @@ export const navigationAdmin: FuseNavigation[] = [
                         type : 'item',
                         url  : '/administrador/usuarios'
                     },
-                    // {
-                    //     id   : 'requisitos',
-                    //     title: 'Requisitos',
-                    //     type : 'item',
-                    //     url  : '/administrador/requisitos'
-                    // },
-                    // {
-                    //     id   : 'roles',
-                    //     title: 'Roles',
-                    //     type : 'item',
-                    //     url  : '/administrador/roles'
-                    // },
-                    // {
-                    //     id   : 'giros',
-                    //     title: 'Giros',
-                    //     type : 'item',
-                    //     url  : '/administrador/giros'
-                    // },
-                    // {
-                    //     id   : 'mi-municipio',
-                    //     title: 'Mi municipio',
-                    //     type : 'item',
-                    //     url  : '/administrador/mi-municipio'
-                    // },
-                    // {
-                    //     id   : 'capas-municipio',
-                    //     title: 'Capas municipio',
-                    //     type : 'item',
-                    //     url  : '/administrador/capas-municipio'
-                    // },
-                    // {
-                    //     id   : 'impacto',
-                    //     title: 'Nivel de impacto',
-                    //     type : 'item',
-                    //     url  : '/administrador/impacto'
-                    // },
-                   /* {
-                        id   : 'municipios',
-                        title: 'Municipios',
-                        type : 'item',
-                        url  : '/administrador/municipios'
-                    }*/
                 ]
             },
         ]
