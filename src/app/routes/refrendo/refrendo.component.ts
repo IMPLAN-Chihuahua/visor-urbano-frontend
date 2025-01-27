@@ -608,59 +608,59 @@ export class RefrendoComponent implements OnInit {
     });
   }
 
- 
-fileList: File[] = [];
-descriptiones: any[] = [];
-listOfFiles: any[] = [];
-desValida :boolean = true;
 
- onFileChanged(event: any) {
-  if(this.description != ''){
-    this.desValida = true;
-      for (var i = 0; i <= event.target.files.length - 1; i++) {
-          var selectedFile = event.target.files[i];
-          this.fileList.push(selectedFile);
-          this.descriptiones.push(this.description);
-          this.listOfFiles.push({'name':selectedFile.name,'description':this.description})
-      }
-  }else{
-    this.desValida = false;
+  fileList: File[] = [];
+  descriptiones: any[] = [];
+  listOfFiles: any[] = [];
+  desValida :boolean = true;
+
+  onFileChanged(event: any) {
+    if(this.description != ''){
+      this.desValida = true;
+        for (var i = 0; i <= event.target.files.length - 1; i++) {
+            var selectedFile = event.target.files[i];
+            this.fileList.push(selectedFile);
+            this.descriptiones.push(this.description);
+            this.listOfFiles.push({'name':selectedFile.name,'description':this.description})
+        }
+    }else{
+      this.desValida = false;
+    }
+
+    this.description = '';
+    this.attachment.nativeElement.value = '';
   }
- 
-  this.description = '';
-  this.attachment.nativeElement.value = '';
-}
-removeSelectedFile(index) {
- // Delete the item from fileNames list
- this.listOfFiles.splice(index, 1);
- // delete file from FileList
- this.fileList.splice(index, 1);
-}
-openDialogMap(){
 
-}
-uploadFiles(){
-  const formData = new FormData();
-  for (var i = 0; i < this.fileList.length; i++) { 
-    formData.append("file[]", this.fileList[i]);
-    formData.append("description[]", this.descriptiones[i]);
+  removeSelectedFile(index) {
+   // Delete the item from fileNames list
+   this.listOfFiles.splice(index, 1);
+   // delete file from FileList
+   this.fileList.splice(index, 1);
   }
-  this._revision.uploadFile(formData, 1).subscribe(r => { 
-    Swal.fire({
-      title: 'Archivos guardados Correctamente',
-      icon: 'success',
-      confirmButtonText: 'Continuar'
-    }).then(e=>{
-    
-    })
-  },e=>{
-    Swal.fire({
-      title: '¡Algo a ocurrido!',
-      text:'Intentar más tarde o contactar al soporte',
-      icon: 'error',
-      confirmButtonText: 'Continuar'
-    })
-  });
 
-}
+  openDialogMap(){ }
+
+  uploadFiles(){
+    const formData = new FormData();
+    for (var i = 0; i < this.fileList.length; i++) {
+      formData.append("file[]", this.fileList[i]);
+      formData.append("description[]", this.descriptiones[i]);
+    }
+    this._revision.uploadFile(formData, 1).subscribe(r => {
+      Swal.fire({
+        title: 'Archivos guardados Correctamente',
+        icon: 'success',
+        confirmButtonText: 'Continuar'
+      }).then(e=>{
+
+      })
+    },e=>{
+      Swal.fire({
+        title: '¡Algo a ocurrido!',
+        text:'Intentar más tarde o contactar al soporte',
+        icon: 'error',
+        confirmButtonText: 'Continuar'
+      })
+    });
+  }
 }

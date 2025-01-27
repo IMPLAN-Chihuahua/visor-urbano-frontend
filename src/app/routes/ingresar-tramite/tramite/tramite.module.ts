@@ -32,16 +32,14 @@ const routes: Routes = [
   { path: 'iniciar-tramite/:folio', component: IniciarTramiteComponent },
   { path: 'lista', component: ListaComponent  },
   { path: 'resumen/:folio', component: ResumenComponent, canActivate:[ResumenGuard] },
-
 ];
 
 @NgModule({
-
   declarations: [TramiteComponent, IniciarTramiteComponent,ListaComponent, ResumenComponent, FirmarComponent, TramiteEditComponent, DialogHistorialComponent, ],
   imports: [
     CommonModule,
     TranslateModule,
-        FuseSharedModule,    
+        FuseSharedModule,
         FuseSharedModule,
         MtxGridModule,
         NgxDatatableModule,
