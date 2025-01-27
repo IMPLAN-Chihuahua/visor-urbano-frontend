@@ -17,5 +17,6 @@ podman run \
     -it --rm \
     --pod visorurbano-pod \
     --volume visorurbano_static:/var/lib/vu/public/static:U \
+    --volume visor_backend_images:/var/lib/vu/public/images:ro \
     $name \
     $cmd
