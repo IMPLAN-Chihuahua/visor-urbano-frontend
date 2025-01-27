@@ -9,20 +9,6 @@ export const navigation: FuseNavigation[] = [
         translate: 'NAV.APPLICATIONS',
         type     : 'group',
         children : [
-           /* {
-                id       : 'sample',
-                title    : 'Sample',
-                translate: 'NAV.SAMPLE.TITLE',
-                type     : 'item',
-                icon     : 'email',
-                url      : '/sample',
-                badge    : {
-                    title    : '25',
-                    translate: 'NAV.SAMPLE.BADGE',
-                    bg       : '#F44336',
-                    fg       : '#FFFFFF'
-                }
-            },*/
             {
                 id       : 'mapa',
                 title    : 'Mapa',
@@ -30,7 +16,6 @@ export const navigation: FuseNavigation[] = [
                 icon     : 'map',
                 typeIcon : '',
                 url      : `/mapa/${_service.get('usr').nombre_municipio || '' }`,
-                externalUrl:true
             },
             {
                 id       : 'n-tramite',
@@ -56,14 +41,6 @@ export const navigation: FuseNavigation[] = [
                 icon     : 'history',
                 typeIcon : '',
             },
-            /*{
-                id       : 'historico',
-                title    : 'Histórico de licencias',
-                type     : 'item',
-                url      : '/historico',
-                icon     : 'tramites',
-                typeIcon : 'custom',
-            },*/
             {
                 id       : 'reportes',
                 title    : 'Reportes',
@@ -121,12 +98,6 @@ export const navigation: FuseNavigation[] = [
                         type : 'item',
                         url  : '/administrador/impacto'
                     },
-                   /* {
-                        id   : 'municipios',
-                        title: 'Municipios',
-                        type : 'item',
-                        url  : '/administrador/municipios'
-                    }*/
                 ]
             },
         ]
