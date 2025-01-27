@@ -13,7 +13,6 @@ export const navigationTec: FuseNavigation[] = [
                 icon     : 'map',
                 typeIcon : '',
                 url      : '/mapa',
-                externalUrl:true
             },
             {
                 id       : 'administrador',

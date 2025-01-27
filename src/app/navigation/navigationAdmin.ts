@@ -16,7 +16,6 @@ export const navigationAdmin: FuseNavigation[] = [
                 icon     : 'map',
                 typeIcon : '',
                 url      : `/mapa/`,
-                externalUrl:true
             },
             {
                 id       : 'reportes',
