@@ -30,7 +30,6 @@ export const navigationRevisor: FuseNavigation[] = [
                 icon     : 'map',
                 typeIcon : '',
                 url      : '/mapa',
-                externalUrl:true
             },
         ]
     }
