@@ -7,6 +7,7 @@ import { MunicipioModel } from '../../../../models/administrador/municipio.model
 import { LocalStorageService } from '@shared/services/storage.service';
 import Swal from 'sweetalert2';
 import { ActivatedRoute } from '@angular/router';
+
 @Component({
   selector: 'app-municipio-form',
   templateUrl: './municipio-form.component.html',
@@ -14,12 +15,12 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class MunicipioFormComponent implements OnInit {
 
-  constructor(  
+  constructor(
     private _formBuilder: FormBuilder,
     private municipioService:MunicipioService,
     private uploadFileService: FileUploadService,
     private route: ActivatedRoute,
-    private _store:LocalStorageService) { 
+    private _store:LocalStorageService) {
       this.dialogTitle     = 'Editar Municipio';
       this.idMunicipio = this.route.snapshot.params.id;
     }
@@ -35,9 +36,9 @@ export class MunicipioFormComponent implements OnInit {
       list = [];
 
   ngOnInit(): void {
-    
+
     this.user = this._store.get('usr');
-    this.getMunicipio(); 
+    this.getMunicipio();
     this.getFirmas();
     this.municipioForm = this._formBuilder.group({
       nombre         :['',Validators.required],
@@ -78,13 +79,13 @@ export class MunicipioFormComponent implements OnInit {
       id: 0,
     })
 
-  }  
+  }
   actualizarMunicipio(){
     if(this.municipioForm.invalid){
       return;
     }
     this.municipioService.actualizarMunicipio(this.municipioForm.value)
-    .subscribe(resp=>{   
+    .subscribe(resp=>{
       Swal.fire({
         title: '¡Éxito!',
         text: '¡Actualizado correctamente!',
@@ -105,12 +106,13 @@ export class MunicipioFormComponent implements OnInit {
         firma_img:file,
       })
     },200);
-    
+
     return;
      this.imagenSubirFirma = file;
      this.uploadFileService.actualizarImagenFirma(this.imagenSubirFirma,this.list['id'])
      .then();
   }
+
   getMunicipio(): void {
     let request = this.municipioService.getMunicipio(this.idMunicipio);
     request.subscribe((res: any) => {
@@ -133,7 +135,7 @@ export class MunicipioFormComponent implements OnInit {
     },
     error => {
     });
-  }  
+  }
 
   actualizarFirma(order: any){
     // return;
@@ -150,7 +152,7 @@ export class MunicipioFormComponent implements OnInit {
             id            :id,
           })
         }
-       
+
       },
       error=>{
         Swal.fire('Upss.','Algo a pasado, intenta más tarde','warning')
