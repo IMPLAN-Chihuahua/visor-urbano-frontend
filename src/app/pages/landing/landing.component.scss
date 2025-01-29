@@ -1,39 +1,24 @@
 @import "src/@fuse/scss/fuse";
 
 .menu-spacer {
-  flex: 1 1 auto;
-}
-
-mat-toolbar {
-  flex-direction: row;
-  box-sizing: border-box; 
-  display: flex;
-  position: fixed;
-
-  .logo-text {
-    visibility: hidden;
-  }
-
-  mat-grid-tile {
-    background: lightblue;
-  }
+    flex: 1 1 auto;
 }
 
 .content {
-  position: absolute;
-  top: 65px;
-  left: 0px;
-  right: 0px;
-  bottom: 0px;
-  overflow-y: scroll;
-  background-color: white;
+    position: absolute;
+    top: 65px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    overflow-y: scroll;
+    background-color: white;
 }
 
 .content-mob {
-  position: absolute;
-  top: 113px;
-  left: 0px;
-  right: 0px;
-  bottom: 0px;
-  overflow-y: scroll;
+    position: absolute;
+    top: 113px;
+    left: 0px;
+    right: 0px;
+    bottom: 0px;
+    overflow-y: scroll;
 }
