@@ -261,7 +261,7 @@ export class HistoricoLicenciaComponent implements OnInit {
       this.router.createUrlTree([`/custompage`])
     );
 
-    window.open(environment.SERVER_ORIGIN + 'formato-visor-historico.csv', '_blank');
+    window.open(environment.SERVER_ORIGIN + 'downloads/formato-visor-historico.csv', '_blank');
   }
   getData() {
     this.isLoading = true;
