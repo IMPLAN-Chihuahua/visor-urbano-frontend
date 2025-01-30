@@ -1206,7 +1206,7 @@ export class MapaViewComponent implements OnInit {
                                     this.getDatosConstruccion(wktstr)
                                     this.getNivelImpacto(wktstr)
 
-                                    this.datosPredio.url_zip =    `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:construcciones,${environment.MAP_PREDIOS_LAYER},VUJ:manzanas&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`
+                                    this.datosPredio.url_zip = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`
                                     this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.datosPredio.url_minimapa = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.datosPredio.url_uso = urlUso(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
