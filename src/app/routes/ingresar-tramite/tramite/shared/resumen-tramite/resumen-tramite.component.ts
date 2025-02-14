@@ -23,8 +23,8 @@ export class ResumenTramiteComponent implements OnInit {
   @Input() folio :string ;
   @Input() tipo :string ;
   @Input() necesitaCadena :boolean =false ;
-  @Output() cadenaAfirmar = new EventEmitter(); 
-  @Output() loadingOff = new EventEmitter(); 
+  @Output() cadenaAfirmar = new EventEmitter();
+  @Output() loadingOff = new EventEmitter();
   id_tramite  ;
   cadena=''  ;
   archivos;
@@ -44,26 +44,26 @@ export class ResumenTramiteComponent implements OnInit {
     private _campoDinamico: CamposTramiteServiceService,
     private _resumenService: ResumenService,
     private _revision: RevisionService,
-    ) {
-    }
+  ) {
+  }
 
   ngOnInit(): void {
-   //
-   
-  this.tipo='1';
-  if(this.tipo == '1'){
-    this.getDataTipo();
-  }else{
-    this.getData();
-  }
-  
-  if(this.necesitaCadena){
+    //
+
+    this.tipo='1';
+    if(this.tipo == '1') {
+      this.getDataTipo();
+    }else{
+      this.getData();
+    }
+
+    if(this.necesitaCadena) {
       this.generateCadena();
-  }
+    }
   }
 
-  getData(){
-          
+  getData() {
+
     this._resumenService.getInfoTramite(this.folio).subscribe(
       (r:any)=>{
         this.infoTramite = r.data.info;
@@ -71,34 +71,35 @@ export class ResumenTramiteComponent implements OnInit {
         this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
         this.loading = false;
         this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.info.carta_responsiva || 0,lic_v:r.data.lic_v});
-    //    this.generateCadena();
+        //    this.generateCadena();
       },e=>{
         console.error(e);
       }
     );
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-      
+
         this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
         this.campos_dinamicos_anexo1 = (res[1][0].data[0].value);
         this.campos_dinamicos_anexo2 = (res[1][0].data[1].value);
         this.campos_dinamicos_anexo3 = (res[1][0].data[2].value);
         this.campos_dinamicos_anexo4 = (res[1][0].data[3].value);
-      
+
         this.loadingCampos=false;
       },
       error => {
         this.loadingCampos=false;
       }
     );
-   
   }
+
   downloadAnexo(row) {
     window.open(
       `${environment.SERVER_ORIGIN}${row}`,
       "_blank"
     );
   }
+
   download(row) {
     window.open(
       `${environment.SERVER_ORIGIN}${row.archivo}`,
@@ -106,15 +107,15 @@ export class ResumenTramiteComponent implements OnInit {
     );
   }
 
-  openDialog(row){
+  openDialog(row) {
     this.dialog.open(DialogHistorialComponent, {
       data: {
         detalle: row,
       },
     });
   }
-  getDataTipo(){
-          
+
+  getDataTipo() {
     this._resumenService.getInfoTramiteTipo(this.folio).subscribe(
       (r:any)=>{
         this.infoTramite = r.data.info;
@@ -122,29 +123,23 @@ export class ResumenTramiteComponent implements OnInit {
         this.consultaPDF = `${environment.SERVER_ORIGIN}consulta_requisitos/requisitos/${btoa(this.folio)}/${btoa(r.data.info.id.toString())}`;
         this.loading = false;
         this.loadingOff.emit({loading:false,id_tramite:this.id_tramite,cadenaFirmada:r.data.firma,cartaResponsiva:r.data.info.carta_responsiva || 0,lic_v:r.data.lic_v});
-    //    this.generateCadena();
-   
 
-    this._resumenService.getFilesTipo(this.id_tramite).subscribe(
-      (r:any)=>{
-        this.archivos = r.data;
-      
-      },e=>{
-      }
-    );
+        this._resumenService.getFilesTipo(this.id_tramite).subscribe(
+          (r:any)=>{
+            this.archivos = r.data;
 
-
-
-    
+          },e=>{
+          }
+        );
       },e=>{
         console.error(e);
       }
     );
     this._campoDinamico.getCamposDinamicos().subscribe(
       (res: any) => {
-        
+
         this.campos_dinamicos = JSON.parse(JSON.stringify(res[0].data));
-     
+
         this.campos_dinamicos_anexo1 = (res[1][0].data[0].value);
         this.campos_dinamicos_anexo2 = (res[1][0].data[1].value);
         this.campos_dinamicos_anexo3 = (res[1][0].data[2].value);
@@ -156,57 +151,51 @@ export class ResumenTramiteComponent implements OnInit {
       }
     );
 
-    
     this._revision
-      .getDataRevision(this.folio)
-      .toPromise()
-      .then((r: any) => {
-        this.dataRevision = r.data.revision;
-        this.dataResolucion = r.data.resolucion;
-        this.dataSolventacion = r.data.solventacion;
-        this.resolucionRevisores = r.data.resolucion_revisores;
-        
-        if(this.resolucionRevisores!=undefined){
-          this.dataResolucion = this.dataResolucion.concat(this.resolucionRevisores);
-        }
+    .getDataRevision(this.folio)
+    .toPromise()
+    .then((r: any) => {
+      this.dataRevision = r.data.revision;
+      this.dataResolucion = r.data.resolucion;
+      this.dataSolventacion = r.data.solventacion;
+      this.resolucionRevisores = r.data.resolucion_revisores;
 
-      }).catch(e => {
-      });
+      if(this.resolucionRevisores!=undefined) {
+        this.dataResolucion = this.dataResolucion.concat(this.resolucionRevisores);
+      }
 
-
-   
+    }).catch(e => {
+    });
   }
 
-
-
-  generateCadena(){
+  generateCadena() {
     const inter =setInterval(()=>{
-      if(this.loading == false && this.loadingCampos==false){
+      if(this.loading == false && this.loadingCampos==false) {
         let nombre_persona,
-            curp_persona;
+        curp_persona;
         this.infoTramite.tipo_persona;
         this.infoTramite.caracter_solicitante;
         switch (this.infoTramite.caracter_solicitante) {
           case 'Carta poder':
-              nombre_persona = this.findName('nombre_apoderado').value+' '
-                    +this.findName('apellido_1_apoderado').value+' '
-                    +this.findName('apellido_2_apoderado').value;
-              curp_persona = this.findName('curp_apoderado').value;
-            break;
+            nombre_persona = this.findName('nombre_apoderado').value+' '
+          +this.findName('apellido_1_apoderado').value+' '
+          +this.findName('apellido_2_apoderado').value;
+          curp_persona = this.findName('curp_apoderado').value;
+          break;
           case 'Propietario':
-              nombre_persona = this.findName(this.infoTramite.tipo_persona=='Moral' ? 'nombre_apoderado_moral' :'nombre_propietario').value+' '
-                  +this.findName(this.infoTramite.tipo_persona=='Moral' ? 'apellido_1_apoderado_moral' :'apellido_1_propietario').value+' '
-                  +this.findName(this.infoTramite.tipo_persona=='Moral' ? 'apellido_2_apoderado_moral' :'apellido_2_propietario').value;
-              curp_persona = this.findName(this.infoTramite.tipo_persona=='Moral' ? 'curp_apoderado_moral' :'curp_propietario').value;
-            
-            break;
+            nombre_persona = this.findName(this.infoTramite.tipo_persona=='Moral' ? 'nombre_apoderado_moral' :'nombre_propietario').value+' '
+          +this.findName(this.infoTramite.tipo_persona=='Moral' ? 'apellido_1_apoderado_moral' :'apellido_1_propietario').value+' '
+          +this.findName(this.infoTramite.tipo_persona=='Moral' ? 'apellido_2_apoderado_moral' :'apellido_2_propietario').value;
+          curp_persona = this.findName(this.infoTramite.tipo_persona=='Moral' ? 'curp_apoderado_moral' :'curp_propietario').value;
+
+          break;
           case 'Arrendatario':
-              nombre_persona = this.findName(this.infoTramite.tipo_persona=='Moral' ? 'nombre_apoderado_moral' :'nombre_arrendatario').value+' '
-                  +this.findName(this.infoTramite.tipo_persona=='Moral' ? 'apellido_1_apoderado_moral' :'apellido_1_arrendatario').value+' '
-                  +this.findName(this.infoTramite.tipo_persona=='Moral' ? 'apellido_2_apoderado_moral' :'apellido_2_arrendatario').value;
-              curp_persona = this.findName(this.infoTramite.tipo_persona=='Moral' ? 'curp_apoderado_moral' :'curp_arrendatario').value;
-            break;
-        
+            nombre_persona = this.findName(this.infoTramite.tipo_persona=='Moral' ? 'nombre_apoderado_moral' :'nombre_arrendatario').value+' '
+          +this.findName(this.infoTramite.tipo_persona=='Moral' ? 'apellido_1_apoderado_moral' :'apellido_1_arrendatario').value+' '
+          +this.findName(this.infoTramite.tipo_persona=='Moral' ? 'apellido_2_apoderado_moral' :'apellido_2_arrendatario').value;
+          curp_persona = this.findName(this.infoTramite.tipo_persona=='Moral' ? 'curp_apoderado_moral' :'curp_arrendatario').value;
+          break;
+
         }
         this.curp = curp_persona.toUpperCase();
         const fechaC = new Date();
@@ -218,23 +207,21 @@ export class ResumenTramiteComponent implements OnInit {
         clearInterval(inter);
       }
     },500)
-}
-
-
-findName(val): any{
-  const res = this.campos_dinamicos.find((campo:any) => campo.name ==val)
-  return res;
-}
-
-radioOption(item){
-  if(item.type=="radio" || item.type=="select"){
-    let opc, resp ;
-    opc = item.opciones.split('|');
-    resp = item.opciones_desc.split('|');
-    let r = resp.indexOf(item.value);
-    return opc[r];
   }
- //return  item.opciones.split('|').find(element=> element == item.value)
-}
 
+
+  findName(val): any{
+    const res = this.campos_dinamicos.find((campo:any) => campo.name ==val)
+    return res;
+  }
+
+  radioOption(item) {
+    if(item.type=="radio" || item.type=="select") {
+      let opc, resp ;
+      opc = item.opciones.split('|');
+      resp = item.opciones_desc.split('|');
+      let r = resp.indexOf(item.value);
+      return opc[r];
+    }
+  }
 }
