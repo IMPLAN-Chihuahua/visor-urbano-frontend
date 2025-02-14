@@ -18,7 +18,7 @@ podman run \
     --pod visorurbano-pod \
     --volume visor_backend_downloads:/var/lib/vu/public/downloads:rw \
     --volume visor_backend_images:/var/lib/vu/public/images:ro \
-    --volume visor_backend_licencias:/var/lib/vu/public/licencias_giro_file:rw \
+    --volume visor_backend_data:/var/lib/vu/public/data:rw \
     --volume visorurbano_static:/var/lib/vu/public/static:U \
     $name \
     $cmd
