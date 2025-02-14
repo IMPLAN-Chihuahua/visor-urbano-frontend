@@ -2,6 +2,7 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { FuseConfigService } from '@fuse/services/config.service';
+import { FuseNavigationService } from '@fuse/components/navigation/navigation.service';
 import { fuseAnimations } from '@fuse/animations';
 import { AuthService } from '../../../core/authentication/auth.service';
 import { TokenService } from '../../../core/authentication/token.service';
@@ -10,6 +11,13 @@ import { SettingsService } from '../../../core/settings.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MapaService } from 'app/services/mapa/mapa.service';
+import { navigation } from 'app/navigation/navigation';
+import { navigationRevisor } from 'app/navigation/navigationRevisor';
+import { navigationAdmin } from 'app/navigation/navigationAdmin';
+import { navigationVentanilla } from 'app/navigation/navigationVentanilla';
+import { navigationUser } from 'app/navigation/navigationUser';
+import { navigationTec } from 'app/navigation/navigationTec';
+import { TokenService } from './core/authentication/token.service';
 
 @Component({
     selector: 'login',
@@ -25,6 +33,38 @@ export class LoginComponent implements OnInit {
     hover2:boolean = false;
     routeAnterior;
     hide = true;
+    navigationUser = [
+        {
+            role: 1,
+            navigation: 'user-nav',
+            component: navigationUser
+        },
+        {
+            role: 2,
+            navigation: 'ventanilla-nav',
+            component: navigationVentanilla
+        },
+        {
+            role: 3,
+            navigation: 'revisor-nav',
+            component: navigationRevisor
+        },
+        {
+            role: 4,
+            navigation: 'director-nav',
+            component: navigation
+        },
+        {
+            role: 5,
+            navigation: 'admin-nav',
+            component: navigationAdmin
+        },
+        {
+            role: 6,
+            navigation: 'tec-nav',
+            component: navigationTec
+        }
+    ]
 
     /**
      * Constructor
@@ -34,6 +74,7 @@ export class LoginComponent implements OnInit {
      */
     constructor(
         private _fuseConfigService: FuseConfigService,
+        private _fuseNavigationService: FuseNavigationService,
         private _formBuilder: FormBuilder,
         private _auth: AuthService,
         private token: TokenService,
@@ -110,7 +151,13 @@ export class LoginComponent implements OnInit {
 
                 this.token.set({ token, uid, username, role, expiration });
 
-                 if (e.user.id_municipio > 0) {
+                if (e.user.role_id) {
+                    let nav = this.navigationUser.find(e => e.role == role);
+                    this._fuseNavigationService.register(nav?.navigation, nav?.component);
+                    this._fuseNavigationService.setCurrentNavigation(nav?.navigation);
+                }
+
+                if (e.user.id_municipio > 0) {
                     await this._mapaService.getGeomMunicipio(e.user.id_municipio)
                     .subscribe((r:any)=>{
                         data.nombre_municipio = r.properties.nombre.replace(/ /g,"-");

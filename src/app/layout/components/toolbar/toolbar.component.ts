@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
 
 import { FuseConfigService } from '@fuse/services/config.service';
 import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
-
+import { FuseNavigationService } from '@fuse/components/navigation/navigation.service';
 import { navigation } from 'app/navigation/navigation';
 import { LocalStorageService } from '@shared/services/storage.service';
 import { TokenService } from '@core/authentication/token.service';
@@ -47,6 +47,7 @@ export class ToolbarComponent implements OnInit, OnDestroy
      */
     constructor(
         private _fuseConfigService: FuseConfigService,
+        private _fuseNavigationService: FuseNavigationService,
         private _fuseSidebarService: FuseSidebarService,
         private _translateService: TranslateService,
         private _store: LocalStorageService,
@@ -138,7 +139,7 @@ export class ToolbarComponent implements OnInit, OnDestroy
         //     icon:'info',
         //     confirmButtonText:'Muy bien'
         //   });
-        
+        this._fuseNavigationService.removeCurrentNavigation();
         this.token.clear();
         this.settings.removeUser();
         setTimeout(() => {
