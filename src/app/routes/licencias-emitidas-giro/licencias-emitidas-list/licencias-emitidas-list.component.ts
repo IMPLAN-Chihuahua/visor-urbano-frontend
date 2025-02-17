@@ -547,7 +547,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     window.open(`${environment.SERVER_ORIGIN}`+'aperturaProvisional/'+folio);
   }
   verOrden(row) {
-    window.open(`${environment.SERVER_ORIGIN}${row.archivo_compobante_pago}`, '_blank')
+    window.open(`${environment.SERVER_ORIGIN}${row.archivo_comprobante_pago}`, '_blank')
   }
   getData() {
     this.isLoading = true;
