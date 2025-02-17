@@ -13,16 +13,11 @@ import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
 import { FuseSplashScreenService } from '@fuse/services/splash-screen.service';
 import { FuseTranslationLoaderService } from '@fuse/services/translation-loader.service';
 
-import { navigation } from 'app/navigation/navigation';
 import { locale as navigationEs } from 'app/navigation/i18n/esp';
 import { locale as navigationEnglish } from 'app/navigation/i18n/en';
 import { locale as navigationTurkish } from 'app/navigation/i18n/tr';
-import { navigationRevisor } from 'app/navigation/navigationRevisor';
-import { navigationAdmin } from 'app/navigation/navigationAdmin';
-import { navigationVentanilla } from 'app/navigation/navigationVentanilla';
-import { navigationUser } from 'app/navigation/navigationUser';
-import { navigationTec } from 'app/navigation/navigationTec';
 import { TokenService } from './core/authentication/token.service';
+import { NavigationRoles } from './navigationRoles';
 
 @Component({
   selector   : 'app',
@@ -61,37 +56,10 @@ export class AppComponent implements OnInit, OnDestroy
         private _token: TokenService,
         public router: Router
     ) {
-        switch (this._token.get<any>().role) {
-            case 0:
-            case 1:
-                this._fuseNavigationService.register('user-nav',navigationUser);
-                this._fuseNavigationService.setCurrentNavigation('user-nav');
-                break;
-            case 2:
-                this._fuseNavigationService.register('ventanilla-nav',navigationVentanilla);
-                this._fuseNavigationService.setCurrentNavigation('ventanilla-nav');
-                break;
-            case 3:
-                this._fuseNavigationService.register('revisor-nav',navigationRevisor);
-                this._fuseNavigationService.setCurrentNavigation('revisor-nav');
-                break;
-            case 4:
-                this._fuseNavigationService.register('director-nav',navigation);
-                this._fuseNavigationService.setCurrentNavigation('director-nav');
-                break;
-            case 5:
-                this._fuseNavigationService.register('admin-nav',navigationAdmin);
-                this._fuseNavigationService.setCurrentNavigation('admin-nav');
-                break;
-            case 6:
-                this._fuseNavigationService.register('tec-nav',navigationTec);
-                this._fuseNavigationService.setCurrentNavigation('tec-nav');
-                break;
-            default:
-                this._fuseNavigationService.register('revisor-nav',navigationRevisor);
-                this._fuseNavigationService.setCurrentNavigation('revisor-nav');
-                break;
-        }
+
+        let nav = NavigationRoles.find(e => e.role == this._token.get<any>().role);
+        this._fuseNavigationService.register(nav?.navigation, nav?.component);
+        this._fuseNavigationService.setCurrentNavigation(nav?.navigation);
 
         // Register the navigation to the service
         //this._fuseNavigationService.register('main', this.navigation);

@@ -2,6 +2,7 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 import { FuseConfigService } from '@fuse/services/config.service';
+import { FuseNavigationService } from '@fuse/components/navigation/navigation.service';
 import { fuseAnimations } from '@fuse/animations';
 import { AuthService } from '../../../core/authentication/auth.service';
 import { TokenService } from '../../../core/authentication/token.service';
@@ -10,6 +11,7 @@ import { SettingsService } from '../../../core/settings.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MapaService } from 'app/services/mapa/mapa.service';
+import { NavigationRoles } from '../../../navigationRoles';
 
 @Component({
     selector: 'login',
@@ -34,6 +36,7 @@ export class LoginComponent implements OnInit {
      */
     constructor(
         private _fuseConfigService: FuseConfigService,
+        private _fuseNavigationService: FuseNavigationService,
         private _formBuilder: FormBuilder,
         private _auth: AuthService,
         private token: TokenService,
@@ -110,7 +113,13 @@ export class LoginComponent implements OnInit {
 
                 this.token.set({ token, uid, username, role, expiration });
 
-                 if (e.user.id_municipio > 0) {
+                if (e.user.role_id) {
+                    let nav = NavigationRoles.find(e => e.role == role);
+                    this._fuseNavigationService.register(nav?.navigation, nav?.component);
+                    this._fuseNavigationService.setCurrentNavigation(nav?.navigation);
+                }
+
+                if (e.user.id_municipio > 0) {
                     await this._mapaService.getGeomMunicipio(e.user.id_municipio)
                     .subscribe((r:any)=>{
                         data.nombre_municipio = r.properties.nombre.replace(/ /g,"-");

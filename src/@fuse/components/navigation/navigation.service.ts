@@ -422,4 +422,28 @@ export class FuseNavigationService
         // Trigger the observable
         this._onNavigationItemRemoved.next(true);
     }
+
+    /**
+     * Remove the current navigation
+     *
+     * @returns {any}
+     */
+    removeCurrentNavigation(): any
+    {
+        if ( !this._currentNavigationKey )
+        {
+            console.warn(`The current navigation is not set.`);
+
+            return;
+        }
+
+        // Get the key
+        const key = this._currentNavigationKey;
+
+         // Unregister the sidebar
+        delete this._registry[key];
+
+        // Notify the subject
+        this._onNavigationUnregistered.next(key);
+    }
 }
