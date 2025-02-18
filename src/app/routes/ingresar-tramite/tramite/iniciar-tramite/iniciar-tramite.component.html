@@ -10,7 +10,7 @@
       <div class="h2 mt-16">
         Nuevo trámite</div>
     </div>
-    <a *ngIf="folio==''" mat-raised-button class="button-visor-new" href="/mapa" [@animate]="{value:'*', params:{delay:'500ms',scale:'.2'}}">
+    <a *ngIf="folio==''" mat-raised-button class="button-visor-new" routerLink="/mapa" [@animate]="{value:'*', params:{delay:'500ms',scale:'.2'}}">
       <mat-icon>add</mat-icon> Nuevo tramite
     </a>
   </div>
