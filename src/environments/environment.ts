@@ -27,6 +27,7 @@ export const environment = {
     MAP_DEFAULT_ROUTE: 'mapa/',
     MAP_COLONIAS_LAYER: 'chih_colonias_ine',
     MAP_CONSTRUCCIONES_LAYER: 'chih_construcciones',
+    MAP_SHOWS_CONSTRUCCIONES: false,
 
     FICHA_LAYERS: 'visorurbano:predio_urbano,chih_zonificacion_secundaria_2023,visorurbano:predio_urbano',
     FICHA_STYLES: 'chih_manzanas_catastro,,chih_predio_detalle',

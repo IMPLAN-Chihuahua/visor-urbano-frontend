@@ -638,7 +638,9 @@ export class MapaViewComponent implements OnInit {
             this.getDatosEspacioPublico(wktstr)
             this.getDatosCuerposAgua(wktstr)
             this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
-            this.getDatosConstruccion(wktstr)
+            if (environment.MAP_SHOWS_CONSTRUCCIONES) {
+              this.getDatosConstruccion(wktstr);
+            }
             this.getNivelImpacto(wktstr)
 
             const bbox = turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'}))
@@ -1194,25 +1196,29 @@ export class MapaViewComponent implements OnInit {
                                       }
                                     );
 
-                                    this.getDatosEscuelas(wktstr)
-                                    this.getDatosCentrosSalud(wktstr)
-                                    this.getDatosEdificiosGobierno(wktstr)
-                                    this.getDatosLocalidad(clickCoord32613)
-                                    this.getDatosColonia(clickCoord32613)
-                                    this.getDatosDenue(wktstr)
-                                    this.getDatosEspacioPublico(wktstr)
-                                    this.getDatosCuerposAgua(wktstr)
-                                    this.getDomicilioGoogleMaps(clickCoord4326)
-                                    this.getDatosConstruccion(wktstr)
-                                    this.getNivelImpacto(wktstr)
+                                    this.getDatosEscuelas(wktstr);
+                                    this.getDatosCentrosSalud(wktstr);
+                                    this.getDatosEdificiosGobierno(wktstr);
+                                    this.getDatosLocalidad(clickCoord32613);
+                                    this.getDatosColonia(clickCoord32613);
+                                    this.getDatosDenue(wktstr);
+                                    this.getDatosEspacioPublico(wktstr);
+                                    this.getDatosCuerposAgua(wktstr);
+                                    this.getDomicilioGoogleMaps(clickCoord4326);
 
-                                    this.datosPredio.url_zip = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`
+                                    if (environment.MAP_SHOWS_CONSTRUCCIONES) {
+                                      this.getDatosConstruccion(wktstr);
+                                    }
+
+                                    this.getNivelImpacto(wktstr);
+
+                                    this.datosPredio.url_zip = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`;
                                     this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.datosPredio.url_minimapa = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.datosPredio.url_uso = urlUso(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
                                     this.cargandoMunicipio = true;
                                     this.datosPredio.vectorial = response.features[0];
-                                    this.barraIOpen = true
+                                    this.barraIOpen = true;
 
                                     this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
                                         response.data.forEach(element => {
@@ -1531,17 +1537,21 @@ export class MapaViewComponent implements OnInit {
                 }).join(', ') + ')';
             }).join(', ') + ')';
 
-        this.getDatosEscuelas(polyPredioWKT32613)
-        this.getDatosCentrosSalud(polyPredioWKT32613)
-        this.getDatosEdificiosGobierno(polyPredioWKT32613)
-        this.getDatosLocalidad(centroide32613)
-        this.getDatosColonia(centroide32613)
-        this.getDatosDenue(polyPredioWKT32613)
-        this.getDatosEspacioPublico(polyPredioWKT32613)
-        this.getDatosCuerposAgua(polyPredioWKT32613)
-        this.getDomicilioGoogleMaps(centroide.geometry.coordinates)
-        this.getDatosConstruccion(polyPredioWKT32613)
-        this.getNivelImpacto(polyPredioWKT32613)
+        this.getDatosEscuelas(polyPredioWKT32613);
+        this.getDatosCentrosSalud(polyPredioWKT32613);
+        this.getDatosEdificiosGobierno(polyPredioWKT32613);
+        this.getDatosLocalidad(centroide32613);
+        this.getDatosColonia(centroide32613);
+        this.getDatosDenue(polyPredioWKT32613);
+        this.getDatosEspacioPublico(polyPredioWKT32613);
+        this.getDatosCuerposAgua(polyPredioWKT32613);
+        this.getDomicilioGoogleMaps(centroide.geometry.coordinates);
+
+        if (environment.MAP_SHOWS_CONSTRUCCIONES) {
+          this.getDatosConstruccion(polyPredioWKT32613);
+        }
+
+        this.getNivelImpacto(polyPredioWKT32613);
 
         this.cargandoMunicipio = true;
         this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
