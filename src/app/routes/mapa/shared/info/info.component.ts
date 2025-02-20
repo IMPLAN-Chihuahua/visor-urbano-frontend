@@ -224,7 +224,7 @@ export class InfoComponent implements OnInit {
       this.apivujService.registrarFicha(data).subscribe((response: any) => {
         this._splash.hide();
         if (response.data.uuid) {
-          window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${response.data.uuid}`, '_blank')
+          window.open(`${environment.SERVER_ORIGIN}ficha_tecnica/${response.data.uuid}`, '_blank');
         }
       }, err => {
         this._splash.hide();

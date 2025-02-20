@@ -32,6 +32,7 @@ export const environment = {
     MAP_LOCALIDAD_COLUMN: 'NOM_LOC',
     MAP_LOCALIDADES_LAYER: '', // only if MAP_LOCALIDAD_SOURCE is 'layer'
     MAP_CALLE_COLUMN: 'NOM_VIAL',
+    MAP_NUM_COLUMN: 'NUM_EXT',
 
     FICHA_LAYERS: 'visorurbano:predio_urbano,chih_zonificacion_secundaria_2023,visorurbano:predio_urbano',
     FICHA_STYLES: 'chih_manzanas_catastro,,chih_predio_detalle',
