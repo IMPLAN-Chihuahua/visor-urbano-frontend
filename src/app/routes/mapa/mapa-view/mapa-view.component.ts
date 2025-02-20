@@ -629,20 +629,11 @@ export class MapaViewComponent implements OnInit {
         }).join(', ') + ')';
       }).join(', ') + ')';
 
-      this.getDatosEscuelas(wktstr)
-      this.getDatosCentrosSalud(wktstr)
-      this.getDatosEdificiosGobierno(wktstr)
-      this.getDatosLocalidad(centroide32613)
-      this.getDatosColonia(centroide32613)
-      this.getDatosDenue(wktstr)
-      this.getDatosEspacioPublico(wktstr)
-      this.getDatosCuerposAgua(wktstr)
-      this.getCalle(centroide.geometry.coordinates)
-
-      if (environment.MAP_SHOWS_CONSTRUCCIONES) {
-        this.getDatosConstruccion(wktstr);
-      }
-      this.getNivelImpacto(wktstr)
+      this.getDatos(
+        wktstr,
+        centroide32613,
+        centroide.geometry.coordinates,
+      );
 
       const bbox = turf.bbox(turf.buffer(turf.polygon(poligono), 10, {units: 'meters'}))
 
@@ -1073,27 +1064,6 @@ export class MapaViewComponent implements OnInit {
     }
   }
 
-  ubicar_domicilio2(domicilio) {
-    if (domicilio.length > 6) {
-      this.apivujService.getGoogleMapsGeo(
-        `https://maps.googleapis.com/maps/api/geocode/json?address=${domicilio}, ${this.municipio.nombre}, Jalisco&key=.i.`
-      ).subscribe(res_domicilio => {
-          if (res_domicilio.results.length > 0) {
-            const viewport = res_domicilio.results[0].geometry.viewport;
-            this.busquedaDomicilioCoords = [res_domicilio.results[0].geometry.location.lng, res_domicilio.results[0].geometry.location.lat]
-            const punto = turf.point(this.busquedaDomicilioCoords)
-            const municipio = turf.polygon([this.municipioCoords])
-            if (turf.booleanWithin(punto, municipio)) {
-              const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
-              this.aolview.instance.fit(extent, {duration: 1000})
-            } else {
-              this.busquedaDomicilioCoords = [];
-            }
-          }
-        });
-    }
-  }
-
   onClickOverMap(event: any): void {
     const clickCoord4326 = event.coordinate;
     this.clickCoord4326 = event.coordinate;
@@ -1198,21 +1168,12 @@ export class MapaViewComponent implements OnInit {
                   }
                 );
 
-                this.getDatosEscuelas(wktstr);
-                this.getDatosCentrosSalud(wktstr);
-                this.getDatosEdificiosGobierno(wktstr);
-                this.getDatosLocalidad(clickCoord32613, predioFeature);
-                this.getDatosColonia(clickCoord32613);
-                this.getDatosDenue(wktstr);
-                this.getDatosEspacioPublico(wktstr);
-                this.getDatosCuerposAgua(wktstr);
-                this.getCalle(clickCoord4326, predioFeature);
-
-                if (environment.MAP_SHOWS_CONSTRUCCIONES) {
-                  this.getDatosConstruccion(wktstr);
-                }
-
-                this.getNivelImpacto(wktstr);
+                this.getDatos(
+                  wktstr,
+                  clickCoord32613,
+                  clickCoord4326,
+                  predioFeature,
+                );
 
                 this.datosPredio.url_zip = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`;
                 this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
@@ -1269,151 +1230,41 @@ export class MapaViewComponent implements OnInit {
     this.barraOpen = false;
   }
 
-  getDatosEscuelas(coord): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r101&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
-    ).subscribe(response => {
-      response.numberMatched > 0 ? this.datosPredio.escuelas = response : this.datosPredio.escuelas = []
-    }, error => {
-      this.datosPredio.escuelas = []
-    });
+  async getDatos(polygon, centerProj, centroide, predioFeature=null): Promise<void> {
+    const [
+      localidad,
+      colonia,
+    ] = await Promise.all([
+      environment.MAP_LOCALIDAD_SOURCE === 'predios' ?
+        Promise.resolve({nombre: predioFeature.properties[environment.MAP_LOCALIDAD_COLUMN]}) :
+        this._getDatos(`${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_LOCALIDADES_LAYER}&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${centroide[0]} ${centroide[1]}))`),
+      this._getDatos(`${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_COLONIAS_LAYER}&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${centerProj[0]} ${centerProj[1]}))`),
+    ]);
+    const calle = predioFeature.properties[environment.MAP_CALLE_COLUMN];
+    const num = predioFeature.properties[environment.MAP_NUM_COLUMN];
+
+    this.datosPredio.localidad = localidad;
+    this.datosPredio.colonia = colonia;
+    this.datosPredio.calle = calle;
+
+    this.datosPredio.domicilio.formatted_address = `${calle} ${num}, ${colonia.nombre}, ${localidad.nombre}, ${colonia.codigo_postal}`;
   }
 
-  getDatosCentrosSalud(coord): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r102&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
-    ).subscribe(response => {
-      response.numberMatched > 0 ? this.datosPredio.centros_salud = response : this.datosPredio.centros_salud = []
-    }, error => {
-      this.datosPredio.centros_salud = []
-    });
-  }
-
-  getDatosEdificiosGobierno(coord): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=vjal:r104&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
-    ).subscribe(response => {
-      response.numberMatched > 0 ? this.datosPredio.edificios_gobierno = response : this.datosPredio.edificios_gobierno = []
-    }, error => {
-      this.datosPredio.edificios_gobierno = []
-    });
-  }
-
-  getDatosLocalidad(centroide, predioFeature=null): void {
-    if (environment.MAP_LOCALIDAD_SOURCE === 'predios') {
-      this.datosPredio.localidad = {
-        nombre: predioFeature.properties[environment.MAP_LOCALIDAD_COLUMN],
-      };
-    } else if (environment.MAP_LOCALIDAD_COLUMN === 'layer') {
-      this.apivujService.getWFSFeature(
-        `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_LOCALIDADES_LAYER}&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${centroide[0]} ${centroide[1]}))`
-      ).subscribe(response => {
-        if (response.numberMatched > 0) {
-          this.datosPredio.localidad = response.features[0].properties;
-        } else {
-          this.datosPredio.localidad = {};
-        }
-      }, error => {
-        this.datosPredio.denue = []
-      });
-    }
-  }
-
-  getDatosColonia(centroide): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_COLONIAS_LAYER}&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${centroide[0]} ${centroide[1]}))`
-    ).subscribe(response => {
-      if (response.numberMatched > 0) {
-        this.datosPredio.colonia = response.features[0].properties;
-      } else {
-        this.datosPredio.colonia = {};
-      }
-    }, error => {
-      this.datosPredio.denue = []
-    });
-  }
-
-  getDatosDenue(coord): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:denue&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
-    ).subscribe(response => {
-      response.numberMatched > 0 ? this.datosPredio.denue = response : this.datosPredio.denue = []
-    }, error => {
-      this.datosPredio.denue = []
-    });
-  }
-
-  getNivelImpacto(coord): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typeNames=VUJ:nivel_impacto_32613&outputFormat=application/json&cql_filter=INTERSECTS(geom, ${coord})`
-    ).subscribe(response => {
-      if (response.numberMatched > 0) {
-        response.features.forEach(feat => {
-          if (feat.properties.nivel_impacto > this.datosPredio.nivel_impacto) {
-            this.datosPredio.nivel_impacto = feat.properties.nivel_impacto
+  _getDatos(url): Promise<any> {
+    return new Promise((resolve, reject) => {
+      this.apivujService.getWFSFeature(url).subscribe(
+        (response) => {
+          if (response.numberMatched > 0) {
+            resolve(response.features[0].properties);
+          } else {
+            resolve({});
           }
-        })
-      }
-    }, error => {
-      this.datosPredio.nivel_impacto = 0
+        },
+        (error) => {
+          reject(error);
+        }
+      );
     });
-  }
-
-  getDatosEspacioPublico(coord): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:espaciopublico&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
-    ).subscribe(response => {
-      response.numberMatched > 0 ? this.datosPredio.espacio_publico = response.features : this.datosPredio.espacio_publico = []
-    }, error => {
-      this.datosPredio.espacio_publico = []
-    });
-  }
-
-  getDatosCuerposAgua(coord): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=VUJ:cuerposagua&outputFormat=application/json&cql_filter=DWITHIN(geom, ${coord}, 25, meters)`
-    ).subscribe(response => {
-      response.numberMatched > 0 ? this.datosPredio.cuerpos_agua = response : this.datosPredio.cuerpos_agua = {}
-    }, error => {
-      this.datosPredio.cuerpos_agua = {}
-    });
-  }
-
-  getDatosConstruccion(coord): void {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CONSTRUCCIONES_LAYER}&outputFormat=application/json&cql_filter=WITHIN(geom, ${coord})`
-    ).subscribe(response => {
-      this.construccionCoords = [];
-      if (response.numberMatched > 0) {
-        let turffeatpolydissolve = turf.dissolve(turf.dissolve(response))
-
-        turffeatpolydissolve['numberMatched'] = turffeatpolydissolve.features.length;
-        turffeatpolydissolve['numberReturned'] = turffeatpolydissolve.features.length;
-        turffeatpolydissolve['totalFeatures'] = turffeatpolydissolve.features.length;
-
-        const bloques = [];
-
-        turffeatpolydissolve.features.forEach(feat => {
-          const featpoly = [];
-
-          feat.geometry.coordinates[0].forEach(coord => {
-            featpoly.push(proj4('EPSG:32613', 'EPSG:4326', coord));
-          });
-
-          this.datosPredio.area_construccion += turf.area(turf.polygon([featpoly]));
-
-          bloques.push(featpoly);
-        });
-
-        this.construccionCoords = bloques;
-      }
-    }, error => {
-      this.datosPredio.area_construccion = 0
-    });
-  }
-
-  getCalle(centroide, predioFeature=null): void {
-    this.datosPredio.calle = predioFeature.properties[environment.MAP_CALLE_COLUMN];
   }
 
   comercialPoligonoTerminado(event): void {
@@ -1526,21 +1377,11 @@ export class MapaViewComponent implements OnInit {
       }).join(', ') + ')';
     }).join(', ') + ')';
 
-    this.getDatosEscuelas(polyPredioWKT32613);
-    this.getDatosCentrosSalud(polyPredioWKT32613);
-    this.getDatosEdificiosGobierno(polyPredioWKT32613);
-    this.getDatosLocalidad(centroide32613);
-    this.getDatosColonia(centroide32613);
-    this.getDatosDenue(polyPredioWKT32613);
-    this.getDatosEspacioPublico(polyPredioWKT32613);
-    this.getDatosCuerposAgua(polyPredioWKT32613);
-    this.getCalle(centroide.geometry.coordinates);
-
-    if (environment.MAP_SHOWS_CONSTRUCCIONES) {
-      this.getDatosConstruccion(polyPredioWKT32613);
-    }
-
-    this.getNivelImpacto(polyPredioWKT32613);
+    this.getDatos(
+      polyPredioWKT32613,
+      centroide32613,
+      centroide.geometry.coordinates,
+    );
 
     this.cargandoMunicipio = true;
     this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
