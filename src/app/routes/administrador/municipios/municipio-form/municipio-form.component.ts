@@ -7,6 +7,7 @@ import { MunicipioModel } from '../../../../models/administrador/municipio.model
 import { LocalStorageService } from '@shared/services/storage.service';
 import Swal from 'sweetalert2';
 import { ActivatedRoute } from '@angular/router';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-municipio-form',
@@ -34,6 +35,7 @@ export class MunicipioFormComponent implements OnInit {
       firma = [];
       dialogTitle: string;
       list = [];
+    license = environment.LICENCIA_NAME.toLowerCase();
 
   ngOnInit(): void {
 
