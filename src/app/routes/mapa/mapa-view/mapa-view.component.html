@@ -5,434 +5,443 @@
 </app-map-header>
 
 <app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen"
-                 (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
-                 (herramientaActivaSeleccionada)="herramientaSeleccionada($event)" [mapZoom]="mapZoom"
-                 (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
-                 (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
+                                                                          (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
+                                                                          (herramientaActivaSeleccionada)="herramientaSeleccionada($event)" [mapZoom]="mapZoom"
+                                                                          (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
+                                                                          (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
 </app-map-sidebar>
 
 <app-map-info *ngIf="barraIOpen" [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT"
-              [predioCoords]="predioCoords" [camposDiamicosMunicipio]="camposDiamicosMunicipio"
-              [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio"
-              [actividadesEconomicas]="actividadesEconomicas"
-              (nuevoPoligonoID)="setNuevoPoligonoID($event)"></app-map-info>
+                                                                          [predioCoords]="predioCoords" [camposDiamicosMunicipio]="camposDiamicosMunicipio"
+                                                                          [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio"
+                                                                          [actividadesEconomicas]="actividadesEconomicas"
+                                                                          (nuevoPoligonoID)="setNuevoPoligonoID($event)"></app-map-info>
 
 <div class="capas" @animate [@slideInRightTwo]="panelHerramientas" fxLayout="row" *ngIf="municipio.id > 0">
-    <div class="left" fxFlex="20%" fxLayoutAlign="center" (click)="panelHerramientas=!panelHerramientas">
-        <mat-icon *ngIf="!panelHerramientas">keyboard_arrow_left</mat-icon>
-        <mat-icon *ngIf="panelHerramientas">keyboard_arrow_right</mat-icon>
-    </div>
-    <div class="herramientas p-16" fxFlex="100%">
-        <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva"
-                   (dibujoAnalisisComercial)="dibujarAnalisis($event)" [mapaInteraccion]="aolInteraction"
-                   [sourcePredio]="predioMunicipio.instance"
-                   [predioCoords]="predioCoords"
-                   [sourceDibujoPredio]="dibujoPredio.instance"
-                   [sourceMediciones]="sourceMediciones"
-                   [WMSInfo]="WMSInfo"
-                   (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
-                   (limpiarMapa)="limpiarMapa($event)" >
-            ></app-capas>
-    </div>
+  <div class="left" fxFlex="20%" fxLayoutAlign="center" (click)="panelHerramientas=!panelHerramientas">
+    <mat-icon *ngIf="!panelHerramientas">keyboard_arrow_left</mat-icon>
+    <mat-icon *ngIf="panelHerramientas">keyboard_arrow_right</mat-icon>
+  </div>
+  <div class="herramientas p-16" fxFlex="100%">
+    <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva"
+                                 (dibujoAnalisisComercial)="dibujarAnalisis($event)" [mapaInteraccion]="aolInteraction"
+                                 [sourcePredio]="predioMunicipio.instance"
+                                 [predioCoords]="predioCoords"
+                                 [sourceDibujoPredio]="dibujoPredio.instance"
+                                 [sourceMediciones]="sourceMediciones"
+                                 [WMSInfo]="WMSInfo"
+                                 (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
+                                 (limpiarMapa)="limpiarMapa($event)" >
+                                 ></app-capas>
+  </div>
 </div>
 
 <div class="search-wrapper">
-    <div class="search" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios
-               [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio"/>
-        <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected(true)"
-                          [displayWith]="displayFn">
-            <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
-                {{ option.nombre }}
-            </mat-option>
-        </mat-autocomplete>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white; cursor: pointer;"
-                  matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
-            <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg" alt=""/>
-        </mat-icon>
-    </div>
+  <div class="search" fxLayout="row" fxLayoutAlign="start center">
+    <input placeholder="Buscar" fxFlex [(ngModel)]="municipio" [placeholder]="'Buscar municipio'" #municipios
+           [id]="'municipios'" matInput [formControl]="municipioControl" [matAutocomplete]="autoMunicipio"/>
+    <mat-autocomplete #autoMunicipio="matAutocomplete" (optionSelected)="municipioSelected(true)"
+           [displayWith]="displayFn">
+      <mat-option *ngFor="let option of filteredOptions | async" [value]="option">
+        {{ option.nombre }}
+      </mat-option>
+    </mat-autocomplete>
+    <mat-icon style="margin-left: 10px; margin-right: 10px; color: white; cursor: pointer;"
+              matTooltip="Ingresa el municipio" #toolTipT="matTooltip">
+      <img class="" src="./assets/icons/visor/Ico_busqueda_municipio.svg" alt=""/>
+    </mat-icon>
+  </div>
 </div>
 <div class="search-wrapper2" *ngIf="!direccionInput" @animate [@slideInLeft]="direccionInput">
-    <div class="search2" fxLayout="row" fxLayoutAlign="start center">
-        <input placeholder="Buscar" fxFlex [(ngModel)]="buscar_domicilio" [placeholder]="'Buscar por domicilio'"
-               [id]="'buscar_domicilio'" matInput (keyup.enter)="ubicar_domicilio(buscar_domicilio)"/>
-        <mat-icon style="margin-left: 10px; margin-right: 10px; color: white; cursor: pointer;"
-                  matTooltip="Ingresa el domicilio" (click)="ubicar_domicilio(buscar_domicilio)">
-            <img class="" src="./assets/icons/visor/Ico_busqueda.svg" alt=""/>
-        </mat-icon>
-    </div>
+  <div class="search2" fxLayout="row" fxLayoutAlign="start center">
+    <input
+      placeholder="Buscar por clave"
+      fxFlex
+      matInput
+      [(ngModel)]="buscar_domicilio"
+      [id]="'buscar_domicilio'"
+      (keyup.enter)="buscar_clave(buscar_domicilio)"
+    />
+    <mat-icon
+      style="margin-left: 10px; margin-right: 10px; color: white; cursor: pointer;"
+      matTooltip="Ingresa el domicilio"
+      (click)="buscar_clave(buscar_domicilio)"
+    >
+      <img class="" src="./assets/icons/visor/Ico_busqueda.svg" alt=""/>
+    </mat-icon>
+  </div>
 </div>
 
 <div class="search-wrapper3" *ngIf="aolInteraction !='seleccionar_predio'" @animate [@slideInLeft]="aolInteraction !='seleccionar_predio'">
-    <button mat-icon-button (click)="limpiarButton()" >
-       Limpiar mapa
-    </button>
+  <button mat-icon-button (click)="limpiarButton()" >
+    Limpiar mapa
+  </button>
 </div>
 
 <ng-template #dialogActividades>
-    <mat-toolbar matDialogTitle class="fuse-visor-50 m-0">
-        <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
-            <span class="title dialog-title">Análisis comercial por giros en área</span>
-            <button mat-icon-button (click)="limpiarMapa(null)" aria-label="Close dialog">
-                <mat-icon>close</mat-icon>
-            </button>
-        </mat-toolbar-row>
-    </mat-toolbar>
+  <mat-toolbar matDialogTitle class="fuse-visor-50 m-0">
+    <mat-toolbar-row fxLayout="row" fxLayoutAlign="space-between center">
+      <span class="title dialog-title">Análisis comercial por giros en área</span>
+      <button mat-icon-button (click)="limpiarMapa(null)" aria-label="Close dialog">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-toolbar-row>
+  </mat-toolbar>
 
-    <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
-        <mat-form-field style="width: 100%;">
-            <mat-label>Seleccione los giros que desea buscar (máximo 5)</mat-label>
-            <mat-chip-list #chipList>
-                <mat-chip *ngFor="let giro of girosSeleccionados" [selectable]="true" [removable]="true"
-                          (removed)="quitarGiro(giro)">
-                    {{giro}}
-                    <mat-icon matChipRemove>cancel</mat-icon>
-                </mat-chip>
-                <input placeholder="Giros" #giroInput [formControl]="girosCtrl" [matAutocomplete]="auto"
-                       [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
-                       (matChipInputTokenEnd)="agregarGiro($event)">
-            </mat-chip-list>
-            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="giroSeleccionado($event)">
-                <mat-option *ngFor="let giro of filteredGiros | async" [value]="giro">
-                    {{giro.SCIAN}}
-                </mat-option>
-            </mat-autocomplete>
-        </mat-form-field>
+  <div mat-dialog-content class="p-24 pb-0 m-0" fusePerfectScrollbar>
+    <mat-form-field style="width: 100%;">
+      <mat-label>Seleccione los giros que desea buscar (máximo 5)</mat-label>
+      <mat-chip-list #chipList>
+        <mat-chip *ngFor="let giro of girosSeleccionados" [selectable]="true" [removable]="true"
+                    (removed)="quitarGiro(giro)">
+          {{giro}}
+          <mat-icon matChipRemove>cancel</mat-icon>
+        </mat-chip>
+        <input placeholder="Giros" #giroInput [formControl]="girosCtrl" [matAutocomplete]="auto"
+               [matChipInputFor]="chipList" [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+               (matChipInputTokenEnd)="agregarGiro($event)">
+      </mat-chip-list>
+      <mat-autocomplete #auto="matAutocomplete" (optionSelected)="giroSeleccionado($event)">
+        <mat-option *ngFor="let giro of filteredGiros | async" [value]="giro">
+          {{giro.SCIAN}}
+        </mat-option>
+      </mat-autocomplete>
+    </mat-form-field>
+
+  </div>
+  <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
+
+    <div fxLayout="row" fxLayoutAlign="start start">
+      <button mat-button mat-dialog-close (click)="limpiarMapa(null)">Cancelar</button>
+      <button mat-button mat-dialog-close [disabled]="girosSeleccionados.length === 0">Seleccionar</button>
 
     </div>
-    <div mat-dialog-actions class="m-0 p-16" fxLayout="row" fxLayoutAlign="end center">
-
-        <div fxLayout="row" fxLayoutAlign="start start">
-            <button mat-button mat-dialog-close (click)="limpiarMapa(null)">Cancelar</button>
-            <button mat-button mat-dialog-close [disabled]="girosSeleccionados.length === 0">Seleccionar</button>
-
-        </div>
-    </div>
+  </div>
 </ng-template>
 
 
 <div class="map-container" style="height: 100%; width: 100%">
 
-    <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
-             [loadTilesWhileInteracting]="true">
-        <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="mapSRS">
-          <aol-coordinate [x]="mapX" [y]="mapY" [srid]="mapSRS"></aol-coordinate>
-        </aol-view>
+  <aol-map #aolmap (onSingleClick)="onClickOverMap($event)" [loadTilesWhileAnimating]="true"
+                           [loadTilesWhileInteracting]="true">
+    <aol-view #aolview [zoom]="mapZoom" [maxZoom]="22" [minZoom]="7" [projection]="mapSRS">
+      <aol-coordinate [x]="mapX" [y]="mapY" [srid]="mapSRS"></aol-coordinate>
+    </aol-view>
 
-        <aol-control-defaults></aol-control-defaults>
+    <aol-control-defaults></aol-control-defaults>
 
-        <aol-control>
-            <aol-content>
-                <div class="ol-zoom ol-unselectable">
-                    <button class="ol-zoom-in" type="button" title="Zoom in">+</button>
-                    <button class="ol-zoom-out" type="button" title="Zoom out">−</button>
-                </div>
-            </aol-content>
-        </aol-control>
-
-
-        <aol-interaction-default></aol-interaction-default>
-
-
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
-                              [source]="dibujoPredio.instance"
-                              (onDrawEnd)="dibujoTerminado($event)">
-        </aol-interaction-draw>
-
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
-                              [source]="dibujoComercial.instance"
-                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
-
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle"
-                              [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance"
-                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
-
-        <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
-                              [source]="dibujoComercial.instance"
-                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
-
-        <aol-layer-tile>
-            <aol-source-xyz [url]="'http://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png'"></aol-source-xyz>
-        </aol-layer-tile>
-
-        <aol-layer-tile>
-            <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="mapBaseLayerAttribution"
-                                [params]="{LAYERS: mapBaseLayer, SRS: mapSRS, TILED:true, FORMAT:'image/png', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
-            </aol-source-tilewms>
-        </aol-layer-tile>
-
-        <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index"
-                        [opacity]="capa.opacity">
-            <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms' && capa.value !== 'ppdu-jal'"
-                                [url]="capa.url" [projection]="capa.projection"
-                                [attributions]="capa.attribution"
-                                [params]="{
-                                    FORMAT: capa.format,
-                                    LAYERS: capa.layers,
-                                    SRS: capa.projection,
-                                    CRS: capa.projection,
-                                    VERSION: capa.version,
-                                    TILED: true,
-                                    CQL_FILTER: capa.cql_filter
-                                }" #SourceWMS>
-            </aol-source-tilewms>
-            <aol-source-tilewms (change)="changeee($event)" *ngIf="capa.visible && capa.type === 'wms' && capa.value === 'ppdu-jal'"
-                                [url]="capa.url" [projection]="capa.projection"
-                                [attributions]="capa.attribution"
-                                [params]="{
-                                    FORMAT: capa.format,
-                                    LAYERS: capa.layers,
-                                    SRS: capa.projection,
-                                    CRS: capa.projection,
-                                    VERSION: capa.version,
-                                    TILED: true,
-                                    CQL_FILTER: 'municipio_id=' + this.municipio.id
-                                }" #PPDUWMS>
-            </aol-source-tilewms>
-
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 14"
-                            [url]="capa.url"
-                            [attributions]="capa.attribution"></aol-source-xyz>
-
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && this.mapZoom > 12 && capa.value === 'vuelo2020'" [url]="capa.url"
-                            [attributions]="capa.attribution"
-                            [maxZoom]="21">
-            </aol-source-xyz>
-
-            <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url"
-                            [attributions]="capa.attribution"
-                            [maxZoom]="21"></aol-source-xyz>
-
-        </aol-layer-tile>
-
-        <aol-layer-vector zIndex="40">
-            <aol-source-vector #aolMunicipio>
-                <aol-feature #aolfeatureMunicipio>
-                    <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'">
-                        </aol-collection-coordinates>
-                        <aol-style>
-                            <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
-                        </aol-style>
-                    </aol-geometry-polygon>
-                </aol-feature>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="11">
-            <aol-source-vector #predioMunicipio>
-                <aol-style>
-                    <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
-                                    [textBaseLine]="'middle'"></aol-style-text>
-                    <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
-                    <aol-style-fill [color]="'#C7CC4D22'"></aol-style-fill>
-                </aol-style>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="11">
-            <aol-source-vector #dibujoPredio>
-                <aol-style>
-                    <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
-                                    [textBaseLine]="'middle'"></aol-style-text>
-                    <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
-                    <aol-style-fill [color]="'#C7CC4D22'"></aol-style-fill>
-                </aol-style>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="11">
-            <aol-source-vector #dibujoComercial>
-                <aol-style>
-                    <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
-                                    [textBaseLine]="'middle'"></aol-style-text>
-                    <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
-                    <aol-style-fill [color]="'#C7CC4D22'"></aol-style-fill>
-                </aol-style>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-
-
-        <aol-layer-tile zIndex="16" *ngIf="denueFilter !== ''">
-            <aol-source-tilewms [url]="geoserver_url + '/ows'" [params]="{
-                                    LAYERS: 'VUJ:denue',
-                                    VERSION: '1.1.1',
-                                    FORMAT: 'image/png8',
-                                    SRS: 'EPSG:4326',
-                                    CRS: 'EPSG:4326',
-                                    TILED: true,
-                                    CQL_FILTER: denueFilter
-                }">
-            </aol-source-tilewms>
-        </aol-layer-tile>
-
-        <aol-layer-vector zIndex="11">
-            <aol-source-vector>
-                <aol-feature>
-                    <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
-                        </aol-collection-coordinates>
-                        <aol-style>
-                            <aol-style-stroke [color]="'#434343'" [width]="5"></aol-style-stroke>
-                        </aol-style>
-                    </aol-geometry-polygon>
-                </aol-feature>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="12">
-            <aol-source-vector>
-                <aol-feature #limiteEstatal>
-                    <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
-                        </aol-collection-coordinates>
-                        <aol-style>
-                            <aol-style-stroke [color]="'#55d447'" [width]="3"></aol-style-stroke>
-                        </aol-style>
-                    </aol-geometry-polygon>
-                </aol-feature>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="13">
-            <aol-source-vector>
-                <aol-feature #aolfeaturePredio>
-                    <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'">
-                        </aol-collection-coordinates>
-                        <aol-style>
-                            <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
-                            <aol-style-fill [color]="'#C7CC4D22'"></aol-style-fill>
-                        </aol-style>
-                    </aol-geometry-polygon>
-                </aol-feature>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="14" *ngIf="busquedaDomicilioCoords.length > 0">
-            <aol-source-vector>
-                <aol-feature #puntoDomicilio>
-                    <aol-geometry-point>
-                        <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]"
-                                        [srid]="'EPSG:4326'"></aol-coordinate>
-                    </aol-geometry-point>
-                    <aol-style>
-                        <aol-style-icon
-                            [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
-                        </aol-style-icon>
-                        <aol-style-circle [radius]="10">
-                            <aol-style-stroke [color]="'white'" [width]="2"></aol-style-stroke>
-                            <aol-style-fill [color]="'#C7CC4D'"></aol-style-fill>
-                        </aol-style-circle>
-                    </aol-style>
-                </aol-feature>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="0" *ngIf="capaAnalisisComercialURL !== ''">
-            <aol-source-geojson [url]="capaAnalisisComercialURL"></aol-source-geojson>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="15">
-            <aol-source-vector>
-                <aol-feature>
-                    <aol-geometry-linestring>
-                        <aol-collection-coordinates [coordinates]="medicionesDistancia" [srid]="'EPSG:4326'">
-                        </aol-collection-coordinates>
-                    </aol-geometry-linestring>
-                    <aol-style>
-                        <aol-style-fill [color]="'rgba(255, 255, 255, 0.2)'"></aol-style-fill>
-                        <aol-style-stroke [color]="'#ffcc33'" [width]="2"></aol-style-stroke>
-                        <aol-style-circle [radius]="7">
-                            <aol-style-fill [color]="'#ffcc33'"></aol-style-fill>
-                        </aol-style-circle>
-                    </aol-style>
-                </aol-feature>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <aol-layer-vector zIndex="15">
-            <aol-source-vector>
-                <aol-feature>
-                    <aol-geometry-polygon>
-                        <aol-collection-coordinates [coordinates]="medicionesArea" [srid]="'EPSG:4326'">
-                        </aol-collection-coordinates>
-                    </aol-geometry-polygon>
-                    <aol-style>
-                        <aol-style-fill [color]="'rgba(255, 255, 255, 0.2)'"></aol-style-fill>
-                        <aol-style-stroke [color]="'#ffcc33'" [width]="2"></aol-style-stroke>
-                        <aol-style-circle [radius]="7">
-                            <aol-style-fill [color]="'#ffcc33'"></aol-style-fill>
-                        </aol-style-circle>
-                    </aol-style>
-                </aol-feature>
-            </aol-source-vector>
-        </aol-layer-vector>
-
-        <div id="popUpS" #popUps [className]="WMSInfo.mostrar? 'white-50-bg popCustom':''">
-            <div class="popContentCustom">
-                <a #popupCloser [className]="WMSInfo.mostrar? 'ol-popup-closer':''" (click)="quitarPopupInfo()"></a>
-                <mat-accordion multi="false">
-                    <mat-expansion-panel hideToggle *ngFor="let info of WMSInfo.contenido">
-                        <mat-expansion-panel-header class="green-30-bg">
-                            <mat-panel-title class="white-50">
-                                <b>{{ info.nombre }}</b>
-                            </mat-panel-title>
-                        </mat-expansion-panel-header>
-                        <!-- <p>{{ info.datos.features }}</p> -->
-                        <div *ngIf="info.datos.features.length > 0">
-                            <div *ngIf="info.datos.features.length == 1">
-                                <p *ngIf="info.datos.features[0].id != ''">
-                                    <b>{{ showNombreCapa(info.datos.features[0].id) }}</b></p>
-                                <table mat-table [dataSource]="dataTableKeyValue(info.datos.features[0].properties)"
-                                       style="width: 100%;">
-                                    <ng-container matColumnDef="clave" sticky>
-                                        <th mat-header-cell *matHeaderCellDef> Clave</th>
-                                        <td mat-cell *matCellDef="let element"> {{element.clave}} </td>
-                                    </ng-container>
-                                    <ng-container matColumnDef="valor">
-                                        <th mat-header-cell *matHeaderCellDef> Valor</th>
-                                        <td mat-cell *matCellDef="let element"> {{element.valor}} </td>
-                                    </ng-container>
-                                    <tr mat-header-row *matHeaderRowDef="['clave', 'valor']"></tr>
-                                    <tr mat-row *matRowDef="let row; columns: ['clave', 'valor'];"></tr>
-                                </table>
-                            </div>
-                            <div *ngIf="info.datos.features.length > 1">
-                                <mat-accordion multi="false">
-                                    <mat-expansion-panel hideToggle
-                                                         *ngFor="let feature of info.datos.features">
-                                        <mat-expansion-panel-header class="green-30-bg">
-                                            <mat-panel-title class="white-50">
-                                                <b *ngIf="feature.id != ''">{{ showNombreCapa(feature.id) }}</b>
-                                                <b *ngIf="feature.id == ''">{{ info.nombre }}</b>
-                                            </mat-panel-title>
-                                        </mat-expansion-panel-header>
-                                        <div>
-                                            <table mat-table [dataSource]="dataTableKeyValue(feature.properties)"
-                                                   style="width: 100%;">
-                                                <ng-container matColumnDef="clave" sticky>
-                                                    <th mat-header-cell *matHeaderCellDef> Clave</th>
-                                                    <td mat-cell *matCellDef="let element"> {{element.clave}} </td>
-                                                </ng-container>
-                                                <ng-container matColumnDef="valor">
-                                                    <th mat-header-cell *matHeaderCellDef> Valor</th>
-                                                    <td mat-cell *matCellDef="let element"> {{element.valor}} </td>
-                                                </ng-container>
-                                                <tr mat-header-row *matHeaderRowDef="['clave', 'valor']"></tr>
-                                                <tr mat-row *matRowDef="let row; columns: ['clave', 'valor'];"></tr>
-                                            </table>
-                                        </div>
-                                    </mat-expansion-panel>
-                                </mat-accordion>
-                            </div>
-                        </div>
-                    </mat-expansion-panel>
-                </mat-accordion>
-            </div>
+    <aol-control>
+      <aol-content>
+        <div class="ol-zoom ol-unselectable">
+          <button class="ol-zoom-in" type="button" title="Zoom in">+</button>
+          <button class="ol-zoom-out" type="button" title="Zoom out">−</button>
         </div>
+      </aol-content>
+    </aol-control>
 
-    </aol-map>
+
+    <aol-interaction-default></aol-interaction-default>
+
+
+    <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
+                                                                                   [source]="dibujoPredio.instance"
+                                                                                   (onDrawEnd)="dibujoTerminado($event)">
+    </aol-interaction-draw>
+
+    <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
+                                                                                              [source]="dibujoComercial.instance"
+                                                                                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+    <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle"
+                                                                                          [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance"
+                                                                                          (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+    <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
+                                                                                             [source]="dibujoComercial.instance"
+                                                                                             (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+
+    <aol-layer-tile>
+      <aol-source-xyz [url]="'http://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png'"></aol-source-xyz>
+    </aol-layer-tile>
+
+    <aol-layer-tile>
+      <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="mapBaseLayerAttribution"
+                                                                                             [params]="{LAYERS: mapBaseLayer, SRS: mapSRS, TILED:true, FORMAT:'image/png', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
+      </aol-source-tilewms>
+    </aol-layer-tile>
+
+    <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index"
+                                                                                             [opacity]="capa.opacity">
+      <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms' && capa.value !== 'ppdu-jal'"
+                                                                                             [url]="capa.url" [projection]="capa.projection"
+                                                                                             [attributions]="capa.attribution"
+                                                                                             [params]="{
+                                                                                                       FORMAT: capa.format,
+                                                                                                       LAYERS: capa.layers,
+                                                                                                       SRS: capa.projection,
+                                                                                                       CRS: capa.projection,
+                                                                                                       VERSION: capa.version,
+                                                                                                       TILED: true,
+                                                                                                       CQL_FILTER: capa.cql_filter
+                                                                                                       }" #SourceWMS>
+      </aol-source-tilewms>
+      <aol-source-tilewms (change)="changeee($event)" *ngIf="capa.visible && capa.type === 'wms' && capa.value === 'ppdu-jal'"
+                                                                                             [url]="capa.url" [projection]="capa.projection"
+                                                                                             [attributions]="capa.attribution"
+                                                                                             [params]="{
+                                                                                                       FORMAT: capa.format,
+                                                                                                       LAYERS: capa.layers,
+                                                                                                       SRS: capa.projection,
+                                                                                                       CRS: capa.projection,
+                                                                                                       VERSION: capa.version,
+                                                                                                       TILED: true,
+                                                                                                       CQL_FILTER: 'municipio_id=' + this.municipio.id
+                                                                                                       }" #PPDUWMS>
+      </aol-source-tilewms>
+
+      <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order === 0 && this.mapZoom > 14"
+                                                                                             [url]="capa.url"
+                                                                                             [attributions]="capa.attribution"></aol-source-xyz>
+
+      <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && this.mapZoom > 12 && capa.value === 'vuelo2020'" [url]="capa.url"
+                                                                                             [attributions]="capa.attribution"
+                                                                                             [maxZoom]="21">
+      </aol-source-xyz>
+
+      <aol-source-xyz *ngIf="capa.visible && capa.type === 'xyz' && capa.order > 0" [url]="capa.url"
+                                                                                             [attributions]="capa.attribution"
+                                                                                             [maxZoom]="21"></aol-source-xyz>
+
+    </aol-layer-tile>
+
+    <aol-layer-vector zIndex="40">
+      <aol-source-vector #aolMunicipio>
+        <aol-feature #aolfeatureMunicipio>
+          <aol-geometry-polygon>
+            <aol-collection-coordinates [coordinates]="municipioCoords" [srid]="'EPSG:4326'">
+            </aol-collection-coordinates>
+            <aol-style>
+              <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
+            </aol-style>
+          </aol-geometry-polygon>
+        </aol-feature>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="11">
+      <aol-source-vector #predioMunicipio>
+        <aol-style>
+          <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
+                      [textBaseLine]="'middle'"></aol-style-text>
+          <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
+          <aol-style-fill [color]="'#C7CC4D22'"></aol-style-fill>
+        </aol-style>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="11">
+      <aol-source-vector #dibujoPredio>
+        <aol-style>
+          <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
+                      [textBaseLine]="'middle'"></aol-style-text>
+          <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
+          <aol-style-fill [color]="'#C7CC4D22'"></aol-style-fill>
+        </aol-style>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="11">
+      <aol-source-vector #dibujoComercial>
+        <aol-style>
+          <aol-style-text [font]="'18px Calibri, sans-serif'" [textAlign]="'center'"
+                      [textBaseLine]="'middle'"></aol-style-text>
+          <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
+          <aol-style-fill [color]="'#C7CC4D22'"></aol-style-fill>
+        </aol-style>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+
+
+    <aol-layer-tile zIndex="16" *ngIf="denueFilter !== ''">
+      <aol-source-tilewms [url]="geoserver_url + '/ows'" [params]="{
+                                 LAYERS: 'VUJ:denue',
+                                 VERSION: '1.1.1',
+                                 FORMAT: 'image/png8',
+                                 SRS: 'EPSG:4326',
+                                 CRS: 'EPSG:4326',
+                                 TILED: true,
+                                 CQL_FILTER: denueFilter
+                                 }">
+      </aol-source-tilewms>
+    </aol-layer-tile>
+
+    <aol-layer-vector zIndex="11">
+      <aol-source-vector>
+        <aol-feature>
+          <aol-geometry-polygon>
+            <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
+            </aol-collection-coordinates>
+            <aol-style>
+              <aol-style-stroke [color]="'#434343'" [width]="5"></aol-style-stroke>
+            </aol-style>
+          </aol-geometry-polygon>
+        </aol-feature>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="12">
+      <aol-source-vector>
+        <aol-feature #limiteEstatal>
+          <aol-geometry-polygon>
+            <aol-collection-coordinates [coordinates]="estadoCoords" [srid]="'EPSG:4326'">
+            </aol-collection-coordinates>
+            <aol-style>
+              <aol-style-stroke [color]="'#55d447'" [width]="3"></aol-style-stroke>
+            </aol-style>
+          </aol-geometry-polygon>
+        </aol-feature>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="13">
+      <aol-source-vector>
+        <aol-feature #aolfeaturePredio>
+          <aol-geometry-polygon>
+            <aol-collection-coordinates [coordinates]="predioCoords" [srid]="'EPSG:4326'">
+            </aol-collection-coordinates>
+            <aol-style>
+              <aol-style-stroke [color]="'#C7CC4D'" [width]="3"></aol-style-stroke>
+              <aol-style-fill [color]="'#C7CC4D22'"></aol-style-fill>
+            </aol-style>
+          </aol-geometry-polygon>
+        </aol-feature>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="14" *ngIf="busquedaDomicilioCoords.length > 0">
+      <aol-source-vector>
+        <aol-feature #puntoDomicilio>
+          <aol-geometry-point>
+            <aol-coordinate [x]="busquedaDomicilioCoords[0]" [y]="busquedaDomicilioCoords[1]"
+                      [srid]="'EPSG:4326'"></aol-coordinate>
+          </aol-geometry-point>
+          <aol-style>
+            <aol-style-icon
+                [src]="'http://mt.googleapis.com/vt/icon/name=icons/spotlight/spotlight-poi.png'">
+            </aol-style-icon>
+            <aol-style-circle [radius]="10">
+              <aol-style-stroke [color]="'white'" [width]="2"></aol-style-stroke>
+              <aol-style-fill [color]="'#C7CC4D'"></aol-style-fill>
+            </aol-style-circle>
+          </aol-style>
+        </aol-feature>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="0" *ngIf="capaAnalisisComercialURL !== ''">
+      <aol-source-geojson [url]="capaAnalisisComercialURL"></aol-source-geojson>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="15">
+      <aol-source-vector>
+        <aol-feature>
+          <aol-geometry-linestring>
+            <aol-collection-coordinates [coordinates]="medicionesDistancia" [srid]="'EPSG:4326'">
+            </aol-collection-coordinates>
+          </aol-geometry-linestring>
+          <aol-style>
+            <aol-style-fill [color]="'rgba(255, 255, 255, 0.2)'"></aol-style-fill>
+            <aol-style-stroke [color]="'#ffcc33'" [width]="2"></aol-style-stroke>
+            <aol-style-circle [radius]="7">
+              <aol-style-fill [color]="'#ffcc33'"></aol-style-fill>
+            </aol-style-circle>
+          </aol-style>
+        </aol-feature>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <aol-layer-vector zIndex="15">
+      <aol-source-vector>
+        <aol-feature>
+          <aol-geometry-polygon>
+            <aol-collection-coordinates [coordinates]="medicionesArea" [srid]="'EPSG:4326'">
+            </aol-collection-coordinates>
+          </aol-geometry-polygon>
+          <aol-style>
+            <aol-style-fill [color]="'rgba(255, 255, 255, 0.2)'"></aol-style-fill>
+            <aol-style-stroke [color]="'#ffcc33'" [width]="2"></aol-style-stroke>
+            <aol-style-circle [radius]="7">
+              <aol-style-fill [color]="'#ffcc33'"></aol-style-fill>
+            </aol-style-circle>
+          </aol-style>
+        </aol-feature>
+      </aol-source-vector>
+    </aol-layer-vector>
+
+    <div id="popUpS" #popUps [className]="WMSInfo.mostrar? 'white-50-bg popCustom':''">
+      <div class="popContentCustom">
+        <a #popupCloser [className]="WMSInfo.mostrar? 'ol-popup-closer':''" (click)="quitarPopupInfo()"></a>
+        <mat-accordion multi="false">
+          <mat-expansion-panel hideToggle *ngFor="let info of WMSInfo.contenido">
+            <mat-expansion-panel-header class="green-30-bg">
+              <mat-panel-title class="white-50">
+                <b>{{ info.nombre }}</b>
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <!-- <p>{{ info.datos.features }}</p> -->
+            <div *ngIf="info.datos.features.length > 0">
+              <div *ngIf="info.datos.features.length == 1">
+                <p *ngIf="info.datos.features[0].id != ''">
+                <b>{{ showNombreCapa(info.datos.features[0].id) }}</b></p>
+                <table mat-table [dataSource]="dataTableKeyValue(info.datos.features[0].properties)"
+                       style="width: 100%;">
+                  <ng-container matColumnDef="clave" sticky>
+                    <th mat-header-cell *matHeaderCellDef> Clave</th>
+                    <td mat-cell *matCellDef="let element"> {{element.clave}} </td>
+                  </ng-container>
+                  <ng-container matColumnDef="valor">
+                    <th mat-header-cell *matHeaderCellDef> Valor</th>
+                    <td mat-cell *matCellDef="let element"> {{element.valor}} </td>
+                  </ng-container>
+                  <tr mat-header-row *matHeaderRowDef="['clave', 'valor']"></tr>
+                  <tr mat-row *matRowDef="let row; columns: ['clave', 'valor'];"></tr>
+                </table>
+              </div>
+              <div *ngIf="info.datos.features.length > 1">
+                <mat-accordion multi="false">
+                  <mat-expansion-panel hideToggle
+                                       *ngFor="let feature of info.datos.features">
+                    <mat-expansion-panel-header class="green-30-bg">
+                      <mat-panel-title class="white-50">
+                        <b *ngIf="feature.id != ''">{{ showNombreCapa(feature.id) }}</b>
+                        <b *ngIf="feature.id == ''">{{ info.nombre }}</b>
+                      </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <div>
+                      <table mat-table [dataSource]="dataTableKeyValue(feature.properties)"
+                             style="width: 100%;">
+                        <ng-container matColumnDef="clave" sticky>
+                          <th mat-header-cell *matHeaderCellDef> Clave</th>
+                          <td mat-cell *matCellDef="let element"> {{element.clave}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="valor">
+                          <th mat-header-cell *matHeaderCellDef> Valor</th>
+                          <td mat-cell *matCellDef="let element"> {{element.valor}} </td>
+                        </ng-container>
+                        <tr mat-header-row *matHeaderRowDef="['clave', 'valor']"></tr>
+                        <tr mat-row *matRowDef="let row; columns: ['clave', 'valor'];"></tr>
+                      </table>
+                    </div>
+                  </mat-expansion-panel>
+                </mat-accordion>
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+    </div>
+
+  </aol-map>
 
 </div>
