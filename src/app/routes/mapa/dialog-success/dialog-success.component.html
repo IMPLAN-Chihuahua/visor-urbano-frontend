@@ -5,7 +5,7 @@
     
     
     <div class="texto" *ngIf="data.emite==1; else elseTemplate">
-       <b> La información enviada se guardó de forma exitosa.</b> <br><br> Ahora que conoces los requisitos para tu licencia de negocio <br>
+       <b> La información enviada se guardó de forma exitosa.</b> <br><br> Ahora que conoces los requisitos para tu {{ licencia_name }} <br>
        <b class="mt-24">¿Qué deseas realizar?</b>
     </div>
     <ng-template class="texto" #elseTemplate>

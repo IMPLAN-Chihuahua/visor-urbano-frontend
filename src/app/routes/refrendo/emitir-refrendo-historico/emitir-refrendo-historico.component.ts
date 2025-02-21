@@ -6,6 +6,7 @@ import { LicenciaStatusService } from 'app/services/licencia/licencia-status.ser
 import Swal from 'sweetalert2';
 import { RefrendoHistoricoComponent } from '../refrendo-historico/refrendo-historico.component';
 import { Router } from "@angular/router";
+import { environment } from '@env/environment';
 @Component({
   selector: 'app-emitir-refrendo-historico',
   templateUrl: './emitir-refrendo-historico.component.html',
@@ -34,6 +35,8 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
     'background-color': 'red',
     'color': 'white'
   };
+  licencia_name = environment.LICENCIA_NAME.toLowerCase();
+
   constructor(public matDialogRef: MatDialogRef<RefrendoHistoricoComponent>,
     
     @Inject(MAT_DIALOG_DATA) private _data: any,

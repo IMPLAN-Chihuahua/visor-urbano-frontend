@@ -6,6 +6,7 @@ import Swal from 'sweetalert2';
 import { EmitirService } from '../../tramites/emitir-licencia/emitir.service';
 import { LicenciaStatusService } from '../../../services/licencia/licencia-status.service';
 import { Router } from '@angular/router';
+import { environment } from '@env/environment';
 
 @Component({
   selector: 'app-emitir-refrendo',
@@ -13,8 +14,6 @@ import { Router } from '@angular/router';
   styleUrls: ['./emitir-refrendo.component.scss']
 })
 export class EmitirRefrendoComponent implements OnInit {
-
- 
 
   public generarForm: FormGroup;
   public emitirForm: FormGroup;
@@ -34,6 +33,8 @@ export class EmitirRefrendoComponent implements OnInit {
     'background-color': 'red',
     'color': 'white'
   };
+  licencia_name = environment.LICENCIA_NAME.toLowerCase();
+
   constructor(public matDialogRef: MatDialogRef<EmitirRefrendoComponent>,
     
     @Inject(MAT_DIALOG_DATA) private _data: any,
