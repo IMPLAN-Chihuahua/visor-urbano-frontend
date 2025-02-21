@@ -965,16 +965,16 @@ export class MapaViewComponent implements OnInit {
   dibujoCaja = ol.interaction.Draw.createBox()
 
   municipioUnselected(): void {
-    this.direccionInput = false;
     this.buscar_domicilio = "";
     this.busquedaDomicilioCoords = [];
-    this.router.navigate([`/mapa/`]);
-    this.municipioId = 0;
-    this.municipio = {id: 0, nombre: '', tiene_zonificacion: false};
-    this.buscar_domicilio = "";
-    this.municipioCoords = [];
     this.capasMunicipio = undefined;
+    this.direccionInput = false;
+    this.municipio = {id: 0, nombre: '', tiene_zonificacion: false};
+    this.municipioCoords = [];
+    this.municipioId = 0;
     this.pasoT = 1;
+    this.router.navigate([`/mapa/`]);
+
     this.limpiarMapa(null);
   }
 
@@ -1050,9 +1050,12 @@ export class MapaViewComponent implements OnInit {
       this.apivujService.getGeocode(domicilio, this.municipio.nombre).subscribe(res_domicilio => {
         if (res_domicilio) {
           const viewport = res_domicilio.geometry.viewport;
+
           this.busquedaDomicilioCoords = [res_domicilio.geometry.location.lng, res_domicilio.geometry.location.lat]
+
           const punto = turf.point(this.busquedaDomicilioCoords)
           const municipio = turf.polygon([this.municipioCoords])
+
           if (turf.booleanWithin(punto, municipio)) {
             const extent = [viewport.southwest.lng, viewport.southwest.lat, viewport.northeast.lng, viewport.northeast.lat]
             this.aolview.instance.fit(extent, {duration: 1000})
@@ -1064,11 +1067,109 @@ export class MapaViewComponent implements OnInit {
     }
   }
 
+  buscar_clave(clave) {
+    this.apivujService.getWFSFeature(
+      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE}&outputFormat=application/json&cql_filter=${environment.MAP_PREDIOS_LAYER_CATASTRAL}==%27${clave}%27`
+    ).subscribe((response) => {
+      if (response.numberMatched > 0) {
+        this.onSelectedPredio(response);
+      }
+    });
+  }
+
+  onSelectedPredio(response) {
+    if (response.numberMatched == 0) {
+      this.openBottomSheet();
+      return;
+    }
+
+    this.limpiarMapa('seleccionar_predio');
+
+    if (response.features[0].properties.municipio_id === this.municipio.id) {
+      this.datosPredio.area_construccion = 0;
+      this.datosPredio.nivel_impacto = 0;
+
+      // predio will end up being the silouette of the
+      // selected property. Multipolygons are not
+      // actually supported due to a limitation in the
+      // underlaying ngx-openlayers library that draws
+      // it on the map. Thus for multipolygon predio
+      // layers the first component will be taken.
+      const predio = [];
+      const predioFeature = response.features[0];
+      const predioGeom = predioFeature.geometry;
+      const coords = predioGeom.type == "Polygon" ? predioGeom.coordinates[0] : predioGeom.coordinates[0][0];
+
+      coords.forEach((vert) => {
+        predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
+      });
+
+      const feature = turf.polygon([predio]);
+
+      this.datosPredio.area_predio = turf.area(feature);
+      this.predioCoords = predio;
+
+      const wktstr = 'POLYGON (' +
+        feature.geometry.coordinates.map((ring) => {
+        return '(' + ring.map((p) => {
+          return p[0] + ' ' + p[1];
+        }).join(', ') + ')';
+      }).join(', ') + ')';
+      const bboxMinimap = turf.bbox(turf.buffer(feature, 50, {units: 'meters'}));
+
+      setTimeout(() => {
+        this.aolview.instance.fit(
+          turf.bbox(turf.buffer(feature, 10, {units: 'meters'})),
+          {
+            duration: 500,
+            padding: [0, 0, 0, 300]
+          }
+        );
+
+        const center = turf.center(feature).geometry.coordinates;
+        const centerProj = proj4('EPSG:4326', 'EPSG:32613', center);
+
+        this.getDatos(
+          wktstr,
+          centerProj,
+          center,
+          predioFeature,
+        );
+
+        this.datosPredio.url_zip = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`;
+        this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
+        this.datosPredio.url_minimapa = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
+        this.datosPredio.url_uso = urlUso(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
+        this.cargandoMunicipio = true;
+        this.datosPredio.vectorial = response.features[0];
+        this.barraIOpen = true;
+
+        this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+          response.data.forEach(element => {
+            this.datosDinamicosActual[element.name] = element;
+            if (element.requerido == 3) {
+              this.datosDinamicosActual[element.name].visible = false;
+            }
+          });
+          this.cargandoMunicipio = false;
+          this.camposDiamicosMunicipio = response.data;
+        }, error => {
+          this.cargandoMunicipio = false;
+        });
+      }, 100);
+    } else {
+      this.limpiarMapa('seleccionar_predio');
+    }
+
+    this.aolInteraction = 'seleccionar_predio';
+  }
+
   onClickOverMap(event: any): void {
     const clickCoord4326 = event.coordinate;
     this.clickCoord4326 = event.coordinate;
     const clickCoord32613 = proj4('EPSG:4326', 'EPSG:32613', clickCoord4326);
     this.clickCoord32613 = clickCoord32613
+
     const resolution = this.aolmap.instance.getView().getResolution()
 
     if (this.mapZoom >= 11) {
@@ -1124,86 +1225,7 @@ export class MapaViewComponent implements OnInit {
         this.apivujService.getWFSFeature(
           `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
         ).subscribe((response) => {
-          if (response.numberMatched > 0) {
-            this.limpiarMapa('seleccionar_predio');
-
-            if (response.features[0].properties.municipio_id === this.municipio.id) {
-              this.datosPredio.area_construccion = 0;
-              this.datosPredio.nivel_impacto = 0;
-
-              // predio will end up being the silouette of the
-              // selected property. Multipolygons are not
-              // actually supported due to a limitation in the
-              // underlaying ngx-openlayers library that draws
-              // it on the map. Thus for multipolygon predio
-              // layers the first component will be taken.
-              const predio = [];
-              const predioFeature = response.features[0];
-              const predioGeom = predioFeature.geometry;
-              const coords = predioGeom.type == "Polygon" ? predioGeom.coordinates[0] : predioGeom.coordinates[0][0];
-
-              coords.forEach((vert) => {
-                predio.push(proj4('EPSG:32613', 'EPSG:4326', vert));
-              });
-
-              const feature = turf.polygon([predio]);
-
-              this.datosPredio.area_predio = turf.area(feature);
-              this.predioCoords = predio;
-
-              const wktstr = 'POLYGON (' +
-                feature.geometry.coordinates.map((ring) => {
-                return '(' + ring.map((p) => {
-                  return p[0] + ' ' + p[1];
-                }).join(', ') + ')';
-              }).join(', ') + ')';
-              const bboxMinimap = turf.bbox(turf.buffer(feature, 50, {units: 'meters'}));
-
-              setTimeout(() => {
-                this.aolview.instance.fit(
-                  turf.bbox(turf.buffer(feature, 10, {units: 'meters'})),
-                  {
-                    duration: 500,
-                    padding: [0, 0, 0, 300]
-                  }
-                );
-
-                this.getDatos(
-                  wktstr,
-                  clickCoord32613,
-                  clickCoord4326,
-                  predioFeature,
-                );
-
-                this.datosPredio.url_zip = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`;
-                this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
-                this.datosPredio.url_minimapa = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
-                this.datosPredio.url_uso = urlUso(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
-                this.cargandoMunicipio = true;
-                this.datosPredio.vectorial = response.features[0];
-                this.barraIOpen = true;
-
-                this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
-                  response.data.forEach(element => {
-                    this.datosDinamicosActual[element.name] = element;
-                    if (element.requerido == 3) {
-                      this.datosDinamicosActual[element.name].visible = false;
-                    }
-                  });
-                  this.cargandoMunicipio = false;
-                  this.camposDiamicosMunicipio = response.data;
-                }, error => {
-                  this.cargandoMunicipio = false;
-                });
-              }, 100);
-            } else {
-              this.limpiarMapa('seleccionar_predio');
-            }
-
-            this.aolInteraction = 'seleccionar_predio'
-          } else {
-            this.openBottomSheet()
-          }
+          this.onSelectedPredio(response);
         });
       }
     } else {
