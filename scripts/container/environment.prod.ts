@@ -46,5 +46,5 @@ export const environment = {
     SITE_VIDEO_EMBED: '$VU_SITE_VIDEO_EMBED',
     SITE_DATOS_URL: '$VU_SITE_DATOS_URL',
     SITE_NORMATIVIDAD_URL: '$VU_SITE_NORMATIVIDAD_URL',
-    LICENCIA_NAME:'Licencia de Funcionamiento',
+    LICENCIA_NAME: '$VU_LICENCIA_NAME',
 };
