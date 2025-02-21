@@ -3,6 +3,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import Swal from 'sweetalert2';
 import { EmitirService } from './emitir.service';
+import { environment } from '@env/environment';
 
 @Component({
   templateUrl: './emitir-licencia.component.html',
@@ -27,7 +28,7 @@ export class EmitirLicenciaComponent implements OnInit {
     'background-color': 'red',
     'color': 'white'
   };
-
+  licencia_name = environment.LICENCIA_NAME.toLowerCase();
 
   constructor(public matDialogRef: MatDialogRef<EmitirLicenciaComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
