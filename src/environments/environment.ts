@@ -21,8 +21,8 @@ export const environment = {
     MAP_ESTADO_CQL_FILTER: '',
     MAP_PREDIOS_LAYER: 'visorurbano:predio_urbano',
     MAP_PREDIOS_LAYER_ID: 'fid',
-    MAP_CROQUIS_BASE: 'visorurbano:predio_urbano',
-    MAP_CROQUIS_BASE_STYLE: 'chih_manzanas_catastro',
+    MAP_CROQUIS_BASE: 'visorurbano:croquis',
+    MAP_CROQUIS_BASE_STYLE: '',
     MAP_CROQUIS_PREDIO_STYLE: 'chih_predio_detalle',
     MAP_DEFAULT_ROUTE: 'mapa/',
     MAP_COLONIAS_LAYER: 'chih_colonias_ine',
@@ -35,8 +35,8 @@ export const environment = {
     MAP_NUM_COLUMN: 'NUM_EXT',
     MAP_PREDIOS_LAYER_CATASTRAL: 'CVE_CAT',
 
-    FICHA_LAYERS: 'visorurbano:predio_urbano,chih_zonificacion_secundaria_2023,visorurbano:predio_urbano',
-    FICHA_STYLES: 'chih_manzanas_catastro,,chih_predio_detalle',
+    FICHA_LAYERS: 'visorurbano:predio_urbano,chih_zonificacion_secundaria_2023,visorurbano:chih_calles_implan,visorurbano:predio_urbano',
+    FICHA_STYLES: 'chih_manzanas_catastro,,,chih_predio_detalle',
 
     SITE_TITLE: 'Visor Urbano',
     SITE_FACEBOOK_URL: '',
