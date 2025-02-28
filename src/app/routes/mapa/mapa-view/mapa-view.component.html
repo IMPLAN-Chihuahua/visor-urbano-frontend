@@ -1,21 +1,33 @@
 <link rel="stylesheet" href="https://openlayers.org/en/v6.4.3/css/ol.css" type="text/css">
 
 <app-map-header [activeMedia]="activeMedia" (barra)="barraProcesar($event)">
-
 </app-map-header>
 
-<app-map-sidebar [barraIOpen]="barraOpen" (newTramite)="iniciarTramiteButton($event)" [barraInfoOpen]="barraIOpen"
-                                                                          (barra)="barraProcesar($event)" [activeMedia]="activeMedia"
-                                                                          (herramientaActivaSeleccionada)="herramientaSeleccionada($event)" [mapZoom]="mapZoom"
-                                                                          (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
-                                                                          (panelHerramientasStatus)="panelHerramientas=true" [municipioId]="municipio.id">
+<app-map-sidebar
+  [barraIOpen]="barraOpen"
+  (newTramite)="iniciarTramiteButton($event)"
+  [barraInfoOpen]="barraIOpen"
+  (barra)="barraProcesar($event)"
+  [activeMedia]="activeMedia"
+  (herramientaActivaSeleccionada)="herramientaSeleccionada($event)"
+  [mapZoom]="mapZoom"
+  (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
+  (panelHerramientasStatus)="panelHerramientas=true"
+  [municipioId]="municipio.id">
 </app-map-sidebar>
 
-<app-map-info *ngIf="barraIOpen" [datosDinamicosActual]="datosDinamicosActual" [pasoT]="pasoT"
-                                                                          [predioCoords]="predioCoords" [camposDiamicosMunicipio]="camposDiamicosMunicipio"
-                                                                          [barraIOpen]="barraIOpen" [DatosPredio]="datosPredio" [municipio]="municipio"
-                                                                          [actividadesEconomicas]="actividadesEconomicas"
-                                                                          (nuevoPoligonoID)="setNuevoPoligonoID($event)"></app-map-info>
+<app-map-info
+  *ngIf="barraIOpen"
+  [datosDinamicosActual]="datosDinamicosActual"
+  [pasoT]="pasoT"
+  [predioCoords]="predioCoords"
+  [camposDiamicosMunicipio]="camposDiamicosMunicipio"
+  [barraIOpen]="barraIOpen"
+  [DatosPredio]="datosPredio"
+  [municipio]="municipio"
+  [actividadesEconomicas]="actividadesEconomicas"
+  (nuevoPoligonoID)="setNuevoPoligonoID($event)"
+></app-map-info>
 
 <div class="capas" @animate [@slideInRightTwo]="panelHerramientas" fxLayout="row" *ngIf="municipio.id > 0">
   <div class="left" fxFlex="20%" fxLayoutAlign="center" (click)="panelHerramientas=!panelHerramientas">
@@ -23,16 +35,20 @@
     <mat-icon *ngIf="panelHerramientas">keyboard_arrow_right</mat-icon>
   </div>
   <div class="herramientas p-16" fxFlex="100%">
-    <app-capas [capasMunicipio]="capasMunicipio" [herramientaActiva]="herramientaActiva"
-                                 (dibujoAnalisisComercial)="dibujarAnalisis($event)" [mapaInteraccion]="aolInteraction"
-                                 [sourcePredio]="predioMunicipio.instance"
-                                 [predioCoords]="predioCoords"
-                                 [sourceDibujoPredio]="dibujoPredio.instance"
-                                 [sourceMediciones]="sourceMediciones"
-                                 [WMSInfo]="WMSInfo"
-                                 (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
-                                 (limpiarMapa)="limpiarMapa($event)" >
-                                 ></app-capas>
+    <app-capas
+      [capasMunicipio]="capasMunicipio"
+      [herramientaActiva]="herramientaActiva"
+      (dibujoAnalisisComercial)="dibujarAnalisis($event)"
+      [mapaInteraccion]="aolInteraction"
+      [sourcePredio]="predioMunicipio.instance"
+      [predioCoords]="predioCoords"
+      [sourceDibujoPredio]="dibujoPredio.instance"
+      [sourceMediciones]="sourceMediciones"
+      [WMSInfo]="WMSInfo"
+      (mapaInteraccionSeleccionada)="setMapaInteraccion($event)"
+      (limpiarMapa)="limpiarMapa($event)"
+    >
+    </app-capas>
   </div>
 </div>
 
@@ -139,52 +155,70 @@
       </aol-content>
     </aol-control>
 
-
     <aol-interaction-default></aol-interaction-default>
 
-
-    <aol-interaction-draw *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
-                                                                                   [source]="dibujoPredio.instance"
-                                                                                   (onDrawEnd)="dibujoTerminado($event)">
+    <aol-interaction-draw
+      *ngIf="aolInteraction==='dibujar_predio' && mapZoom>=18" type="Polygon"
+      [source]="dibujoPredio.instance"
+      (onDrawEnd)="dibujoTerminado($event)"
+    >
     </aol-interaction-draw>
 
-    <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
-                                                                                              [source]="dibujoComercial.instance"
-                                                                                              (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+    <aol-interaction-draw
+      *ngIf="aolInteraction==='dibujar_analisis_poligono' && mapZoom>=14" type="Polygon"
+      [source]="dibujoComercial.instance"
+      (onDrawEnd)="comercialPoligonoTerminado($event)"
+    ></aol-interaction-draw>
 
-    <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle"
-                                                                                          [geometryFunction]="dibujoCaja" [source]="dibujoComercial.instance"
-                                                                                          (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+    <aol-interaction-draw
+      *ngIf="aolInteraction==='dibujar_analisis_caja' && mapZoom>=14" type="Circle"
+      [geometryFunction]="dibujoCaja"
+      [source]="dibujoComercial.instance"
+      (onDrawEnd)="comercialPoligonoTerminado($event)"
+    ></aol-interaction-draw>
 
-    <aol-interaction-draw *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
-                                                                                             [source]="dibujoComercial.instance"
-                                                                                             (onDrawEnd)="comercialPoligonoTerminado($event)"></aol-interaction-draw>
+    <aol-interaction-draw
+      *ngIf="aolInteraction==='dibujar_analisis_circulo' && mapZoom>=14" type="Circle"
+      [source]="dibujoComercial.instance"
+      (onDrawEnd)="comercialPoligonoTerminado($event)"
+    ></aol-interaction-draw>
 
     <aol-layer-tile>
       <aol-source-xyz [url]="'http://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}@2x.png'"></aol-source-xyz>
     </aol-layer-tile>
 
     <aol-layer-tile>
-      <aol-source-tilewms [url]="geoserver_url + '/gwc/service/wms'" [attributions]="mapBaseLayerAttribution"
-                                                                                             [params]="{LAYERS: mapBaseLayer, SRS: mapSRS, TILED:true, FORMAT:'image/png', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}">
-      </aol-source-tilewms>
+      <aol-source-tilewms
+        [url]="geoserver_url + '/gwc/service/wms'"
+        [attributions]="mapBaseLayerAttribution"
+        [params]="{LAYERS: mapBaseLayer, SRS: mapSRS, TILED:true, FORMAT:'image/png', WIDTH:256, HEIGHT:256, VERSION:'1.1.1'}"
+      ></aol-source-tilewms>
     </aol-layer-tile>
 
-    <aol-layer-tile [zIndex]="3+indice" *ngFor="let capa of capasMunicipio; let indice = index"
-                                                                                             [opacity]="capa.opacity">
-      <aol-source-tilewms *ngIf="capa.visible && capa.type === 'wms' && capa.value !== 'ppdu-jal'"
-                                                                                             [url]="capa.url" [projection]="capa.projection"
-                                                                                             [attributions]="capa.attribution"
-                                                                                             [params]="{
-                                                                                                       FORMAT: capa.format,
-                                                                                                       LAYERS: capa.layers,
-                                                                                                       SRS: capa.projection,
-                                                                                                       CRS: capa.projection,
-                                                                                                       VERSION: capa.version,
-                                                                                                       TILED: true,
-                                                                                                       CQL_FILTER: capa.cql_filter
-                                                                                                       }" #SourceWMS>
+    <aol-layer-tile
+      [zIndex]="3+indice"
+      *ngFor="let capa of capasMunicipio; let indice = index"
+      [opacity]="capa.opacity"
+    >
+      <aol-source-tilewms
+        *ngIf="capa.visible && capa.type === 'wms' && capa.value !== 'ppdu-jal'"
+        [url]="capa.url"
+        [projection]="capa.projection"
+        [attributions]="capa.attribution"
+        [params]="{
+          FORMAT: capa.format,
+          LAYERS: capa.layers,
+          SRS: capa.projection,
+          CRS: capa.projection,
+          VERSION: capa.version,
+          TILED: true,
+          TILESORIGIN: '-180,-90',
+          CQL_FILTER: capa.cql_filter
+        }"
+        #SourceWMS
+      >
       </aol-source-tilewms>
+
       <aol-source-tilewms (change)="changeee($event)" *ngIf="capa.visible && capa.type === 'wms' && capa.value === 'ppdu-jal'"
                                                                                              [url]="capa.url" [projection]="capa.projection"
                                                                                              [attributions]="capa.attribution"
