@@ -58,7 +58,6 @@ export class MapaViewComponent implements OnInit {
   private mediaSub: Subscription;
 
   constructor(
-    private mapaService: MapaService,
     private router: Router,
     private _mediaObserver: MediaObserver,
     private dialog: MatDialog,
@@ -1045,9 +1044,9 @@ export class MapaViewComponent implements OnInit {
     }, 0);
   }
 
-  ubicar_domicilio(domicilio) {
-    if (domicilio.length > 6) {
-      this.mapaService.getGeocode(domicilio, this.municipio.nombre).subscribe(res_domicilio => {
+  ubicar_domicilio(busqueda) {
+    if (busqueda.length > 6) {
+      this.mapaService.getGeocode(busqueda, this.municipio.nombre).subscribe(res_domicilio => {
         if (res_domicilio) {
           const viewport = res_domicilio.geometry.viewport;
 
@@ -1067,14 +1066,18 @@ export class MapaViewComponent implements OnInit {
     }
   }
 
-  buscar_clave(clave) {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE}&outputFormat=application/json&cql_filter=${environment.MAP_PREDIOS_LAYER_CATASTRAL}==%27${clave}%27`
-    ).subscribe((response) => {
-      if (response.numberMatched > 0) {
-        this.onSelectedPredio(response);
-      }
-    });
+  buscar_clave(busqueda) {
+    if (environment.MAP_SEARCH_TYPE === 'geocoding') {
+      this.ubicar_domicilio(busqueda);
+    } else if (environment.MAP_SEARCH_TYPE === '') {
+      this.mapaService.getWFSFeature(
+        `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE}&outputFormat=application/json&cql_filter=${environment.MAP_PREDIOS_LAYER_CATASTRAL}==%27${busqueda}%27`
+      ).subscribe((response) => {
+        if (response.numberMatched > 0) {
+          this.onSelectedPredio(response);
+        }
+      });
+    }
   }
 
   onSelectedPredio(response) {
