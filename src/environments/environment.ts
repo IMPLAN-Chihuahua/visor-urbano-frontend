@@ -28,12 +28,13 @@ export const environment = {
     MAP_COLONIAS_LAYER: 'chih_colonias_ine',
     MAP_CONSTRUCCIONES_LAYER: 'chih_construcciones',
     MAP_SHOWS_CONSTRUCCIONES: false,
-    MAP_LOCALIDAD_SOURCE: 'predios', // or 'layer'
+    MAP_LOCALIDAD_SOURCE: 'predios', // can be 'predios' or 'layer'
     MAP_LOCALIDAD_COLUMN: 'NOM_LOC',
     MAP_LOCALIDADES_LAYER: '', // only if MAP_LOCALIDAD_SOURCE is 'layer'
     MAP_CALLE_COLUMN: 'NOM_VIAL',
     MAP_NUM_COLUMN: 'NUM_EXT',
     MAP_PREDIOS_LAYER_CATASTRAL: 'CVE_CAT',
+    MAP_SEARCH_TYPE: 'geocoding', // can be 'geocoding' or 'code'
 
     FICHA_LAYERS: 'visorurbano:predio_urbano,chih_zonificacion_secundaria_2023,visorurbano:chih_calles_implan,visorurbano:predio_urbano',
     FICHA_STYLES: 'chih_manzanas_catastro,,,chih_predio_detalle',

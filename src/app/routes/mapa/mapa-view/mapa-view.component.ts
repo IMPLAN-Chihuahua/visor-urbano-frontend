@@ -58,7 +58,6 @@ export class MapaViewComponent implements OnInit {
   private mediaSub: Subscription;
 
   constructor(
-    private apivujService: MapaService,
     private router: Router,
     private _mediaObserver: MediaObserver,
     private dialog: MatDialog,
@@ -220,7 +219,7 @@ export class MapaViewComponent implements OnInit {
         }
 
         if (this.mapZoom >= 10) {
-          this.apivujService.getWFSFeature(
+          this.mapaService.getWFSFeature(
             `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${center32613[0]} ${center32613[1]}))`
           ).subscribe(response => {
             if (response.totalFeatures === 1) {
@@ -270,7 +269,7 @@ export class MapaViewComponent implements OnInit {
 
     proj4.defs('EPSG:32613', '+proj=utm +zone=13 +ellps=WGS84 +datum=WGS84 +units=m +no_defs');
     proj4('EPSG:32613');
-    this.apivujService.getMunicipios().subscribe(
+    this.mapaService.getMunicipios().subscribe(
       response => {
         this.municipios = response;
         if (this.idActualIngresado != '') {
@@ -283,7 +282,7 @@ export class MapaViewComponent implements OnInit {
         }
       });
 
-      this.apivujService.getWFSFeature(
+      this.mapaService.getWFSFeature(
         `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_ESTADO_LAYER}&count=1&outputFormat=application/json&cql_filter=${environment.MAP_ESTADO_CQL_FILTER}`
       ).subscribe(estado => {
         this.estadoCoords = [];
@@ -435,7 +434,7 @@ export class MapaViewComponent implements OnInit {
       municipio: this.municipio.id
     }
 
-    return this.apivujService.guardarRegistroTramite(data)
+    return this.mapaService.guardarRegistroTramite(data)
   }
 
   setNuevoPoligonoID(id): void {
@@ -603,7 +602,7 @@ export class MapaViewComponent implements OnInit {
       area: turf.area(turf.polygon(poligono))
     }
 
-    return this.apivujService.guardarRegistroTramite(data)
+    return this.mapaService.guardarRegistroTramite(data)
   }
 
   seleccionarPoligonoArchivo(poligono) {
@@ -646,7 +645,7 @@ export class MapaViewComponent implements OnInit {
       this.datosPredio.vectorial = poligono;
       this.barraIOpen = true
 
-      this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+      this.mapaService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
         response.data.forEach(element => {
           this.datosDinamicosActual[element.name] = element;
           if (element.requerido == 3) {
@@ -1022,7 +1021,7 @@ export class MapaViewComponent implements OnInit {
 
       }
     );
-    this.apivujService.getCapasMunicipio(this.municipio.id).subscribe(
+    this.mapaService.getCapasMunicipio(this.municipio.id).subscribe(
       response => {
         this.capasMunicipio = response;
       }, error => {
@@ -1045,9 +1044,9 @@ export class MapaViewComponent implements OnInit {
     }, 0);
   }
 
-  ubicar_domicilio(domicilio) {
-    if (domicilio.length > 6) {
-      this.apivujService.getGeocode(domicilio, this.municipio.nombre).subscribe(res_domicilio => {
+  ubicar_domicilio(busqueda) {
+    if (busqueda.length > 6) {
+      this.mapaService.getGeocode(busqueda, this.municipio.nombre).subscribe(res_domicilio => {
         if (res_domicilio) {
           const viewport = res_domicilio.geometry.viewport;
 
@@ -1067,14 +1066,18 @@ export class MapaViewComponent implements OnInit {
     }
   }
 
-  buscar_clave(clave) {
-    this.apivujService.getWFSFeature(
-      `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE}&outputFormat=application/json&cql_filter=${environment.MAP_PREDIOS_LAYER_CATASTRAL}==%27${clave}%27`
-    ).subscribe((response) => {
-      if (response.numberMatched > 0) {
-        this.onSelectedPredio(response);
-      }
-    });
+  buscar_clave(busqueda) {
+    if (environment.MAP_SEARCH_TYPE === 'geocoding') {
+      this.ubicar_domicilio(busqueda);
+    } else if (environment.MAP_SEARCH_TYPE === '') {
+      this.mapaService.getWFSFeature(
+        `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE}&outputFormat=application/json&cql_filter=${environment.MAP_PREDIOS_LAYER_CATASTRAL}==%27${busqueda}%27`
+      ).subscribe((response) => {
+        if (response.numberMatched > 0) {
+          this.onSelectedPredio(response);
+        }
+      });
+    }
   }
 
   onSelectedPredio(response) {
@@ -1144,7 +1147,7 @@ export class MapaViewComponent implements OnInit {
         this.datosPredio.vectorial = response.features[0];
         this.barraIOpen = true;
 
-        this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+        this.mapaService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
           response.data.forEach(element => {
             this.datosDinamicosActual[element.name] = element;
             if (element.requerido == 3) {
@@ -1202,7 +1205,7 @@ export class MapaViewComponent implements OnInit {
               if (url[0] == 'licencias') {
                 url[1] += `&cql_filter=giro IS NOT NULL`;
               }
-              this.apivujService.getWFSFeature(url[1]).subscribe(response => {
+              this.mapaService.getWFSFeature(url[1]).subscribe(response => {
                 if (response.numberReturned > 0) {
                   // filtrar solo vectores
                   this.WMSInfo.contenido.push({nombre: url[0], datos: response})
@@ -1222,7 +1225,7 @@ export class MapaViewComponent implements OnInit {
         this.datosDinamicosActual = {};
         this.barraIOpen = false;
         this.pasoT = 1;
-        this.apivujService.getWFSFeature(
+        this.mapaService.getWFSFeature(
           `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
         ).subscribe((response) => {
           this.onSelectedPredio(response);
@@ -1230,7 +1233,7 @@ export class MapaViewComponent implements OnInit {
       }
     } else {
       this.aolInteraction === ''
-      this.apivujService.getWFSFeature(
+      this.mapaService.getWFSFeature(
         `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_MUNICIPIO_LAYER}&count=1&outputFormat=application/json&cql_filter=CONTAINS(geom, POINT (${clickCoord32613[0]} ${clickCoord32613[1]}))`
       ).subscribe(response => {
         if (response.numberMatched === 1) {
@@ -1274,7 +1277,7 @@ export class MapaViewComponent implements OnInit {
 
   _getDatos(url): Promise<any> {
     return new Promise((resolve, reject) => {
-      this.apivujService.getWFSFeature(url).subscribe(
+      this.mapaService.getWFSFeature(url).subscribe(
         (response) => {
           if (response.numberMatched > 0) {
             resolve(response.features[0].properties);
@@ -1315,11 +1318,11 @@ export class MapaViewComponent implements OnInit {
       cqlFilter = `INTERSECTS(geom, ${poligono32613}) ${filtroActividades}`
       this.denueFilter = cqlFilter
       let wfsurl = `${denuebaseurl}${cqlFilter}`
-      this.apivujService.getWFSFeature(wfsurl).subscribe(response => {
+      this.mapaService.getWFSFeature(wfsurl).subscribe(response => {
         geojsonDenue = response
         this.capaAnalisisComercial = response
         this.capaAnalisisComercialURL = wfsurl
-        this.apivujService.getWFSFeature(municipiosbaseurl + `INTERSECTS(geom, ${poligono32613})`).subscribe(munres => {
+        this.mapaService.getWFSFeature(municipiosbaseurl + `INTERSECTS(geom, ${poligono32613})`).subscribe(munres => {
           let municipios = []
           munres.features.forEach(mun => municipios.push(mun.properties.nombre))
           let municipios64 = btoa(municipios.join("|"))
@@ -1357,11 +1360,11 @@ export class MapaViewComponent implements OnInit {
       cqlFilter = `DWITHIN(geom, ${centrowkt32613}, ${radio - 20}, meters) ${filtroActividades}`
       this.denueFilter = cqlFilter
       let wfsurl = `${denuebaseurl}${cqlFilter}`
-      this.apivujService.getWFSFeature(wfsurl).subscribe(response => {
+      this.mapaService.getWFSFeature(wfsurl).subscribe(response => {
         geojsonDenue = response
         this.capaAnalisisComercial = response
         this.capaAnalisisComercialURL = wfsurl
-        this.apivujService.getWFSFeature(municipiosbaseurl + `INTERSECTS(geom, ${wktpoligonocirculo32613})`).subscribe(munres => {
+        this.mapaService.getWFSFeature(municipiosbaseurl + `INTERSECTS(geom, ${wktpoligonocirculo32613})`).subscribe(munres => {
           let municipios = []
           munres.features.forEach(mun => municipios.push(mun.properties.nombre))
           let municipios64 = btoa(municipios.join("|"))
@@ -1406,7 +1409,7 @@ export class MapaViewComponent implements OnInit {
     );
 
     this.cargandoMunicipio = true;
-    this.apivujService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
+    this.mapaService.getRequisitosMunicipio(this.municipio.id).subscribe((response: any) => {
       response.data.forEach(element => {
         this.datosDinamicosActual[element.name] = element;
         if (element.requerido == 3) {
