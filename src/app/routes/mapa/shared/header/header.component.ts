@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { environment } from "@env/environment";
 
 @Component({
   selector: 'app-map-header',
@@ -6,6 +7,8 @@ import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit {
+  municipio_url = environment.SITE_MUNICIPIO_URL;
+
   @Input('activeMedia') activeMedia: any;
   @Output() barra = new EventEmitter<boolean>();
 

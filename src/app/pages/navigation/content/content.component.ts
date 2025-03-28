@@ -34,6 +34,7 @@ export class ContentComponent {
     // This needs to be a SafeResourceUrl because it is injected as src of an
     // iframe
     video_embed: SafeResourceUrl;
+    municipio_url = environment.SITE_MUNICIPIO_URL;
 
     constructor(
       public dialog: MatDialog,
