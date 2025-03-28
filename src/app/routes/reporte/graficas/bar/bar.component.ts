@@ -33,7 +33,7 @@ export class BarComponent implements OnInit {
     dialogRef;
 
     colorScheme = {
-        domain: [environment.SITE_COLOR_ACCENT, "#ABE2F5", "#A0D89B"],
+        domain: ["#2ec27e", "#ABE2F5", "#A0D89B"],
     };
     constructor(public _bar: BarService, private _matDialog: MatDialog,private _settings: SettingsService) {}
 

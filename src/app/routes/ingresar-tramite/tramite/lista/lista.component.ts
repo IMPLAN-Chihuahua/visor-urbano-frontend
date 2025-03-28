@@ -28,7 +28,7 @@ export class ListaComponent implements OnInit {
 
   getColor(estatus) {
     if (estatus == "Aprobado")
-        return environment.SITE_COLOR_ACCENT;
+        return '#2ec27e';
     else if (estatus == "Solventado")
         return '#FFB11F';
     else if (estatus == "Negado")
