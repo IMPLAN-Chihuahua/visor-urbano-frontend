@@ -1,3 +1,5 @@
+import { environment } from '@env/environment';
+
 const black87 = 'rgba(black, 0.87)';
 const white87 = 'rgba(white, 0.87)';
 const black12 = 'rgba(black, 0.12)';
@@ -318,7 +320,7 @@ const matColors = {
         A200    : '#69f0ae',
         A400    : '#00e676',
         A700    : '#00c853',
-        VISOR    : '#70CE68',
+        VISOR    : environment.SITE_COLOR_ACCENT,
         contrast: {
             50  : black87,
             100 : black87,

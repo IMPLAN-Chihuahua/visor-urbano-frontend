@@ -1,3 +1,5 @@
+@import "theme";
+
 .menu-informacion {
     b {
         color: #48494B;
@@ -26,7 +28,7 @@
 
         button {
             width: 100%;
-            background: #70CE68 0% 0% no-repeat padding-box;
+            background: $color-accent 0% 0% no-repeat padding-box;
             border-radius: 20px;
             color: white;
         }
@@ -70,18 +72,18 @@
     input:focus {
         border-width: 3px;
         border-style: solid;
-        border-color: #70CE68;
+        border-color: $color-accent;
     }
 }
 
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 input[type=number] {
-  -moz-appearance: textfield;
+    -moz-appearance: textfield;
 }
 
 
@@ -97,7 +99,7 @@ input[type=number] {
         height: auto;
         margin: 5px;
         max-width: 100%;
-        // border-bottom: 1px#70CE68 solid;
+        // border-bottom: 1px$color-accent solid;
         border-bottom-style: inset;
     }
 
@@ -106,7 +108,7 @@ input[type=number] {
         flex-direction: column;
         white-space: normal !important;
         margin: 15px 0;
-        
+
     }
 
     .example-radio-button {

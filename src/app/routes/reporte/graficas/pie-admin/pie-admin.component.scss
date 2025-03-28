@@ -1,6 +1,8 @@
+@import "theme";
+
 .title{
     text-align: center;
-    color: #70CE68;
+    color: $color-accent;
     margin-top: 30px;
 }
 

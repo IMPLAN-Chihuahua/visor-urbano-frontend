@@ -1,3 +1,4 @@
+@import "theme";
 
 .ol-attribution.ol-unselectable.ol-control>ul>li:first-child {
     display: none;
@@ -117,7 +118,7 @@
     font-weight: bold;
 }
 ::ng-deep .ol-tooltip-medir-static {
-    background-color: #70CE68;
+    background-color: $color-accent;
     color: black;
     border: 1px solid white;
 }
@@ -133,7 +134,7 @@
     left: 50%;
 }
 ::ng-deep .ol-tooltip-medir-static:before {
-    border-top-color: #70CE68;
+    border-top-color: $color-accent;
 }
 
 ::ng-deep .mat-dialog-container {
@@ -208,6 +209,6 @@ mat-divider {
     input:focus {
         border-width: 2px;
         border-style: solid;
-        border-color: #70CE68;
+        border-color: $color-accent;
     }
 }

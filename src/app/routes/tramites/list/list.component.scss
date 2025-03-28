@@ -1,9 +1,11 @@
+@import "theme";
+
 ::ng-deep.text-danger {
     color: #EF5547;
 }
 
  ::ng-deep.text-success {
-    color: #70CE68;
+    color: $color-accent;
 }
 
  ::ng-deep.text-warning {

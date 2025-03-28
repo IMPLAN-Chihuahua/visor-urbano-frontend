@@ -1,31 +1,32 @@
 @import "src/@fuse/scss/fuse";
+@import "theme";
 
 .vu{
- 
- background-color: #F6FAFA;
- h1 {
-    font-size: 40px;
-    height: 66px;
-    font-weight: bolder;
-    color: #161617;  
-    text-align: center;
-    margin-top: 15px;
-}
- .videos{
-    iframe {
-        @include media-breakpoint('xs') {
-            width: 90%;
+
+    background-color: #F6FAFA;
+    h1 {
+        font-size: 40px;
+        height: 66px;
+        font-weight: bolder;
+        color: #161617;
+        text-align: center;
+        margin-top: 15px;
+    }
+    .videos{
+        iframe {
+            @include media-breakpoint('xs') {
+                width: 90%;
+            }
+        }
+
+        h1{
+            @include media-breakpoint('xs') {
+                width: 70%;
+                margin-bottom: 20px;
+                text-align: center;
+            }
         }
     }
-
-   h1{
-    @include media-breakpoint('xs') {
-        width: 70%;
-        margin-bottom: 20px;
-        text-align: center;
-    }
-   }
- }
 
 }
 
@@ -35,7 +36,7 @@
         font-size: 40px;
         height: 66px;
         font-weight: bolder;
-        color: #161617;  
+        color: #161617;
         text-align: center;
         margin-top: 30px;
     }
@@ -44,10 +45,10 @@
         font-size: 40px;
         line-height: 50px;
         font-weight: bolder;
-        color: #70CE68;
+        color: $color-accent;
 
     }
-   ul {
+    ul {
         list-style: none;
         /* Remove default bullets */
         font-size: 20px;
@@ -55,7 +56,7 @@
     }
     ul li::before {
         content: "\2022";
-        color: #70CE68;
+        color: $color-accent;
         font-weight: bold;
         display: inline-block;
         width: 1em;
@@ -70,7 +71,7 @@
         font-size: 40px;
         height: 66px;
         font-weight: bolder;
-        color: #161617;  
+        color: #161617;
         text-align: center;
         margin-top: 30px;
     }
@@ -80,7 +81,7 @@
         }
         border-right: 11px solid #bae6b6;
         span{
-            background-color: #70CE68;
+            background-color: $color-accent;
             width: 140px;
             height: 50px;
             border-radius: 40px;
@@ -94,10 +95,10 @@
             @include media-breakpoint('xs') {
                 float: left;
             }
-            
+
         }
 
-        
+
     }
     .vu2020{
         p{
@@ -105,10 +106,10 @@
             @include media-breakpoint('xs') {
                 margin-bottom: 30px;
             }
-           
+
         }
         span{
-            background-color: #70CE68;
+            background-color: $color-accent;
             width: 140px;
             height: 50px;
             border-radius: 40px;
@@ -120,7 +121,7 @@
             padding-top: 15px;
             font-size: 30px;
             font-weight: bolder;
-           
+
             @include media-breakpoint('xs') {
                 margin-left: 20px;
             }
@@ -135,7 +136,7 @@
         @include media-breakpoint('xs') {
             margin: 20px 0px 0px 20px;
         }
-    
+
     }
     .text02{
         font-size: 18px;
@@ -144,11 +145,11 @@
         line-height: 1.5;
         width: 300px;
         @include media-breakpoint('xs') {
-           
+
         }
-    
+
     }
-  
+
 }
 
 .reconocimiento{
@@ -179,7 +180,7 @@
         font-size: 40px;
         line-height: 50px;
         font-weight: bolder;
-        color: #70CE68;  
+        color: $color-accent;
     }
     img{
         margin-right: 30px;
@@ -195,7 +196,7 @@
     }
     ul li::before {
         content: "\2022";
-        color: #70CE68;
+        color: $color-accent;
         font-weight: bold;
         display: inline-block;
         width: 1em;
@@ -221,16 +222,16 @@
     }
 }
 
- .text04 {
+.text04 {
     margin: 20px 0px 0px 20px;
     text-align: justify;
     line-height: 1.5;
 
-   }
+}
 
-   .text03 {
+.text03 {
     margin: 40px 0px 0px 20px;
     text-align: justify;
     line-height: 1.5;
 
-   }
+}

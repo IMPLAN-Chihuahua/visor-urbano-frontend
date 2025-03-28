@@ -1,3 +1,5 @@
+@import "theme";
+
 ::ng-deep .mat-checkbox .mat-checkbox-frame {
     transform: scale(1.4);
 }
@@ -38,7 +40,7 @@
     max-width: 400px;
     position: fixed;
     z-index: 5;
-    background-color: #70CE68;
+    background-color: $color-accent;
     right: 0;
     top: 173px;
     border-radius: 25px 0 0 25px;

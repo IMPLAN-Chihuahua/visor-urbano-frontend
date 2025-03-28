@@ -1,4 +1,5 @@
 @import "src/@fuse/scss/fuse";
+@import "theme";
 
 ::ng-deep .map-container {
     top: 0;
@@ -38,57 +39,57 @@
 }
 
 ::ng-deep .mat-expansion-panel-header-title{
-    color:#70CE68 !important;
+    color:$color-accent !important;
     font: normal normal bold 18px/23px Red Hat Display;
 }
 
 
 .alert{
-  color: red;
+    color: red;
 }
 
 
 
 h3{
-  color: #70CE68;
-  padding-top: 15px;
-  font-weight: bold;
-  padding-left: 10px;
-  
-}
- 
-.weakest {
-  .mat-progress-bar-fill::after {
-    background-color: yellow;
-  }
-}
- 
-body.theme-default .mat-progress-bar-buffer {
-  background-color: green !important;
-}
-.grid-mat{
-  padding-bottom: 6% !important;
-}
-.grid-title{
- 
-  right: 79% !important;
-  width: calc((50% - 0.5px) * 1 + 0px);
-  margin-top: 0px;
-  padding-top: 5% !important;
-  
+    color: $color-accent;
+    padding-top: 15px;
+    font-weight: bold;
+    padding-left: 10px;
+
 }
 
-  .estilos{
+.weakest {
+    .mat-progress-bar-fill::after {
+        background-color: yellow;
+    }
+}
+
+body.theme-default .mat-progress-bar-buffer {
+    background-color: green !important;
+}
+.grid-mat{
+    padding-bottom: 6% !important;
+}
+.grid-title{
+
+    right: 79% !important;
+    width: calc((50% - 0.5px) * 1 + 0px);
+    margin-top: 0px;
+    padding-top: 5% !important;
+
+}
+
+.estilos{
     margin-top: 20px;
     margin-right: 20px;
     color:blue
-  }
-  .estilos2{
+}
+.estilos2{
     margin-top: 20px;
     margin-right: 20px;
     color:green;
-  }
-  .mat-form-field {
+}
+.mat-form-field {
     display: inline-block;
     position: relative;
     text-align: left;

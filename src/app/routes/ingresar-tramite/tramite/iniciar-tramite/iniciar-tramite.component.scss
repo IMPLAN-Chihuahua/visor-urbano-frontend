@@ -1,3 +1,5 @@
+@import "theme";
+
 ::ng-deep .mat-expansion-panel-body {
     padding: 0 24px 16px;
     border-top: 3px;
@@ -14,7 +16,7 @@
 }
 
 ::ng-deep .mat-expansion-panel-header-title{
-    color:#70CE68 !important;
+    color:$color-accent !important;
     font: normal normal bold 18px/23px Red Hat Display;
 }
 
@@ -26,7 +28,7 @@
     max-width: 500px;
     width: 100%;
   }
-  
+
   .example-full-width {
     width: 50%;
   }
