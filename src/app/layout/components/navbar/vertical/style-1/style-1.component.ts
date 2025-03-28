@@ -9,6 +9,7 @@ import { FusePerfectScrollbarDirective } from '@fuse/directives/fuse-perfect-scr
 import { FuseSidebarService } from '@fuse/components/sidebar/sidebar.service';
 import { LocalStorageService } from '@shared/services/storage.service';
 import { SettingsService } from '@core/settings.service';
+import { environment } from '@env/environment';
 
 @Component({
     selector     : 'navbar-vertical-style-1',
@@ -22,7 +23,8 @@ export class NavbarVerticalStyle1Component implements OnInit, OnDestroy
     navigation: any;
     user:any;
     img_muni= '';
-    // Private
+    municipio_url = environment.SITE_MUNICIPIO_URL;
+
     private _fusePerfectScrollbar: FusePerfectScrollbarDirective;
     private _unsubscribeAll: Subject<any>;
 
