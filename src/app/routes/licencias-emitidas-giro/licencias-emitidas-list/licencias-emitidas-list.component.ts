@@ -56,7 +56,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
     page: 0,
   };
 
-  //Historico licencias Variables  
+  //Historico licencias Variables
   dialogRef;
   listHistorico = [];
   listRefrendo = [];
@@ -65,6 +65,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
   pageHistorico = 0;
 
   server = environment.SERVER_ORIGIN;
+  color_accent: string = environment.SITE_COLOR_ACCENT;
 
   constructor(
     private _matDialog: MatDialog,
@@ -242,7 +243,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
       text: 'Actualizar el estatus de la licencia a "Pagada"',
       icon: "question",
       showCancelButton: true,
-      confirmButtonColor: "#70CE68",
+      confirmButtonColor: environment.SITE_COLOR_ACCENT,
       cancelButtonColor: "#757575",
       confirmButtonText: "Confirmar",
       cancelButtonText: "Cancelar",
@@ -285,7 +286,7 @@ export class LicenciasEmitidasListComponent implements OnInit {
       text: 'Actualizar el estatus de la licencia a "Pagada"',
       icon: "question",
       showCancelButton: true,
-      confirmButtonColor: "#70CE68",
+      confirmButtonColor: environment.SITE_COLOR_ACCENT,
       cancelButtonColor: "#757575",
       confirmButtonText: "Confirmar",
       cancelButtonText: "Cancelar",

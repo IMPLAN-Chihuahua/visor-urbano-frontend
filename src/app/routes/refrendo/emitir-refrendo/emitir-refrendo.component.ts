@@ -26,7 +26,7 @@ export class EmitirRefrendoComponent implements OnInit {
   dialogRef;
   error;
   btnCss = {
-    'background-color': '#70CE68',
+    'background-color': environment.SITE_COLOR_ACCENT,
     'color': 'white'
   };
   btnCssCancel = {
@@ -36,7 +36,7 @@ export class EmitirRefrendoComponent implements OnInit {
   licencia_name = environment.LICENCIA_NAME.toLowerCase();
 
   constructor(public matDialogRef: MatDialogRef<EmitirRefrendoComponent>,
-    
+
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private fb: FormBuilder,
     private _emitir: EmitirService,
@@ -82,18 +82,18 @@ export class EmitirRefrendoComponent implements OnInit {
           if (result.isConfirmed) {
             Swal.showLoading();
             this.generate();
-          } 
+          }
         })
       }else{
         this.generate();
       }
-      
+
     }
   }
   getInfoRefrendo() {
     this._getLienciaInfo.getInfoLicencia(btoa(this.row)).subscribe(
       (r: any) => {
-       
+
       }, e => {
         console.error(e);
       }
@@ -104,7 +104,7 @@ export class EmitirRefrendoComponent implements OnInit {
 
       this._emitir.generarRefrendo(this.row, this.generarForm.value).subscribe((r: any) => {
         this.error = '';
-        
+
         let url = r.data+'/'+btoa('2');
         Swal.close();
         Swal.fire({
@@ -132,10 +132,10 @@ export class EmitirRefrendoComponent implements OnInit {
       this.error = 'Adjuntar licencia';
     }
     const formData = new FormData();
-  
+
     formData.append("licencia", this.licencia);
     formData.append("folio", this.row.folio);
-  
+
     Swal.showLoading();
     this._emitir.emitir(this.row.folio, formData).subscribe((r: any) => {
       this.error = '';
@@ -156,7 +156,7 @@ export class EmitirRefrendoComponent implements OnInit {
         icon: 'error',
         confirmButtonText: 'Ok'
       });
- 
+
     });
 
   }

@@ -5,6 +5,7 @@ import {LicenciaStatusService} from '../../../services/licencia/licencia-status.
 import Swal from 'sweetalert2';
 import { HistoricoLicenciaService } from 'app/services/historico/historico-licencia.service';
 import { environment } from '@env/environment';
+
 @Component({
   selector: 'app-licencia-status-dialog',
   templateUrl: './licencia-status-dialog.component.html',
@@ -20,7 +21,7 @@ export class LicenciaStatusDialogComponent implements OnInit {
     status_licencia2;
     archivoNombre = null;
     btnCss = {
-        "background-color": "#70CE68",
+        "background-color": environment.SITE_COLOR_ACCENT,
         color: "white",
         "margin-right": "39px"
     };

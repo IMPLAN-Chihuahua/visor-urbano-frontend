@@ -8,6 +8,7 @@ import { HistoricoLicenciaService } from 'app/services/historico/historico-licen
 import { of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import Swal from 'sweetalert2';
+import { environment } from "@env/environment";
 
 @Component({
   selector: 'app-historico-dialog',
@@ -21,7 +22,7 @@ export class HistoricoDialogComponent implements OnInit {
   public modelRole  :Role = new Role();
   loading = false;
   btnCss = {
-    'background-color': '#70CE68',
+    'background-color': environment.SITE_COLOR_ACCENT,
      'color': 'white'
   };
   btnCssCancel = {

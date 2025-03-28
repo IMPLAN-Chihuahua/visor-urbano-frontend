@@ -3,6 +3,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import Swal from 'sweetalert2';
 import { OrdenPagoService } from './orden-pago.service';
+import { environment } from "@env/environment";
 
 @Component({
   templateUrl: './orden-pago.component.html',
@@ -18,7 +19,7 @@ export class OrdenPagoComponent implements OnInit {
   public dialogTitle: string;
   error;
   btnCss = {
-    'background-color': '#70CE68',
+    'background-color': environment.SITE_COLOR_ACCENT,
     'color': 'white'
   };
   btnCssCancel = {

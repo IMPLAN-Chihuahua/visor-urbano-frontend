@@ -15,7 +15,7 @@ export class HistoricoStatusDialogComponent implements OnInit {
 
   errors = [];
     btnCss = {
-        "background-color": "#70CE68",
+        "background-color": environment.SITE_COLOR_ACCENT,
         color: "white",
         "margin-right": "39px"
     };

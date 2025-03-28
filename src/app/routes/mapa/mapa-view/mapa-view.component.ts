@@ -54,6 +54,8 @@ export class MapaViewComponent implements OnInit {
   active: boolean;
   nombre: string;
   popUp: ol.Overlay;
+  color_accent: string = environment.SITE_COLOR_ACCENT;
+  color_accent_transparent: string = environment.SITE_COLOR_ACCENT + '22';
 
   private mediaSub: Subscription;
 
@@ -253,13 +255,13 @@ export class MapaViewComponent implements OnInit {
             color: 'rgba(255, 255, 255, 0.2)',
           }),
           stroke: new ol.style.Stroke({
-            color: '#70CE68',
+            color: environment.SITE_COLOR_ACCENT,
             width: 2,
           }),
           image: new ol.style.Circle({
             radius: 7,
             fill: new ol.style.Fill({
-              color: '#70CE68',
+              color: environment.SITE_COLOR_ACCENT,
             }),
           }),
         }),

@@ -7,8 +7,7 @@ import Swal from 'sweetalert2';
 import { UserAdmin } from '../../../../models/administrador/useradmin';
 import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
 import { LocalStorageService } from '@shared/services/storage.service';
-
-
+import { environment } from "@env/environment";
 
 @Component({
     templateUrl: "./dialog-user.component.html",
@@ -16,7 +15,7 @@ import { LocalStorageService } from '@shared/services/storage.service';
 })
 export class DialogUserComponent implements OnInit {
     btnCss = {
-        "background-color": "#70CE68",
+        "background-color": environment.SITE_COLOR_ACCENT,
         color: "white",
     };
     user: UserAdmin;

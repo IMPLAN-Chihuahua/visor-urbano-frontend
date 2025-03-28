@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { PieService } from './pie.service';
+import { environment } from "@env/environment";
 
 @Component({
   selector: 'grafica-pie',
@@ -37,7 +38,7 @@ export class PieComponent implements OnInit {
   legendPosition: string = 'right';
 
   colorScheme = {
-    domain: ['#70CE68', '#ABE2F5', '#FFBA38', '#FF4A3B']
+    domain: [environment.SITE_COLOR_ACCENT, '#ABE2F5', '#FFBA38', '#FF4A3B']
   };
   constructor(public _pie:PieService) {
     this._pie.getData().subscribe((res:any)=>{

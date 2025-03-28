@@ -3,6 +3,8 @@ import { PieAdminService } from "./pie-admin.service";
 import { FuseUtils } from '@fuse/utils/index'
 import { fuseAnimations } from '@fuse/animations';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { environment } from "@env/environment";
+
 @Component({
     selector: "grafica-pie-admin",
     templateUrl: "./pie-admin.component.html",
@@ -34,7 +36,7 @@ export class PieAdminComponent implements OnInit {
     filtro: FormGroup;
 
     colorScheme = {
-        domain: ["#70CE68", "#ABE2F5", "#FFBA38", "#FF4A3B"],
+        domain: [environment.SITE_COLOR_ACCENT, "#ABE2F5", "#FFBA38", "#FF4A3B"],
     };
     ngOnInit(): void {
       

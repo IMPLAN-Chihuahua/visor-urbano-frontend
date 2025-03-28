@@ -21,7 +21,7 @@ export class EmitirLicenciaComponent implements OnInit {
   public dialogTitle: string;
   error;
   btnCss = {
-    'background-color': '#70CE68',
+    'background-color': environment.SITE_COLOR_ACCENT,
     'color': 'white'
   };
   btnCssCancel = {

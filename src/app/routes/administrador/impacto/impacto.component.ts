@@ -1,6 +1,5 @@
 import {Component, ElementRef, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
 import {CapaMapa} from '../../../models/mapa/CapaMapa';
-import {environment} from "@env/environment";
 import {fuseAnimations} from '@fuse/animations';
 // @ts-ignore
 import proj4 from 'proj4';
@@ -10,6 +9,7 @@ import {MapaService} from "../../../services/mapa/mapa.service";
 import {MatDialog} from "@angular/material/dialog";
 import {Observable} from "rxjs";
 import Swal from 'sweetalert2';
+import {environment} from "@env/environment";
 
 @Component({
     selector: 'app-impacto',
@@ -36,6 +36,7 @@ export class ImpactoComponent implements OnInit {
     nuevoPoligono: any;
     editarPoligono: any;
     snap: any;
+    color_accent: string = environment.SITE_COLOR_ACCENT;
 
     refreshkey: number = 0;
 
