@@ -35,6 +35,7 @@ import { FuseUtils } from "@fuse/utils/index";
 import { RolesService } from "../../../../services/administrador/roles/roles.service";
 import { UtilsService } from "../../../../services/utils.service";
 import { NgxCopilotService } from "ngx-copilot";
+import { environment } from "@env/environment";
 
 @Component({
     templateUrl: "./requisitos-dialog.component.html",
@@ -48,7 +49,7 @@ export class RequisitosDialogComponent implements OnInit {
     public dialogTitle: string;
     errors = [];
     btnCss = {
-        "background-color": "#c7cc4d",
+        "background-color": environment.SITE_COLOR_ACCENT,
         color: "white",
     };
     btnCssCancel = {
@@ -289,7 +290,7 @@ export class RequisitosDialogComponent implements OnInit {
               if(element.includes('||')){
 
               }else{
-                
+
               }
             }*/
                     }
@@ -541,7 +542,7 @@ export class RequisitosDialogComponent implements OnInit {
                             }else{
                                 condicionText += `(/check_alcohol == '${form.check_alcohol}' ) `;
                             }
-                            
+
                             contadorCondicion++;
                         }
                     }

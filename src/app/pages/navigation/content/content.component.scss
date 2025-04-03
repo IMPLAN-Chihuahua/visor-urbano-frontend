@@ -1,10 +1,11 @@
 @import "src/@fuse/scss/fuse";
+@import "theme";
 
 .redes {
     margin-top: 30px;
     width: 100%;
     height:120px;
-    background-color: #c7cc4d;
+    background-color: $color-accent;
 }
 
 .article {
@@ -60,7 +61,7 @@
         width: 280px;
         color: #FFFFFF !important;
         height: 40px;
-        background: #c7cc4d 0% 0% no-repeat padding-box !important;
+        background: $color-accent 0% 0% no-repeat padding-box !important;
         box-shadow: 0px 10px 20px #90969514;
         border-radius: 20px;
         opacity: 1;
@@ -71,7 +72,7 @@
         width: 280px;
         color: #FFFFFF !important;
         height: 40px;
-        background: #c7cc4d 0% 0% no-repeat padding-box !important;
+        background: $color-accent 0% 0% no-repeat padding-box !important;
         box-shadow: 0px 10px 20px #90969514;
         border-radius: 20px;
         opacity: 1;
@@ -103,7 +104,7 @@
     }
 
     body.theme-default .mat-raised-button.mat-accent {
-        background-color: #c7cc4d 0% 0% no-repeat padding-box !important;
+        background-color: $color-accent 0% 0% no-repeat padding-box !important;
     }
 
     .videos {
@@ -157,16 +158,16 @@
     }
 
     .noticias span {
-        color: #c7cc4d;
+        color: $color-accent;
         font-weight: bold;
         font-size: 11px;
         margin-bottom: 10px;
     }
 
-     .noticias h2{
+    .noticias h2{
         font-size: 15px;
-         width: 340px;
-         margin-bottom: 1px;
+        width: 340px;
+        margin-bottom: 1px;
     }
 
     .consulta {
@@ -248,7 +249,7 @@
 
     .beneficio ul li::before {
         content: "\2022";
-        color: #c7cc4d;
+        color: $color-accent;
         font-weight: bold;
         display: inline-block;
         width: 1em;

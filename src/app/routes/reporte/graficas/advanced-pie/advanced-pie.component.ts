@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from "@angular/core";
 import { AdvancedPieService } from "./advanced-pie.service";
+import { environment } from "@env/environment";
 
 @Component({
     selector: "grafica-advanced-pie",
@@ -37,7 +38,7 @@ export class AdvancedPieComponent implements OnInit {
     @Input() fil = null;
 
     colorScheme = {
-        domain: ["#878E90", "#ABE2F5", "#FFD138", "#c7cc4d"],
+        domain: ["#878E90", "#ABE2F5", "#FFD138", "#2ec27e"],
     };
 
     constructor(public _advancedService: AdvancedPieService) {}

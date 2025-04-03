@@ -207,7 +207,7 @@
                   position: absolute;
                   left: 80%;
                   margin-top: -43px;">
-        <button style="background-color:#c7cc4d " (click)="exportExcelVisor($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Exportar historico a excel">
+        <button style="background-color: {{ color_accent }} " (click)="exportExcelVisor($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Exportar historico a excel">
           <mat-icon>arrow_downward</mat-icon>
 
         </button>
@@ -224,16 +224,16 @@
               width: 100%;
               position: absolute;
               left: 80%;">
-    <button style="background-color:#c7cc4d" (click)="exportExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Exportar historico a excel">
+    <button style="background-color: {{ color_accent }}" (click)="exportExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Exportar historico a excel">
       <mat-icon>arrow_downward</mat-icon>
     </button>
-    <button style="background-color:#c7cc4d" (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Subir historico">
+    <button style="background-color: {{ color_accent }}" (click)="downloadExcel($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Subir historico">
       <mat-icon>cloud_upload</mat-icon>
     </button>
     <button style="background-color:red" (click)="deleteAll($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Eliminar historico permanente">
       <mat-icon>delete_forever</mat-icon>
     </button>
-    <button style="background-color:#c7cc4d" (click)="descargarDemo($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Descargar plantilla">
+    <button style="background-color: {{ color_accent }}" (click)="descargarDemo($event)" mat-mini-fab color="warn" aria-label="Example icon button with a filter list icon" matTooltip="Descargar plantilla">
       <mat-icon>cloud_download</mat-icon>
     </button>
   </div>

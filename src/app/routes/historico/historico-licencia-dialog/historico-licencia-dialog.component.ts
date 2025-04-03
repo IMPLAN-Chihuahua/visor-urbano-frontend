@@ -1,13 +1,16 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+
+import Swal from 'sweetalert2';
+
 import { Historico } from 'app/models/historico';
 import { UserAdmin } from 'app/models/administrador/useradmin';
 import { DialogUserComponent } from 'app/routes/administrador/usuarios/dialog-user/dialog-user.component';
 import { UseradminService } from 'app/services/administrador/usuarios/useradmin.service';
 import { UserroleService } from 'app/services/administrador/usuarios/userrole.service';
 import { HistoricoLicenciaService } from 'app/services/historico/historico-licencia.service';
-import Swal from 'sweetalert2';
+import { environment } from "@env/environment";
 
 @Component({
   selector: 'app-historico-licencia-dialog',
@@ -18,7 +21,7 @@ export class HistoricoLicenciaDialogComponent implements OnInit {
 
 
   btnCss = {
-    'background-color': '#c7cc4d',
+    'background-color': environment.SITE_COLOR_ACCENT,
      'color': 'white' 
   };
   btnCssCancel = {

@@ -1,4 +1,5 @@
 @import "src/@fuse/scss/fuse";
+@import "theme";
 
 ::ng-deep .mat-expansion-panel-body {
     padding: 0 24px 16px;
@@ -16,53 +17,53 @@
 }
 
 ::ng-deep .mat-expansion-panel-header-title{
-    color:#C7CC4D !important;
+    color:$color-accent !important;
     font: normal normal bold 18px/23px Red Hat Display;
 }
 .grid-mat{
-  padding-bottom: 6% !important;
+    padding-bottom: 6% !important;
 }
 .grid-title{
- 
-  right: 79% !important;
-  width: calc((50% - 0.5px) * 1 + 0px);
-  margin-top: 0px;
-  padding-top: 5% !important;
-  
+
+    right: 79% !important;
+    width: calc((50% - 0.5px) * 1 + 0px);
+    margin-top: 0px;
+    padding-top: 5% !important;
+
 }
 .alert{
-  color: red;
+    color: red;
 }
 table {
-  width: 100%;
+    width: 100%;
 }
 
 
 h3{
-  color: #c7cc4d;
-  padding-top: 15px;
-  font-weight: bold;
-  padding-left: 10px;
-  
-}
- 
-.weakest {
-  .mat-progress-bar-fill::after {
-    background-color: yellow;
-  }
-}
- 
-body.theme-default .mat-progress-bar-buffer {
-  background-color: green !important;
+    color: $color-accent;
+    padding-top: 15px;
+    font-weight: bold;
+    padding-left: 10px;
+
 }
 
-  .estilos{
+.weakest {
+    .mat-progress-bar-fill::after {
+        background-color: yellow;
+    }
+}
+
+body.theme-default .mat-progress-bar-buffer {
+    background-color: green !important;
+}
+
+.estilos{
     margin-top: 20px;
     margin-right: 20px;
     color:blue
-  }
-  .estilos2{
+}
+.estilos2{
     margin-top: 20px;
     margin-right: 20px;
     color:green;
-  }
+}

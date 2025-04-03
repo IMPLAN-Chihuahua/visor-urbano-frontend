@@ -4,6 +4,7 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { RolesService } from 'app/services/administrador/roles/roles.service';
 import { Role } from '../../../../models/administrador/role';
 import Swal from 'sweetalert2';
+import { environment } from "@env/environment";
 
 @Component({
   templateUrl: './roles-dialog.component.html',
@@ -11,20 +12,20 @@ import Swal from 'sweetalert2';
 })
 export class RolesDialogComponent implements OnInit {
 
-  public modelRole  :Role = new Role(); 
+  public modelRole  :Role = new Role();
   public roleForm   :FormGroup;
   public action     :string;
   public dialogTitle:string;
    btnCss = {
-    'background-color': '#c7cc4d',
-     'color': 'white' 
+    'background-color': environment.SITE_COLOR_ACCENT,
+     'color': 'white'
   };
   btnCssCancel = {
     'background-color': 'red',
-     'color': 'white' 
+     'color': 'white'
   };
 
-  
+
   constructor(public matDialogRef: MatDialogRef<RolesDialogComponent>,
     @Inject(MAT_DIALOG_DATA) private _data: any,
     private fb         : FormBuilder,
@@ -32,8 +33,8 @@ export class RolesDialogComponent implements OnInit {
       this.action = _data.action;
   }
 
-  ngOnInit ():void{     
-    this.dialogTitle = this._data.dialogTitle ||  '';  
+  ngOnInit ():void{
+    this.dialogTitle = this._data.dialogTitle ||  '';
     if(this._data.action == 'new'){
     }else{
       this.modelRole = this._data.role;
@@ -42,14 +43,14 @@ export class RolesDialogComponent implements OnInit {
       id          : [ this.modelRole.id],
       name        : [ this.modelRole.name ,Validators.required],
       descripcion : [ this.modelRole.descripcion ,Validators.required],
-     
+
     });
   }
 
   saveRole(){
     if(this.action=='edit'){
         this.roleService.storeRoles(this.roleForm.value)
-        .subscribe(resp=>{   
+        .subscribe(resp=>{
         Swal.fire({
             title: '¡Éxito!',
             text: 'Guardado correctamente!',
@@ -68,7 +69,7 @@ export class RolesDialogComponent implements OnInit {
     }else{
 
       this.roleService.storeRoles(this.roleForm.value)
-      .subscribe(resp=>{   
+      .subscribe(resp=>{
         Swal.fire({
             title: '¡Éxito!',
             text: 'Guardado correctamente!',
@@ -84,7 +85,7 @@ export class RolesDialogComponent implements OnInit {
           confirmButtonText: 'Ok'
       });
       })
-    } 
+    }
 
   }
 }

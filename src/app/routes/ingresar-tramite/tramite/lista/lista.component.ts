@@ -2,8 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MtxGridColumn } from '@ng-matero/extensions';
 import { PageEvent } from '@angular/material/paginator';
 import {MatTableDataSource} from '@angular/material/table';
-
-
+import { environment } from "@env/environment";
 
 @Component({
   selector: 'app-lista',
@@ -29,7 +28,7 @@ export class ListaComponent implements OnInit {
 
   getColor(estatus) {
     if (estatus == "Aprobado")
-        return '#c7cc4d';
+        return '#2ec27e';
     else if (estatus == "Solventado")
         return '#FFB11F';
     else if (estatus == "Negado")

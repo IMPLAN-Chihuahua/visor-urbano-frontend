@@ -1,3 +1,5 @@
+@import "theme";
+
 .container {
     margin: auto;
     padding-left: 50px;
@@ -27,7 +29,7 @@ img {
 
     button {
         width: 100%;
-        background: #C7CC4D 0% 0% no-repeat padding-box;
+        background: $color-accent 0% 0% no-repeat padding-box;
         border-radius: 20px;
         color: white;
     }

@@ -1,23 +1,25 @@
+@import "theme";
+
 mat-dialog-container {
     max-width: 80%;
     max-height: 80% !important;
     resize: both;
-    
+
 }
 .titulo{
     margin: 20px 0px 10px 20px;
- }
-   mat-dialog-content{
-       text-align: justify;
-       margin: 0px 10px 0px 10px;
- }
- mat-dialog-actions{
+}
+mat-dialog-content{
+    text-align: justify;
+    margin: 0px 10px 0px 10px;
+}
+mat-dialog-actions{
     margin-bottom: 0px !important;
-  }
-    h1,h2,h3 {
-    color: #c7cc4d;
+}
+h1,h2,h3 {
+    color: $color-accent;
 
-     }
+}
 .datos{
     background-color: #f2f2f2;
     border: 0;
@@ -27,7 +29,7 @@ mat-dialog-container {
 }
 .mat-button{
     color: #FFFFFF !important;
-    background: #c7cc4d 0% 0% no-repeat padding-box !important;
+    background: $color-accent 0% 0% no-repeat padding-box !important;
     box-shadow: 0px 10px 20px #90969514;
     border-radius: 20px;
     opacity: 1;
@@ -37,12 +39,12 @@ mat-dialog-container {
 }
 
 ul {
-   list-style: none;
+    list-style: none;
 }
 
-  ul li::before {
+ul li::before {
     content: "\2022";
-    color: #c7cc4d;
+    color: $color-accent;
     font-weight: bold;
     display: inline-block;
     width: 1em;

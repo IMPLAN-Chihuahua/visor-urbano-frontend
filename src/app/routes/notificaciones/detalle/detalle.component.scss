@@ -1,3 +1,5 @@
+@import "theme";
+
 .cabeza {
     height: auto;
     background: #E4F0EC 0% 0% no-repeat padding-box;
@@ -13,15 +15,15 @@
 }
 .paper{
 
-        margin:4px, 4px; 
-        padding:4px; 
-        background-color: green; 
-        width: 500px; 
-        height: 110px; 
-        overflow-x: hidden; 
-        overflow-y: auto; 
-        text-align:justify; 
-    
+    margin:4px, 4px;
+    padding:4px;
+    background-color: green;
+    width: 500px;
+    height: 110px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    text-align:justify;
+
 }
 
 
@@ -43,7 +45,7 @@
     margin-left: 15px;
     margin-right: 15px;
     margin-top: 10px;
-    color: #c7cc4d;
+    color: $color-accent;
     padding: 8px!important;
     word-break: break-all;
 }
@@ -53,7 +55,7 @@
 }
 
 .codigo {
-    color: #c7cc4d;
+    color: $color-accent;
 }
 
 .informacion {
@@ -65,14 +67,14 @@
 }
 
 .informacion h3 {
-    color: #c7cc4d;
+    color: $color-accent;
     padding-top: 15px;
     font-weight: bold;
 }
 
 .archivos p {
     font-style: italic;
-    color: #c7cc4d;
+    color: $color-accent;
     font-size: 16px;
     font-weight: bold;
 }
@@ -92,12 +94,12 @@
         page-break-inside: avoid;
         break-inside: avoid;
     }
-     
+
     .notificacion{
-       width: 250px;
-       text-align: center;
-        
-     }
+        width: 250px;
+        text-align: center;
+
+    }
 
 }
 
@@ -244,7 +246,7 @@
         text-align: center;
         padding-top: 10px;
         color: white;
-        background: #C7CC4D 0% 0% no-repeat padding-box;
+        background: $color-accent 0% 0% no-repeat padding-box;
         border-radius: 20px;
         opacity: 1;
         margin-top: 15px;
@@ -269,23 +271,23 @@
     }
 }
 textarea{
-top: 1598px;
-left: 316px;
-width: 951px;
-height: 18px;
+    top: 1598px;
+    left: 316px;
+    width: 951px;
+    height: 18px;
 
-background: #F0F1F27E 0% 0% no-repeat padding-box;
-border: 0.5px solid #EAEDEF;
-border-radius: 7px;
-opacity: 1;
+    background: #F0F1F27E 0% 0% no-repeat padding-box;
+    border: 0.5px solid #EAEDEF;
+    border-radius: 7px;
+    opacity: 1;
 }
 .firmaDiv{
     top: 669px;
-left: 259px;
-width: 100%;
-height:  100%;
-background: #EDEEF0 0% 0% no-repeat padding-box;
-opacity: 1;
+    left: 259px;
+    width: 100%;
+    height:  100%;
+    background: #EDEEF0 0% 0% no-repeat padding-box;
+    opacity: 1;
 }
 .paper{
     top: 490px;

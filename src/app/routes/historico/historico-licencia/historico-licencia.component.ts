@@ -10,8 +10,9 @@ import { UserroleService } from 'app/services/administrador/usuarios/userrole.se
 import { HistoricoLicenciaService } from 'app/services/historico/historico-licencia.service';
 import Swal from 'sweetalert2';
 import { HistoricoLicenciaDialogComponent } from '../historico-licencia-dialog/historico-licencia-dialog.component';
-import { environment } from '../../../../environments/environment';
 import { fuseAnimations } from '@fuse/animations';
+import { environment } from '../../../../environments/environment';
+
 @Component({
   selector: 'app-historico-licencia',
   templateUrl: './historico-licencia.component.html',
@@ -43,6 +44,7 @@ export class HistoricoLicenciaComponent implements OnInit {
     order: 'desc',
     page: 0,
   };
+  color_accent: string = environment.SITE_COLOR_ACCENT;
 
   constructor(private _matDialog: MatDialog,
     private _roles: RolesService,

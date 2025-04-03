@@ -7,13 +7,13 @@ import Swal from 'sweetalert2';
 import { RefrendoHistoricoComponent } from '../refrendo-historico/refrendo-historico.component';
 import { Router } from "@angular/router";
 import { environment } from '@env/environment';
+
 @Component({
   selector: 'app-emitir-refrendo-historico',
   templateUrl: './emitir-refrendo-historico.component.html',
   styleUrls: ['./emitir-refrendo-historico.component.scss']
 })
 export class EmitirRefrendoHistoricoComponent implements OnInit {
-
   public generarForm: FormGroup;
   public emitirForm: FormGroup;
   public action: string;
@@ -28,7 +28,7 @@ export class EmitirRefrendoHistoricoComponent implements OnInit {
   dialogRef;
   error;
   btnCss = {
-    'background-color': '#c7cc4d',
+    'background-color': environment.SITE_COLOR_ACCENT,
     'color': 'white'
   };
   btnCssCancel = {

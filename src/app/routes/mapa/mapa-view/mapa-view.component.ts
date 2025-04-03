@@ -54,6 +54,8 @@ export class MapaViewComponent implements OnInit {
   active: boolean;
   nombre: string;
   popUp: ol.Overlay;
+  color_accent: string = environment.SITE_COLOR_ACCENT;
+  color_accent_transparent: string = environment.SITE_COLOR_ACCENT + '22';
 
   private mediaSub: Subscription;
 
@@ -253,13 +255,13 @@ export class MapaViewComponent implements OnInit {
             color: 'rgba(255, 255, 255, 0.2)',
           }),
           stroke: new ol.style.Stroke({
-            color: '#C7CC4D',
+            color: environment.SITE_COLOR_ACCENT,
             width: 2,
           }),
           image: new ol.style.Circle({
             radius: 7,
             fill: new ol.style.Fill({
-              color: '#C7CC4D',
+              color: environment.SITE_COLOR_ACCENT,
             }),
           }),
         }),
@@ -1139,7 +1141,7 @@ export class MapaViewComponent implements OnInit {
           predioFeature,
         );
 
-        this.datosPredio.url_zip = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_CROQUIS_BASE},${environment.MAP_PREDIOS_LAYER}&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=BBOX(geom,${bboxMinimap[0]},${bboxMinimap[1]},${bboxMinimap[2]},${bboxMinimap[3]},%27EPSG:4326%27)`;
+        this.datosPredio.url_zip = `${environment.GEOSERVER_URL}/ows?service=WFS&request=GetFeature&version=2.0.0&typename=${environment.MAP_PREDIOS_LAYER}&outputFormat=shape-zip&format_options=filename:extract.zip&cql_filter=${environment.MAP_PREDIOS_LAYER_ID}=${response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]}`;
         this.datosPredio.url_croquis = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
         this.datosPredio.url_minimapa = urlCroquis(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);
         this.datosPredio.url_uso = urlUso(bboxMinimap, response.features[0].properties[environment.MAP_PREDIOS_LAYER_ID]);

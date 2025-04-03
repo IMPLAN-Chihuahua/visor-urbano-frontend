@@ -4,7 +4,7 @@ import { UserroleService } from 'app/services/administrador/usuarios/userrole.se
 import Swal from 'sweetalert2';
 import { DOCUMENT } from '@angular/common';
 import { LocalStorageService } from '@shared/services/storage.service';
-
+import { environment } from "@env/environment";
 
 @Component({
   selector: 'app-dialog-user-role',
@@ -13,7 +13,7 @@ import { LocalStorageService } from '@shared/services/storage.service';
 })
 export class DialogUserRoleComponent implements OnInit {
   titulo = {
-    'background-color': '#c7cc4d',
+    'background-color': environment.SITE_COLOR_ACCENT,
     'color': 'white',
   };
 

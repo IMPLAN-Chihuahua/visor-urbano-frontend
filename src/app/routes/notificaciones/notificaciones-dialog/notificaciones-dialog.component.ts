@@ -4,6 +4,7 @@ import Swal from 'sweetalert2';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { NotificacionesService} from "../notificaciones.service";
+import { environment } from "@env/environment";
 
 @Component({
   selector: 'app-notificaciones-dialog',
@@ -12,7 +13,7 @@ import { NotificacionesService} from "../notificaciones.service";
 })
 export class NotificacionesDialogComponent implements OnInit {
   btnCss1 = {
-    'background-color': '#c7cc4d',
+    'background-color': environment.SITE_COLOR_ACCENT,
      'color': 'white',
     
   };

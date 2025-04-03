@@ -3,6 +3,7 @@ import { MatDialog } from "@angular/material/dialog";
 import { BarService } from "./bar.service";
 import { DetalleDialogComponent } from "../detalle-dialog/detalle-dialog.component";
 import { SettingsService } from '@core/settings.service';
+import { environment } from "@env/environment";
 
 @Component({
     selector: "grafica-bar",
@@ -32,7 +33,7 @@ export class BarComponent implements OnInit {
     dialogRef;
 
     colorScheme = {
-        domain: ["#c7cc4d", "#ABE2F5", "#A0D89B"],
+        domain: ["#2ec27e", "#ABE2F5", "#A0D89B"],
     };
     constructor(public _bar: BarService, private _matDialog: MatDialog,private _settings: SettingsService) {}
 

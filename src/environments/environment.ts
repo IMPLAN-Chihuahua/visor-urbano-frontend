@@ -48,6 +48,8 @@ export const environment = {
     SITE_VIDEO_EMBED: 'https://www.youtube.com/embed/gi36o_sZORE',
     SITE_DATOS_URL: '',
     SITE_NORMATIVIDAD_URL: '',
+    SITE_MUNICIPIO_URL: '',
+    SITE_COLOR_ACCENT: '#70CE68',
     LICENCIA_NAME: 'Licencia de Funcionamiento',
 };
 

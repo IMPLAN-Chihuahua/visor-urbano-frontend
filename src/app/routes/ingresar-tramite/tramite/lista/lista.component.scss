@@ -1,10 +1,12 @@
+@import "theme";
+
 tr:nth-child(even) {
     background-color: #FAFBFD;
-  }
+}
 
 table {
     width: 100%;
-  
+
 
 }
 
@@ -13,45 +15,26 @@ table {
     color: inherit !important;
 
 }
-/*li{
-    list-style: none;
-    position: relative;
+
+/* active tab */
+::ng-deep .mat-tab-list .mat-tab-labels .mat-tab-label-active {
+    color:$color-accent;
+
 }
- li::before {
-    content: "•";
-    font-size: 40px; 
-    padding-right: 5px;
-    padding-bottom: 50px !important;
-   // position: absolute;
-}*/
 
-/*li::marker{
-   // content:"\25A0" 
-   content: "•";
-    font-size: 2.5rem;
-    // color: black;
-    vertical-align: top;
- }*/
 
- /* active tab */
-   ::ng-deep .mat-tab-list .mat-tab-labels .mat-tab-label-active {
-    color:#c7cc4d;
-   
-    }
-    
-   
-    ::ng-deep .mat-ink-bar {
-        background-color: #c7cc4d !important;
-        width: 30%;
+::ng-deep .mat-ink-bar {
+    background-color: $color-accent !important;
+    width: 30%;
 
-    }
-  
-    
+}
 
-    ng-deep button{
-        background-color: #E4F0EC 0% 0% no-repeat padding-box;
-    }
 
-    img{
-            padding-top: 5px;
-    }
+
+ng-deep button{
+    background-color: #E4F0EC 0% 0% no-repeat padding-box;
+}
+
+img{
+    padding-top: 5px;
+}
